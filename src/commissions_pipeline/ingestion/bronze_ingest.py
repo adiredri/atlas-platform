@@ -16,6 +16,7 @@ from pyspark.sql import functions as F
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.spark_session import get_spark
+from commissions_pipeline.utils.tables import table_ref
 
 REFERENCE_TABLES = ["agencies", "agents", "agent_tier_history", "products", "commission_plans"]
 INCREMENTAL_TABLES = ["policies", "commission_transactions", "chargebacks", "payments"]
@@ -42,7 +43,7 @@ def ingest_reference_table(spark: SparkSession, raw_dir: str, name: str, out_dir
     latest = df.agg(F.max("_full_load_date")).collect()[0][0]
     df = df.filter(F.col("_full_load_date") == latest).drop("_full_load_date")
     df = _with_lineage(df)
-    write_delta(df, f"{out_dir}/{name}", mode="overwrite")
+    write_delta(df, table_ref(out_dir, name), mode="overwrite")
     return df.count()
 
 
@@ -50,7 +51,7 @@ def ingest_incremental_table(spark: SparkSession, raw_dir: str, name: str, out_d
     path = f"{raw_dir}/{name}"
     df = spark.read.option("header", True).option("inferSchema", True).csv(path)
     df = _with_lineage(df)
-    write_delta(df, f"{out_dir}/{name}", mode="overwrite")
+    write_delta(df, table_ref(out_dir, name), mode="overwrite")
     return df.count()
 
 

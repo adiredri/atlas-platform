@@ -13,14 +13,15 @@ from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 HIGH_RISK_THRESHOLD = 0.25
 
 
 def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
-    txns = spark.read.format("delta").load(f"{silver_dir}/fact_commission_transactions")
-    chargebacks = spark.read.format("delta").load(f"{silver_dir}/fact_chargebacks")
-    agents = spark.read.format("delta").load(f"{silver_dir}/dim_agent").filter("is_current = true")
+    txns = read_delta(spark, table_ref(silver_dir, "fact_commission_transactions"))
+    chargebacks = read_delta(spark, table_ref(silver_dir, "fact_chargebacks"))
+    agents = read_delta(spark, table_ref(silver_dir, "dim_agent")).filter("is_current = true")
 
     nb = (
         txns.filter("transaction_type = 'New Business'")
@@ -65,5 +66,5 @@ def run(
     spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
 ) -> DataFrame:
     df = transform(spark, silver_dir)
-    write_delta(df, f"{gold_dir}/chargeback_exposure", mode="overwrite")
+    write_delta(df, table_ref(gold_dir, "chargeback_exposure"), mode="overwrite")
     return df

@@ -8,10 +8,11 @@ from pyspark.sql import functions as F
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.dq.expectations import Check, not_null, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
-    df = spark.read.format("delta").load(f"{bronze_dir}/chargebacks")
+    df = read_delta(spark, table_ref(bronze_dir, "chargebacks"))
     df = df.withColumn("chargeback_date", F.to_date("chargeback_date")).drop(
         "_ingested_at", "_source_file"
     )
@@ -36,8 +37,14 @@ def run(
         ),
     ]
     run_checks(
-        spark, df, checks, table_name="fact_chargebacks", dq_log_path=f"{silver_dir}/_dq_log"
+        spark,
+        df,
+        checks,
+        table_name="fact_chargebacks",
+        dq_log_path=table_ref(silver_dir, "_dq_log"),
     )
 
-    write_delta(df, f"{silver_dir}/fact_chargebacks", mode="overwrite", partition_by=["pay_period"])
+    write_delta(
+        df, table_ref(silver_dir, "fact_chargebacks"), mode="overwrite", partition_by=["pay_period"]
+    )
     return df

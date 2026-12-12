@@ -15,6 +15,7 @@ from pyspark.sql.window import Window
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.dq.expectations import Check, not_null, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
 def _clean_agents(bronze_agents: DataFrame) -> DataFrame:
@@ -30,8 +31,8 @@ def _clean_agents(bronze_agents: DataFrame) -> DataFrame:
 
 
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
-    agents = spark.read.format("delta").load(f"{bronze_dir}/agents")
-    tier_history = spark.read.format("delta").load(f"{bronze_dir}/agent_tier_history")
+    agents = read_delta(spark, table_ref(bronze_dir, "agents"))
+    tier_history = read_delta(spark, table_ref(bronze_dir, "agent_tier_history"))
 
     agents_clean = _clean_agents(agents)
     tiers = tier_history.withColumn(
@@ -70,7 +71,11 @@ def run(
             .filter("count > 1"),
         ),
     ]
-    run_checks(spark, dim, checks, table_name="dim_agent", dq_log_path=f"{silver_dir}/_dq_log")
+    run_checks(
+        spark, dim, checks, table_name="dim_agent", dq_log_path=table_ref(silver_dir, "_dq_log")
+    )
 
-    write_delta(dim, f"{silver_dir}/dim_agent", mode="overwrite", partition_by=["is_current"])
+    write_delta(
+        dim, table_ref(silver_dir, "dim_agent"), mode="overwrite", partition_by=["is_current"]
+    )
     return dim

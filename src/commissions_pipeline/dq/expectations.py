@@ -9,13 +9,20 @@ DQ result log (useful as a Gold table you can dashboard), and raises if any
 
 from __future__ import annotations
 
+import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Literal
 
 from pyspark.sql import DataFrame, SparkSession
 
+from commissions_pipeline.utils.delta_helpers import write_delta
+
 Severity = Literal["error", "warn"]
+
+# One id per process = one id per pipeline run (a Databricks task or a CLI invocation),
+# so the DQ gate can evaluate exactly the checks of the latest run.
+RUN_ID = uuid.uuid4().hex
 
 
 @dataclass
@@ -105,6 +112,7 @@ def run_checks(
                 r.passed,
                 r.max_failure_ratio,
                 run_ts,
+                RUN_ID,
             )
             for r in results
         ]
@@ -112,9 +120,9 @@ def run_checks(
             rows,
             schema="table_name string, check_name string, description string, severity string, "
             "failing_rows long, total_rows long, passed boolean, max_failure_ratio double, "
-            "run_timestamp string",
+            "run_timestamp string, run_id string",
         )
-        log_df.write.format("delta").mode("append").option("mergeSchema", "true").save(dq_log_path)
+        write_delta(log_df, dq_log_path, mode="append", merge_schema=True)
 
     failed_errors = [r for r in results if not r.passed and r.severity == "error"]
     if fail_on_error and failed_errors:

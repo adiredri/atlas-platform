@@ -10,6 +10,7 @@ supersedes the old one, so the history of *why* stays readable.
 | [0001](0001-medallion-architecture-on-delta.md) | Medallion architecture on Delta Lake | Accepted |
 | [0002](0002-custom-dq-framework.md) | Custom lightweight data-quality framework | Accepted (revisit in Lakeflow phase) |
 | [0003](0003-quarantine-with-failure-tolerance.md) | Quarantine bad rows, fail above a tolerance | Accepted |
-| [0004](0004-databricks-free-edition-as-first-cloud-target.md) | Databricks Free Edition as first cloud target | Proposed |
+| [0004](0004-databricks-free-edition-as-first-cloud-target.md) | Databricks Free Edition as first cloud target | Accepted |
+| [0005](0005-databricks-ci-auth.md) | CI/CD auth to Databricks: PAT for dev, SP + OIDC for prod | Accepted |
 
 Template: [`template.md`](template.md).

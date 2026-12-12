@@ -1,0 +1,27 @@
+# Unity Catalog layout: one schema per medallion layer, plus a volume for raw landing files.
+#   <catalog>.commissions_bronze   raw, as-landed Delta tables + lineage columns
+#   <catalog>.commissions_silver   cleaned, conformed, DQ-gated (+ dq_log, quarantine_*)
+#   <catalog>.commissions_gold     business marts for BI
+#   /Volumes/<catalog>/commissions_bronze/landing   CSV extracts from source systems
+resources:
+  schemas:
+    bronze:
+      catalog_name: ${var.catalog}
+      name: commissions_bronze
+      comment: Raw source extracts landed as-is with lineage columns. Replayable.
+    silver:
+      catalog_name: ${var.catalog}
+      name: commissions_silver
+      comment: Cleaned, deduplicated, typed and DQ-gated tables. Source of truth for Gold.
+    gold:
+      catalog_name: ${var.catalog}
+      name: commissions_gold
+      comment: Business marts (commission summary, reconciliation, leaderboard, exposure).
+
+  volumes:
+    landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.bronze.name}
+      name: landing
+      volume_type: MANAGED
+      comment: Landing zone for CSV extracts from the four simulated source systems.

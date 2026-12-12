@@ -29,6 +29,7 @@ from commissions_pipeline.dq.expectations import (
     unique,
 )
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 VALID_TYPES = {"New Business", "Renewal", "Override"}
 MAX_QUARANTINE_RATIO = (
@@ -41,7 +42,7 @@ def _is_quarantined(col: str = "commission_amount"):
 
 
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> tuple[DataFrame, DataFrame]:
-    df = spark.read.format("delta").load(f"{bronze_dir}/commission_transactions")
+    df = read_delta(spark, table_ref(bronze_dir, "commission_transactions"))
     df = df.withColumn("transaction_date", F.to_date("transaction_date")).drop(
         "_ingested_at", "_source_file"
     )
@@ -56,7 +57,7 @@ def run(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
 ) -> DataFrame:
     clean, quarantined = transform(spark, bronze_dir)
-    dq_log_path = f"{silver_dir}/_dq_log"
+    dq_log_path = table_ref(silver_dir, "_dq_log")
 
     # 1) Quarantine-rate check on ALL incoming rows (clean + quarantined), see module docstring.
     run_checks(
@@ -100,12 +101,14 @@ def run(
 
     write_delta(
         clean,
-        f"{silver_dir}/fact_commission_transactions",
+        table_ref(silver_dir, "fact_commission_transactions"),
         mode="overwrite",
         partition_by=["pay_period"],
     )
     if quarantined.take(1):
         write_delta(
-            quarantined, f"{silver_dir}/_quarantine/fact_commission_transactions", mode="overwrite"
+            quarantined,
+            table_ref(silver_dir, "_quarantine/fact_commission_transactions"),
+            mode="overwrite",
         )
     return clean

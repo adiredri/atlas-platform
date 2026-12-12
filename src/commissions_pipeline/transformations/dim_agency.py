@@ -7,10 +7,11 @@ from pyspark.sql import DataFrame, SparkSession
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.dq.expectations import Check, not_null, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
-    df = spark.read.format("delta").load(f"{bronze_dir}/agencies")
+    df = read_delta(spark, table_ref(bronze_dir, "agencies"))
     return df.drop("_ingested_at", "_source_file").dropDuplicates(["agency_id"])
 
 
@@ -26,7 +27,7 @@ def run(
             Check("agency_id_unique", "agency_id must be unique", unique("agency_id")),
         ],
         table_name="dim_agency",
-        dq_log_path=f"{silver_dir}/_dq_log",
+        dq_log_path=table_ref(silver_dir, "_dq_log"),
     )
-    write_delta(df, f"{silver_dir}/dim_agency", mode="overwrite")
+    write_delta(df, table_ref(silver_dir, "dim_agency"), mode="overwrite")
     return df

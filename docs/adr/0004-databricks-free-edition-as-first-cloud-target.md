@@ -1,6 +1,6 @@
 # 0004. Databricks Free Edition as the first cloud target
 
-- **Status:** Proposed
+- **Status:** Accepted (implemented in phase 1)
 - **Date:** 2026-12-12
 
 ## Context
@@ -17,13 +17,15 @@ Bundles, but it is serverless-only and has usage quotas.
 3. **Databricks Free Edition first, Azure later.**
 
 ## Decision
-Option 3 (proposed). Adapt the bundle to serverless compute and Unity Catalog
+Option 3. Adapt the bundle to serverless compute and Unity Catalog
 tables/volumes, deploy from GitHub Actions, and keep the Azure Terraform as the
 documented path to a paid environment.
 
 ## Consequences
-- Fixed job clusters (`new_cluster`, `node_type_id`) must become serverless
-  environments for this target.
+- Fixed job clusters were replaced by serverless environments; the code ships as a
+  wheel (`python_wheel_task`), so Spark/Delta are no longer wheel dependencies.
+- Tables are Unity Catalog managed tables (`catalog.schema.table`) on Databricks and
+  Delta paths locally; `utils/tables.py` picks the mode from the location string.
 - Code must avoid APIs unsupported on serverless / Unity Catalog (already done:
   `input_file_name()` replaced by `_metadata.file_path`).
 - Free Edition has no SLA and quota limits, so it is a learning/demo

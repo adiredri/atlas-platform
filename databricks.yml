@@ -1,53 +1,53 @@
-# Databricks Asset Bundle — declarative deployment of this project's jobs/clusters
-# to a Databricks workspace. Deploy with:
-#   databricks bundle deploy -t dev
-#   databricks bundle run -t dev commissions_pipeline_job
+# Databricks Asset Bundle: declarative deployment of this project's Unity Catalog
+# schemas, landing volume and jobs. All compute is serverless, so the same bundle runs
+# on Databricks Free Edition and on a paid Azure/AWS workspace.
 #
-# Auth: workspace.host can't be set via bundle variable interpolation (a Databricks
-# CLI restriction on auth fields), so set it via the DATABRICKS_HOST env var, or a
-# CLI profile: `databricks auth login --host https://adb-xxxx.azuredatabricks.net --profile dev`
-# then `databricks bundle deploy -t dev --profile dev`.
-# See: https://docs.databricks.com/dev-tools/bundles/index.html
+#   databricks bundle validate
+#   databricks bundle deploy -t dev
+#   databricks bundle run -t dev seed_landing_data     # once: synthetic source files
+#   databricks bundle run -t dev commissions_pipeline   # bronze -> silver -> gold -> DQ gate
+#
+# Auth: set DATABRICKS_HOST + DATABRICKS_TOKEN, or use a CLI profile
+# (`databricks auth login --host https://<workspace>.cloud.databricks.com`).
+# Setup walkthrough (Hebrew): docs/setup_databricks_free_edition.md
 bundle:
   name: commissions_pipeline
 
 include:
   - resources/*.yml
 
+artifacts:
+  commissions_wheel:
+    type: whl
+    path: .
+    build: python -m pip wheel --no-deps -w dist .
+
 variables:
-  service_principal_id:
-    description: Service principal application ID used for staging/prod CI/CD deployments
   catalog:
-    description: Unity Catalog catalog to read/write
-    default: commissions_dev
-  lakehouse_root:
-    description: Root path for the medallion layers (a Unity Catalog volume)
-    default: /Volumes/${var.catalog}/default/lakehouse
-  node_type_id:
-    description: Worker node type — small on purpose, this is a portfolio-scale dataset
-    default: Standard_DS3_v2
+    description: >-
+      Unity Catalog catalog. Free Edition gives every workspace a catalog named `workspace`;
+      on a paid workspace point this at a dedicated catalog per environment.
+    default: workspace
+  service_principal_id:
+    description: Application ID of the service principal that runs prod jobs
+    default: ""
   job_pause_status:
-    description: Whether the daily schedule is active — paused by default so only prod runs unattended
+    description: Daily schedule state. Paused everywhere except prod.
     default: PAUSED
+  alert_email:
+    description: Where job failure emails go
+    default: ""
 
 targets:
   dev:
+    # development mode prefixes every resource (job names AND schema names) with
+    # `[dev <user>]` / `dev_<user>_`, so two engineers can deploy side by side safely.
     mode: development
     default: true
-    variables:
-      catalog: commissions_dev
-
-  staging:
-    mode: production
-    variables:
-      catalog: commissions_staging
-    run_as:
-      service_principal_name: ${var.service_principal_id}
 
   prod:
     mode: production
     variables:
-      catalog: commissions_prod
       job_pause_status: UNPAUSED
     run_as:
       service_principal_name: ${var.service_principal_id}

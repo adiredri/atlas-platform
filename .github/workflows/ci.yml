@@ -36,6 +36,16 @@ jobs:
 
       - run: pip install -r requirements-dev.txt
 
+      # Spark downloads the Delta jars from Maven at session start; caching them avoids
+      # a whole-suite failure when Maven is briefly unreachable from the runner.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ivy2
+          key: ivy-delta-3.1.0
+
+      - name: Build the wheel that Databricks jobs run
+        run: pip wheel --no-deps -w dist .
+
       - name: Run unit tests
         run: pytest tests/unit -v --cov=src/commissions_pipeline --cov-report=term-missing --cov-fail-under=80
 
@@ -56,6 +66,11 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements-dev.txt
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ivy2
+          key: ivy-delta-3.1.0
 
       - name: Generate a small synthetic dataset
         run: |

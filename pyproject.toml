@@ -3,17 +3,22 @@ name = "commissions-pipeline"
 version = "0.1.0"
 description = "Lakehouse pipeline for insurance sales-agent commission and payment processing"
 requires-python = ">=3.11"
+# Runtime dependencies only. Spark and Delta are provided by the Databricks runtime,
+# so they are NOT wheel dependencies (installing pyspark on serverless breaks Spark
+# Connect). For local runs install the `local` extra, or requirements-dev.txt (pinned).
 dependencies = [
-    "pyspark==3.5.1",
-    "delta-spark==3.1.0",
-    "faker==24.11.0",
-    "numpy==1.26.4",
-    "pandas==2.2.1",
-    "python-dateutil==2.9.0.post0",
-    "pyyaml==6.0.1",
+    "faker>=24",
+    "numpy>=1.24",
+    "pandas>=1.5",
+    "python-dateutil>=2.8",
+    "pyyaml>=6",
 ]
 
 [project.optional-dependencies]
+local = [
+    "pyspark==3.5.1",
+    "delta-spark==3.1.0",
+]
 dev = [
     "pytest==8.1.1",
     "pytest-cov==5.0.0",
@@ -22,6 +27,21 @@ dev = [
     "black==24.4.0",
     "pre-commit==3.7.0",
 ]
+
+# Entry points used by the Databricks job's python_wheel_task (see resources/).
+[project.scripts]
+commissions_generate = "commissions_pipeline.ingestion.generate_synthetic_data:main"
+commissions_bronze = "commissions_pipeline.ingestion.bronze_ingest:main"
+commissions_silver = "commissions_pipeline.transformations.run_silver:main"
+commissions_gold = "commissions_pipeline.aggregations.run_gold:main"
+commissions_dq_gate = "commissions_pipeline.dq.gate:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.ruff]
 line-length = 100

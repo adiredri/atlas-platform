@@ -19,8 +19,12 @@ def _running_on_databricks() -> bool:
 
 
 def get_spark(app_name: str = "commissions-pipeline") -> SparkSession:
+    # On Databricks (classic or serverless) a session already exists; never build one there.
     if _running_on_databricks():
         return SparkSession.builder.getOrCreate()
+    active = SparkSession.getActiveSession()
+    if active is not None:
+        return active
 
     from delta import configure_spark_with_delta_pip
 

@@ -132,28 +132,34 @@ using small in-memory fixtures). GitHub Actions (`.github/workflows/ci.yml`)
 runs lint → unit tests (with an 80% coverage floor) → a full end-to-end smoke test on a small synthetic
 dataset → a DQ gate that fails the build on any error-severity check failure.
 
-## Cloud deployment (written, not deployed)
+## Cloud deployment (Databricks)
 
-Everything above runs entirely for free, with zero cloud account, and that's
-the actual, proven deliverable — verified end-to-end on GitHub Actions.
+The same code runs on Databricks as a **serverless job** that writes **Unity Catalog
+managed tables** (`<catalog>.commissions_{bronze,silver,gold}.*`), deployed with a
+[Databricks Asset Bundle](databricks.yml):
 
-[`infra/terraform`](infra/terraform) and [`databricks.yml`](databricks.yml) are
-real, syntactically-validated (`terraform validate` / `databricks bundle
-validate` both pass) infrastructure-as-code for deploying this same pipeline
-to Azure Databricks: ADLS Gen2 for the lakehouse, a Databricks workspace, Key
-Vault for secrets, and a scheduled Databricks Job wired up via
-`.github/workflows/cd-infra.yml` / `cd-databricks.yml`, with a
-required-reviewer approval gate for prod. Terraform authenticates to Azure with
-OIDC (no stored secret); the bundle deploy currently uses a Databricks token
-stored as a GitHub secret, and moving it to OIDC / a service principal is part
-of the next phase. It's intentionally not deployed —
-every cloud provider's free tier needs a credit card for identity
-verification, and standing up real infra wasn't worth that tradeoff for a
-portfolio project. If you later get access to an Azure subscription:
+- The package is built as a wheel; each job task is a `python_wheel_task` entry point.
+- `resources/schemas.yml` creates the three schemas and the `landing` volume.
+- `resources/commissions_job.yml` defines `seed_landing_data` and the daily
+  `commissions_pipeline` job (bronze → silver → gold, plus a DQ gate task).
+- Locations decide the mode: a path (`data/silver`) means Delta files, a
+  `catalog.schema` (`workspace.commissions_silver`) means UC tables
+  ([`utils/tables.py`](src/commissions_pipeline/utils/tables.py)), so nothing in the
+  transformations changes between laptop and cloud.
 
-1. **Provision infra**: `cd infra/terraform && terraform init && terraform apply -var-file=environments/dev.tfvars`
-2. **Deploy the pipeline**: `databricks bundle deploy -t dev`
-3. **Tear down** when done demoing: `terraform destroy -var-file=environments/dev.tfvars` — avoid ongoing charges
+It targets **Databricks Free Edition** first (free, no credit card;
+[ADR 0004](docs/adr/0004-databricks-free-edition-as-first-cloud-target.md)). Setup guide:
+[`docs/setup_databricks_free_edition.md`](docs/setup_databricks_free_edition.md).
+After the two GitHub secrets exist, every merge to `main` deploys to dev, and the
+*CD - Deploy to Databricks* workflow can be run manually to seed data and run the job.
+
+[`infra/terraform`](infra/terraform) remains the path to a paid Azure environment
+(ADLS Gen2, Azure Databricks Premium, Key Vault, OIDC from GitHub). It validates but is not
+applied, since Azure requires a paid subscription:
+
+1. `cd infra/terraform && terraform init && terraform apply -var-file=environments/dev.tfvars`
+2. `databricks bundle deploy -t dev --var catalog=<your catalog>`
+3. `terraform destroy -var-file=environments/dev.tfvars` when done, to avoid charges
 
 ## License
 

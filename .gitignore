@@ -54,3 +54,8 @@ Thumbs.db
 .coverage
 coverage.xml
 htmlcov/
+
+## Build output
+dist/
+build/
+spark-warehouse/
