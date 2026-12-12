@@ -142,14 +142,18 @@ def ingest_incremental_table(
     if not files:
         return 0
 
-    df = _with_lineage(_read_csv_as_strings(spark, files)).cache()
-    n = df.count()
+    df = _with_lineage(_read_csv_as_strings(spark, files))
     mode = "overwrite" if reprocess else "append"
+    ref = table_ref(out_dir, name)
     # mergeSchema: a new source column is added to the table instead of failing the load
-    write_delta(df, table_ref(out_dir, name), mode=mode, merge_schema=True)
-    _record_ingested(spark, out_dir, name, files, df, reprocess)
-    df.unpersist()
-    return n
+    write_delta(df, ref, mode=mode, merge_schema=True)
+    # Count what actually landed, from the table, rather than caching the input:
+    # DataFrame.cache()/persist() is not supported on serverless compute, and recounting
+    # the CSVs would read every file a second time. RUN_ID is unique per process and
+    # max_concurrent_runs=1, so this filter is exactly this load's rows.
+    written = read_delta(spark, ref).filter(F.col("_ingest_run_id") == RUN_ID)
+    _record_ingested(spark, out_dir, name, files, written, reprocess)
+    return written.count()
 
 
 def run(
