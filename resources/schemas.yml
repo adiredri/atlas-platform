@@ -17,6 +17,14 @@ resources:
       catalog_name: ${var.catalog}
       name: commissions_gold
       comment: Business marts (commission summary, reconciliation, leaderboard, exposure).
+    serving:
+      catalog_name: ${var.catalog}
+      name: commissions_serving
+      comment: Governed views for analysts. PII masked, agency rows filtered (ADR 0010).
+    ldp:
+      catalog_name: ${var.catalog}
+      name: commissions_ldp
+      comment: The same flow built as a Lakeflow Declarative Pipeline, for comparison (ADR 0009).
 
   volumes:
     landing:

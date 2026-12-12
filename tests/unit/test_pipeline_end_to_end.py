@@ -81,3 +81,18 @@ def test_rerunning_the_whole_pipeline_is_idempotent(spark, lakehouse):
 
     after = {t: _load(spark, f"{lakehouse}/silver/{t}").count() for t in tables}
     assert before == after
+
+
+def test_pipeline_health_reports_ok_now_and_stale_later(spark, lakehouse):
+    from datetime import datetime, timedelta, timezone
+
+    from commissions_pipeline.monitoring import health
+
+    now = health.transform(spark, f"{lakehouse}/bronze", f"{lakehouse}/silver")
+    statuses = {r["source"]: r["status"] for r in now.collect()}
+    assert set(statuses) >= {"commission_transactions", "agents", "payments"}
+    assert all(s in ("OK", "WARN") for s in statuses.values()), statuses
+
+    later = datetime.now(timezone.utc) + timedelta(days=30)
+    stale = health.transform(spark, f"{lakehouse}/bronze", f"{lakehouse}/silver", now=later)
+    assert {r["status"] for r in stale.collect()} == {"STALE"}

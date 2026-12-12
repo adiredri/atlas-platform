@@ -50,6 +50,32 @@
   GROUP BY ALL;
   ```
 
+## שלב 6: הגרסה ההצהרתית (Lakeflow Declarative Pipelines)
+
+אותו תהליך בנוי גם כ-pipeline הצהרתי. בגרסה הזו מגדירים *מה* כל טבלה צריכה להכיל, ו-Databricks מחליט *איך* להריץ.
+
+1. ב-Workspace: **Jobs & Pipelines → `[dev ...] commissions_ldp` → Start**.
+2. אפשר גם מהטרמינל: `databricks bundle run -t dev commissions_ldp`.
+3. בגרף שנפתח רואים את כל הטבלאות ואת התלויות ביניהן. לחיצה על טבלה מראה כמה שורות עברו וכמה נפלו בכל expectation (בדיקת איכות מוצהרת).
+4. הטבלאות נכתבות לסכמה `commissions_ldp`, כך שאפשר להשוות אותן לתוצאות של ה-Job. ההשוואה המלאה נמצאת ב-[ADR 0009](adr/0009-jobs-vs-lakeflow-declarative-pipelines.md).
+
+## שלב 7: Dashboard וניטור
+
+השאילתות מוכנות בתיקייה [`sql/dashboard`](../sql/dashboard). כל קובץ מתאים לעמוד אחד בדשבורד.
+
+1. **SQL Editor**: פותחים כל קובץ, מחליפים את `${catalog}` בשם הקטלוג והסכמה שלכם (למשל `workspace`, עם הקידומת `dev_<user>_` בסביבת dev) ומריצים.
+2. **Dashboards → Create dashboard**: בלשונית **Data** מוסיפים כל שאילתה כ-dataset, ובלשונית **Canvas** מוסיפים ויזואליזציות:
+   - `01_payroll_overview`: גרף קווי של `net_commission` לפי `pay_period`, וכרטיסי מספר (counters) לחודש האחרון.
+   - `02_reconciliation`: עמודות מוערמות (stacked bars) לפי `reconciliation_status`, וטבלת drill-down.
+   - `03_risk_and_late_data`: טבלת סוכני סיכון, ועמודות של סכומי late adjustments.
+   - `04_pipeline_health`: טבלה עם צבע לפי `status`. זה עמוד ה-on-call.
+3. בגלל שהדשבורד קורא מהסכמה `commissions_serving`, מי שאינו בקבוצה `pii_readers` יראה שמות מוסכים (masked). כך רואים את ה-governance בפעולה.
+4. **עלויות**: [`sql/monitoring/cost_per_run.sql`](../sql/monitoring/cost_per_run.sql) מחשב DBUs ועלות לכל הרצה מתוך system tables. ב-Free Edition ייתכן שאין גישה לטבלאות האלה, אבל בראיון כדאי להכיר את השאילתה.
+
+**Alert מומלץ:** ב-SQL Editor שומרים את השאילתה
+`SELECT count(*) FROM ...commissions_gold.pipeline_health WHERE status IN ('FAILING','STALE')`
+ומגדירים עליה Alert כשהתוצאה גדולה מ-0.
+
 ## תקלות נפוצות
 
 | תסמין | סיבה | פתרון |

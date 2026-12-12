@@ -118,6 +118,27 @@ once its upstream input exists. Or run all four in one shot with
 
 Each case has a test in [`tests/unit/test_incremental_edge_cases.py`](tests/unit/test_incremental_edge_cases.py).
 
+## Governance
+
+Generated from the data contracts ([ADR 0010](docs/adr/0010-governance-serving-views.md)),
+applied by the `apply_governance` job task:
+
+- `commissions_serving` views over every published table: PII masked for anyone outside
+  `pii_readers` (including derived PII such as Gold `agent_name`), Gold rows filtered per
+  agency through the `agency_access` table.
+- PII class, owner and freshness SLA as Unity Catalog tags; analysts get the serving
+  schema only.
+
+## Observability and cost
+
+- `gold.pipeline_health` (job task `pipeline_health`, runs even when upstream fails): one row per
+  source with freshness vs. the contract SLA, rows ingested by the last run and the latest DQ
+  outcome, rolled into `OK / WARN / STALE / FAILING`.
+- [`sql/dashboard`](sql/dashboard): queries for an AI/BI dashboard (payroll, reconciliation,
+  risk and late data, pipeline health), reading the governed serving views.
+- [`sql/monitoring/cost_per_run.sql`](sql/monitoring/cost_per_run.sql): DBUs and list cost per
+  run from system tables, attributed through the job's `domain` tag.
+
 ## Data quality
 
 Every Silver transformation runs a set of `Check`s (not-null, uniqueness,
@@ -173,6 +194,14 @@ applied, since Azure requires a paid subscription:
 1. `cd infra/terraform && terraform init && terraform apply -var-file=environments/dev.tfvars`
 2. `databricks bundle deploy -t dev --var catalog=<your catalog>`
 3. `terraform destroy -var-file=environments/dev.tfvars` when done, to avoid charges
+
+## Learning material
+
+- [`docs/adr`](docs/adr): ten architecture decision records, each with options and trade-offs.
+- [`docs/interview_prep_he.md`](docs/interview_prep_he.md) (Hebrew): interview questions from
+  Data Engineer to Head of Data, answered with this project, plus STAR stories and a glossary.
+- [`docs/setup_databricks_free_edition.md`](docs/setup_databricks_free_edition.md) (Hebrew):
+  step-by-step cloud setup.
 
 ## License
 

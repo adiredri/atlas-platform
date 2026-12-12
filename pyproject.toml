@@ -35,6 +35,8 @@ commissions_bronze = "commissions_pipeline.ingestion.bronze_ingest:main"
 commissions_silver = "commissions_pipeline.transformations.run_silver:main"
 commissions_gold = "commissions_pipeline.aggregations.run_gold:main"
 commissions_dq_gate = "commissions_pipeline.dq.gate:main"
+commissions_governance = "commissions_pipeline.governance.policies:main"
+commissions_health = "commissions_pipeline.monitoring.health:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
@@ -57,3 +59,7 @@ target-version = ["py311"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.ruff.lint.per-file-ignores]
+# `spark` is injected by the pipeline runtime, and the package import must follow sys.path setup
+"pipelines/*" = ["F821", "E402"]
