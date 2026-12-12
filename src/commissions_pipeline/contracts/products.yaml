@@ -1,0 +1,13 @@
+name: products
+owner: policy-admin-system
+description: Insurance products and their base commission rate.
+primary_key: [product_id]
+load_type: full_snapshot
+freshness_sla_hours: 168
+columns:
+  - {name: product_id, type: string, required: true}
+  - {name: product_name, type: string, required: true}
+  - {name: line_of_business, type: string, required: true}
+  - {name: base_commission_rate, type: double, required: true}
+  - {name: premium_low, type: double, required: false}
+  - {name: premium_high, type: double, required: false}

@@ -1,4 +1,4 @@
-"""Silver fact_chargebacks: commission clawbacks from early policy cancellations."""
+"""Silver fact_chargebacks: commission clawbacks from early policy cancellations (incremental)."""
 
 from __future__ import annotations
 
@@ -6,24 +6,41 @@ from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
+from commissions_pipeline.contracts.contract import load_contract
 from commissions_pipeline.dq.expectations import Check, not_null, run_checks, unique
-from commissions_pipeline.utils.delta_helpers import write_delta
-from commissions_pipeline.utils.tables import read_delta, table_ref
+from commissions_pipeline.transformations._incremental import (
+    conform_and_dedup,
+    landed_month,
+    merge_into_silver,
+    read_new_bronze,
+)
+from commissions_pipeline.utils.tables import table_ref
+
+TABLE = "fact_chargebacks"
 
 
-def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
-    df = read_delta(spark, table_ref(bronze_dir, "chargebacks"))
-    df = df.withColumn("chargeback_date", F.to_date("chargeback_date")).drop(
-        "_ingested_at", "_source_file"
+def transform(
+    spark: SparkSession,
+    bronze_dir: str = PATHS.bronze,
+    silver_dir: str | None = None,
+    full_refresh: bool = False,
+) -> DataFrame:
+    target = table_ref(silver_dir, TABLE) if silver_dir else None
+    bronze = read_new_bronze(spark, bronze_dir, "chargebacks", target, full_refresh)
+    dq_log = table_ref(silver_dir, "_dq_log") if silver_dir else None
+    df = conform_and_dedup(spark, bronze, load_contract("chargebacks"), TABLE, dq_log)
+    return df.withColumn("pay_period", F.date_format("chargeback_date", "yyyy-MM")).withColumn(
+        "landed_month", landed_month()
     )
-    df = df.withColumn("pay_period", F.date_format("chargeback_date", "yyyy-MM"))
-    return df
 
 
 def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
+    spark: SparkSession,
+    bronze_dir: str = PATHS.bronze,
+    silver_dir: str = PATHS.silver,
+    full_refresh: bool = False,
 ) -> DataFrame:
-    df = transform(spark, bronze_dir)
+    df = transform(spark, bronze_dir, silver_dir, full_refresh)
 
     checks = [
         Check(
@@ -33,18 +50,19 @@ def run(
         Check(
             "chargeback_amount_negative",
             "a chargeback must reduce commission, so amount must be negative",
-            lambda d: d.filter(F.col("chargeback_amount") >= 0),
+            lambda d: d.filter(
+                F.col("chargeback_amount").isNull() | (F.col("chargeback_amount") >= 0)
+            ),
         ),
     ]
-    run_checks(
+    run_checks(spark, df, checks, table_name=TABLE, dq_log_path=table_ref(silver_dir, "_dq_log"))
+
+    merge_into_silver(
         spark,
         df,
-        checks,
-        table_name="fact_chargebacks",
-        dq_log_path=table_ref(silver_dir, "_dq_log"),
-    )
-
-    write_delta(
-        df, table_ref(silver_dir, "fact_chargebacks"), mode="overwrite", partition_by=["pay_period"]
+        table_ref(silver_dir, TABLE),
+        load_contract("chargebacks"),
+        full_refresh,
+        ["pay_period"],
     )
     return df

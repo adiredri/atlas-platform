@@ -10,6 +10,7 @@ from commissions_pipeline.aggregations import (
     agent_commission_summary,
     agent_leaderboard,
     chargeback_exposure,
+    late_adjustments,
     payment_run_summary,
     reconciliation_report,
 )
@@ -22,14 +23,15 @@ def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PAT
     payment_run_summary.run(spark, silver_dir, gold_dir)
     chargeback_exposure.run(spark, silver_dir, gold_dir)
     agent_leaderboard.run(spark, gold_dir)
+    late_adjustments.run(spark, silver_dir, gold_dir)
     reconciliation_report.run(spark, silver_dir, gold_dir)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--silver-dir", default=PATHS.silver)
     parser.add_argument("--gold-dir", default=PATHS.gold)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     spark = get_spark("gold-aggregate")
     run(spark, args.silver_dir, args.gold_dir)

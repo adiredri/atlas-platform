@@ -20,25 +20,35 @@ from commissions_pipeline.utils.spark_session import get_spark
 
 
 def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
+    spark: SparkSession,
+    bronze_dir: str = PATHS.bronze,
+    silver_dir: str = PATHS.silver,
+    full_refresh: bool = False,
 ) -> None:
+    # Reference dimensions are full snapshots: always rebuilt from the latest Bronze snapshot.
     dim_agency.run(spark, bronze_dir, silver_dir)
     dim_agent.run(spark, bronze_dir, silver_dir)
     dim_product.run(spark, bronze_dir, silver_dir)
-    dim_policy.run(spark, bronze_dir, silver_dir)
-    fact_commission_transactions.run(spark, bronze_dir, silver_dir)
-    fact_chargebacks.run(spark, bronze_dir, silver_dir)
-    fact_payments.run(spark, bronze_dir, silver_dir)
+    # Transactional tables are incremental (watermark + merge) unless full_refresh.
+    dim_policy.run(spark, bronze_dir, silver_dir, full_refresh)
+    fact_commission_transactions.run(spark, bronze_dir, silver_dir, full_refresh)
+    fact_chargebacks.run(spark, bronze_dir, silver_dir, full_refresh)
+    fact_payments.run(spark, bronze_dir, silver_dir, full_refresh)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bronze-dir", default=PATHS.bronze)
     parser.add_argument("--silver-dir", default=PATHS.silver)
-    args = parser.parse_args()
+    parser.add_argument(
+        "--full-refresh",
+        action="store_true",
+        help="rebuild Silver from all of Bronze instead of only new rows (backfill / bug fix)",
+    )
+    args = parser.parse_args(argv)
 
     spark = get_spark("silver-transform")
-    run(spark, args.bronze_dir, args.silver_dir)
+    run(spark, args.bronze_dir, args.silver_dir, args.full_refresh)
     print(f"Silver layer written to {args.silver_dir}")
 
 

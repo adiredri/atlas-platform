@@ -1,0 +1,17 @@
+name: policies
+owner: policy-admin-system
+description: Policies sold by agents. A policy can be re-sent with a newer status (e.g. Cancelled).
+primary_key: [policy_id]
+load_type: incremental
+freshness_sla_hours: 24
+columns:
+  - {name: policy_id, type: string, required: true}
+  - {name: policy_number, type: string, required: true}
+  - {name: customer_id, type: string, required: true, pii: customer_id}
+  - {name: product_id, type: string, required: true}
+  - {name: agent_id, type: string, required: true}
+  - {name: issue_date, type: date, required: true}
+  - {name: policy_start_date, type: date, required: true}
+  - {name: cancel_date, type: date, required: false}
+  - {name: annual_premium, type: double, required: true}
+  - {name: policy_status, type: string, required: true}

@@ -1,0 +1,12 @@
+name: agent_tier_history
+owner: agency-management-system
+description: Tier periods per agent; drives commission rates as of a date.
+primary_key: [agent_id, effective_start_date]
+load_type: full_snapshot
+freshness_sla_hours: 24
+columns:
+  - {name: agent_id, type: string, required: true}
+  - {name: tier, type: string, required: true}
+  - {name: effective_start_date, type: date, required: true}
+  - {name: effective_end_date, type: date, required: false}
+  - {name: is_current, type: boolean, required: true}

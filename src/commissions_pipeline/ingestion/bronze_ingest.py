@@ -1,84 +1,189 @@
 """Bronze layer: land raw CSV extracts into Delta, unchanged, with lineage columns.
 
-Bronze is intentionally "dumb" — no dedup, no type coercion beyond what CSV
-inference gives us, no business rules. That's what makes it replayable: if a
-downstream bug is found next month, Silver can be rebuilt from Bronze without
-re-pulling from source systems. All cleaning happens in the Silver layer.
+Bronze is intentionally "dumb": every column is landed as STRING, exactly as the source
+sent it, plus lineage columns (`_ingested_at`, `_source_file`, `_ingest_run_id`). Typing
+and cleaning happen in Silver, against the data contract. That makes Bronze a faithful,
+replayable copy: if a Silver bug is found next month, Silver is rebuilt from Bronze
+without re-pulling from source systems.
+
+Two load patterns, matching how the sources actually deliver data:
+
+* Reference tables (agents, agencies, ...) arrive as **full snapshots**. Only the latest
+  `full_load_date=` snapshot is kept, and the Bronze table is overwritten.
+* Transactional tables (policies, commission_transactions, chargebacks, payments) arrive
+  as **incremental files**. Each run ingests only files it hasn't seen before, tracked in
+  the `_ingest_log` table (file manifest). Re-running is a no-op: the load is idempotent.
+
+Edge cases handled here, because they are cheapest to handle at the door:
+
+* **Schema drift**: a new file with an extra column is appended with `mergeSchema`, so the
+  column appears in Bronze (older rows get NULL). Silver decides what to do with it.
+* **Column order drift**: Spark's CSV reader maps columns *by position* when several files
+  are read together, so a file with reordered columns would silently shift values into the
+  wrong columns. Files are therefore grouped by header and combined with `unionByName`.
+* **Re-landed files**: a file already in the manifest is skipped. A *corrected* file under a
+  new name is ingested; Silver resolves the duplicate keys (latest ingested wins).
+
+On Databricks at scale, Auto Loader (`cloudFiles`) does the file tracking, schema
+inference/evolution and rescued-data capture for you; see ADR 0006 for why this project
+implements the manifest explicitly.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
+from collections import defaultdict
+from datetime import UTC, datetime
 
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
-from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.dq.expectations import RUN_ID
+from commissions_pipeline.utils.delta_helpers import delta_table, table_exists, write_delta
 from commissions_pipeline.utils.spark_session import get_spark
-from commissions_pipeline.utils.tables import table_ref
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 REFERENCE_TABLES = ["agencies", "agents", "agent_tier_history", "products", "commission_plans"]
 INCREMENTAL_TABLES = ["policies", "commission_transactions", "chargebacks", "payments"]
+INGEST_LOG = "_ingest_log"
+
+
+def _read_csv_as_strings(spark: SparkSession, files: list[str]) -> DataFrame:
+    """Read CSV files with every column as STRING, safely across differing headers."""
+    by_header: dict[str, list[str]] = defaultdict(list)
+    for f in files:
+        with open(f, encoding="utf-8") as fh:
+            by_header[fh.readline().strip()].append(f)
+
+    frames = [
+        spark.read.option("header", True).option("inferSchema", False).csv(group)
+        # `_metadata.file_path` is the file-source metadata column (Spark 3.3+); it replaces
+        # `input_file_name()`, which Unity Catalog / serverless compute doesn't support.
+        .withColumn("_source_file", F.col("_metadata.file_path"))
+        for group in by_header.values()
+    ]
+    df = frames[0]
+    for other in frames[1:]:
+        df = df.unionByName(other, allowMissingColumns=True)
+    return df
+
+
+def _list_csv_files(root: str) -> list[str]:
+    found = []
+    for dirpath, _, filenames in os.walk(root):
+        found += [os.path.join(dirpath, n) for n in filenames if n.endswith(".csv")]
+    return sorted(found)
+
+
+def _already_ingested(spark: SparkSession, out_dir: str, name: str) -> set[str]:
+    log_ref = table_ref(out_dir, INGEST_LOG)
+    if not table_exists(spark, log_ref):
+        return set()
+    rows = read_delta(spark, log_ref).filter(F.col("table_name") == name).select("file_name")
+    return {r["file_name"] for r in rows.collect()}
+
+
+def _record_ingested(
+    spark: SparkSession,
+    out_dir: str,
+    name: str,
+    files: list[str],
+    df: DataFrame,
+    reprocess: bool = False,
+) -> None:
+    counts = {
+        os.path.basename(r["_source_file"]): r["count"]
+        for r in df.groupBy("_source_file").count().collect()
+    }
+    now = datetime.now(UTC).isoformat()
+    rows = [
+        (name, os.path.basename(f), f, counts.get(os.path.basename(f), 0), now, RUN_ID)
+        for f in files
+    ]
+    log_ref = table_ref(out_dir, INGEST_LOG)
+    if reprocess and table_exists(spark, log_ref):
+        delta_table(spark, log_ref).delete(F.col("table_name") == name)
+    log = spark.createDataFrame(
+        rows,
+        "table_name string, file_name string, file_path string, row_count long, "
+        "ingested_at string, run_id string",
+    )
+    write_delta(log, log_ref, mode="append")
 
 
 def _with_lineage(df: DataFrame) -> DataFrame:
-    # `_metadata.file_path` is the hidden file-metadata column on file sources (Spark 3.3+).
-    # It replaces `input_file_name()`, which Unity Catalog / serverless compute doesn't support.
     return df.withColumn("_ingested_at", F.current_timestamp()).withColumn(
-        "_source_file", F.col("_metadata.file_path")
+        "_ingest_run_id", F.lit(RUN_ID)
     )
 
 
 def ingest_reference_table(spark: SparkSession, raw_dir: str, name: str, out_dir: str) -> int:
-    """Reference/dimension source dump — read every full_load_date partition landed
-    so far but keep only the most recent one as this run's Bronze truth (a real
-    agency-management extract is a full snapshot each time, not incremental)."""
-    path = f"{raw_dir}/reference/{name}"
-    df = spark.read.option("header", True).option("inferSchema", True).csv(path)
-    df = df.withColumn(
-        "_full_load_date",
-        F.regexp_extract(F.col("_metadata.file_path"), r"full_load_date=([\d-]+)", 1),
-    )
-    latest = df.agg(F.max("_full_load_date")).collect()[0][0]
-    df = df.filter(F.col("_full_load_date") == latest).drop("_full_load_date")
-    df = _with_lineage(df)
+    """Full snapshot: keep only the latest `full_load_date=` partition, overwrite Bronze."""
+    root = f"{raw_dir}/reference/{name}"
+    snapshots = sorted(d for d in os.listdir(root) if d.startswith("full_load_date="))
+    if not snapshots:
+        raise FileNotFoundError(f"no full_load_date= snapshot under {root}")
+    files = _list_csv_files(f"{root}/{snapshots[-1]}")
+    df = _with_lineage(_read_csv_as_strings(spark, files))
     write_delta(df, table_ref(out_dir, name), mode="overwrite")
     return df.count()
 
 
-def ingest_incremental_table(spark: SparkSession, raw_dir: str, name: str, out_dir: str) -> int:
-    path = f"{raw_dir}/{name}"
-    df = spark.read.option("header", True).option("inferSchema", True).csv(path)
-    df = _with_lineage(df)
-    write_delta(df, table_ref(out_dir, name), mode="overwrite")
-    return df.count()
+def ingest_incremental_table(
+    spark: SparkSession, raw_dir: str, name: str, out_dir: str, reprocess: bool = False
+) -> int:
+    """Append only files not yet in the manifest. Returns the number of new rows."""
+    files = _list_csv_files(f"{raw_dir}/{name}")
+    if not reprocess:
+        seen = _already_ingested(spark, out_dir, name)
+        files = [f for f in files if os.path.basename(f) not in seen]
+    if not files:
+        return 0
+
+    df = _with_lineage(_read_csv_as_strings(spark, files)).cache()
+    n = df.count()
+    mode = "overwrite" if reprocess else "append"
+    # mergeSchema: a new source column is added to the table instead of failing the load
+    write_delta(df, table_ref(out_dir, name), mode=mode, merge_schema=True)
+    _record_ingested(spark, out_dir, name, files, df, reprocess)
+    df.unpersist()
+    return n
 
 
 def run(
-    spark: SparkSession, raw_dir: str = PATHS.raw, out_dir: str | None = None
+    spark: SparkSession,
+    raw_dir: str = PATHS.raw,
+    out_dir: str | None = None,
+    reprocess: bool = False,
 ) -> dict[str, int]:
     out_dir = out_dir or PATHS.bronze
     counts: dict[str, int] = {}
     for name in REFERENCE_TABLES:
         counts[name] = ingest_reference_table(spark, raw_dir, name, out_dir)
     for name in INCREMENTAL_TABLES:
-        counts[name] = ingest_incremental_table(spark, raw_dir, name, out_dir)
+        counts[name] = ingest_incremental_table(spark, raw_dir, name, out_dir, reprocess)
     return counts
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", default=PATHS.raw, help="directory of raw CSV landing files")
     parser.add_argument(
-        "--out-dir", default=PATHS.bronze, help="Delta bronze table output directory"
+        "--out-dir", default=PATHS.bronze, help="Bronze location (path or UC schema)"
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        "--reprocess",
+        action="store_true",
+        help="ignore the file manifest and rebuild Bronze from every landed file (backfill)",
+    )
+    args = parser.parse_args(argv)
 
     spark = get_spark("bronze-ingest")
-    counts = run(spark, args.raw_dir, args.out_dir)
+    counts = run(spark, args.raw_dir, args.out_dir, args.reprocess)
     for name, n in counts.items():
-        print(f"{name:>24s}: {n:>8,} rows -> {args.out_dir}/{name}")
+        print(f"{name:>24s}: {n:>8,} new rows -> {table_ref(args.out_dir, name)}")
 
 
 if __name__ == "__main__":

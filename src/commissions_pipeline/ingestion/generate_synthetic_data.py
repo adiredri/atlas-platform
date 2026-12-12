@@ -405,8 +405,7 @@ def gen_policies_and_transactions(
             # weighted early: most cancellations happen soon after issue
             days_to_cancel = int(rng.triangular(1, 400, 20))
             cancel_date = issue_date + timedelta(days=days_to_cancel)
-            if cancel_date > cfg.end_date:
-                cancel_date = cfg.end_date
+            cancel_date = min(cancel_date, cfg.end_date)
 
         policies.append(
             {
@@ -547,6 +546,9 @@ def gen_payments(
     txn = transactions.copy()
     txn["transaction_date"] = pd.to_datetime(txn["transaction_date"])
     txn["pay_period"] = txn["transaction_date"].dt.to_period("M").astype(str)
+    if "_landed_month" in txn.columns:
+        # finance only pays what had landed by the payment run
+        txn = txn[txn["_landed_month"] <= txn["pay_period"]]
     gross = (
         txn.groupby(["agent_id", "pay_period"])["commission_amount"]
         .sum()
@@ -595,6 +597,28 @@ def gen_payments(
     return pd.DataFrame(rows)
 
 
+LATE_ARRIVAL_RATE = 0.015  # share of commission transactions the source sends 1-2 months late
+
+
+def inject_late_arrivals(rng: random.Random, transactions: pd.DataFrame) -> pd.DataFrame:
+    """Mark ~1.5% of transactions as landing 1-2 months after their pay period.
+
+    Real commission engines re-send corrections and stragglers. Finance runs payroll a few
+    days after month end on whatever had arrived, so a late transaction is *missing from
+    that period's payment* and shows up as a reconciliation break until it is paid as an
+    adjustment. `_landed_month` is generator-internal (it decides which file a row goes to)
+    and is never written as a column.
+    """
+    txn = transactions.copy()
+    period = pd.to_datetime(txn["transaction_date"]).dt.to_period("M")
+    late = [rng.random() < LATE_ARRIVAL_RATE for _ in range(len(txn))]
+    delay = [rng.choice([1, 2]) for _ in range(len(txn))]
+    txn["_landed_month"] = [
+        str(p + d) if is_late else str(p) for p, d, is_late in zip(period, delay, late)
+    ]
+    return txn
+
+
 def write_reference_table(df: pd.DataFrame, output_dir: Path, name: str, load_date: date) -> None:
     out = output_dir / "reference" / name / f"full_load_date={load_date.isoformat()}"
     out.mkdir(parents=True, exist_ok=True)
@@ -605,6 +629,8 @@ def write_incremental_table(df: pd.DataFrame, output_dir: Path, name: str, date_
     """Partitions rows by month of `date_col` to mimic daily/monthly source-system drops."""
     d = df.copy()
     d["_ingest_month"] = pd.to_datetime(d[date_col], errors="coerce").dt.to_period("M").astype(str)
+    if "_landed_month" in d.columns:
+        d["_ingest_month"] = d.pop("_landed_month")
     for month, chunk in d.groupby("_ingest_month"):
         out = output_dir / name / f"ingest_month={month}"
         out.mkdir(parents=True, exist_ok=True)
@@ -624,6 +650,7 @@ def generate(cfg: GeneratorConfig) -> dict[str, pd.DataFrame]:
     policies, transactions, chargebacks = gen_policies_and_transactions(
         fake, rng, cfg, agents, tier_history, plans, products
     )
+    transactions = inject_late_arrivals(rng, transactions)
     payments = gen_payments(rng, cfg, transactions, chargebacks)
 
     return {
@@ -656,14 +683,14 @@ def write_all(
     write_incremental_table(tables["payments"], out, "payments", "payment_date")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--num-agents", type=int, default=300)
     parser.add_argument("--num-policies", type=int, default=15000)
     parser.add_argument("--years", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", type=str, default="data/raw")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     cfg = GeneratorConfig(
         num_agents=args.num_agents,

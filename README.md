@@ -105,6 +105,19 @@ Each stage is a separate, idempotent command — re-run any of them independentl
 once its upstream input exists. Or run all four in one shot with
 `scripts/run_pipeline.sh` (bash) / `scripts/run_pipeline.ps1` (PowerShell).
 
+## Incremental processing and edge cases
+
+| Edge case | How it's handled | Where |
+|---|---|---|
+| Re-runs / retries | File manifest in Bronze + watermark and MERGE in Silver: re-running is a no-op | [ADR 0006](docs/adr/0006-incremental-ingestion-and-idempotency.md) |
+| Duplicates and corrections | Dedup by primary key, latest ingested version wins, MERGE only if newer | `transformations/_incremental.py` |
+| Schema drift | Bronze is all-string with `mergeSchema`; Silver checks the data contract (missing required = stop, new column = warn) | [ADR 0007](docs/adr/0007-string-bronze-and-data-contracts.md) |
+| Column order drift | Files grouped by header and combined with `unionByName` | `ingestion/bronze_ingest.py` |
+| Late-arriving data | Kept in its true period, surfaced in `gold.late_adjustments`, reconciliation marks it `LATE_ARRIVAL` | [ADR 0008](docs/adr/0008-late-arriving-data.md) |
+| Backfill / bug fix | `bronze_ingest --reprocess`, `run_silver --full-refresh` | CLI flags |
+
+Each case has a test in [`tests/unit/test_incremental_edge_cases.py`](tests/unit/test_incremental_edge_cases.py).
+
 ## Data quality
 
 Every Silver transformation runs a set of `Check`s (not-null, uniqueness,

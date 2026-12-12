@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from pyspark.sql import DataFrame, SparkSession
-from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
+from commissions_pipeline.contracts.contract import conform, load_contract
 from commissions_pipeline.dq.expectations import Check, not_null, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
@@ -13,15 +13,12 @@ from commissions_pipeline.utils.tables import read_delta, table_ref
 
 def transform_products(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     df = read_delta(spark, table_ref(bronze_dir, "products"))
-    return df.drop("_ingested_at", "_source_file").dropDuplicates(["product_id"])
+    return conform(df, load_contract("products")).dropDuplicates(["product_id"])
 
 
 def transform_commission_plans(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     df = read_delta(spark, table_ref(bronze_dir, "commission_plans"))
-    df = df.withColumn("effective_start_date", F.to_date("effective_start_date")).withColumn(
-        "effective_end_date", F.to_date("effective_end_date")
-    )
-    return df.drop("_ingested_at", "_source_file").dropDuplicates(["plan_id"])
+    return conform(df, load_contract("commission_plans")).dropDuplicates(["plan_id"])
 
 
 def run(

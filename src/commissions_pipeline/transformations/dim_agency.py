@@ -5,6 +5,7 @@ from __future__ import annotations
 from pyspark.sql import DataFrame, SparkSession
 
 from commissions_pipeline.config import PATHS
+from commissions_pipeline.contracts.contract import conform, load_contract
 from commissions_pipeline.dq.expectations import Check, not_null, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
@@ -12,7 +13,7 @@ from commissions_pipeline.utils.tables import read_delta, table_ref
 
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     df = read_delta(spark, table_ref(bronze_dir, "agencies"))
-    return df.drop("_ingested_at", "_source_file").dropDuplicates(["agency_id"])
+    return conform(df, load_contract("agencies")).dropDuplicates(["agency_id"])
 
 
 def run(

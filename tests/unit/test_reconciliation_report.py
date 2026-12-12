@@ -10,6 +10,7 @@ def _seed(spark, tmp_path):
             ("AGT001", "Alice Agent", "2025-01", 500.0),  # matches payment exactly
             ("AGT002", "Bob Agent", "2025-01", 300.0),  # off by more than tolerance -> BREAK
             ("AGT003", "Cara Agent", "2025-01", 200.0),  # calculated but never paid
+            ("AGT005", "Dan Agent", "2025-01", 140.0),  # 40.0 of it landed after payroll
         ],
         ["agent_id", "agent_name", "pay_period", "net_commission"],
     )
@@ -20,10 +21,17 @@ def _seed(spark, tmp_path):
             ("AGT001", "2025-01", 500.0, "Paid"),
             ("AGT002", "2025-01", 350.0, "Paid"),  # $50 discrepancy vs. calculated 300.0
             ("AGT004", "2025-01", 100.0, "Paid"),  # paid but never calculated
+            ("AGT005", "2025-01", 100.0, "Paid"),  # paid what had arrived by payday
         ],
         ["agent_id", "pay_period", "net_payment_amount", "payment_status"],
     )
     paid.write.format("delta").mode("overwrite").save(f"{silver_dir}/fact_payments")
+
+    late = spark.createDataFrame(
+        [("AGT005", "2025-01", 40.0)],
+        "agent_id string, original_pay_period string, adjustment_amount double",
+    )
+    late.write.format("delta").mode("overwrite").save(f"{gold_dir}/late_adjustments")
 
     return silver_dir, gold_dir
 
@@ -37,6 +45,7 @@ def test_reconciliation_flags_breaks_and_orphans(spark, tmp_path):
     assert statuses["AGT002"] == "BREAK"
     assert statuses["AGT003"] == "CALCULATED_BUT_NOT_PAID"
     assert statuses["AGT004"] == "PAID_WITHOUT_CALCULATION"
+    assert statuses["AGT005"] == "LATE_ARRIVAL"  # explained by late data, not a real break
 
 
 def test_reconciliation_variance_is_paid_minus_calculated(spark, tmp_path):

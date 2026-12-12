@@ -1,53 +1,54 @@
-"""Silver dim_policy: deduped, typed policy records.
+"""Silver dim_policy: one current row per policy (incremental, latest version wins).
 
-Bronze contains a couple of late-arriving duplicate policy rows (simulating a
-source-system correction) and a handful of rows with a null premium (a real
-data-entry gap upstream). Duplicates are resolved by keeping the most
-recently ingested version; null-premium rows can't support a commission
-calculation, so they're quarantined — written out separately rather than
-silently dropped, so they're auditable instead of just vanishing.
+A policy is re-sent by the source when it changes (e.g. Active -> Cancelled), so the same
+policy_id can arrive several times; the most recently ingested version wins (SCD1).
+Policies with a null premium can't support a commission calculation, so they are
+quarantined: written out separately rather than silently dropped, so they stay auditable.
 """
 
 from __future__ import annotations
 
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
-from pyspark.sql.window import Window
 
 from commissions_pipeline.config import PATHS
+from commissions_pipeline.contracts.contract import load_contract
 from commissions_pipeline.dq.expectations import Check, not_null, positive, run_checks, unique
-from commissions_pipeline.utils.delta_helpers import write_delta
-from commissions_pipeline.utils.tables import read_delta, table_ref
+from commissions_pipeline.transformations._incremental import (
+    conform_and_dedup,
+    merge_into_silver,
+    read_new_bronze,
+)
+from commissions_pipeline.utils.tables import table_ref
 
 MAX_QUARANTINE_RATIO = (
     0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
 )
+TABLE = "dim_policy"
 
 
-def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> tuple[DataFrame, DataFrame]:
-    df = read_delta(spark, table_ref(bronze_dir, "policies"))
-    df = (
-        df.withColumn("issue_date", F.to_date("issue_date"))
-        .withColumn("policy_start_date", F.to_date("policy_start_date"))
-        .withColumn("cancel_date", F.to_date("cancel_date"))
+def transform(
+    spark: SparkSession,
+    bronze_dir: str = PATHS.bronze,
+    silver_dir: str | None = None,
+    full_refresh: bool = False,
+) -> tuple[DataFrame, DataFrame]:
+    target = table_ref(silver_dir, TABLE) if silver_dir else None
+    bronze = read_new_bronze(spark, bronze_dir, "policies", target, full_refresh)
+    dq_log = table_ref(silver_dir, "_dq_log") if silver_dir else None
+    df = conform_and_dedup(spark, bronze, load_contract("policies"), TABLE, dq_log)
+    return df.filter(F.col("annual_premium").isNotNull()), df.filter(
+        F.col("annual_premium").isNull()
     )
-
-    w = Window.partitionBy("policy_id").orderBy(F.col("_ingested_at").desc())
-    deduped = (
-        df.withColumn("_rn", F.row_number().over(w))
-        .filter("_rn = 1")
-        .drop("_rn", "_ingested_at", "_source_file")
-    )
-
-    clean = deduped.filter(F.col("annual_premium").isNotNull())
-    quarantined = deduped.filter(F.col("annual_premium").isNull())
-    return clean, quarantined
 
 
 def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
+    spark: SparkSession,
+    bronze_dir: str = PATHS.bronze,
+    silver_dir: str = PATHS.silver,
+    full_refresh: bool = False,
 ) -> DataFrame:
-    clean, quarantined = transform(spark, bronze_dir)
+    clean, quarantined = transform(spark, bronze_dir, silver_dir, full_refresh)
     dq_log_path = table_ref(silver_dir, "_dq_log")
 
     # Measured on all deduped rows: checking "premium not null" on the clean half alone could
@@ -64,7 +65,7 @@ def run(
                 max_failure_ratio=MAX_QUARANTINE_RATIO,
             )
         ],
-        table_name="dim_policy",
+        table_name=TABLE,
         dq_log_path=dq_log_path,
     )
 
@@ -73,11 +74,18 @@ def run(
         Check("policy_id_unique", "one row per policy after dedup", unique("policy_id")),
         Check("premium_positive", "annual_premium must be positive", positive("annual_premium")),
     ]
-    run_checks(spark, clean, checks, table_name="dim_policy", dq_log_path=dq_log_path)
+    run_checks(spark, clean, checks, table_name=TABLE, dq_log_path=dq_log_path)
 
-    write_delta(
-        clean, table_ref(silver_dir, "dim_policy"), mode="overwrite", partition_by=["policy_status"]
+    contract = load_contract("policies")
+    merge_into_silver(
+        spark, clean, table_ref(silver_dir, TABLE), contract, full_refresh, ["policy_status"]
     )
     if quarantined.take(1):
-        write_delta(quarantined, table_ref(silver_dir, "_quarantine/dim_policy"), mode="overwrite")
+        merge_into_silver(
+            spark,
+            quarantined,
+            table_ref(silver_dir, f"_quarantine/{TABLE}"),
+            contract,
+            full_refresh,
+        )
     return clean

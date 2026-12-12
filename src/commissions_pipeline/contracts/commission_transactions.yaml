@@ -1,0 +1,16 @@
+name: commission_transactions
+owner: commission-engine
+description: Commission earned per policy event (New Business, Renewal, Override).
+primary_key: [transaction_id]
+load_type: incremental
+freshness_sla_hours: 24
+columns:
+  - {name: transaction_id, type: string, required: true}
+  - {name: policy_id, type: string, required: true}
+  - {name: agent_id, type: string, required: true}
+  - {name: product_id, type: string, required: true}
+  - {name: transaction_type, type: string, required: true}
+  - {name: transaction_date, type: date, required: true}
+  - {name: premium_amount, type: double, required: true}
+  - {name: commission_rate, type: double, required: true}
+  - {name: commission_amount, type: double, required: true}
