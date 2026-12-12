@@ -21,6 +21,10 @@ artifacts:
     type: whl
     path: .
     build: python -m pip wheel --no-deps -w dist .
+    # Serverless caches a task's Python environment by its dependency list. With a fixed
+    # wheel version (0.1.0) a fixed wheel is never reinstalled and a broken cached env is
+    # reused. dynamic_version stamps each deployed build with a unique version. ADR 0011.
+    dynamic_version: true
 
 variables:
   catalog:
