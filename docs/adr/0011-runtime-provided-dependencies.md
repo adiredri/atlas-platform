@@ -32,6 +32,14 @@ Libraries that the Databricks runtime provides and that are compiled against eac
 (faker, pyyaml) keep their minimum versions. Exact pins stay in `requirements.txt`, which is
 used only for local and CI runs.
 
+### Follow-up: cached serverless environments
+Removing the bounds alone did not fix the next run. It failed with the same error because
+serverless **caches a task's environment by its dependency spec**. Our wheel was still
+`0.1.0`, so the cached environment with the upgraded numpy was reused. The bundle now
+sets `dynamic_version: true` on the wheel artifact. Every deploy then gets a unique wheel
+version, which forces a fresh environment and makes it impossible to run stale code under
+the old version number.
+
 ## Consequences
 - The wheel installs on serverless without replacing any runtime packages.
 - Local and CI runs use newer pandas than serverless env 2 (1.5.x), so a pandas-2-only API
