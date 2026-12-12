@@ -195,6 +195,14 @@ applied, since Azure requires a paid subscription:
 2. `databricks bundle deploy -t dev --var catalog=<your catalog>`
 3. `terraform destroy -var-file=environments/dev.tfvars` when done, to avoid charges
 
+## Learning material
+
+- [`docs/adr`](docs/adr): ten architecture decision records, each with options and trade-offs.
+- [`docs/interview_prep_he.md`](docs/interview_prep_he.md) (Hebrew): interview questions from
+  Data Engineer to Head of Data, answered with this project, plus STAR stories and a glossary.
+- [`docs/setup_databricks_free_edition.md`](docs/setup_databricks_free_edition.md) (Hebrew):
+  step-by-step cloud setup.
+
 ## License
 
 MIT — this is a portfolio/learning project, not insurance advice or a real payments system.
