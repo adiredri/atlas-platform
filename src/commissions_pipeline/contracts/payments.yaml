@@ -1,0 +1,16 @@
+name: payments
+owner: finance-system
+description: What finance actually paid each agent per pay period.
+primary_key: [payment_id]
+load_type: incremental
+freshness_sla_hours: 48
+columns:
+  - {name: payment_id, type: string, required: true}
+  - {name: agent_id, type: string, required: true}
+  - {name: pay_period, type: string, required: true}
+  - {name: payment_date, type: date, required: true}
+  - {name: gross_commission, type: double, required: true}
+  - {name: chargeback_deductions, type: double, required: true}
+  - {name: net_payment_amount, type: double, required: true}
+  - {name: payment_status, type: string, required: true}
+  - {name: payment_method, type: string, required: false}

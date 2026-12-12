@@ -1,0 +1,14 @@
+name: commission_plans
+owner: commission-engine
+description: Commission rate per product, tier and transaction type over time.
+primary_key: [plan_id]
+load_type: full_snapshot
+freshness_sla_hours: 168
+columns:
+  - {name: plan_id, type: string, required: true}
+  - {name: product_id, type: string, required: true}
+  - {name: agent_tier, type: string, required: true}
+  - {name: transaction_type, type: string, required: true}
+  - {name: commission_rate, type: double, required: true}
+  - {name: effective_start_date, type: date, required: true}
+  - {name: effective_end_date, type: date, required: false}

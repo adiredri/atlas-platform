@@ -62,3 +62,22 @@ def test_every_chargeback_reaches_the_commission_summary(spark, lakehouse):
 def test_dim_agent_has_one_current_row_per_agent(spark, lakehouse):
     dim = _load(spark, f"{lakehouse}/silver/dim_agent").filter("is_current = true")
     assert dim.count() == dim.select("agent_id").distinct().count()
+
+
+def test_late_arrivals_explain_reconciliation_breaks(spark, lakehouse):
+    late = _load(spark, f"{lakehouse}/gold/late_adjustments")
+    assert late.count() > 0
+    recon = _load(spark, f"{lakehouse}/gold/reconciliation_report")
+    assert recon.filter("reconciliation_status = 'LATE_ARRIVAL'").count() > 0
+
+
+def test_rerunning_the_whole_pipeline_is_idempotent(spark, lakehouse):
+    tables = ["fact_commission_transactions", "fact_chargebacks", "fact_payments", "dim_policy"]
+    before = {t: _load(spark, f"{lakehouse}/silver/{t}").count() for t in tables}
+
+    new_rows = bronze_ingest.run(spark, f"{lakehouse}/raw", f"{lakehouse}/bronze")
+    assert all(new_rows[t] == 0 for t in bronze_ingest.INCREMENTAL_TABLES)
+    run_silver.run(spark, f"{lakehouse}/bronze", f"{lakehouse}/silver")
+
+    after = {t: _load(spark, f"{lakehouse}/silver/{t}").count() for t in tables}
+    assert before == after

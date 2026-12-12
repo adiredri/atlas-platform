@@ -1,0 +1,11 @@
+name: agencies
+owner: agency-management-system
+description: Agencies that agents belong to.
+primary_key: [agency_id]
+load_type: full_snapshot
+freshness_sla_hours: 24
+columns:
+  - {name: agency_id, type: string, required: true}
+  - {name: agency_name, type: string, required: true}
+  - {name: agency_type, type: string, required: true}
+  - {name: region, type: string, required: true}

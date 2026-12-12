@@ -1,0 +1,19 @@
+# Data contract: agent master data from the Agency Management System (full snapshot).
+name: agents
+owner: agency-management-system
+description: One row per licensed sales agent.
+primary_key: [agent_id]
+load_type: full_snapshot
+freshness_sla_hours: 24
+columns:
+  - {name: agent_id, type: string, required: true}
+  - {name: first_name, type: string, required: true, pii: name}
+  - {name: last_name, type: string, required: true, pii: name}
+  - {name: email, type: string, required: false, pii: email}
+  - {name: hire_date, type: date, required: true}
+  - {name: termination_date, type: date, required: false}
+  - {name: agent_status, type: string, required: true}
+  - {name: license_number, type: string, required: true, pii: government_id}
+  - {name: license_state, type: string, required: true}
+  - {name: agency_id, type: string, required: true}
+  - {name: upline_agent_id, type: string, required: false}

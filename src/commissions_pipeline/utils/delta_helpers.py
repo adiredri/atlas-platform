@@ -53,18 +53,30 @@ def write_delta(
         writer.save(ref)
 
 
-def upsert_delta(spark: SparkSession, df: DataFrame, ref: str, key_cols: list[str]) -> None:
-    """Merge-by-key upsert: idempotent, re-running with the same input changes nothing."""
+def upsert_delta(
+    spark: SparkSession,
+    df: DataFrame,
+    ref: str,
+    key_cols: list[str],
+    partition_by: list[str] | None = None,
+    newer_col: str | None = None,
+) -> None:
+    """Merge-by-key upsert: idempotent, re-running with the same input changes nothing.
+
+    With `newer_col`, a matched row is only overwritten when the incoming version is at
+    least as new, so replaying an old batch can never roll a record back in time.
+    """
     if not table_exists(spark, ref):
-        write_delta(df, ref, mode="overwrite")
+        write_delta(df, ref, mode="overwrite", partition_by=partition_by)
         return
 
-    condition = " AND ".join(f"target.{c} = source.{c}" for c in key_cols)
+    condition = " AND ".join(f"target.{c} <=> source.{c}" for c in key_cols)
+    update_if = f"source.{newer_col} >= target.{newer_col}" if newer_col else None
     (
         delta_table(spark, ref)
         .alias("target")
         .merge(df.alias("source"), condition)
-        .whenMatchedUpdateAll()
+        .whenMatchedUpdateAll(condition=update_if)
         .whenNotMatchedInsertAll()
         .execute()
     )

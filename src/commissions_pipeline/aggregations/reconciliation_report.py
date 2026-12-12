@@ -37,7 +37,16 @@ def transform(
         "payment_status",
     )
 
-    recon = calculated.join(paid, on=["agent_id", "pay_period"], how="full_outer")
+    late = (
+        read_delta(spark, table_ref(gold_dir, "late_adjustments"))
+        .groupBy("agent_id", F.col("original_pay_period").alias("pay_period"))
+        .agg(F.round(F.sum("adjustment_amount"), 2).alias("late_arrival_amount"))
+    )
+
+    recon = calculated.join(paid, on=["agent_id", "pay_period"], how="full_outer").join(
+        late, on=["agent_id", "pay_period"], how="left"
+    )
+    recon = recon.fillna(0.0, subset=["late_arrival_amount"])
     recon = recon.withColumn(
         "variance",
         F.round(
@@ -49,6 +58,13 @@ def transform(
     recon = recon.withColumn(
         "reconciliation_status",
         F.when(F.col("calculated_net_commission").isNull(), "PAID_WITHOUT_CALCULATION")
+        # finance paid before these rows arrived: the gap is exactly the late amount, and
+        # it is already queued in late_adjustments, so it's explained rather than a break
+        .when(
+            (F.col("late_arrival_amount") != 0)
+            & (F.abs(F.col("variance") + F.col("late_arrival_amount")) <= BREAK_TOLERANCE),
+            "LATE_ARRIVAL",
+        )
         .when(F.col("recorded_net_payment").isNull(), "CALCULATED_BUT_NOT_PAID")
         .when(F.abs(F.col("variance")) > BREAK_TOLERANCE, "BREAK")
         .otherwise("MATCHED"),
@@ -62,7 +78,7 @@ def run(
     df = transform(spark, silver_dir, gold_dir)
     write_delta(df, table_ref(gold_dir, "reconciliation_report"), mode="overwrite")
 
-    breaks = df.filter("reconciliation_status != 'MATCHED'").count()
+    breaks = df.filter("reconciliation_status NOT IN ('MATCHED', 'LATE_ARRIVAL')").count()
     total = df.count()
     print(
         f"Reconciliation: {total - breaks:,}/{total:,} periods matched, {breaks:,} breaks flagged for review"

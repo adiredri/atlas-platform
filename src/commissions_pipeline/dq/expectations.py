@@ -10,9 +10,10 @@ DQ result log (useful as a Gold table you can dashboard), and raises if any
 from __future__ import annotations
 
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import Callable, Literal
+from datetime import UTC, datetime
+from typing import Literal
 
 from pyspark.sql import DataFrame, SparkSession
 
@@ -100,29 +101,7 @@ def run_checks(
         )
 
     if dq_log_path:
-        run_ts = datetime.now(timezone.utc).isoformat()
-        rows = [
-            (
-                table_name,
-                r.check_name,
-                r.description,
-                r.severity,
-                r.failing_rows,
-                r.total_rows,
-                r.passed,
-                r.max_failure_ratio,
-                run_ts,
-                RUN_ID,
-            )
-            for r in results
-        ]
-        log_df = spark.createDataFrame(
-            rows,
-            schema="table_name string, check_name string, description string, severity string, "
-            "failing_rows long, total_rows long, passed boolean, max_failure_ratio double, "
-            "run_timestamp string, run_id string",
-        )
-        write_delta(log_df, dq_log_path, mode="append", merge_schema=True)
+        log_results(spark, results, table_name, dq_log_path)
 
     failed_errors = [r for r in results if not r.passed and r.severity == "error"]
     if fail_on_error and failed_errors:
@@ -131,4 +110,69 @@ def run_checks(
         )
         raise DataQualityError(f"Data quality checks failed for '{table_name}': {summary}")
 
+    return results
+
+
+def log_results(
+    spark: SparkSession, results: list[CheckResult], table_name: str, dq_log_path: str
+) -> None:
+    """Append check results to the DQ log table (one row per check per run)."""
+    run_ts = datetime.now(UTC).isoformat()
+    rows = [
+        (
+            table_name,
+            r.check_name,
+            r.description,
+            r.severity,
+            r.failing_rows,
+            r.total_rows,
+            r.passed,
+            r.max_failure_ratio,
+            run_ts,
+            RUN_ID,
+        )
+        for r in results
+    ]
+    log_df = spark.createDataFrame(
+        rows,
+        schema="table_name string, check_name string, description string, severity string, "
+        "failing_rows long, total_rows long, passed boolean, max_failure_ratio double, "
+        "run_timestamp string, run_id string",
+    )
+    write_delta(log_df, dq_log_path, mode="append", merge_schema=True)
+
+
+def check_schema_drift(
+    spark: SparkSession,
+    missing_required: tuple[str, ...],
+    unexpected: tuple[str, ...],
+    table_name: str,
+    dq_log_path: str | None,
+    total_rows: int,
+) -> list[CheckResult]:
+    """Schema-level checks: a missing required column stops the run, a new column warns."""
+    results = [
+        CheckResult(
+            "schema_required_columns_present",
+            "missing required columns: " + (", ".join(missing_required) or "none"),
+            "error",
+            total_rows if missing_required else 0,
+            total_rows,
+            not missing_required,
+        ),
+        CheckResult(
+            "schema_no_unexpected_columns",
+            "new columns not in the contract: " + (", ".join(unexpected) or "none"),
+            "warn",
+            0,
+            total_rows,
+            not unexpected,
+        ),
+    ]
+    if dq_log_path:
+        log_results(spark, results, table_name, dq_log_path)
+    if missing_required:
+        raise DataQualityError(
+            f"Schema drift in '{table_name}': required columns missing: {missing_required}"
+        )
     return results

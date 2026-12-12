@@ -13,18 +13,17 @@ from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
 from commissions_pipeline.config import PATHS
+from commissions_pipeline.contracts.contract import conform, load_contract
 from commissions_pipeline.dq.expectations import Check, not_null, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
 def _clean_agents(bronze_agents: DataFrame) -> DataFrame:
-    df = bronze_agents.withColumn("license_state", F.upper(F.trim(F.col("license_state"))))
-    df = df.withColumn("hire_date", F.to_date("hire_date")).withColumn(
-        "termination_date", F.to_date("termination_date")
-    )
-    # bronze intentionally contains a couple of exact-duplicate re-extract rows — dedupe on the
-    # full business-key + attribute set here, in Silver, where cleaning rules belong.
+    df = conform(bronze_agents, load_contract("agents"))
+    df = df.withColumn("license_state", F.upper(F.trim(F.col("license_state"))))
+    # bronze intentionally contains a couple of exact-duplicate re-extract rows: dedupe on the
+    # business key here, in Silver, where cleaning rules belong.
     df = df.dropDuplicates(["agent_id"])
     df = df.filter(F.col("agent_id").isNotNull())
     return df
@@ -35,11 +34,9 @@ def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     tier_history = read_delta(spark, table_ref(bronze_dir, "agent_tier_history"))
 
     agents_clean = _clean_agents(agents)
-    tiers = tier_history.withColumn(
-        "effective_start_date", F.to_date("effective_start_date")
-    ).withColumn("effective_end_date", F.to_date("effective_end_date"))
+    tiers = conform(tier_history, load_contract("agent_tier_history"))
 
-    dim = agents_clean.drop("_ingested_at", "_source_file").join(
+    dim = agents_clean.join(
         tiers.select(
             "agent_id", "tier", "effective_start_date", "effective_end_date", "is_current"
         ),

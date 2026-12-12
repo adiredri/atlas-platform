@@ -1,0 +1,14 @@
+name: chargebacks
+owner: commission-engine
+description: Commission clawed back when a policy cancels inside the chargeback window.
+primary_key: [chargeback_id]
+load_type: incremental
+freshness_sla_hours: 24
+columns:
+  - {name: chargeback_id, type: string, required: true}
+  - {name: original_transaction_id, type: string, required: true}
+  - {name: policy_id, type: string, required: true}
+  - {name: agent_id, type: string, required: true}
+  - {name: chargeback_date, type: date, required: true}
+  - {name: chargeback_reason, type: string, required: true}
+  - {name: chargeback_amount, type: double, required: true}

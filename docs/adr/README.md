@@ -12,5 +12,8 @@ supersedes the old one, so the history of *why* stays readable.
 | [0003](0003-quarantine-with-failure-tolerance.md) | Quarantine bad rows, fail above a tolerance | Accepted |
 | [0004](0004-databricks-free-edition-as-first-cloud-target.md) | Databricks Free Edition as first cloud target | Accepted |
 | [0005](0005-databricks-ci-auth.md) | CI/CD auth to Databricks: PAT for dev, SP + OIDC for prod | Accepted |
+| [0006](0006-incremental-ingestion-and-idempotency.md) | Incremental ingestion (manifest + watermark + MERGE) | Accepted |
+| [0007](0007-string-bronze-and-data-contracts.md) | String Bronze, typed Silver via data contracts | Accepted |
+| [0008](0008-late-arriving-data.md) | Late-arriving data as adjustments, not restatements | Accepted |
 
 Template: [`template.md`](template.md).
