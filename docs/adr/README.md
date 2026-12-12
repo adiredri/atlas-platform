@@ -1,0 +1,15 @@
+# Architecture Decision Records
+
+An ADR is a short note that records one significant decision: the context, the
+options considered, what was chosen, and the trade-offs accepted. They are
+never edited after acceptance; a changed decision gets a new ADR that
+supersedes the old one, so the history of *why* stays readable.
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-medallion-architecture-on-delta.md) | Medallion architecture on Delta Lake | Accepted |
+| [0002](0002-custom-dq-framework.md) | Custom lightweight data-quality framework | Accepted (revisit in Lakeflow phase) |
+| [0003](0003-quarantine-with-failure-tolerance.md) | Quarantine bad rows, fail above a tolerance | Accepted |
+| [0004](0004-databricks-free-edition-as-first-cloud-target.md) | Databricks Free Edition as first cloud target | Proposed |
+
+Template: [`template.md`](template.md).

@@ -22,8 +22,10 @@ INCREMENTAL_TABLES = ["policies", "commission_transactions", "chargebacks", "pay
 
 
 def _with_lineage(df: DataFrame) -> DataFrame:
+    # `_metadata.file_path` is the hidden file-metadata column on file sources (Spark 3.3+).
+    # It replaces `input_file_name()`, which Unity Catalog / serverless compute doesn't support.
     return df.withColumn("_ingested_at", F.current_timestamp()).withColumn(
-        "_source_file", F.input_file_name()
+        "_source_file", F.col("_metadata.file_path")
     )
 
 
@@ -34,7 +36,8 @@ def ingest_reference_table(spark: SparkSession, raw_dir: str, name: str, out_dir
     path = f"{raw_dir}/reference/{name}"
     df = spark.read.option("header", True).option("inferSchema", True).csv(path)
     df = df.withColumn(
-        "_full_load_date", F.regexp_extract(F.input_file_name(), r"full_load_date=([\d-]+)", 1)
+        "_full_load_date",
+        F.regexp_extract(F.col("_metadata.file_path"), r"full_load_date=([\d-]+)", 1),
     )
     latest = df.agg(F.max("_full_load_date")).collect()[0][0]
     df = df.filter(F.col("_full_load_date") == latest).drop("_full_load_date")
