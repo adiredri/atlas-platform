@@ -1,0 +1,19 @@
+# The declarative version of the pipeline (pipelines/commissions_ldp.py), publishing every
+# layer into <catalog>.commissions_ldp so it can be compared side by side with the job.
+resources:
+  pipelines:
+    commissions_ldp:
+      name: commissions_ldp
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.ldp.name}
+      serverless: true
+      continuous: false # triggered: process what's new, then stop (cheapest)
+      channel: CURRENT
+      photon: true
+      libraries:
+        - file:
+            path: ../pipelines/commissions_ldp.py
+      configuration:
+        commissions.src_path: ${workspace.file_path}/src
+        commissions.landing_path: /Volumes/${var.catalog}/${resources.schemas.bronze.name}/landing/raw
+        commissions.target: ${var.catalog}.${resources.schemas.ldp.name}

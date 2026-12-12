@@ -15,8 +15,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install ruff==0.4.2 black==24.4.0
-      - run: ruff check src tests jobs scripts
-      - run: black --check src tests jobs scripts
+      - run: ruff check src tests jobs scripts pipelines
+      - run: black --check src tests jobs scripts pipelines
 
   test:
     runs-on: ubuntu-latest

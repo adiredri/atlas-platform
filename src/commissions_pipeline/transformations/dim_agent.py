@@ -32,7 +32,11 @@ def _clean_agents(bronze_agents: DataFrame) -> DataFrame:
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     agents = read_delta(spark, table_ref(bronze_dir, "agents"))
     tier_history = read_delta(spark, table_ref(bronze_dir, "agent_tier_history"))
+    return build(agents, tier_history)
 
+
+def build(agents: DataFrame, tier_history: DataFrame) -> DataFrame:
+    """Pure DataFrame logic, shared by the job and the declarative pipeline."""
     agents_clean = _clean_agents(agents)
     tiers = conform(tier_history, load_contract("agent_tier_history"))
 

@@ -50,6 +50,15 @@
   GROUP BY ALL;
   ```
 
+## שלב 6: הגרסה ההצהרתית (Lakeflow Declarative Pipelines)
+
+אותו תהליך בנוי גם כ-pipeline הצהרתי. בגרסה הזו מגדירים *מה* כל טבלה צריכה להכיל, ו-Databricks מחליט *איך* להריץ.
+
+1. ב-Workspace: **Jobs & Pipelines → `[dev ...] commissions_ldp` → Start**.
+2. אפשר גם מהטרמינל: `databricks bundle run -t dev commissions_ldp`.
+3. בגרף שנפתח רואים את כל הטבלאות ואת התלויות ביניהן. לחיצה על טבלה מראה כמה שורות עברו וכמה נפלו בכל expectation (בדיקת איכות מוצהרת).
+4. הטבלאות נכתבות לסכמה `commissions_ldp`, כך שאפשר להשוות אותן לתוצאות של ה-Job. ההשוואה המלאה נמצאת ב-[ADR 0009](adr/0009-jobs-vs-lakeflow-declarative-pipelines.md).
+
 ## תקלות נפוצות
 
 | תסמין | סיבה | פתרון |
