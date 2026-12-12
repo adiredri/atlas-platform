@@ -83,6 +83,21 @@ resources:
               - --silver-dir
               - ${var.catalog}.${resources.schemas.silver.name}
 
+        - task_key: pipeline_health
+          depends_on: [{ task_key: silver_transform }]
+          run_if: ALL_DONE # report health even (especially) when an upstream task failed
+          environment_key: default
+          python_wheel_task:
+            package_name: commissions_pipeline
+            entry_point: commissions_health
+            parameters:
+              - --bronze-dir
+              - ${var.catalog}.${resources.schemas.bronze.name}
+              - --silver-dir
+              - ${var.catalog}.${resources.schemas.silver.name}
+              - --gold-dir
+              - ${var.catalog}.${resources.schemas.gold.name}
+
         - task_key: apply_governance
           depends_on: [{ task_key: gold_aggregate }, { task_key: dq_gate }]
           environment_key: default

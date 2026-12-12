@@ -129,6 +129,16 @@ applied by the `apply_governance` job task:
 - PII class, owner and freshness SLA as Unity Catalog tags; analysts get the serving
   schema only.
 
+## Observability and cost
+
+- `gold.pipeline_health` (job task `pipeline_health`, runs even when upstream fails): one row per
+  source with freshness vs. the contract SLA, rows ingested by the last run and the latest DQ
+  outcome, rolled into `OK / WARN / STALE / FAILING`.
+- [`sql/dashboard`](sql/dashboard): queries for an AI/BI dashboard (payroll, reconciliation,
+  risk and late data, pipeline health), reading the governed serving views.
+- [`sql/monitoring/cost_per_run.sql`](sql/monitoring/cost_per_run.sql): DBUs and list cost per
+  run from system tables, attributed through the job's `domain` tag.
+
 ## Data quality
 
 Every Silver transformation runs a set of `Check`s (not-null, uniqueness,

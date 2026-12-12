@@ -36,6 +36,7 @@ commissions_silver = "commissions_pipeline.transformations.run_silver:main"
 commissions_gold = "commissions_pipeline.aggregations.run_gold:main"
 commissions_dq_gate = "commissions_pipeline.dq.gate:main"
 commissions_governance = "commissions_pipeline.governance.policies:main"
+commissions_health = "commissions_pipeline.monitoring.health:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
