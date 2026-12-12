@@ -37,7 +37,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
 
       - name: Run unit tests
-        run: pytest tests/unit -v --cov=src/commissions_pipeline --cov-report=term-missing
+        run: pytest tests/unit -v --cov=src/commissions_pipeline --cov-report=term-missing --cov-fail-under=80
 
   end_to_end_smoke_test:
     runs-on: ubuntu-latest

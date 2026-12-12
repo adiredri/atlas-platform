@@ -22,7 +22,8 @@ reconcile to the penny every pay period. That last part — [`reconciliation_rep
 
 ## Architecture
 
-See [`docs/architecture.md`](docs/architecture.md) for the full diagram. In short:
+See [`docs/architecture.md`](docs/architecture.md) for the full diagram, and
+[`docs/adr`](docs/adr) for the architecture decision records (the *why* behind each choice). In short:
 
 ```
 raw source CSVs → Bronze (Delta, as-is + lineage) → Silver (cleaned, deduped, SCD2, DQ-gated) → Gold (business marts)
@@ -108,6 +109,9 @@ once its upstream input exists. Or run all four in one shot with
 
 Every Silver transformation runs a set of `Check`s (not-null, uniqueness,
 positive-value, enum-membership) via [`dq/expectations.py`](src/commissions_pipeline/dq/expectations.py).
+Checks that guard quarantined rows run on *all* incoming rows and carry a
+`max_failure_ratio` tolerance: a normal trickle of bad source rows is
+quarantined, a spike stops the run (see [ADR 0003](docs/adr/0003-quarantine-with-failure-tolerance.md)).
 `error`-severity failures raise and stop the pipeline (this is what fails CI);
 `warn`-severity failures are logged but don't block. All results — pass or
 fail — are appended to `silver/_dq_log` for trend monitoring. Rows that fail
@@ -125,7 +129,7 @@ clean toy dataset.
 `pytest tests/unit` covers the generator's business rules (pure pandas, no
 Spark needed) and the Silver/Gold transformation logic (local Spark + Delta,
 using small in-memory fixtures). GitHub Actions (`.github/workflows/ci.yml`)
-runs lint → unit tests → a full end-to-end smoke test on a small synthetic
+runs lint → unit tests (with an 80% coverage floor) → a full end-to-end smoke test on a small synthetic
 dataset → a DQ gate that fails the build on any error-severity check failure.
 
 ## Cloud deployment (written, not deployed)
@@ -138,8 +142,11 @@ real, syntactically-validated (`terraform validate` / `databricks bundle
 validate` both pass) infrastructure-as-code for deploying this same pipeline
 to Azure Databricks: ADLS Gen2 for the lakehouse, a Databricks workspace, Key
 Vault for secrets, and a scheduled Databricks Job wired up via
-`.github/workflows/cd-infra.yml` / `cd-databricks.yml` with OIDC auth and a
-required-reviewer approval gate for prod. It's intentionally not deployed —
+`.github/workflows/cd-infra.yml` / `cd-databricks.yml`, with a
+required-reviewer approval gate for prod. Terraform authenticates to Azure with
+OIDC (no stored secret); the bundle deploy currently uses a Databricks token
+stored as a GitHub secret, and moving it to OIDC / a service principal is part
+of the next phase. It's intentionally not deployed —
 every cloud provider's free tier needs a credit card for identity
 verification, and standing up real infra wasn't worth that tradeoff for a
 portfolio project. If you later get access to an Azure subscription:

@@ -18,6 +18,10 @@ from commissions_pipeline.config import PATHS
 from commissions_pipeline.dq.expectations import Check, not_null, positive, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
 
+MAX_QUARANTINE_RATIO = (
+    0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
+)
+
 
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> tuple[DataFrame, DataFrame]:
     df = spark.read.format("delta").load(f"{bronze_dir}/policies")
@@ -43,13 +47,32 @@ def run(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
 ) -> DataFrame:
     clean, quarantined = transform(spark, bronze_dir)
+    dq_log_path = f"{silver_dir}/_dq_log"
+
+    # Measured on all deduped rows: checking "premium not null" on the clean half alone could
+    # never fail, because the nulls were just filtered out of it.
+    run_checks(
+        spark,
+        clean.unionByName(quarantined),
+        [
+            Check(
+                "premium_not_null",
+                f"annual_premium must be present (quarantined; fails above "
+                f"{MAX_QUARANTINE_RATIO:.0%} of rows)",
+                not_null("annual_premium"),
+                max_failure_ratio=MAX_QUARANTINE_RATIO,
+            )
+        ],
+        table_name="dim_policy",
+        dq_log_path=dq_log_path,
+    )
 
     checks = [
         Check("policy_id_not_null", "policy_id must never be null", not_null("policy_id")),
         Check("policy_id_unique", "one row per policy after dedup", unique("policy_id")),
         Check("premium_positive", "annual_premium must be positive", positive("annual_premium")),
     ]
-    run_checks(spark, clean, checks, table_name="dim_policy", dq_log_path=f"{silver_dir}/_dq_log")
+    run_checks(spark, clean, checks, table_name="dim_policy", dq_log_path=dq_log_path)
 
     write_delta(clean, f"{silver_dir}/dim_policy", mode="overwrite", partition_by=["policy_status"])
     if quarantined.take(1):

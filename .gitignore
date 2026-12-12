@@ -49,3 +49,8 @@ secrets/
 Thumbs.db
 .vscode/
 .idea/
+
+## Test artifacts
+.coverage
+coverage.xml
+htmlcov/

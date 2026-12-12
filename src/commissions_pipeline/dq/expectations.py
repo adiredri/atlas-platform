@@ -24,6 +24,10 @@ class Check:
     description: str
     predicate: Callable[[DataFrame], DataFrame]  # returns the FAILING rows
     severity: Severity = "error"
+    # Fraction of rows allowed to fail before the check counts as failed. 0.0 = zero tolerance.
+    # A small tolerance fits checks whose failing rows are quarantined (an expected trickle of
+    # bad source rows is normal), while a spike above the threshold still stops the pipeline.
+    max_failure_ratio: float = 0.0
 
 
 @dataclass
@@ -34,6 +38,7 @@ class CheckResult:
     failing_rows: int
     total_rows: int
     passed: bool
+    max_failure_ratio: float = 0.0
 
 
 class DataQualityError(Exception):
@@ -74,6 +79,7 @@ def run_checks(
     for check in checks:
         failing = check.predicate(df)
         failing_count = failing.count()
+        failure_ratio = failing_count / total if total else 0.0
         results.append(
             CheckResult(
                 check_name=check.name,
@@ -81,7 +87,8 @@ def run_checks(
                 severity=check.severity,
                 failing_rows=failing_count,
                 total_rows=total,
-                passed=failing_count == 0,
+                passed=failure_ratio <= check.max_failure_ratio,
+                max_failure_ratio=check.max_failure_ratio,
             )
         )
 
@@ -96,6 +103,7 @@ def run_checks(
                 r.failing_rows,
                 r.total_rows,
                 r.passed,
+                r.max_failure_ratio,
                 run_ts,
             )
             for r in results
@@ -103,9 +111,10 @@ def run_checks(
         log_df = spark.createDataFrame(
             rows,
             schema="table_name string, check_name string, description string, severity string, "
-            "failing_rows long, total_rows long, passed boolean, run_timestamp string",
+            "failing_rows long, total_rows long, passed boolean, max_failure_ratio double, "
+            "run_timestamp string",
         )
-        log_df.write.format("delta").mode("append").save(dq_log_path)
+        log_df.write.format("delta").mode("append").option("mergeSchema", "true").save(dq_log_path)
 
     failed_errors = [r for r in results if not r.passed and r.severity == "error"]
     if fail_on_error and failed_errors:

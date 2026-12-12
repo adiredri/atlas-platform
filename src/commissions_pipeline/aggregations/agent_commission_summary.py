@@ -41,8 +41,19 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
         F.sum("chargeback_amount").alias("chargeback_deductions")
     )
 
-    summary = gross.join(cb, on=["agent_id", "pay_period"], how="left").fillna(
-        0.0, subset=["chargeback_deductions"]
+    # FULL OUTER, not LEFT: an agent can have a chargeback in a month where they wrote no new
+    # business (the policy was sold months earlier). A left join would silently drop that
+    # deduction, overstating what the agent is owed and showing up downstream as a false
+    # PAID_WITHOUT_CALCULATION break in the reconciliation report.
+    summary = gross.join(cb, on=["agent_id", "pay_period"], how="full_outer").fillna(
+        0.0,
+        subset=[
+            "new_business_commission",
+            "renewal_commission",
+            "override_commission",
+            "gross_commission",
+            "chargeback_deductions",
+        ],
     )
     summary = summary.withColumn(
         "net_commission", F.col("gross_commission") + F.col("chargeback_deductions")
