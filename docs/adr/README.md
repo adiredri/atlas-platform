@@ -16,5 +16,6 @@ supersedes the old one, so the history of *why* stays readable.
 | [0007](0007-string-bronze-and-data-contracts.md) | String Bronze, typed Silver via data contracts | Accepted |
 | [0008](0008-late-arriving-data.md) | Late-arriving data as adjustments, not restatements | Accepted |
 | [0009](0009-jobs-vs-lakeflow-declarative-pipelines.md) | Job as primary, Lakeflow pipeline alongside | Accepted |
+| [0010](0010-governance-serving-views.md) | PII masking and row-level security via generated serving views | Accepted |
 
 Template: [`template.md`](template.md).

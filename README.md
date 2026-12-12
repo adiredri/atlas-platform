@@ -118,6 +118,17 @@ once its upstream input exists. Or run all four in one shot with
 
 Each case has a test in [`tests/unit/test_incremental_edge_cases.py`](tests/unit/test_incremental_edge_cases.py).
 
+## Governance
+
+Generated from the data contracts ([ADR 0010](docs/adr/0010-governance-serving-views.md)),
+applied by the `apply_governance` job task:
+
+- `commissions_serving` views over every published table: PII masked for anyone outside
+  `pii_readers` (including derived PII such as Gold `agent_name`), Gold rows filtered per
+  agency through the `agency_access` table.
+- PII class, owner and freshness SLA as Unity Catalog tags; analysts get the serving
+  schema only.
+
 ## Data quality
 
 Every Silver transformation runs a set of `Check`s (not-null, uniqueness,
