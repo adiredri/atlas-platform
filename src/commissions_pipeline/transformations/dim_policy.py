@@ -17,6 +17,7 @@ from pyspark.sql.window import Window
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.dq.expectations import Check, not_null, positive, run_checks, unique
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 MAX_QUARANTINE_RATIO = (
     0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
@@ -24,7 +25,7 @@ MAX_QUARANTINE_RATIO = (
 
 
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> tuple[DataFrame, DataFrame]:
-    df = spark.read.format("delta").load(f"{bronze_dir}/policies")
+    df = read_delta(spark, table_ref(bronze_dir, "policies"))
     df = (
         df.withColumn("issue_date", F.to_date("issue_date"))
         .withColumn("policy_start_date", F.to_date("policy_start_date"))
@@ -47,7 +48,7 @@ def run(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
 ) -> DataFrame:
     clean, quarantined = transform(spark, bronze_dir)
-    dq_log_path = f"{silver_dir}/_dq_log"
+    dq_log_path = table_ref(silver_dir, "_dq_log")
 
     # Measured on all deduped rows: checking "premium not null" on the clean half alone could
     # never fail, because the nulls were just filtered out of it.
@@ -74,7 +75,9 @@ def run(
     ]
     run_checks(spark, clean, checks, table_name="dim_policy", dq_log_path=dq_log_path)
 
-    write_delta(clean, f"{silver_dir}/dim_policy", mode="overwrite", partition_by=["policy_status"])
+    write_delta(
+        clean, table_ref(silver_dir, "dim_policy"), mode="overwrite", partition_by=["policy_status"]
+    )
     if quarantined.take(1):
-        write_delta(quarantined, f"{silver_dir}/_quarantine/dim_policy", mode="overwrite")
+        write_delta(quarantined, table_ref(silver_dir, "_quarantine/dim_policy"), mode="overwrite")
     return clean

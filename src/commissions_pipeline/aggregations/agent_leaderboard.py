@@ -8,10 +8,11 @@ from pyspark.sql.window import Window
 
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
 def transform(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:
-    summary = spark.read.format("delta").load(f"{gold_dir}/agent_commission_summary")
+    summary = read_delta(spark, table_ref(gold_dir, "agent_commission_summary"))
 
     max_period = summary.agg(F.max("pay_period")).collect()[0][0]
     trailing_12 = summary.filter(
@@ -31,5 +32,5 @@ def transform(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:
 
 def run(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:
     df = transform(spark, gold_dir)
-    write_delta(df, f"{gold_dir}/agent_leaderboard", mode="overwrite")
+    write_delta(df, table_ref(gold_dir, "agent_leaderboard"), mode="overwrite")
     return df

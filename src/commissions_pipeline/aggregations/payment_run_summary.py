@@ -7,12 +7,13 @@ from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
 def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
-    payments = spark.read.format("delta").load(f"{silver_dir}/fact_payments")
-    agents = spark.read.format("delta").load(f"{silver_dir}/dim_agent").filter("is_current = true")
-    agencies = spark.read.format("delta").load(f"{silver_dir}/dim_agency")
+    payments = read_delta(spark, table_ref(silver_dir, "fact_payments"))
+    agents = read_delta(spark, table_ref(silver_dir, "dim_agent")).filter("is_current = true")
+    agencies = read_delta(spark, table_ref(silver_dir, "dim_agency"))
 
     enriched = payments.join(
         agents.select("agent_id", "agency_id"), on="agent_id", how="left"
@@ -37,6 +38,9 @@ def run(
 ) -> DataFrame:
     df = transform(spark, silver_dir)
     write_delta(
-        df, f"{gold_dir}/payment_run_summary", mode="overwrite", partition_by=["pay_period"]
+        df,
+        table_ref(gold_dir, "payment_run_summary"),
+        mode="overwrite",
+        partition_by=["pay_period"],
     )
     return df

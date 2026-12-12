@@ -1,49 +1,79 @@
 name: CD - Deploy to Databricks
 
+# main      -> deploy the bundle to the dev target (skipped until Databricks secrets exist)
+# tag v*    -> deploy to prod, behind the "prod" GitHub Environment's required reviewers
+# manual    -> deploy dev and optionally seed data / run the pipeline end to end
 on:
   push:
     branches: [main]
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      seed_data:
+        description: Run the seed_landing_data job first (needed once, on a fresh workspace)
+        type: boolean
+        default: false
+      run_pipeline:
+        description: Run the commissions_pipeline job after deploying
+        type: boolean
+        default: true
+
+concurrency:
+  group: databricks-${{ github.ref }}
+  cancel-in-progress: false # never cancel a deploy half-way
 
 jobs:
   deploy-dev:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: dev
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST_DEV }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN_DEV }}
     steps:
       - uses: actions/checkout@v4
-      - uses: databricks/setup-cli@main
       - name: Check Databricks dev credentials
-        id: check-dev-creds
-        env:
-          DATABRICKS_HOST_DEV: ${{ secrets.DATABRICKS_HOST_DEV }}
-          DATABRICKS_TOKEN_DEV: ${{ secrets.DATABRICKS_TOKEN_DEV }}
+        id: creds
         run: |
-          if [ -z "$DATABRICKS_HOST_DEV" ] || [ -z "$DATABRICKS_TOKEN_DEV" ]; then
+          if [ -z "$DATABRICKS_HOST" ] || [ -z "$DATABRICKS_TOKEN" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Databricks dev credentials are not configured; skipping deploy-dev."
+            echo "::notice::Databricks dev credentials are not configured; skipping deploy. See docs/setup_databricks_free_edition.md"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Deploy bundle to dev
-        if: steps.check-dev-creds.outputs.ready == 'true'
-        env:
-          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST_DEV }}
-          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN_DEV }}
+      - uses: actions/setup-python@v5
+        if: steps.creds.outputs.ready == 'true'
+        with:
+          python-version: "3.11"
+      - uses: databricks/setup-cli@main
+        if: steps.creds.outputs.ready == 'true'
+      - name: Validate bundle
+        if: steps.creds.outputs.ready == 'true'
+        run: databricks bundle validate -t dev
+      - name: Deploy bundle (builds the wheel, creates schemas, volume and jobs)
+        if: steps.creds.outputs.ready == 'true'
         run: databricks bundle deploy -t dev
+      - name: Seed landing data
+        if: steps.creds.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.seed_data
+        run: databricks bundle run -t dev seed_landing_data
+      - name: Run pipeline
+        if: steps.creds.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.run_pipeline
+        run: databricks bundle run -t dev commissions_pipeline
 
   deploy-prod:
-    # only fires on version tags (v1.0.0, v1.1.0, ...) — this is the manual promotion gate.
-    # Pair this with a GitHub Environment named "prod" that has required reviewers configured,
-    # so a human has to click "approve" in the Actions UI before this job actually runs.
+    # Only on version tags (v1.0.0, ...). Pair with a GitHub Environment named "prod" that has
+    # required reviewers, so a human approves in the Actions UI before this job runs.
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment: prod
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST_PROD }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN_PROD }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - uses: databricks/setup-cli@main
-      - name: Deploy bundle to prod
-        env:
-          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST_PROD }}
-          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN_PROD }}
-        run: databricks bundle deploy -t prod
+      - run: databricks bundle validate -t prod
+      - run: databricks bundle deploy -t prod

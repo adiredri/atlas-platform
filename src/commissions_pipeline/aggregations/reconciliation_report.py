@@ -16,6 +16,7 @@ from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.delta_helpers import write_delta
+from commissions_pipeline.utils.tables import read_delta, table_ref
 
 BREAK_TOLERANCE = 1.00  # dollars — differences within a rounding tolerance aren't flagged
 
@@ -23,25 +24,17 @@ BREAK_TOLERANCE = 1.00  # dollars — differences within a rounding tolerance ar
 def transform(
     spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
 ) -> DataFrame:
-    calculated = (
-        spark.read.format("delta")
-        .load(f"{gold_dir}/agent_commission_summary")
-        .select(
-            "agent_id",
-            "agent_name",
-            "pay_period",
-            F.col("net_commission").alias("calculated_net_commission"),
-        )
+    calculated = read_delta(spark, table_ref(gold_dir, "agent_commission_summary")).select(
+        "agent_id",
+        "agent_name",
+        "pay_period",
+        F.col("net_commission").alias("calculated_net_commission"),
     )
-    paid = (
-        spark.read.format("delta")
-        .load(f"{silver_dir}/fact_payments")
-        .select(
-            "agent_id",
-            "pay_period",
-            F.col("net_payment_amount").alias("recorded_net_payment"),
-            "payment_status",
-        )
+    paid = read_delta(spark, table_ref(silver_dir, "fact_payments")).select(
+        "agent_id",
+        "pay_period",
+        F.col("net_payment_amount").alias("recorded_net_payment"),
+        "payment_status",
     )
 
     recon = calculated.join(paid, on=["agent_id", "pay_period"], how="full_outer")
@@ -67,7 +60,7 @@ def run(
     spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
 ) -> DataFrame:
     df = transform(spark, silver_dir, gold_dir)
-    write_delta(df, f"{gold_dir}/reconciliation_report", mode="overwrite")
+    write_delta(df, table_ref(gold_dir, "reconciliation_report"), mode="overwrite")
 
     breaks = df.filter("reconciliation_status != 'MATCHED'").count()
     total = df.count()

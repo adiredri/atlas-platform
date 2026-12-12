@@ -1,42 +1,68 @@
-"""Reusable Delta Lake patterns: idempotent writes, upserts, and SCD2 merges."""
+"""Reusable Delta Lake patterns: idempotent writes, upserts, and SCD2 merges.
+
+Every function takes a table *reference* that is either a Delta path or a Unity
+Catalog ``catalog.schema.table`` name (see ``utils/tables.py``).
+"""
 
 from __future__ import annotations
 
 from delta.tables import DeltaTable
 from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import functions as F
+
+from commissions_pipeline.utils.tables import is_uc_table
 
 
-def table_exists(spark: SparkSession, path: str) -> bool:
+def table_exists(spark: SparkSession, ref: str) -> bool:
+    if is_uc_table(ref):
+        return spark.catalog.tableExists(ref)
     try:
-        DeltaTable.forPath(spark, path)
+        DeltaTable.forPath(spark, ref)
         return True
     except Exception:
         return False
 
 
+def delta_table(spark: SparkSession, ref: str) -> DeltaTable:
+    if not is_uc_table(ref):
+        return DeltaTable.forPath(spark, ref)
+    # Open-source Delta 3.1 can't parse 3-part names for the built-in `spark_catalog`
+    # (used to emulate Unity Catalog in local tests); Databricks handles them natively.
+    if ref.startswith("spark_catalog."):
+        ref = ref.removeprefix("spark_catalog.")
+    return DeltaTable.forName(spark, ref)
+
+
 def write_delta(
-    df: DataFrame, path: str, mode: str = "overwrite", partition_by: list[str] | None = None
+    df: DataFrame,
+    ref: str,
+    mode: str = "overwrite",
+    partition_by: list[str] | None = None,
+    merge_schema: bool = False,
 ) -> None:
-    writer = (
-        df.write.format("delta")
-        .mode(mode)
-        .option("overwriteSchema", "true" if mode == "overwrite" else "false")
-    )
+    writer = df.write.format("delta").mode(mode)
+    if mode == "overwrite":
+        writer = writer.option("overwriteSchema", "true")
+    if merge_schema:
+        writer = writer.option("mergeSchema", "true")
     if partition_by:
         writer = writer.partitionBy(*partition_by)
-    writer.save(path)
+    if is_uc_table(ref):
+        writer.saveAsTable(ref)
+    else:
+        writer.save(ref)
 
 
-def upsert_delta(spark: SparkSession, df: DataFrame, path: str, key_cols: list[str]) -> None:
-    """Merge-by-key upsert — used for dimensions/facts that are re-emitted in full on each run."""
-    if not table_exists(spark, path):
-        write_delta(df, path, mode="overwrite")
+def upsert_delta(spark: SparkSession, df: DataFrame, ref: str, key_cols: list[str]) -> None:
+    """Merge-by-key upsert: idempotent, re-running with the same input changes nothing."""
+    if not table_exists(spark, ref):
+        write_delta(df, ref, mode="overwrite")
         return
 
-    target = DeltaTable.forPath(spark, path)
     condition = " AND ".join(f"target.{c} = source.{c}" for c in key_cols)
     (
-        target.alias("target")
+        delta_table(spark, ref)
+        .alias("target")
         .merge(df.alias("source"), condition)
         .whenMatchedUpdateAll()
         .whenNotMatchedInsertAll()
@@ -47,7 +73,7 @@ def upsert_delta(spark: SparkSession, df: DataFrame, path: str, key_cols: list[s
 def scd2_merge(
     spark: SparkSession,
     updates: DataFrame,
-    path: str,
+    ref: str,
     key_col: str,
     tracked_cols: list[str],
     effective_start_col: str = "effective_start_date",
@@ -59,20 +85,21 @@ def scd2_merge(
     `updates` must contain one row per key representing its *current* state
     plus `effective_start_col`. Rows whose tracked columns changed get their
     old version closed out (effective_end + is_current=false) and a new
-    current version inserted — the standard SCD2 pattern for dimensions like
-    dim_agent where tier/status changes need to be queryable as-of any date.
+    current version inserted, so the dimension can be queried as-of any date.
     """
-    if not table_exists(spark, path):
-        from pyspark.sql.functions import lit
 
-        seeded = updates.withColumn(is_current_col, lit(True)).withColumn(
-            effective_end_col, lit(None).cast("date")
+    def _as_current(df: DataFrame) -> DataFrame:
+        return df.withColumn(is_current_col, F.lit(True)).withColumn(
+            effective_end_col, F.lit(None).cast("date")
         )
-        write_delta(seeded, path, mode="overwrite")
+
+    if not table_exists(spark, ref):
+        write_delta(_as_current(updates), ref, mode="overwrite")
         return
 
-    target = DeltaTable.forPath(spark, path)
-    change_condition = " OR ".join(f"target.{c} <> source.{c}" for c in tracked_cols)
+    target = delta_table(spark, ref)
+    # null-safe comparison: a change from NULL to a value is still a change
+    change_condition = " OR ".join(f"NOT (target.{c} <=> source.{c})" for c in tracked_cols)
 
     current = target.toDF().filter(f"{is_current_col} = true")
     joined = current.alias("target").join(updates.alias("source"), key_col, "inner")
@@ -81,31 +108,14 @@ def scd2_merge(
     ]
 
     if changed_keys:
-        (
-            target.alias("target").update(
-                condition=f"target.{key_col} IN ({','.join(repr(k) for k in changed_keys)}) AND target.{is_current_col} = true",
-                set={
-                    is_current_col: "false",
-                    effective_end_col: "current_date()",
-                },
-            )
+        target.update(
+            condition=F.col(key_col).isin(changed_keys) & F.col(is_current_col),
+            set={is_current_col: F.lit(False), effective_end_col: F.current_date()},
         )
-        from pyspark.sql.functions import lit
-
-        new_versions = (
-            updates.filter(updates[key_col].isin(changed_keys))
-            .withColumn(is_current_col, lit(True))
-            .withColumn(effective_end_col, lit(None).cast("date"))
-        )
-        new_versions.write.format("delta").mode("append").save(path)
+        new_versions = _as_current(updates.filter(F.col(key_col).isin(changed_keys)))
+        write_delta(new_versions, ref, mode="append")
 
     existing_keys = [r[key_col] for r in current.select(key_col).distinct().collect()]
-    from pyspark.sql.functions import lit
-
-    brand_new = (
-        updates.filter(~updates[key_col].isin(existing_keys))
-        .withColumn(is_current_col, lit(True))
-        .withColumn(effective_end_col, lit(None).cast("date"))
-    )
+    brand_new = _as_current(updates.filter(~F.col(key_col).isin(existing_keys)))
     if brand_new.take(1):
-        brand_new.write.format("delta").mode("append").save(path)
+        write_delta(brand_new, ref, mode="append")
