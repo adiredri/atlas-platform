@@ -6,10 +6,15 @@ requires-python = ">=3.11"
 # Runtime dependencies only. Spark and Delta are provided by the Databricks runtime,
 # so they are NOT wheel dependencies (installing pyspark on serverless breaks Spark
 # Connect). For local runs install the `local` extra, or requirements-dev.txt (pinned).
+#
+# numpy and pandas are deliberately UNBOUNDED: serverless ships them preinstalled as a
+# compiled pair. A lower bound above the runtime's version makes pip upgrade numpy alone,
+# and the runtime's pandas then fails to import ("numpy.dtype size changed").
+# See docs/adr/0011-runtime-provided-dependencies.md.
 dependencies = [
     "faker>=24",
-    "numpy>=1.24",
-    "pandas>=1.5",
+    "numpy",
+    "pandas",
     "python-dateutil>=2.8",
     "pyyaml>=6",
 ]
