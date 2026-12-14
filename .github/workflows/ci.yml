@@ -1,10 +1,20 @@
 name: CI
 
+# course/, site/ and tools/course_ci/ (the Data Atlas learning site) have their own
+# workflow, course.yml. They never touch the pipeline code, so skip this one for them.
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - "course/**"
+      - "site/**"
+      - "tools/course_ci/**"
   push:
     branches: [main]
+    paths-ignore:
+      - "course/**"
+      - "site/**"
+      - "tools/course_ci/**"
 
 jobs:
   lint:
