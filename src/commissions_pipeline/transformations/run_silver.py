@@ -10,11 +10,14 @@ from commissions_pipeline.config import PATHS
 from commissions_pipeline.transformations import (
     dim_agency,
     dim_agent,
+    dim_agent_crm,
     dim_policy,
     dim_product,
     fact_chargebacks,
     fact_commission_transactions,
     fact_payments,
+    fact_premium_collections,
+    fx_rates_daily,
 )
 from commissions_pipeline.utils.spark_session import get_spark
 
@@ -34,6 +37,10 @@ def run(
     fact_commission_transactions.run(spark, bronze_dir, silver_dir, full_refresh)
     fact_chargebacks.run(spark, bronze_dir, silver_dir, full_refresh)
     fact_payments.run(spark, bronze_dir, silver_dir, full_refresh)
+    # Multi-source feeds (ADR 0012). FX first: collections are priced with it.
+    fx_rates_daily.run(spark, bronze_dir, silver_dir)
+    fact_premium_collections.run(spark, bronze_dir, silver_dir, full_refresh)
+    dim_agent_crm.run(spark, bronze_dir, silver_dir)
 
 
 def main(argv: list[str] | None = None) -> None:

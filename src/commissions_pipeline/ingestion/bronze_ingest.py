@@ -41,6 +41,7 @@ from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.dq.expectations import RUN_ID
+from commissions_pipeline.sources.layout import SUCCESS_MARKER
 from commissions_pipeline.utils.delta_helpers import delta_table, table_exists, write_delta
 from commissions_pipeline.utils.spark_session import get_spark
 from commissions_pipeline.utils.tables import read_delta, table_ref
@@ -71,8 +72,15 @@ def _read_csv_as_strings(spark: SparkSession, files: list[str]) -> DataFrame:
 
 
 def _list_csv_files(root: str) -> list[str]:
+    """CSV files under `root`, skipping daily deliveries that aren't complete yet.
+
+    A daily drop (``ingest_date=`` folder) is only complete once the source wrote its
+    ``_SUCCESS`` marker; reading before that could ingest half a delivery (ADR 0012).
+    """
     found = []
     for dirpath, _, filenames in os.walk(root):
+        if "ingest_date=" in os.path.basename(dirpath) and SUCCESS_MARKER not in filenames:
+            continue
         found += [os.path.join(dirpath, n) for n in filenames if n.endswith(".csv")]
     return sorted(found)
 

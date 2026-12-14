@@ -567,7 +567,10 @@ def gen_payments(
     else:
         cb_sum = pd.Series(name="chargeback_deductions", dtype=float)
 
-    summary = pd.concat([gross, cb_sum], axis=1).fillna(0.0).reset_index()
+    summary = pd.concat([gross, cb_sum], axis=1).fillna(0.0)
+    # concat with an empty chargeback series drops the index names; restore them explicitly
+    summary.index.names = ["agent_id", "pay_period"]
+    summary = summary.reset_index()
     summary["net_payment_amount"] = round(
         summary["gross_commission"] + summary["chargeback_deductions"], 2
     )

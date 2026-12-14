@@ -42,6 +42,10 @@ commissions_gold = "commissions_pipeline.aggregations.run_gold:main"
 commissions_dq_gate = "commissions_pipeline.dq.gate:main"
 commissions_governance = "commissions_pipeline.governance.policies:main"
 commissions_health = "commissions_pipeline.monitoring.health:main"
+commissions_simulate_sources = "commissions_pipeline.sources.simulator:main"
+commissions_check_sources = "commissions_pipeline.orchestration.check_sources:main"
+commissions_stream_ingest = "commissions_pipeline.ingestion.stream_ingest:main"
+commissions_fx_rates = "commissions_pipeline.ingestion.fx_rates:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

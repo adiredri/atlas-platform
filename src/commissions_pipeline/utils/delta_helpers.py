@@ -82,6 +82,31 @@ def upsert_delta(
     )
 
 
+def insert_new_keys(
+    spark: SparkSession,
+    df: DataFrame,
+    ref: str,
+    key_cols: list[str],
+    partition_by: list[str] | None = None,
+) -> None:
+    """Insert-only merge: rows whose key already exists are ignored.
+
+    The right write for immutable events delivered at-least-once: a redelivered event
+    (same id) is a no-op, and the first recorded version is never rewritten.
+    """
+    if not table_exists(spark, ref):
+        write_delta(df, ref, mode="overwrite", partition_by=partition_by)
+        return
+    condition = " AND ".join(f"target.{c} <=> source.{c}" for c in key_cols)
+    (
+        delta_table(spark, ref)
+        .alias("target")
+        .merge(df.alias("source"), condition)
+        .whenNotMatchedInsertAll()
+        .execute()
+    )
+
+
 def scd2_merge(
     spark: SparkSession,
     updates: DataFrame,

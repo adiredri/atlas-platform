@@ -91,8 +91,9 @@ def test_pipeline_health_reports_ok_now_and_stale_later(spark, lakehouse):
     now = health.transform(spark, f"{lakehouse}/bronze", f"{lakehouse}/silver")
     statuses = {r["source"]: r["status"] for r in now.collect()}
     assert set(statuses) >= {"commission_transactions", "agents", "payments"}
-    assert all(s in ("OK", "WARN") for s in statuses.values()), statuses
+    assert all(s in ("OK", "WARN", "NO_DATA") for s in statuses.values()), statuses
+    assert statuses["payment_events"] == "NO_DATA"  # no gateway delivery in this lakehouse
 
-    later = datetime.now(timezone.utc) + timedelta(days=30)
+    later = datetime.now(timezone.utc) + timedelta(days=40)  # past the monthly payroll SLA
     stale = health.transform(spark, f"{lakehouse}/bronze", f"{lakehouse}/silver", now=later)
-    assert {r["status"] for r in stale.collect()} == {"STALE"}
+    assert {r["status"] for r in stale.collect()} == {"STALE", "NO_DATA"}

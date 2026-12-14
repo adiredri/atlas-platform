@@ -18,5 +18,8 @@ supersedes the old one, so the history of *why* stays readable.
 | [0009](0009-jobs-vs-lakeflow-declarative-pipelines.md) | Job as primary, Lakeflow pipeline alongside | Accepted |
 | [0010](0010-governance-serving-views.md) | PII masking and row-level security via generated serving views | Accepted |
 | [0011](0011-runtime-provided-dependencies.md) | No lower bounds on runtime-provided compiled libraries (numpy/pandas) | Accepted |
+| [0012](0012-multi-source-ingestion.md) | Four source systems, four delivery patterns, one contract layer | Accepted |
+| [0013](0013-orchestration-and-scheduling.md) | Orchestration: sensor, condition, fan-out, schedule in Israel time | Accepted |
+| [0014](0014-fx-rates-failover.md) | FX rates: two providers, survivorship, as-of join, fail on stale | Accepted |
 
 Template: [`template.md`](template.md).

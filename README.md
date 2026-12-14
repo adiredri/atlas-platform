@@ -105,6 +105,32 @@ Each stage is a separate, idempotent command — re-run any of them independentl
 once its upstream input exists. Or run all four in one shot with
 `scripts/run_pipeline.sh` (bash) / `scripts/run_pipeline.ps1` (PowerShell).
 
+## A daily multi-source system
+
+Every evening the platform runs by itself on Databricks (times are Asia/Jerusalem):
+
+```
+19:30  source_systems_daily   four systems deliver "today" into the landing volume
+         Policy Admin (CSV) · payments gateway (JSON events) · agent CRM (CDC) · FX vendor (file)
+20:00  commissions_pipeline
+         check_sources (sensor, retries 3 x 10 min)
+           ├─ ingest_policy_admin      CSV manifest
+           ├─ ingest_payment_events    Auto Loader
+           ├─ crm_delivered? ── yes ── ingest_crm_cdc   Auto Loader
+           └─ ingest_fx_rates          vendor file + ECB API (backoff, failover)
+         silver_transform (NONE_FAILED) ─┬─ gold_aggregate ─┐
+                                         ├─ dq_gate ────────┴─ apply_governance
+                                         └─ pipeline_health (ALL_DONE)
+on demand  commissions_backfill   for_each date -> sources deliver, then one catch-up run
+```
+
+New marts: `premium_collection_recon` (PAS billing vs gateway collections),
+`agent_golden_record` + `agent_master_conflicts` (AMS vs CRM, survivorship rules).
+Decisions: [ADR 0012](docs/adr/0012-multi-source-ingestion.md),
+[ADR 0013](docs/adr/0013-orchestration-and-scheduling.md),
+[ADR 0014](docs/adr/0014-fx-rates-failover.md). Operating guide (Hebrew):
+[`docs/daily_operations_he.md`](docs/daily_operations_he.md).
+
 ## Incremental processing and edge cases
 
 | Edge case | How it's handled | Where |
@@ -115,8 +141,16 @@ once its upstream input exists. Or run all four in one shot with
 | Column order drift | Files grouped by header and combined with `unionByName` | `ingestion/bronze_ingest.py` |
 | Late-arriving data | Kept in its true period, surfaced in `gold.late_adjustments`, reconciliation marks it `LATE_ARRIVAL` | [ADR 0008](docs/adr/0008-late-arriving-data.md) |
 | Backfill / bug fix | `bronze_ingest --reprocess`, `run_silver --full-refresh` | CLI flags |
+| Half-written delivery | `_SUCCESS` marker written last, temp-file + rename; consumers skip unmarked folders | [ADR 0012](docs/adr/0012-multi-source-ingestion.md) |
+| Duplicate / late / malformed events | dedup on `event_id`, insert-only MERGE, quarantine of unparseable lines | `transformations/fact_premium_collections.py` |
+| CDC out of order, deletes | SCD2 ordered by LSN; delete = tombstone + PII erased in all versions | `transformations/dim_agent_crm.py` |
+| Source didn't deliver | sensor: critical = fail after retries, optional = condition task skips its branch | [ADR 0013](docs/adr/0013-orchestration-and-scheduling.md) |
+| API down / weekend / stale FX | vendor + ECB with backoff, as-of join, fail if > 5 days old | [ADR 0014](docs/adr/0014-fx-rates-failover.md) |
+| Two systems disagree | survivorship per attribute + conflict queue | `aggregations/agent_master_data.py` |
+| Run date across time zones | empty `run_date` = today in Asia/Jerusalem, future dates refused | `orchestration/check_sources.py` |
 
-Each case has a test in [`tests/unit/test_incremental_edge_cases.py`](tests/unit/test_incremental_edge_cases.py).
+Each case has a test in `tests/unit/` (`test_incremental_edge_cases.py`,
+`test_multi_source_pipeline.py`, `test_source_simulator.py`, `test_orchestration.py`).
 
 ## Governance
 
@@ -197,7 +231,9 @@ applied, since Azure requires a paid subscription:
 
 ## Learning material
 
-- [`docs/adr`](docs/adr): ten architecture decision records, each with options and trade-offs.
+- [`docs/daily_operations_he.md`](docs/daily_operations_he.md) (Hebrew): how the daily
+  system works, how to replay a day or a range, what to do when a run fails.
+- [`docs/adr`](docs/adr): fourteen architecture decision records, each with options and trade-offs.
 - [`docs/interview_prep_he.md`](docs/interview_prep_he.md) (Hebrew): interview questions from
   Data Engineer to Head of Data, answered with this project, plus STAR stories and a glossary.
 - [`docs/setup_databricks_free_edition.md`](docs/setup_databricks_free_edition.md) (Hebrew):

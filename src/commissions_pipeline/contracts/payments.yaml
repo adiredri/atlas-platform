@@ -3,7 +3,7 @@ owner: finance-system
 description: What finance actually paid each agent per pay period.
 primary_key: [payment_id]
 load_type: incremental
-freshness_sla_hours: 48
+freshness_sla_hours: 840 # monthly payroll run on the 5th: 35 days
 columns:
   - {name: payment_id, type: string, required: true}
   - {name: agent_id, type: string, required: true}
