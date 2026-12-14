@@ -5,12 +5,18 @@ import pytest
 
 from commissions_pipeline.contracts.contract import _parse, all_contracts, load_contract
 from commissions_pipeline.ingestion.bronze_ingest import INCREMENTAL_TABLES, REFERENCE_TABLES
+from commissions_pipeline.ingestion.fx_rates import TABLE as FX_TABLE
 from commissions_pipeline.ingestion.generate_synthetic_data import GeneratorConfig, generate
+from commissions_pipeline.ingestion.stream_ingest import STREAM_SOURCES
+
+BATCH_LOADS = {"full_snapshot", "incremental"}
 
 
 def test_every_source_table_has_a_contract():
     names = {c.name for c in all_contracts()}
-    assert names == set(REFERENCE_TABLES) | set(INCREMENTAL_TABLES)
+    assert names == (
+        set(REFERENCE_TABLES) | set(INCREMENTAL_TABLES) | set(STREAM_SOURCES.values()) | {FX_TABLE}
+    )
 
 
 def test_contract_load_types_match_ingestion_pattern():
@@ -18,11 +24,14 @@ def test_contract_load_types_match_ingestion_pattern():
         assert load_contract(name).load_type == "full_snapshot"
     for name in INCREMENTAL_TABLES:
         assert load_contract(name).load_type == "incremental"
+    for name in STREAM_SOURCES.values():
+        assert load_contract(name).load_type in {"event_stream", "cdc"}
+    assert load_contract(FX_TABLE).load_type == "api"
 
 
 def test_generator_output_honours_every_contract():
     tables = generate(GeneratorConfig(num_agents=10, num_policies=50, seed=1))
-    for contract in all_contracts():
+    for contract in [c for c in all_contracts() if c.load_type in BATCH_LOADS]:
         sent = set(tables[contract.name].columns) - {"_landed_month"}
         assert sent == set(contract.column_names), contract.name
 

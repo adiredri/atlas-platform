@@ -8,10 +8,12 @@ from pyspark.sql import SparkSession
 
 from commissions_pipeline.aggregations import (
     agent_commission_summary,
+    agent_master_data,
     agent_leaderboard,
     chargeback_exposure,
     late_adjustments,
     payment_run_summary,
+    premium_collection_recon,
     reconciliation_report,
 )
 from commissions_pipeline.config import PATHS
@@ -25,6 +27,9 @@ def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PAT
     agent_leaderboard.run(spark, gold_dir)
     late_adjustments.run(spark, silver_dir, gold_dir)
     reconciliation_report.run(spark, silver_dir, gold_dir)
+    # Cross-system marts (ADR 0012): skip themselves until their sources have delivered.
+    premium_collection_recon.run(spark, silver_dir, gold_dir)
+    agent_master_data.run(spark, silver_dir, gold_dir)
 
 
 def main(argv: list[str] | None = None) -> None:

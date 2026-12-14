@@ -40,6 +40,9 @@ SILVER_TABLE_FOR_SOURCE = {
     "commission_transactions": "fact_commission_transactions",
     "chargebacks": "fact_chargebacks",
     "payments": "fact_payments",
+    "payment_events": "fact_premium_collections",
+    "crm_agent_cdc": "dim_agent_crm",
+    "fx_rates": "fx_rates_daily",
 }
 
 # PII that is *derived* downstream and visible in no contract: table -> {column: class}
@@ -48,6 +51,12 @@ DERIVED_PII = {
     "chargeback_exposure": {"agent_name": "name"},
     "agent_leaderboard": {"agent_name": "name"},
     "reconciliation_report": {"agent_name": "name"},
+    "agent_golden_record": {
+        "first_name": "name",
+        "last_name": "name",
+        "email": "email",
+        "phone": "phone",
+    },
 }
 
 GOLD_TABLES = [
@@ -57,6 +66,9 @@ GOLD_TABLES = [
     "agent_leaderboard",
     "late_adjustments",
     "reconciliation_report",
+    "premium_collection_recon",
+    "agent_golden_record",
+    "agent_master_conflicts",
 ]
 
 # Gold tables that carry agency_id and are filtered per agency
@@ -68,6 +80,7 @@ MASK_EXPRESSIONS = {
     "name": "concat(left(v, 1), '****')",
     "government_id": "concat('****', right(v, 2))",
     "customer_id": "sha2(v, 256)",  # pseudonymised: still joinable, not reversible
+    "phone": "concat('***-***-', right(v, 4))",
 }
 
 

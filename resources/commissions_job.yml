@@ -1,7 +1,13 @@
-# Two serverless jobs:
-#   seed_landing_data      writes synthetic source CSVs into the landing volume (run on demand)
-#   commissions_pipeline   bronze -> silver -> gold -> DQ gate (scheduled daily, paused off-prod)
-# Every task runs an entry point of this project's wheel (see [project.scripts] in pyproject.toml).
+# Lakeflow Jobs (ADR 0013). All tasks run serverless entry points of this project's wheel
+# (see [project.scripts] in pyproject.toml). Times are Asia/Jerusalem: Databricks applies
+# daylight saving time automatically for a named time zone, a UTC cron would drift an hour.
+#
+#   seed_landing_data       once, on a fresh workspace: two years of history (CSV)
+#   source_systems_daily    19:30 daily: the four source systems deliver "today"
+#   commissions_pipeline    20:00 daily: sensor -> 4 parallel ingests -> silver -> gold ...
+#   commissions_backfill    on demand: deliver a list of past days, then one catch-up run
+#
+# Landing volume layout: src/commissions_pipeline/sources/layout.py
 resources:
   jobs:
     seed_landing_data:
@@ -26,20 +32,109 @@ resources:
             dependencies:
               - ../dist/*.whl
 
+    source_systems_daily:
+      name: source_systems_daily
+      description: >-
+        Plays the four source systems (Policy Admin, payments gateway, agent CRM, FX vendor)
+        delivering one business day into the landing volume. Injects realistic edge cases.
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 30 19 * * ?" # 19:30 Israel time, every day
+        timezone_id: Asia/Jerusalem
+        pause_status: ${var.job_pause_status}
+      parameters:
+        - name: run_date # empty = today in Asia/Jerusalem
+          default: ""
+        - name: skip # e.g. crm_cdc or policy_admin: rehearse a missing delivery
+          default: ""
+      tags:
+        domain: commissions
+        role: source-simulator
+      tasks:
+        - task_key: deliver
+          environment_key: default
+          timeout_seconds: 1200
+          python_wheel_task:
+            package_name: commissions_pipeline
+            entry_point: commissions_simulate_sources
+            parameters:
+              - --landing-dir
+              - /Volumes/${var.catalog}/${resources.schemas.bronze.name}/landing
+              - --run-date
+              - "{{job.parameters.run_date}}"
+              - --skip
+              - "{{job.parameters.skip}}"
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"
+            dependencies:
+              - ../dist/*.whl
+
     commissions_pipeline:
       name: commissions_pipeline
+      description: >-
+        Daily multi-source run: arrival sensor, parallel ingestion of four sources,
+        Silver, DQ gate, Gold marts, governance and a health report.
       max_concurrent_runs: 1 # two overlapping runs could interleave writes to the same tables
+      queue:
+        enabled: true # a run triggered while one is active waits instead of being skipped
+      timeout_seconds: 5400
       schedule:
-        quartz_cron_expression: "0 0 5 * * ?" # 05:00 UTC daily
-        timezone_id: UTC
+        quartz_cron_expression: "0 0 20 * * ?" # 20:00 Israel time, every day
+        timezone_id: Asia/Jerusalem
         pause_status: ${var.job_pause_status}
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+        on_duration_warning_threshold_exceeded:
+          - ${workspace.current_user.userName}
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS # a normal run takes ~10 minutes
+            op: GREATER_THAN
+            value: 2700
+      parameters:
+        - name: run_date # empty = today in Asia/Jerusalem; set it to re-run a past day
+          default: ""
       tags:
         domain: commissions
         layer: medallion
 
       tasks:
-        - task_key: bronze_ingest
+        # 1. Sensor: did the sources deliver? Critical missing -> fail; retries = waiting.
+        - task_key: check_sources
           environment_key: default
+          max_retries: 3
+          min_retry_interval_millis: 600000 # 10 minutes between checks
+          timeout_seconds: 900
+          python_wheel_task:
+            package_name: commissions_pipeline
+            entry_point: commissions_check_sources
+            parameters:
+              - --landing-dir
+              - /Volumes/${var.catalog}/${resources.schemas.bronze.name}/landing
+              - --run-date
+              - "{{job.parameters.run_date}}"
+              - --audit-dir
+              - ${var.catalog}.${resources.schemas.bronze.name}
+
+        # 2. If/else: the CRM is optional. No delivery -> skip its ingest, keep going.
+        - task_key: crm_delivered
+          depends_on: [{ task_key: check_sources }]
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.check_sources.values.crm_arrived}}"
+            right: "true"
+
+        # 3. Fan-out: the four sources are independent, so they ingest in parallel.
+        - task_key: ingest_policy_admin
+          depends_on: [{ task_key: check_sources }]
+          environment_key: default
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+          timeout_seconds: 1800
           python_wheel_task:
             package_name: commissions_pipeline
             entry_point: commissions_bronze
@@ -49,9 +144,69 @@ resources:
               - --out-dir
               - ${var.catalog}.${resources.schemas.bronze.name}
 
-        - task_key: silver_transform
-          depends_on: [{ task_key: bronze_ingest }]
+        - task_key: ingest_payment_events
+          depends_on: [{ task_key: check_sources }]
           environment_key: default
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+          timeout_seconds: 1800
+          python_wheel_task:
+            package_name: commissions_pipeline
+            entry_point: commissions_stream_ingest
+            parameters:
+              - --landing-dir
+              - /Volumes/${var.catalog}/${resources.schemas.bronze.name}/landing
+              - --out-dir
+              - ${var.catalog}.${resources.schemas.bronze.name}
+              - --source
+              - payment_gateway
+
+        - task_key: ingest_crm_cdc
+          depends_on: [{ task_key: crm_delivered, outcome: "true" }]
+          environment_key: default
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          retry_on_timeout: true
+          timeout_seconds: 1800
+          python_wheel_task:
+            package_name: commissions_pipeline
+            entry_point: commissions_stream_ingest
+            parameters:
+              - --landing-dir
+              - /Volumes/${var.catalog}/${resources.schemas.bronze.name}/landing
+              - --out-dir
+              - ${var.catalog}.${resources.schemas.bronze.name}
+              - --source
+              - crm_cdc
+
+        - task_key: ingest_fx_rates
+          depends_on: [{ task_key: check_sources }]
+          environment_key: default
+          max_retries: 1 # the API client already retries with backoff inside the task
+          timeout_seconds: 900
+          python_wheel_task:
+            package_name: commissions_pipeline
+            entry_point: commissions_fx_rates
+            parameters:
+              - --landing-dir
+              - /Volumes/${var.catalog}/${resources.schemas.bronze.name}/landing
+              - --out-dir
+              - ${var.catalog}.${resources.schemas.bronze.name}
+              - --run-date
+              - "{{job.parameters.run_date}}"
+
+        # 4. Fan-in. NONE_FAILED: runs when nothing failed, even if the CRM ingest was
+        #    skipped by the condition above (ALL_SUCCESS would skip Silver on such a day).
+        - task_key: silver_transform
+          depends_on:
+            - { task_key: ingest_policy_admin }
+            - { task_key: ingest_payment_events }
+            - { task_key: ingest_crm_cdc }
+            - { task_key: ingest_fx_rates }
+          run_if: NONE_FAILED
+          environment_key: default
+          timeout_seconds: 2400
           python_wheel_task:
             package_name: commissions_pipeline
             entry_point: commissions_silver
@@ -64,6 +219,7 @@ resources:
         - task_key: gold_aggregate
           depends_on: [{ task_key: silver_transform }]
           environment_key: default
+          timeout_seconds: 2400
           python_wheel_task:
             package_name: commissions_pipeline
             entry_point: commissions_gold
@@ -120,3 +276,32 @@ resources:
             environment_version: "2"
             dependencies:
               - ../dist/*.whl
+
+    commissions_backfill:
+      name: commissions_backfill
+      description: >-
+        Replays a list of past business days: the sources deliver each day in order
+        (for_each), then one pipeline run catches up on all of them incrementally.
+      max_concurrent_runs: 1
+      parameters:
+        - name: dates # JSON list, oldest first, e.g. ["2026-12-10","2026-12-11"]
+          default: "[]"
+        - name: process_as_of # the last date in `dates`: the catch-up run's run_date
+          default: ""
+      tasks:
+        - task_key: deliver_each_day
+          for_each_task:
+            inputs: "{{job.parameters.dates}}"
+            concurrency: 1 # in order: the CRM simulator replays its own history
+            task:
+              task_key: deliver_day
+              run_job_task:
+                job_id: ${resources.jobs.source_systems_daily.id}
+                job_parameters:
+                  run_date: "{{input}}"
+        - task_key: catch_up
+          depends_on: [{ task_key: deliver_each_day }]
+          run_job_task:
+            job_id: ${resources.jobs.commissions_pipeline.id}
+            job_parameters:
+              run_date: "{{job.parameters.process_as_of}}"

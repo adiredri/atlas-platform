@@ -77,6 +77,15 @@ jobs:
           PYTHONPATH=src python -m commissions_pipeline.ingestion.generate_synthetic_data \
             --num-agents 50 --num-policies 1000 --years 2 --seed 1 --output-dir data/raw
 
+      - name: Two days of multi-source deliveries, each through the daily flow
+        run: |
+          for d in $(date -u -d "-1 day" +%F) $(date -u +%F); do
+            PYTHONPATH=src python -m commissions_pipeline.sources.simulator --landing-dir data --run-date $d --no-chaos
+            PYTHONPATH=src python -m commissions_pipeline.orchestration.check_sources --landing-dir data --run-date $d
+            PYTHONPATH=src python -m commissions_pipeline.ingestion.stream_ingest --landing-dir data --out-dir data/bronze
+            PYTHONPATH=src python -m commissions_pipeline.ingestion.fx_rates --landing-dir data --out-dir data/bronze --run-date $d --no-api
+          done
+
       - name: Run Bronze -> Silver -> Gold end to end
         run: |
           PYTHONPATH=src python -m commissions_pipeline.ingestion.bronze_ingest --raw-dir data/raw --out-dir data/bronze

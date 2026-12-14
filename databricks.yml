@@ -4,8 +4,9 @@
 #
 #   databricks bundle validate
 #   databricks bundle deploy -t dev
-#   databricks bundle run -t dev seed_landing_data     # once: synthetic source files
-#   databricks bundle run -t dev commissions_pipeline   # bronze -> silver -> gold -> DQ gate
+#   databricks bundle run -t dev seed_landing_data     # once: two years of history
+#   databricks bundle run -t dev source_systems_daily   # sources deliver today (19:30 daily)
+#   databricks bundle run -t dev commissions_pipeline   # the daily run (20:00 daily)
 #
 # Auth: set DATABRICKS_HOST + DATABRICKS_TOKEN, or use a CLI profile
 # (`databricks auth login --host https://<workspace>.cloud.databricks.com`).
@@ -36,7 +37,9 @@ variables:
     description: Application ID of the service principal that runs prod jobs
     default: ""
   job_pause_status:
-    description: Daily schedule state. Paused everywhere except prod.
+    description: >-
+      Daily schedule state. Development mode pauses every schedule by default; an explicit
+      pause_status on a job wins over that, so dev sets UNPAUSED to really run daily.
     default: PAUSED
   alert_email:
     description: Where job failure emails go
@@ -48,6 +51,10 @@ targets:
     # `[dev <user>]` / `dev_<user>_`, so two engineers can deploy side by side safely.
     mode: development
     default: true
+    variables:
+      # Free Edition is this project's only workspace, so dev is where the daily schedule
+      # (19:30 sources, 20:00 pipeline, Asia/Jerusalem) actually runs. ADR 0013.
+      job_pause_status: UNPAUSED
 
   prod:
     mode: production

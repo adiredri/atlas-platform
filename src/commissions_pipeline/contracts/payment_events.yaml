@@ -1,0 +1,19 @@
+# Data contract: premium collection events from the payments gateway (JSON Lines, at-least-once).
+# Columns describe the event *after* flattening the nested JSON in Silver.
+name: payment_events
+owner: payments-gateway
+description: One row per premium collection event (charged, failed, refunded) from the payments gateway.
+primary_key: [event_id]
+load_type: event_stream
+freshness_sla_hours: 26
+columns:
+  - {name: event_id, type: string, required: true}
+  - {name: event_type, type: string, required: true}
+  - {name: occurred_at, type: timestamp, required: true}
+  - {name: gateway_reference, type: string, required: false}
+  - {name: policy_id, type: string, required: true}
+  - {name: customer_id, type: string, required: false, pii: customer_id}
+  - {name: billing_period, type: string, required: true}
+  - {name: amount, type: double, required: true}
+  - {name: currency, type: string, required: true}
+  - {name: failure_reason, type: string, required: false}

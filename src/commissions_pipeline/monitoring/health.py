@@ -10,6 +10,7 @@ Status rules, worst wins:
   STALE    nothing ingested for longer than the contract's freshness_sla_hours
   WARN     a warn-severity check failed (e.g. new unexpected column, schema drift)
   OK       otherwise
+  NO_DATA  the source has a contract but has never delivered (e.g. before its first run)
 """
 
 from __future__ import annotations
@@ -64,7 +65,8 @@ def transform(
     for c in all_contracts():
         ref = table_ref(bronze_dir, c.name)
         last_ingest, rows_last_run, total = None, 0, 0
-        if table_exists(spark, ref):
+        exists = table_exists(spark, ref)
+        if exists:
             b = read_delta(spark, ref)
             stats = b.agg(
                 F.max("_ingested_at").alias("last"),
@@ -80,7 +82,11 @@ def transform(
         silver = SILVER_FOR.get(c.name, c.name)
         err, warn = dq.get(silver, (0, 0))
         stale = hours is None or hours > c.freshness_sla_hours
-        status = "FAILING" if err else "STALE" if stale else "WARN" if warn else "OK"
+        status = (
+            "NO_DATA"  # source onboarded in code but never delivered yet
+            if not exists
+            else "FAILING" if err else "STALE" if stale else "WARN" if warn else "OK"
+        )
         rows.append(
             (
                 c.name,

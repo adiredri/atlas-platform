@@ -96,5 +96,9 @@ def merge_into_silver(
 
 
 def landed_month(source_file_col: str = "_source_file"):
-    """`ingest_month=YYYY-MM` from the landing path: when the source actually sent the row."""
-    return F.regexp_extract(F.col(source_file_col), r"ingest_month=(\d{4}-\d{2})", 1)
+    """Month the source actually sent the row, from the landing path.
+
+    Historical extracts land in ``ingest_month=YYYY-MM`` folders, daily drops in
+    ``ingest_date=YYYY-MM-DD`` folders; both yield ``YYYY-MM``.
+    """
+    return F.regexp_extract(F.col(source_file_col), r"ingest_(?:month|date)=(\d{4}-\d{2})", 1)

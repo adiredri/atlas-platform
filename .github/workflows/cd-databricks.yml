@@ -13,6 +13,10 @@ on:
         description: Run the seed_landing_data job first (needed once, on a fresh workspace)
         type: boolean
         default: false
+      deliver_today:
+        description: Run source_systems_daily first (the sources deliver today's data)
+        type: boolean
+        default: true
       run_pipeline:
         description: Run the commissions_pipeline job after deploying
         type: boolean
@@ -56,6 +60,9 @@ jobs:
       - name: Seed landing data
         if: steps.creds.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.seed_data
         run: databricks bundle run -t dev seed_landing_data
+      - name: Sources deliver today
+        if: steps.creds.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.deliver_today
+        run: databricks bundle run -t dev source_systems_daily
       - name: Run pipeline
         if: steps.creds.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.run_pipeline
         run: databricks bundle run -t dev commissions_pipeline

@@ -1,0 +1,18 @@
+# Data contract: agent change feed from the Agent CRM (Debezium-style CDC).
+# Columns describe one change event after flattening; the row image is `after` (or `before`
+# for deletes).
+name: crm_agent_cdc
+owner: agent-crm
+description: Change events (snapshot, create, update, delete) for agent contact and status data in the CRM.
+primary_key: [agent_id, lsn]
+load_type: cdc
+freshness_sla_hours: 50
+columns:
+  - {name: op, type: string, required: true}
+  - {name: lsn, type: long, required: true}
+  - {name: ts_ms, type: long, required: true}
+  - {name: agent_id, type: string, required: true}
+  - {name: email, type: string, required: false, pii: email}
+  - {name: phone, type: string, required: false, pii: phone}
+  - {name: agent_status, type: string, required: false}
+  - {name: agency_id, type: string, required: false}

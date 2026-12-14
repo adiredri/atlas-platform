@@ -36,6 +36,10 @@ class Check:
     # A small tolerance fits checks whose failing rows are quarantined (an expected trickle of
     # bad source rows is normal), while a spike above the threshold still stops the pipeline.
     max_failure_ratio: float = 0.0
+    # Absolute floor: this many failing rows always pass, whatever the ratio. Daily batches
+    # are small (tens of rows), so one bad row can be 5% of a batch; a ratio alone would
+    # fail a run over a single quarantined row. Ratio AND floor: a spike still fails.
+    max_failing_rows: int = 0
 
 
 @dataclass
@@ -95,7 +99,10 @@ def run_checks(
                 severity=check.severity,
                 failing_rows=failing_count,
                 total_rows=total,
-                passed=failure_ratio <= check.max_failure_ratio,
+                passed=(
+                    failure_ratio <= check.max_failure_ratio
+                    or failing_count <= check.max_failing_rows
+                ),
                 max_failure_ratio=check.max_failure_ratio,
             )
         )

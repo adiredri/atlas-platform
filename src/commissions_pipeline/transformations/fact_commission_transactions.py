@@ -35,6 +35,8 @@ VALID_TYPES = {"New Business", "Renewal", "Override"}
 MAX_QUARANTINE_RATIO = (
     0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
 )
+# ...but a handful of bad rows in a small daily batch is not a spike (see Check.max_failing_rows)
+MAX_QUARANTINE_ROWS = 3
 TABLE = "fact_commission_transactions"
 
 
@@ -79,6 +81,7 @@ def run(
                 f"{MAX_QUARANTINE_RATIO:.0%} of rows)",
                 lambda d: d.filter(_is_quarantined()),
                 max_failure_ratio=MAX_QUARANTINE_RATIO,
+                max_failing_rows=MAX_QUARANTINE_ROWS,
             )
         ],
         table_name=TABLE,
