@@ -10,11 +10,12 @@ aliases: []
 short: טקסט שמתחיל ב-f ומכניס ערכים וביטויים לתוכו בסוגריים מסולסלים, עם אפשרות עיצוב כמו {x:,.2f}. הדרך
   הרגילה לבנות הודעות ונתיבים.
 long: null
-lessons: []
+lessons:
+- m30-l2
 see:
 - string-function
 - python
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

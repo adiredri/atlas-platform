@@ -11,11 +11,12 @@ aliases: []
 short: עצם שאי אפשר לשנות אחרי שנוצר (מספר, טקסט, tuple). שינוי יוצר עצם חדש. מונע באגים של שינוי בטעות,
   ומאפשר שימוש כמפתח במילון.
 long: null
-lessons: []
+lessons:
+- m30-l3
 see:
 - python-tuple
 - idempotency
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

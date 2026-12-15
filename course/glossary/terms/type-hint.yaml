@@ -10,11 +10,12 @@ aliases: []
 short: 'הערה על טיפוסים בחתימות ובמשתנים (x: int, -> str). Python לא אוכף אותם בזמן ריצה, אבל כלים כמו
   mypy ו-IDE משתמשים בהם.'
 long: null
-lessons: []
+lessons:
+- m31-l6
 see:
 - pydantic
 - python
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'
