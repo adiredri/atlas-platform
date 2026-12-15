@@ -1,0 +1,17 @@
+id: shape-up
+en: Shape Up
+he: שייפ אפ
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases: []
+short: 'שיטה של Basecamp: מחזורי בנייה של שישה שבועות ואחריהם שבועיים של הפסקה, וצוות מקבל פרויקט שעוצב מראש בלי backlog אינסופי.'
+long: null
+lessons:
+- m41-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

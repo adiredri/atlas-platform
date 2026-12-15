@@ -1,0 +1,18 @@
+id: star-method
+en: STAR method
+he: שיטת STAR
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- STAR
+short: 'מבנה לתשובה בראיון: Situation, Task, Action, Result. הדגש על הפעולה שלך ועל התוצאה במספרים.'
+long: null
+lessons:
+- m44-l5
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -24,11 +24,11 @@ test('a deep link loads directly (SPA rewrite) and unknown paths show not-found'
 test.describe('desktop', () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
-  test('sidebar shows 8 areas and navigates without a full reload', async ({ page }) => {
+  test('sidebar shows 9 areas and navigates without a full reload', async ({ page }) => {
     await page.goto('/');
     await ready(page);
     const nav = page.getByRole('navigation', { name: 'אזורי האתר' });
-    await expect(nav.getByRole('link')).toHaveCount(8);
+    await expect(nav.getByRole('link')).toHaveCount(9);
     await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
     await nav.getByRole('link', { name: 'SQL' }).click();
     await expect(page).toHaveURL(/\/sql$/);

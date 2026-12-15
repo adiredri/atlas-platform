@@ -1,0 +1,17 @@
+id: agile
+en: agile
+he: אג'ייל
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: גישת עבודה בסבבים קצרים עם משוב תכוף. במקום תכנית מלאה מראש, מתאימים את העבודה לפי מה שלומדים.
+long: null
+lessons:
+- m41-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

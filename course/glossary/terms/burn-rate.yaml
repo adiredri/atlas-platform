@@ -1,0 +1,17 @@
+id: burn-rate
+en: burn rate
+he: קצב שריפת מזומן
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: כמה כסף החברה מוציאה בחודש יותר ממה שהיא מכניסה.
+long: null
+lessons:
+- m40-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

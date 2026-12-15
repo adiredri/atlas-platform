@@ -1,0 +1,38 @@
+lesson: m41-l1
+questions:
+- id: q1
+  q: מה אורך הספרינט המקסימלי ב-Scrum לפי מדריך Scrum העדכני?
+  options:
+  - text: שבוע אחד בדיוק.
+    correct: false
+    explain: לא נקבע אורך מדויק, רק חודש לכל היותר.
+  - text: חודש לכל היותר, באורך קבוע.
+    correct: true
+    explain: נכון. מדריך Scrum 2020 קובע ספרינט באורך קבוע של חודש לכל היותר.
+  - text: שישה חודשים.
+    correct: false
+    explain: זה כבר פרויקט ולא ספרינט.
+- id: q2
+  q: מתי Kanban מתאים יותר מ-Scrum?
+  options:
+  - text: כשהעבודה מגיעה בלי תכנון מראש, כמו תקלות ותפעול.
+    correct: true
+    explain: נכון. זרימה רציפה והגבלת עבודה בתהליך מתאימות לבקשות שוטפות.
+  - text: כשאין צוות.
+    correct: false
+    explain: גם Kanban דורש צוות.
+  - text: כשרוצים לדלג על תכנון בכלל.
+    correct: false
+    explain: Kanban עדיין דורש תעדוף והגבלות.
+- id: q3
+  q: למה מוסיפים שלב discovery לפרויקט דאטה?
+  options:
+  - text: כדי להאריך את הפרויקט.
+    correct: false
+    explain: המטרה היא לקצר סיכונים, לא להאריך.
+  - text: כדי לבדוק מוקדם אם הנתונים קיימים ואיכותיים, כי זה הסיכון הגדול ביותר.
+    correct: true
+    explain: נכון. אומדן שנעשה לפני שמכירים את הנתונים שגוי כמעט תמיד.
+  - text: כי כך דורשת הרגולציה.
+    correct: false
+    explain: זו לא דרישה רגולטורית.

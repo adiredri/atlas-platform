@@ -11,7 +11,8 @@ aliases:
 - canvas
 short: 'תבנית עמוד אחד שמגדירה מוצר נתונים: למי הוא, איזה צורך הוא פותר, מקורות, מדדי הצלחה ובעלים.'
 long: null
-lessons: []
+lessons:
+- m43-l1
 see:
 - data-product
 - product-manager

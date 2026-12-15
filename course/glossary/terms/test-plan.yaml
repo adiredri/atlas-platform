@@ -1,0 +1,16 @@
+id: test-plan
+en: test plan
+he: תכנית בדיקות
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: מסמך שמגדיר מה בודקים, באילו נתונים ועל ידי מי, ומה קריטריון המעבר.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

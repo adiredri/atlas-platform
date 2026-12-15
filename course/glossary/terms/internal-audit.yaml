@@ -1,0 +1,16 @@
+id: internal-audit
+en: Internal Audit
+he: ביקורת פנימית
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: בודק בעצמאות את הבקרות והתהליכים בחברה ומדווח להנהלה ולוועדת ביקורת.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

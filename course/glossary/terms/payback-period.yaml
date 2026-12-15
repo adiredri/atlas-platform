@@ -1,0 +1,17 @@
+id: payback-period
+en: payback period
+he: תקופת החזר
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: כמה זמן עד שהתועלות המצטברות מכסות את ההשקעה. שימושי כשהתקציב מוגבל.
+long: null
+lessons:
+- m43-l4
+see: []
+in_project: false
+used_by_site: false
+status: stub

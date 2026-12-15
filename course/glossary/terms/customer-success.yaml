@@ -1,0 +1,16 @@
+id: customer-success
+en: Customer Success Manager
+he: מנהל/ת הצלחת לקוחות
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: ממקסם את הערך שהלקוח מקבל, מצמצם נטישה ומגדיל חידוש ושימוש.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

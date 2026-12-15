@@ -10,7 +10,8 @@ aliases:
 - scrum framework
 short: מסגרת עבודה זריזה עם ספרינטים, תפקידים (בעל מוצר, Scrum Master, צוות) וטקסים קבועים.
 long: null
-lessons: []
+lessons:
+- m41-l1
 see:
 - sprint
 - kanban

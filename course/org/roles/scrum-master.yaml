@@ -1,0 +1,30 @@
+id: scrum-master
+division: delivery
+en: Scrum Master
+he: סקרום מאסטר
+summary: 'מלמד ומקדם עבודה בשיטת Scrum: מנהל אירועים, מסיר חסמים ומשפר את התהליך של הצוות.'
+day:
+- הנחיית daily, planning ו-retro.
+- הסרת חסמים.
+- שיפור תהליכים.
+- אימון הצוות.
+tools:
+- Jira
+- Miro
+- Confluence
+works_with:
+- product-manager
+- engineering-manager
+- data-engineer
+- project-manager
+data_meets: בצוותי דאטה הוא עוזר להתאים Scrum לעבודה שיש בה גם תקלות ו-on-call. הוא זה שדואג לזמן לתיקון חוב טכני.
+conflicts:
+- ניסיון להכניס שיטה מבלי להתאים לעבודה של דאטה.
+- דוחות velocity שמשמשים להשוואה בין צוותים.
+questions:
+- q: איך מתאימים Scrum לצוות דאטה עם תקלות לילה?
+  hint: ספרינט עם שריון לקיבולת תפעול ו-Kanban לתקלות.
+- q: מה ההבדל בין Scrum ל-Kanban?
+  hint: Scrum עובד בסבבים קבועים, Kanban בזרימה רציפה עם הגבלת עבודה בתהליך.
+status: ready
+term: scrum-master

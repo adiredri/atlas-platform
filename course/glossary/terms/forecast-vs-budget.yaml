@@ -1,0 +1,18 @@
+id: forecast-vs-budget
+en: forecast versus budget
+he: תחזית מול תקציב
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- variance
+short: תקציב הוא התחייבות שנקבעה מראש. תחזית מתעדכנת לפי מה שקורה. סטיית תקציב היא ההפרש ביניהם, ועליה מדברים עם הכספים.
+long: null
+lessons:
+- m43-l5
+see: []
+in_project: false
+used_by_site: false
+status: stub

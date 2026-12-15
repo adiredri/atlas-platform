@@ -11,7 +11,8 @@ aliases:
 - לוח קנבן
 short: שיטה שמציגה משימות בלוח עם עמודות ומגבילה כמה עבודה פתוחה בו זמנית, במקום ספרינטים קבועים.
 long: null
-lessons: []
+lessons:
+- m41-l1
 see:
 - scrum
 - wip-limit

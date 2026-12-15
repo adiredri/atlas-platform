@@ -12,7 +12,8 @@ aliases:
 - בעלות על נתונים
 short: 'האדם שאחראי עסקית על קבוצת נתונים: מי מורשה לראות אותה, מה משמעותה ומה רמת האיכות הנדרשת.'
 long: null
-lessons: []
+lessons:
+- m40-l1
 see:
 - data-steward
 - data-governance

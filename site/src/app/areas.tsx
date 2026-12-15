@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { BookOpen, Boxes, ChartNoAxesColumn, Database, FileCode2, House, Map as MapIcon, Mic, Sparkles, Target, UserRound } from 'lucide-react';
+import { BookOpen, Boxes, ChartNoAxesColumn, Database, FileCode2, House, Map as MapIcon, Mic, Network, Sparkles, Target, UserRound } from 'lucide-react';
 import type { Domain, NavItem } from '@/ui';
 
-/** The 10 areas of the site. 8 are in the desktop sidebar, 5 in the phone tab bar. */
+/** The 11 areas of the site. 9 are in the desktop sidebar, 5 in the phone tab bar. */
 export interface Area {
   id: string;
   /** the site path of the area's landing page */
@@ -23,6 +23,7 @@ export const AREAS: Area[] = [
   { id: 'python', path: '/python', label: 'Python', icon: <FileCode2 />, blurb: 'שפה, ספריות נתונים ותרגול הנדסי', domain: 'processing', sidebar: true },
   { id: 'arena', path: '/arena', label: 'זירה', icon: <Target />, blurb: 'מאות בעיות עם הרצה בדפדפן', domain: 'ingestion', sidebar: true, tab: { label: 'זירה', order: 3 } },
   { id: 'hub', path: '/hub', label: 'הפרויקט', icon: <Boxes />, blurb: 'הטבלאות, המשימות וההחלטות של פרויקט העמלות', domain: 'storage', sidebar: true },
+  { id: 'org', path: '/org', label: 'ארגון ועסקים', icon: <Network />, blurb: 'מי עושה מה בחברה, פגישות, מסמכים ואנגלית עסקית', domain: 'cross', sidebar: true },
   { id: 'library', path: '/library', label: 'מילון וספרייה', icon: <BookOpen />, blurb: 'כ-600 מונחים וכ-150 כלים, בעברית ובאנגלית', domain: 'cross', sidebar: true, tab: { label: 'מילון', order: 4 } },
   { id: 'interview', path: '/interview', label: 'ראיונות', icon: <Mic />, blurb: 'שאלות, תשובות לדוגמה וראיון מדומה', domain: 'generation', sidebar: true },
   { id: 'progress', path: '/progress', label: 'ההתקדמות שלי', icon: <ChartNoAxesColumn />, blurb: 'קריאוּת הפרויקט, שליטה במיומנויות ומוכנות לתפקיד', domain: 'serving', sidebar: false, tab: { label: 'אני', order: 5 } },

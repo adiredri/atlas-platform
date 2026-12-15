@@ -1,0 +1,17 @@
+id: kickoff-meeting
+en: kick-off meeting
+he: פגישת פתיחה
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: פגישה בתחילת פרויקט שמיישרת קו על מטרה, תכולה, תפקידים וסיכונים.
+long: null
+lessons:
+- m41-l6
+see: []
+in_project: false
+used_by_site: false
+status: stub

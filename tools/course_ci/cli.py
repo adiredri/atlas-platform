@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import anatomy, bidi, code_refs, coverage, interview, link_lessons, problems, quizzes, schema_check, terms
+from . import anatomy, bidi, code_refs, coverage, interview, link_lessons, org, problems, quizzes, schema_check, terms
 from .common import ERROR, REPO_ROOT, Content
 
 CHECKS = {
@@ -18,6 +18,7 @@ CHECKS = {
     "quiz": quizzes.check,
     "bidi": bidi.check,
     "problems": problems.check,
+    "org": org.check,
     "interview": interview.check,
 }
 
@@ -86,7 +87,9 @@ def main(argv: list[str] | None = None) -> int:
         warns = len(c.findings) - errors
         print(
             f"\ncourse_ci: {len(c.modules)} modules, {len(c.lessons)} lessons, {len(c.terms)} terms, "
-            f"{len(c.problems)} problems, {len(c.tables)} tables; {errors} error(s), {warns} warning(s)"
+            f"{len(c.problems)} problems, {len(c.tables)} tables, {len(c.org_roles)} roles, "
+            f"{len(c.org_meetings)} meetings, {len(c.org_documents)} documents, {len(c.templates)} templates, {len(c.org_people.data) if c.org_people else 0} people; "
+            f"{errors} error(s), {warns} warning(s)"
         )
         if cov and args.coverage_json:
             Path(args.coverage_json).write_text(

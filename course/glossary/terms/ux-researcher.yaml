@@ -1,0 +1,16 @@
+id: ux-researcher
+en: UX Researcher
+he: חוקר/ת משתמשים
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: חוקר איך אנשים משתמשים במוצר ומה הם צריכים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

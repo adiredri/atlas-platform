@@ -1,0 +1,38 @@
+lesson: m44-l3
+questions:
+- id: q1
+  q: איזה ביטוי מתאים להתנגדות מנומסת?
+  options:
+  - text: You are wrong.
+    correct: false
+    explain: חד וחסר נימוס.
+  - text: I see it differently.
+    correct: true
+    explain: נכון. מציג עמדה אחרת בלי תוקפנות.
+  - text: No way.
+    correct: false
+    explain: ניסוח לא מקצועי בפגישה.
+- id: q2
+  q: מה מטרת ביטויי ריכוך כמו "I think"?
+  options:
+  - text: להישמע לא בטוחים תמיד.
+    correct: false
+    explain: ריכוך נכון לא מחליש, הוא מסביר רמת ביטחון.
+  - text: להתאים ביטחון ולשמור על יחסים כשיש אי ודאות.
+    correct: true
+    explain: נכון. מקצועי לשלב ריכוך עם נימוק ונתונים.
+  - text: להאריך את ההצגה.
+    correct: false
+    explain: זו לא המטרה.
+- id: q3
+  q: איזה מבנה מתאים להצגת תכנון?
+  options:
+  - text: בעיה, חלופות, החלטה, מחיר.
+    correct: true
+    explain: נכון. כך קל להבין למה בחרתם.
+  - text: רק התוצאה.
+    correct: false
+    explain: בלי חלופות נשמע כמו החלטה שרירותית.
+  - text: רשימת כלים.
+    correct: false
+    explain: רשימה לא מסבירה החלטה.

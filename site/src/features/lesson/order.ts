@@ -8,11 +8,20 @@ export interface PathModule extends PlannedModule {
   lessons: LessonIndexEntry[];
 }
 
-/** Modules with order >= this belong to an academy that has its own page (SQL academy m20-m25 at /sql), not to the path map. */
+/**
+ * Academy modules (SQL academy m20-m25 at /sql, Python academy m30-m35) have module order 100 to 119 and
+ * their own pages, so they stay out of the path map. Path modules that come later in the curriculum
+ * (organisation and business m40-m44 at 120 to 124, the AI track at 125) have order 120 and up and are shown.
+ */
 export const ACADEMY_ORDER_FROM = 100;
+export const ACADEMY_ORDER_UNTIL = 120;
+
+export function isAcademyOrder(order: number): boolean {
+  return order >= ACADEMY_ORDER_FROM && order < ACADEMY_ORDER_UNTIL;
+}
 
 export function mergeModules(allBuilt: ModuleData[]): PathModule[] {
-  const built = allBuilt.filter((m) => m.order < ACADEMY_ORDER_FROM);
+  const built = allBuilt.filter((m) => !isAcademyOrder(m.order));
   const byId = new Map(built.map((m) => [m.id, m]));
   const merged: PathModule[] = PLANNED.map((p, i) => {
     const b = byId.get(p.id);

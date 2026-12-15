@@ -1,0 +1,17 @@
+id: data-trust
+en: data trust
+he: אמון בנתונים
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: המידה שבה צרכנים סומכים על המספרים בלי לבדוק בעצמם. נבנה מרעננות, הגדרות ברורות ושקיפות על תקלות, ונשבר מתקלה אחת שלא דווחה.
+long: null
+lessons:
+- m43-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

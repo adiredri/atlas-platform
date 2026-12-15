@@ -1,0 +1,18 @@
+id: architecture-review-board
+en: architecture review board (ARB)
+he: ועדת ארכיטקטורה
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- ARB
+short: פורום קבוע שמאשר החלטות ארכיטקטורה גדולות או חריגות מהסטנדרט.
+long: null
+lessons:
+- m41-l5
+see: []
+in_project: false
+used_by_site: false
+status: stub

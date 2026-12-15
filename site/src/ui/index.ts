@@ -4,7 +4,7 @@ export * from './bidi-core';
 export * from './device';
 export * from './theme';
 export { Button, IconButton, type ButtonProps, type ButtonVariant, type ButtonSize } from './Button';
-export { Chip, Badge, StatusDot, DOMAIN_LABEL, type Domain, type Tone } from './Chip';
+export { Chip, Badge, StatusDot, DOMAIN_LABEL, DOMAIN_BG, type Domain, type Tone } from './Chip';
 export * from './Cards';
 export { Tabs, TabPanel, SegmentedControl, type TabItem } from './Tabs';
 export { Menu, Popover, type MenuEntry } from './Menu';

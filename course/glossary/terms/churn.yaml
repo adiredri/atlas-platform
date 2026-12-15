@@ -11,7 +11,8 @@ aliases:
 - retention rate
 short: שיעור הלקוחות או הסוכנים שהפסיקו להיות פעילים בתקופה מסוימת. מדד קריטי בעסקים מבוססי מנוי וסוכנים.
 long: null
-lessons: []
+lessons:
+- m40-l4
 see:
 - retention
 - customer-lifetime-value

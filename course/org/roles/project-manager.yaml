@@ -1,0 +1,32 @@
+id: project-manager
+division: delivery
+en: Project Manager
+he: מנהל/ת פרויקט
+summary: 'מוביל פרויקט מתחילתו ועד סופו: תכולה, לוח זמנים, תקציב, סיכונים ובעלי עניין.'
+day:
+- סטטוס ו-SteerCo.
+- מעקב סיכונים ו-RAID log.
+- פתרון קונפליקטים.
+- תיאום בין הצוותים.
+tools:
+- MS Project
+- Jira
+- monday
+- Excel
+- PowerPoint
+works_with:
+- pmo
+- business-analyst
+- data-engineer
+- program-manager
+data_meets: הוא זה שמגדיר עם הדאטה מה נכנס לפרויקט ומתי. אצלו מתקבלת גם ההחלטה מי ממנה אחראי על כל שלב.
+conflicts:
+- תכולה שגדלה בלי עדכון לוח זמנים.
+- אומדן אחד במקום טווח.
+questions:
+- q: איך מתמודדים עם דרישות שמשתנות באמצע?
+  hint: תהליך שינוי, השפעה על לוח זמנים ותקציב, והחלטה של בעל העניין.
+- q: איך מנהלים סיכון של איכות נתונים בפרויקט?
+  hint: discovery מוקדם, פיילוט ומדד לסיום.
+status: ready
+term: project-manager

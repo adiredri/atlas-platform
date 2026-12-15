@@ -62,6 +62,18 @@ def user_strings(c: Content) -> Iterator[tuple[str, str, str]]:
                     yield c.rel(d.path), str(dg.get("message_he", "")), "plain"
 
 
+def _org_strings(c: Content) -> Iterator[tuple[str, str, str]]:
+    from .org import hebrew_strings, org_docs
+
+    for path, data in org_docs(c):
+        for text in hebrew_strings(data):
+            yield c.rel(path), text, "plain"
+    for les in c.lessons.values():
+        for it in les.front.get("english") or []:
+            if isinstance(it, dict) and isinstance(it.get("he"), str):
+                yield c.rel(les.path), it["he"], "plain"
+
+
 def _interview_strings(c: Content) -> Iterator[tuple[str, str, str]]:
     """Hebrew texts of the interview room and the role tracks."""
     if c.roles_doc and isinstance(c.roles_doc.data, dict):
@@ -158,7 +170,7 @@ def check(c: Content) -> None:
                     c.rel(path),
                     f"after rendering, Latin text is not isolated: {', '.join(sorted(set(left))[:5])}",
                 )
-    for where, text, kind in user_strings(c):
+    for where, text, kind in [*user_strings(c), *_org_strings(c)]:
         if not text:
             continue
         _source_rules(c, where, text)

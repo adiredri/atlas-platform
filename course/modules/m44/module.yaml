@@ -1,0 +1,21 @@
+id: m44
+order: 124
+stage: career
+coverage: theory
+title_he: אנגלית עסקית לאנשי דאטה
+title_en: Business English for data people
+summary: 'אנגלית לפגישות ולעבודה יומיומית: סטנד-אפ, עדכון תקלה, הגנה על תכנון, משא ומתן על תכולה, ראיון עבודה וכתיבה. כל שיעור עם ביטויים מהריפו, הגייה ותרגול עם המאמן.'
+lessons:
+- m44-l1
+- m44-l2
+- m44-l3
+- m44-l4
+- m44-l5
+- m44-l6
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

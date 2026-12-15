@@ -1,0 +1,31 @@
+id: tech-lead
+division: rnd
+en: Tech Lead / Staff Engineer
+he: ראש/ת צוות טכני
+summary: 'מוביל טכנית צוות או תחום: ארכיטקטורה, איכות קוד והחלטות טכניות. עדיין כותב קוד, והוא הכתובת לשאלות הקשות.'
+day:
+- code review ותכנון טכני.
+- כתיבת design doc.
+- ליווי מהנדסים בבעיות קשות.
+- סקירת ארכיטקטורה בין צוותים.
+tools:
+- GitHub
+- IDE
+- Miro
+- Datadog
+works_with:
+- engineering-manager
+- data-architect
+- backend-engineer
+- data-engineer
+data_meets: הארכיטקט ומהנדסי הדאטה עובדים איתו על חוזי נתונים, אירועים ושינויי סכמה. design review משותף מונע הפתעות.
+conflicts:
+- החלטות טכניות שנעשות בלי להעלות אותן לצוות הדאטה.
+- חילוקי דעות על אחריות על איכות הנתונים.
+questions:
+- q: 'מי אחראי על איכות הנתונים: המקור או הדאטה?'
+  hint: 'שניהם, בחלוקה ברורה: המקור מבטיח חוזה, הדאטה בודק ומנטר.'
+- q: איך מנהלים design review בין צוותים?
+  hint: design doc שנקרא מראש, חלופות מפורשות ומחיר לכל אחת.
+status: ready
+term: tech-lead

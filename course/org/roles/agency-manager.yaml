@@ -1,0 +1,33 @@
+id: agency-manager
+division: business
+en: Agency / Distribution Manager
+he: מנהל/ת סוכנויות
+summary: 'מנהל את הקשר עם סוכני ביטוח וסוכנויות: גיוס, ביצועים ותמריצים.'
+day:
+- פגישות עם סוכנויות.
+- מעקב יעדים ועמלות.
+- טיפול בפניות סוכנים.
+- תכנון תמריצים.
+tools:
+- CRM
+- Excel
+- דשבורד סוכנים
+- מערכת עמלות
+works_with:
+- commissions-accountant
+- account-executive
+- data-analyst
+- head-of-data
+data_meets: 'הוא הלקוח העסקי של הפרויקט הזה: מבקש לדעת למה עמלות ירדו, מי הסוכנים המובילים ומי בסיכון. הוא רגיש מאוד לטעויות בתשלום.'
+conflicts:
+- סוכן שלא קיבל עמלה נכונה והלחץ עובר אליו.
+- דרישה להסבר מיידי למספר שמוצג.
+questions:
+- q: איך מסבירים לסוכן למה העמלה שלו ירדה?
+  hint: פירוט לפי עסקה, כללי חישוב ותיקונים מאוחרים.
+- q: אילו מדדים חשובים למנהל סוכנויות?
+  hint: עמלה נטו, חזרות (chargebacks), שימור סוכנים וצמיחה.
+insurance: בביטוח הסוכן הוא הערוץ המרכזי למכירה, והעמלה היא מקור ההכנסה שלו.
+repo_hint: 'בפרויקט: הטבלאות `agent_leaderboard` ו-`chargeback_exposure`.'
+status: ready
+term: agency-manager

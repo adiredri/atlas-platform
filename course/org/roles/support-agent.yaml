@@ -1,0 +1,31 @@
+id: support-agent
+division: business
+en: Support
+he: תמיכת לקוחות
+summary: 'עונה ללקוחות ופותר בעיות: פניות, תקלות ותלונות.'
+day:
+- טיפול בפניות ובצ'אטים.
+- העלאת תקלות להנדסה.
+- עדכון מאגר ידע.
+- מדידת זמני מענה.
+tools:
+- Zendesk
+- Intercom
+- CRM
+- Slack
+works_with:
+- customer-success
+- engineering-manager
+- product-manager
+- data-analyst
+data_meets: הוא רואה ראשון כשנתונים שגויים מגיעים ללקוח, ולעיתים התלונה שלו היא האזעקה הראשונה על בעיה בדאטה.
+conflicts:
+- תלונות על "נתון שגוי" בלי דרך לברר מה המקור.
+- טפסי תמיכה שלא נרשמים בצורה אחידה.
+questions:
+- q: איך משתמשים בנתוני תמיכה לשיפור המוצר?
+  hint: קטגוריות אחידות, ניתוח נושאים וקישור לגרסאות.
+- q: איך מטפלים בטענה שמספר בדוח שגוי?
+  hint: משחזרים את החישוב מהמקור ומתעדים.
+status: ready
+term: support-agent

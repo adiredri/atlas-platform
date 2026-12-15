@@ -1,0 +1,17 @@
+id: showback-chargeback
+en: showback and chargeback
+he: הצגת עלות וחיוב עלות
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: בהצגת עלות (showback) מראים לכל צוות כמה עלה השימוש שלו. בחיוב עלות (chargeback) מחייבים את תקציב הצוות בפועל.
+long: null
+lessons:
+- m43-l5
+see: []
+in_project: false
+used_by_site: false
+status: stub

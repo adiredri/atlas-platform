@@ -11,7 +11,8 @@ aliases:
 - feature toggles
 short: מתג שמדליק או מכבה יכולת בלי פריסה חדשה. מאפשר לשחרר בהדרגה ולחזור במהירות.
 long: null
-lessons: []
+lessons:
+- m41-l3
 see:
 - rollback
 - ci-cd

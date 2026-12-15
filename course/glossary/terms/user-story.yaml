@@ -11,7 +11,8 @@ aliases:
 - story
 short: 'תיאור קצר של צורך מנקודת מבט משתמש: כמשתמש אני רוצה כדי ש. נקודת פתיחה לדיון, לא מפרט מלא.'
 long: null
-lessons: []
+lessons:
+- m41-l4
 see:
 - backlog
 - acceptance-criteria

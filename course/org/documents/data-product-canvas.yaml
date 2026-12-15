@@ -1,0 +1,16 @@
+id: data-product-canvas
+en: Data product canvas
+he: קנבס מוצר דאטה
+what: דף אחד שמגדיר צרכנים, שאלות, ממשקים, איכות, בעלות ותמחור של מוצר דאטה.
+author: מנהל מוצר דאטה וארכיטקט
+contents:
+- צרכנים ושאלות.
+- 'ממשקים: טבלה, API, דשבורד.'
+- איכות ו-SLA.
+- בעלות ועלות.
+when: בתחילת הגדרת מוצר
+mistakes:
+- למלא בלי לדבר עם צרכנים.
+- לא לציין עלות ובעלים.
+template: data-product-canvas
+status: ready

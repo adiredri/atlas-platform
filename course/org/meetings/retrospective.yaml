@@ -1,0 +1,29 @@
+id: retrospective
+en: Retrospective
+he: רטרוספקטיבה
+purpose: 'למידה: מה עבד, מה לא, ומה משנים בספרינט הבא.'
+participants: הצוות
+minutes: 45 עד 60 דק'
+bring:
+- 'נתוני הספרינט: מה נמסר ומה לא.'
+- 'אירועים בולטים: תקלות ושינויים.'
+- הצעה אחת לשיפור.
+how_to_run:
+- מתחילים ממה שהלך טוב.
+- מגדירים מה לעצור, מה להתחיל ומה להמשיך.
+- בוחרים שינוי אחד או שניים בלבד.
+- כל שינוי מקבל בעלים ותאריך בדיקה.
+phrases:
+- phrase: One thing we should stop doing is...
+  he: דבר אחד שכדאי שנפסיק לעשות הוא...
+- phrase: What went well this sprint?
+  he: מה הלך טוב בספרינט הזה?
+- phrase: I suggest we try X next sprint.
+  he: אני מציע שננסה את X בספרינט הבא.
+- phrase: Let's focus on the process, not people.
+  he: בואו נתמקד בתהליך ולא באנשים.
+pitfalls:
+- שיחה בלי החלטות.
+- האשמת אנשים במקום תהליכים.
+data_angle: 'מביאים נתונים: כמה התראות, כמה ריצות נכשלו, כמה זמן נשרף על תיקונים ידניים.'
+status: ready

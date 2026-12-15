@@ -1,0 +1,17 @@
+id: functional-spec
+en: functional specification
+he: אפיון פונקציונלי
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: 'תיאור מפורט של מה המערכת עושה: תהליכים, שדות, כללי חישוב ומקרי קצה. הוא הגשר בין הצורך העסקי לבין הפיתוח.'
+long: null
+lessons:
+- m42-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

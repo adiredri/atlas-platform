@@ -1,0 +1,17 @@
+id: t-shirt-sizing
+en: T-shirt sizing
+he: אומדן במידות חולצה
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases: []
+short: אומדן גס ב-S, M, L ו-XL. מתאים כשעדיין אין מספיק מידע למספר מדויק.
+long: null
+lessons:
+- m41-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

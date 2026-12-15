@@ -1,0 +1,16 @@
+id: pmo
+en: PMO
+he: משרד ניהול פרויקטים (PMO)
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מרכז את תהליכי ניהול הפרויקטים בארגון: תבניות, דיווח, תעדוף תיק פרויקטים ובקרה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

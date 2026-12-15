@@ -1,0 +1,17 @@
+id: action-item
+en: action item
+he: משימת המשך
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: פעולה קונקרטית שנבחרה בפגישה, עם בעלים ותאריך. בלי בעלים היא לא נעשית.
+long: null
+lessons:
+- m41-l5
+see: []
+in_project: false
+used_by_site: false
+status: stub

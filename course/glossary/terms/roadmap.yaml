@@ -10,7 +10,8 @@ aliases:
 - product roadmap
 short: תוכנית עד כמה רבעונים שמראה כיוון ועדיפויות, ולא התחייבות לתאריכים. נבנית יחד עם בעלי עניין.
 long: null
-lessons: []
+lessons:
+- m40-l5
 see:
 - okr
 - prioritization

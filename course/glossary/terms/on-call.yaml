@@ -11,7 +11,8 @@ aliases:
 - pager
 short: תורנות שבה אדם אחד זמין לטפל בהתראות מחוץ לשעות העבודה. כוללת תיעוד והעברת מקל בין המשמרות.
 long: null
-lessons: []
+lessons:
+- m41-l3
 see:
 - alerting
 - runbook

@@ -1,0 +1,17 @@
+id: headcount
+en: headcount
+he: תקן כוח אדם
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: מספר המשרות שהחברה אישרה, מאוישות או פנויות. כך מקבלים אישור לגייס.
+long: null
+lessons:
+- m40-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,35 @@
+id: postmortem-review
+en: Incident review / postmortem
+he: תחקיר תקלה
+purpose: 'למידה מתקלה בלי להאשים: מה קרה, למה ומה משנים.'
+participants: כל מי שמעורב
+minutes: 45 עד 60 דק'
+bring:
+- ציר זמן עם שעות מדויקות.
+- השפעה על משתמשים או נתונים.
+- רשימת פעולות מונעות עם בעלים.
+how_to_run:
+- מתחילים בציר זמן עובדתי.
+- שואלים "למה" כמה פעמים עד שסיבת השורש נראית.
+- מתמקדים במערכת ולא באדם.
+- מסיימים בפעולות עם בעלים ותאריך.
+phrases:
+- phrase: The root cause was a missing check, not a person.
+  he: סיבת השורש הייתה בדיקה חסרה, לא אדם.
+- phrase: Here is the timeline.
+  he: הנה ציר הזמן.
+- phrase: We detected it at 06:10.
+  he: זיהינו את זה ב-06:10.
+- phrase: The action items are owned and dated.
+  he: לפעולות יש בעלים ותאריך.
+pitfalls:
+- חיפוש אשם.
+- פעולות מונעות שלא נעשות.
+data_angle: מביאים את לוג הריצות וטבלת הבריאות. אומרים כמה זמן עבר עד גילוי ומי גילה.
+documents:
+- postmortem
+- runbook
+repo_ref:
+  path: docs/daily_operations_he.md
+  symbol: כשריצה נכשלת
+status: ready

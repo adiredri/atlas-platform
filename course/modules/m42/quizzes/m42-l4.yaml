@@ -1,0 +1,38 @@
+lesson: m42-l4
+questions:
+- id: q1
+  q: מה חייב להיות ב-runbook כדי שיעבוד בלילה?
+  options:
+  - text: פירוט על כל ההיסטוריה של המערכת.
+    correct: false
+    explain: העומס הזה מקשה על מי שצריך לפעול מהר.
+  - text: צעדים מדויקים לפי תסמין, ומתי להסלים ולמי.
+    correct: true
+    explain: נכון. מי שעומד בתורנות צריך פעולות, לא תיאוריה.
+  - text: שם המפתח ששכתב את הקוד.
+    correct: false
+    explain: שם לא עוזר בטיפול בתקלה.
+- id: q2
+  q: מה המטרה של תחקיר ללא האשמה?
+  options:
+  - text: שיהיה ברור מי אשם.
+    correct: false
+    explain: זה ההפך מהמטרה.
+  - text: שאנשים ידווחו בפתיחות, ושהמערכת תשתפר.
+    correct: true
+    explain: נכון. כשחוששים מהאשמה, מסתירים מידע ולא לומדים.
+  - text: לחסוך זמן בפגישה.
+    correct: false
+    explain: זו לא המטרה.
+- id: q3
+  q: מה חייב לצאת מכל תחקיר?
+  options:
+  - text: מסמך חתום בלבד.
+    correct: false
+    explain: חתימה לא משנה שום דבר.
+  - text: פעולות מתקנות עם בעלים ותאריך, ועדכון runbook.
+    correct: true
+    explain: נכון. בלי בעלים ותאריך הפעולה לא תבוצע.
+  - text: הודעת התנצלות.
+    correct: false
+    explain: אפשר להתנצל, אבל זה לא מה שמונע תקלה חוזרת.

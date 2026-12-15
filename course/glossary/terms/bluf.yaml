@@ -1,0 +1,18 @@
+id: bluf
+en: BLUF
+he: המסקנה קודם
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- bottom line up front
+short: כתיבה שמציבה את המסקנה או הבקשה בשורה הראשונה, ורק אחריה את ההסבר. קיצור של Bottom Line Up Front.
+long: null
+lessons:
+- m42-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,17 @@
+id: status-report
+en: status report
+he: דוח סטטוס
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: 'דוח קצר שמראה איפה הפרויקט עומד: מצב כללי, מה הושג, מה הבא, סיכונים ומה נדרש מההנהלה.'
+long: null
+lessons:
+- m42-l5
+see: []
+in_project: false
+used_by_site: false
+status: stub

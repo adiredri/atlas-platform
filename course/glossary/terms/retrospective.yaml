@@ -11,7 +11,8 @@ aliases:
 - סיכום ספרינט
 short: פגישה בסוף ספרינט שבה הצוות בוחן מה עבד, מה לא, ומה משנים בפעם הבאה.
 long: null
-lessons: []
+lessons:
+- m41-l4
 see:
 - sprint
 - standup

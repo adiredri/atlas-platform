@@ -1,0 +1,35 @@
+id: data-engineer
+division: data
+en: Data Engineer
+he: מהנדס/ת דאטה
+summary: בונה ומתחזק את הצינורות שמעבירים נתונים מהמקורות לטבלאות נקיות, אמינות ומהירות.
+day:
+- stand-up וכתיבת קוד ובדיקות.
+- מעקב אחרי ריצות לילה וטיפול בהתראות.
+- ביצוע code review לעמיתים.
+- שיחה עם צוות backend על שינוי סכמה.
+tools:
+- Python
+- Spark
+- SQL
+- Databricks
+- Airflow
+- Git
+works_with:
+- backend-engineer
+- analytics-engineer
+- data-analyst
+- platform-engineer
+- data-architect
+data_meets: הוא עובד קרוב לצוותי המקור מצד אחד ולצרכנים מצד שני. אחרי תקלה בלילה, הוא זה שמקבל את השיחה בבוקר.
+conflicts:
+- צרכנים שמניחים שהנתונים "פשוט שם" ולא מבינים כמה עבודה הם דורשים.
+- שינויי מקור ללא הודעה.
+questions:
+- q: איך מתמודדים עם מקור שמתעכב או לא נשלח?
+  hint: sensor, SLA בחוזה, retries והתראה ברורה.
+- q: איך מעבירים בקשת דוח דחופה לצינור יציב?
+  hint: מתחילים מטבלה אחת מתועדת ובודקים לפני שמתרחבים.
+term: data-engineer
+repo_hint: 'בפרויקט: כל מה שבתיקיות `ingestion/` ו-`transformations/`.'
+status: ready

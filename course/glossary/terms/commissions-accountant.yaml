@@ -1,0 +1,16 @@
+id: commissions-accountant
+en: Finance Operations / Commissions Accountant
+he: חשב/ת עמלות
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: מבצע את תשלומי העמלות ומוודא שהסכום ששולם תואם למה שחושב.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

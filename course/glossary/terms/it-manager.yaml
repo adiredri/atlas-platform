@@ -1,0 +1,16 @@
+id: it-manager
+en: IT Manager
+he: מנהל/ת IT
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'אחראי על תשתיות המחשוב הפנימיות: ציוד, רשת, תוכנות וזהויות עובדים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

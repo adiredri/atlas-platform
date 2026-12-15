@@ -11,7 +11,8 @@ aliases:
 - responsible accountable consulted informed
 short: טבלה שמגדירה לכל משימה מי מבצע (R), מי אחראי סופית (A), מי מתייעצים איתו (C) ומי מעודכן (I).
 long: null
-lessons: []
+lessons:
+- m41-l2
 see:
 - stakeholder
 - decision-rights

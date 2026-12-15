@@ -1,0 +1,16 @@
+id: helpdesk
+en: Helpdesk
+he: מוקד תמיכה פנימי
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מטפל בפניות עובדים: חשבונות, סיסמאות, התקנות ותקלות.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

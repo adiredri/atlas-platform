@@ -1,0 +1,17 @@
+id: kano-model
+en: Kano model
+he: מודל קאנו
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases: []
+short: מסווג יכולות לחובה, ביצועים ומענגות. מסביר למה שיפור במה שחובה לא מרשים, אבל היעדרו מכעיס.
+long: null
+lessons:
+- m43-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

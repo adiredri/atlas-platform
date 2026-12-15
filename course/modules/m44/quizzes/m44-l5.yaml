@@ -1,0 +1,38 @@
+lesson: m44-l5
+questions:
+- id: q1
+  q: מה ראשי התיבות STAR?
+  options:
+  - text: Situation, Task, Action, Result.
+    correct: true
+    explain: נכון. מבנה סיפור לתשובה בראיון.
+  - text: Skill, Time, Action, Reason.
+    correct: false
+    explain: אלו לא ההגדרות.
+  - text: Start, Test, Adapt, Repeat.
+    correct: false
+    explain: אלו לא ראשי התיבות של השיטה.
+- id: q2
+  q: על מה שמים דגש בשיטת STAR?
+  options:
+  - text: על הצוות בלבד.
+    correct: false
+    explain: מעריכים מה אתם עשיתם.
+  - text: על הפעולה האישית ועל התוצאה במספרים.
+    correct: true
+    explain: נכון. כך המראיין מבין את תרומתכם.
+  - text: על כל הפרטים הטכניים.
+    correct: false
+    explain: עודף פרטים מאבד את הקהל.
+- id: q3
+  q: איזו תשובה חזקה יותר לשאלה "What's your biggest strength?"
+  options:
+  - text: I am a hard worker.
+    correct: false
+    explain: כללי מדי וחסר ראיה.
+  - text: I make pipelines safe to rerun. For example, I wrote a test that runs the whole pipeline twice.
+    correct: true
+    explain: נכון. טענה עם דוגמה ותוצאה.
+  - text: I don't know.
+    correct: false
+    explain: לא מועיל בראיון.

@@ -1,0 +1,29 @@
+id: sprint-planning
+en: Sprint planning
+he: תכנון ספרינט
+purpose: בחירת העבודה שנכנסת לספרינט בהתאם ליכולת הצוות.
+participants: הצוות, ה-PM
+minutes: 60 עד 120 דק'
+bring:
+- backlog מתועדף עם קריטריוני קבלה.
+- 'נתוני קיבולת: חופשות ותורנות.'
+- תלויות מצוותים אחרים.
+how_to_run:
+- מתחילים ממטרת הספרינט, לא מרשימת כרטיסים.
+- בודקים קיבולת אמיתית, כולל תורנות ותקלות.
+- כל כרטיס נבדק מול קריטריון קבלה וגם מול תלות בנתונים.
+- משאירים מרווח לתקלות.
+phrases:
+- phrase: Do we have capacity for this, given the on-call week?
+  he: האם יש לנו קיבולת לזה, בהינתן שבוע התורנות?
+- phrase: Let's commit to the sprint goal first.
+  he: בואו נתחייב קודם למטרת הספרינט.
+- phrase: What does done look like?
+  he: איך נראה "גמור"?
+- phrase: That story is too big, let's split it.
+  he: הסיפור הזה גדול מדי, בואו נפצל אותו.
+pitfalls:
+- לקבל כל מה שמבקשים ולהיות בעומס יתר.
+- לא להתחשב בעבודת תפעול שמגיעה בכל מקרה.
+data_angle: אומדן בעבודת דאטה נתון לאי ודאות באיכות הנתונים. מציעים discovery קצר לפני התחייבות.
+status: ready

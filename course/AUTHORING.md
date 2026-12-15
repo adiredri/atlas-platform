@@ -206,6 +206,29 @@ check. If you are unsure, say what the tool does and leave the number out.
 `course/hub/tables/<id>.yaml` is **generated** by WS-G's generator from contracts and code and
 validated against `table.schema.json`. `writer` and `readers` are code refs and are resolved.
 
+## 9b. The organisation world and business English (WS-O)
+
+Data for the org map lives outside lessons, as small YAML files checked by the `org` check:
+
+- `course/org/divisions.yaml` (9 divisions, each with a colour domain), `course/org/journey.yaml` (the request journey),
+  `course/org/roles/<id>.yaml` (51 roles), `course/org/meetings/*.yaml`, `course/org/documents/*.yaml`.
+- `course/org/people.yaml`: invented characters. Rules: kebab id, Hebrew `name` and `bio`, an existing `role`,
+  `reports_to` forms one tree with exactly one root and no cycles, `dotted_to` points at real people, exactly one
+  `learner: true` person and that person is the CEO, every role has a person. `portrait:` is optional and must exist
+  in `site/public/org/portraits/` (160 px webp, a few KB); people without one get an initials avatar.
+- `course/templates/*.md` are downloadable Markdown templates (Hebrew text, no front matter needed beyond the title).
+- `course/english/{level-check,pronunciation,false-friends,scenarios}.yaml`: level check at least 10 questions covering
+  reading, vocabulary, listening and writing; pronunciation at least 20 words; at least 8 false friends; at least 4 role-play
+  scenarios with levels simple, normal, advanced.
+- Lessons may carry an optional `english:` block: items with Latin-only `phrase` and `example`, a Hebrew `he`, and an
+  optional `repo_ref` written `path#symbol` with no whitespace. Interview fields (`q`, `model_answer`, `rubric`) must contain
+  Hebrew letters: wrap an English sample answer as "תשובה לדוגמה, באנגלית: ...".
+- Modules m40 to m44 (orders 120 to 124) are this world. Orders 100 to 105 are the SQL academy, 110 to 115 Python,
+  125 the AI architect module. The path map hides every module with `order >= 100`; the org pages link to them.
+
+The build adds the areas `org` (items `person:<id>`, `role:<id>`, `meeting:<id>`, `document:<id>`, `journey`),
+`templates` and `english`.
+
 ## 10. What CI checks (`python -m tools.course_ci validate`)
 
 | Check | Fails when |
@@ -216,6 +239,7 @@ validated against `table.schema.json`. `writer` and `readers` are code refs and 
 | `terms` / `glossary` | A term is unknown, used before it is explained, listed but unused, a `ref:` link matches no code ref, a `see`/`domains`/`long`/`lessons` link is dangling. |
 | `quiz` | Duplicate options, "all of the above", a stub explanation. |
 | `bidi` | Manual isolation, raw HTML, invisible bidi characters, Latin glued to Hebrew, or an isolation failure in the rendered output. |
+| `org` | People, roles, meetings, documents, templates or English data break the rules in section 9b (missing portrait file, two roots, a role without a person, a short level check, and so on). |
 | `problems` | A solution does not run on its declared engine, is not judged `correct`, or a diagnostic matches the correct result. |
 | coverage | Report only: how many significant repo files (`tools/course_ci/coverage.yaml`) are linked from at least one lesson. WS-L turns it into a gate with `--enforce-coverage`. |
 
@@ -223,7 +247,7 @@ validated against `table.schema.json`. `writer` and `readers` are code refs and 
 
 Validates first, then writes chunked JSON (every file at most 100 KB) to
 `site/public/content/` (git-ignored). `manifest.json` lists, per area (`modules`, `path`,
-`glossary`, `library`, `problems`, `datasets`, `hub`, `search`, and since WS-K `interview`, `interview-meta`, `roles`, `progress-index`), the chunk files with size and hash, plus an
+`glossary`, `library`, `problems`, `datasets`, `hub`, `org`, `templates`, `english`, `search`, and since WS-K `interview`, `interview-meta`, `roles`, `progress-index`), the chunk files with size and hash, plus an
 `id -> file` lookup, the commit SHA and the glossary domains. The site fetches by relative path.
 Lessons come out with the 10 sections as sanitised HTML, the quiz, and code refs resolved to
 `https://github.com/adiredri/insurance-agent-commissions/blob/<sha>/<path>#L<n>`. The search

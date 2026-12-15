@@ -1,0 +1,17 @@
+id: rag-status
+en: RAG status
+he: סטטוס אדום צהוב ירוק
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: הערכה בצבע של מצב פרויקט. ירוק על המסלול, צהוב בסיכון, אדום דורש התערבות. חשוב להגדיר מראש מה כל צבע אומר.
+long: null
+lessons:
+- m42-l5
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,38 @@
+lesson: m44-l6
+questions:
+- id: q1
+  q: מה המשמעות של "actually" באנגלית?
+  options:
+  - text: אקטואלי.
+    correct: false
+    explain: זה חבר מטעה.
+  - text: בפועל, למעשה.
+    correct: true
+    explain: נכון. actually פירושו "in fact", לא "current".
+  - text: מיד.
+    correct: false
+    explain: אין קשר למשמעות של actually.
+- id: q2
+  q: איפה מופיעה המסקנה בהודעה לא טכנית?
+  options:
+  - text: בסוף, אחרי כל ההסבר.
+    correct: false
+    explain: שם קל לפספס.
+  - text: בשורה הראשונה.
+    correct: true
+    explain: נכון. מסקנה קודם מאפשרת לקורא להבין מיד.
+  - text: אין צורך בה.
+    correct: false
+    explain: יש צורך, והיא הדבר הראשון שהקורא מחפש.
+- id: q3
+  q: מה מכיל תיאור PR טוב?
+  options:
+  - text: מה השתנה, למה, איך נבדק, ומה הסיכון.
+    correct: true
+    explain: נכון. כך הסוקר מבין בלי לשאול.
+  - text: רק את שם הענף.
+    correct: false
+    explain: לא מספיק לסקירה.
+  - text: רק התנצלות.
+    correct: false
+    explain: אינו מידע מועיל.

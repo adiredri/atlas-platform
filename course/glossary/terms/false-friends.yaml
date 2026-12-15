@@ -1,0 +1,18 @@
+id: false-friends
+en: false friends
+he: חברים מטעים
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- false friend
+short: מילים שנשמעות כמו מילה בעברית אבל משמעותן אחרת, כמו actual שפירושו "בפועל" ולא "אקטואלי".
+long: null
+lessons:
+- m44-l6
+see: []
+in_project: false
+used_by_site: false
+status: stub

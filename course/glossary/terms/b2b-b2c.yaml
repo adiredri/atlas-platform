@@ -11,7 +11,8 @@ aliases:
 - b2c
 short: B2B מוכר לארגונים, ו-B2C מוכר ללקוחות פרטיים. ההבדל משפיע על מחזור המכירה, התמחור והנתונים שנאספים.
 long: null
-lessons: []
+lessons:
+- m40-l4
 see:
 - sales-funnel
 - saas

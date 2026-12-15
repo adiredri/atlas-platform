@@ -1,0 +1,33 @@
+id: ai-solution-architect
+division: data
+en: AI Solution Architect
+he: ארכיטקט/ית פתרונות AI
+summary: 'מתכנן פתרונות שבהם מודלים ו-agents עובדים על נתוני הארגון: RAG, אוטומציה, הערכת איכות, עלות וסיכונים. מדריך איך לעבוד נכון עם כלי AI בצוות.'
+day:
+- סדנאות עם העסק לזיהוי use cases.
+- תכנון ארכיטקטורה והערכת איכות (evals).
+- ניהול עלויות ומכסות.
+- הגדרת תשתית לפרויקטי קוד עם AI.
+tools:
+- Claude
+- Claude Code
+- MCP
+- vector stores
+- MLflow
+works_with:
+- head-of-data
+- data-architect
+- ciso
+- dpo
+- product-manager
+data_meets: עובד עם הדאטה על איכות המידע שהמודל רואה, ועם אבטחה ומשפטי על מה מותר לשלוח למודל. הוא תפקיד חדש יחסית, והגדרתו עדיין משתנה בין חברות.
+conflicts:
+- ציפיות מוגזמות מ-AI והבטחות שאי אפשר לעמוד בהן.
+- שליחת מידע רגיש למודל חיצוני בלי אישור.
+questions:
+- q: איך מודדים שפתרון מבוסס LLM עובד?
+  hint: סט evals מייצג, מדדי איכות ועלות, ובדיקה מול נתוני אמת.
+- q: איך מוודאים שמידע אישי לא דולף למודל?
+  hint: הסרה או מיסוך לפני השליחה, ספק מאושר והסכם עיבוד.
+status: ready
+term: ai-solution-architect

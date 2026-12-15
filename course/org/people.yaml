@@ -1,0 +1,285 @@
+# The invented people of the org map (spec #org). One per role at least; Adir is the CEO, for the experience.
+- id: adir
+  name_he: אדיר
+  role: ceo
+  reports_to: null
+  bio_he: מנכ״ל החברה, רק לחוויה. מבקש מכל ראש תחום מספר אחד ברור ולא שלושה דוחות שונים.
+  learner: true
+  portrait: adir.webp
+- id: noa-shapira
+  name_he: נועה שפירא
+  role: cfo
+  reports_to: adir
+  bio_he: בחברה 14 שנה. מאמינה שמספר שאי אפשר להסביר בשתי שורות הוא עדיין לא מספר.
+  portrait: noa-shapira.webp
+- id: ron-avrahami
+  name_he: רון אברהמי
+  role: coo
+  reports_to: adir
+  bio_he: מנהל את התפעול היומיומי. אוהב רשימות, לוחות זמנים ושיחות קצרות.
+  portrait: ron-avrahami.webp
+- id: tamar-goldman
+  name_he: תמר גולדמן
+  role: cto
+  reports_to: adir
+  bio_he: מהנדסת בכירה שהפכה למנהלת טכנולוגיה. שואלת תמיד מה קורה כשזה נשבר בלילה.
+  portrait: tamar-goldman.webp
+- id: amir-haddad
+  name_he: אמיר חדד
+  role: cpo
+  reports_to: adir
+  bio_he: מוביל את המוצר. מתחיל כל פגישה בשאלה איזו בעיה של לקוח פותרים.
+  portrait: amir-haddad.webp
+- id: yael-dayan
+  name_he: יעל דיין
+  role: ciso
+  reports_to: adir
+  bio_he: אחראית על אבטחת המידע. רגועה, מדויקת, ולא אוהבת הפתעות.
+- id: ido-malka
+  name_he: עידו מלכה
+  role: head-of-data
+  reports_to: adir
+  bio_he: ראש תחום הדאטה. יושב בין ההנהלה לצוות ומתרגם בין שתי השפות.
+  dotted_to:
+  - amir-haddad
+- id: liat-ben-david
+  name_he: ליאת בן־דוד
+  role: data-architect
+  reports_to: ido-malka
+  bio_he: מתכננת את מבנה הנתונים של החברה. כותבת ADR לכל החלטה שקשה להחזיר.
+- id: ori-segev
+  name_he: אורי שגב
+  role: ai-solution-architect
+  reports_to: ido-malka
+  bio_he: מתכנן פתרונות בינה מלאכותית שאפשר באמת להפעיל בארגון, עם בקרה ופרטיות.
+- id: lior-peretz
+  name_he: ליאור פרץ
+  role: data-product-manager
+  reports_to: ido-malka
+  bio_he: 'מנהל את מוצרי הדאטה כמו מוצרים: צרכנים, מדדים ומפת דרכים.'
+  dotted_to:
+  - amir-haddad
+- id: shani-azulay
+  name_he: שני אזולאי
+  role: data-steward
+  reports_to: ido-malka
+  bio_he: אחראית על הגדרות, איכות ובעלות על הנתונים. הקול של "מה זה בעצם אומר".
+- id: matan-barak
+  name_he: מתן ברק
+  role: data-engineer
+  reports_to: liat-ben-david
+  bio_he: בונה את הצינורות שמעבירים נתונים ממערכות המקור לטבלאות. אוהב ריצות חוזרות שלא משנות כלום.
+- id: hadas-levin
+  name_he: הדס לוין
+  role: data-engineer
+  reports_to: liat-ben-david
+  bio_he: מתמחה בקליטת נתונים בזמן אמת ובמקרי קצה של מקורות לא יציבים.
+- id: eitan-koren
+  name_he: איתן קורן
+  role: platform-engineer
+  reports_to: liat-ben-david
+  bio_he: 'מתחזק את פלטפורמת הנתונים: סביבות, הרשאות, עלויות ופריסות.'
+- id: noga-sasson
+  name_he: נגה ששון
+  role: analytics-engineer
+  reports_to: liat-ben-david
+  bio_he: בונה את שכבת המודלים שהאנליסטים משתמשים בה, עם הגדרות מדדים ובדיקות.
+- id: gil-nahum
+  name_he: גיל נחום
+  role: bi-developer
+  reports_to: noga-sasson
+  bio_he: בונה דשבורדים ודוחות. מאמין שדוח טוב עונה על שאלה אחת ברורה.
+- id: maya-oren
+  name_he: מאיה אורן
+  role: data-analyst
+  reports_to: lior-peretz
+  bio_he: מנתחת נתונים עבור כספים ושיווק. מחפשת את הסיפור שמאחורי המספר.
+- id: yonatan-rosen
+  name_he: יונתן רוזן
+  role: data-analyst
+  reports_to: lior-peretz
+  bio_he: אנליסט של צוות הסוכנויות. מכיר את הנתונים טוב יותר מרוב הצוות.
+- id: dana-mizrahi
+  name_he: דנה מזרחי
+  role: data-scientist
+  reports_to: ori-segev
+  bio_he: בונה מודלים לחיזוי נטישה וסיכון. בודקת תמיד אם המודל באמת עוזר למישהו.
+- id: shai-cohen
+  name_he: שי כהן
+  role: ml-engineer
+  reports_to: ori-segev
+  bio_he: מעביר מודלים מהמחברת לייצור, עם ניטור ושחזור.
+- id: rotem-ashkenazi
+  name_he: רותם אשכנזי
+  role: fpa
+  reports_to: noa-shapira
+  bio_he: בונה תחזיות ותקציבים. אוהבת כשמגדירים לה מדד לפני שמבקשים ממנה תחזית.
+- id: avi-tal
+  name_he: אבי טל
+  role: controller
+  reports_to: noa-shapira
+  bio_he: אחראי על סגירת החודש והדוחות הכספיים. סבלנות גדולה להתאמות.
+- id: keren-hazan
+  name_he: קרן חזן
+  role: commissions-accountant
+  reports_to: avi-tal
+  bio_he: מחשבת ומאשרת עמלות סוכנים. הלקוחה הראשונה של דוח ההתאמות.
+- id: nir-ben-ami
+  name_he: ניר בן־עמי
+  role: procurement
+  reports_to: noa-shapira
+  bio_he: מנהל הצעות מחיר וחוזי ספקים. מבקש תמיד לראות חלופה.
+- id: tali-regev
+  name_he: טלי רגב
+  role: finops
+  reports_to: noa-shapira
+  bio_he: עוקבת אחרי עלויות הענן ומתייגת כל משאב. מקבלת מכתבי אהבה מהכספים.
+- id: alon-dagan
+  name_he: אלון דגן
+  role: pmo
+  reports_to: ron-avrahami
+  bio_he: מנהל את משרד הפרויקטים. רואה את כל התלויות בין הצוותים.
+- id: orly-sharabi
+  name_he: אורלי שרעבי
+  role: program-manager
+  reports_to: alon-dagan
+  bio_he: מובילה תכנית שכוללת כמה פרויקטים. חיה בין לוחות זמנים ותלויות.
+- id: tomer-fisher
+  name_he: תומר פישר
+  role: project-manager
+  reports_to: orly-sharabi
+  bio_he: מנהל את פרויקט המעבר לפלטפורמה החדשה. כותב דוח סטטוס שבועי של חמש שורות.
+- id: einav-lahav
+  name_he: עינב להב
+  role: scrum-master
+  reports_to: orly-sharabi
+  bio_he: מלווה את צוותי הפיתוח והדאטה בספרינטים וברטרוספקטיבות.
+- id: moshe-biton
+  name_he: משה ביטון
+  role: agency-manager
+  reports_to: ron-avrahami
+  bio_he: מנהל את רשת הסוכנויות. הלקוח הנלהב ביותר של דוח הדירוג.
+- id: sivan-amar
+  name_he: סיוון עמר
+  role: account-executive
+  reports_to: moshe-biton
+  bio_he: מנהלת קשר עם סוכנויות גדולות ומקבלת מהן שאלות על עמלות.
+- id: yarden-mor
+  name_he: ירדן מור
+  role: customer-success
+  reports_to: moshe-biton
+  bio_he: דואג לכך שסוכנים יצליחו להשתמש במערכות ולהבין את הדוחות.
+- id: hila-friedman
+  name_he: הילה פרידמן
+  role: support-agent
+  reports_to: moshe-biton
+  bio_he: עונה לפניות סוכנים. מזהה ראשונה כשמשהו בנתונים נראה מוזר.
+- id: oren-sabag
+  name_he: אורן סבג
+  role: marketing-manager
+  reports_to: ron-avrahami
+  bio_he: מנהל קמפיינים לאיתור סוכנים חדשים ומודד כל אחד מהם.
+- id: nadav-eshel
+  name_he: נדב אשל
+  role: engineering-manager
+  reports_to: tamar-goldman
+  bio_he: מנהל את צוותי הפיתוח. מגן על זמן הצוות מפני בקשות פתאומיות.
+- id: reut-alfasi
+  name_he: רעות אלפסי
+  role: tech-lead
+  reports_to: nadav-eshel
+  bio_he: המובילה הטכנית של מערכת העמלות. סוקרת קוד ומפרסמת שינויי סכמה מראש.
+- id: omri-kaplan
+  name_he: עומרי קפלן
+  role: backend-engineer
+  reports_to: reut-alfasi
+  bio_he: בונה את שירותי העמלות שמייצרים את הנתונים שאנחנו קולטים.
+- id: lihi-peled
+  name_he: ליהי פלד
+  role: backend-engineer
+  reports_to: reut-alfasi
+  bio_he: אחראית על ממשקי ה-API של מערכת הפוליסות.
+- id: barak-yosef
+  name_he: ברק יוסף
+  role: frontend-engineer
+  reports_to: reut-alfasi
+  bio_he: בונה את ממשק הסוכנים. רגיש לכל עמודה שנעלמה מהמסך.
+- id: gali-tzur
+  name_he: גלי צור
+  role: qa-engineer
+  reports_to: reut-alfasi
+  bio_he: בודקת את המערכות לפני שחרור. מכירה היטב את מקרי הקצה.
+- id: daniel-ofer
+  name_he: דניאל עופר
+  role: devops-sre
+  reports_to: tamar-goldman
+  bio_he: אחראי על זמינות, התראות ותורנות. כותב runbook לכל תקלה שחזרה פעמיים.
+- id: hagit-nissim
+  name_he: חגית ניסים
+  role: it-manager
+  reports_to: tamar-goldman
+  bio_he: מנהלת את תשתיות המשרד והגישה של העובדים.
+- id: sagi-amsalem
+  name_he: שגיא אמסלם
+  role: helpdesk
+  reports_to: hagit-nissim
+  bio_he: הקו הראשון לבקשות גישה וסיסמאות. מכיר את תהליך ההרשאות מבפנים.
+- id: adi-vaknin
+  name_he: עדי וקנין
+  role: security-engineer
+  reports_to: yael-dayan
+  bio_he: מטמיע בקרות אבטחה בצינורות ובענן. בודק ערכים שנשמרים בטקסט גלוי.
+  dotted_to:
+  - nadav-eshel
+- id: itay-shalom
+  name_he: איתי שלום
+  role: infosec-analyst
+  reports_to: yael-dayan
+  bio_he: עוקב אחרי התראות אבטחה ובודק גישות חריגות לנתונים.
+- id: michal-ron
+  name_he: מיכל רון
+  role: product-manager
+  reports_to: amir-haddad
+  bio_he: מנהלת את מוצר הסוכנים. מקבלת דרישות מכל כיוון ומחליטה מה קודם.
+- id: elad-dror
+  name_he: אלעד דרור
+  role: product-designer
+  reports_to: amir-haddad
+  bio_he: מעצב את חוויית הסוכן. מבקש לראות איך אנשים באמת משתמשים בדוח.
+- id: shir-amit
+  name_he: שיר עמית
+  role: ux-researcher
+  reports_to: amir-haddad
+  bio_he: מראיינת משתמשים ומגלה מה הם באמת צריכים, לא רק מה הם מבקשים.
+- id: yuval-navon
+  name_he: יובל נבון
+  role: business-analyst
+  reports_to: amir-haddad
+  bio_he: כותב אפיונים ומגדיר דרישות. הגשר בין השטח לצוות הדאטה.
+- id: shira-alon
+  name_he: שירה אלון
+  role: legal-counsel
+  reports_to: adir
+  bio_he: היועצת המשפטית. קוראת חוזים ורגולציה, ושואלת מה קורה אם מישהו יתלונן.
+- id: hen-avital
+  name_he: חן אביטל
+  role: dpo
+  reports_to: shira-alon
+  bio_he: ממונה הגנת הפרטיות. מאשר מי רשאי לראות איזה מידע אישי.
+- id: liron-shamir
+  name_he: לירון שמיר
+  role: compliance-officer
+  reports_to: shira-alon
+  bio_he: אחראית לעמידה בדרישות הרגולטור והדיווח אליו.
+- id: yoram-eliyahu
+  name_he: יורם אליהו
+  role: internal-audit
+  reports_to: adir
+  bio_he: מבקר פנים. בודק שהבקרות אכן פועלות ולא רק כתובות.
+  dotted_to:
+  - noa-shapira
+- id: hila-peretz
+  name_he: הילה פרץ
+  role: hr-talent
+  reports_to: adir
+  bio_he: מגייסת ומלווה את הצוותים. שואלת תמיד איך נראה תפקיד הדאטה בעוד שנה.

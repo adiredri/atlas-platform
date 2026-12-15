@@ -1,0 +1,17 @@
+id: business-requirement
+en: business requirement
+he: דרישה עסקית
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: תיאור של מה העסק צריך להשיג, בלי להגדיר איך. ממנה גוזרים דרישות טכניות.
+long: null
+lessons:
+- m40-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

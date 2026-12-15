@@ -12,7 +12,8 @@ aliases:
 - חוב טכנולוגי
 short: קיצורי דרך בקוד או בתשתית שחוסכים זמן עכשיו ומאטים אחר כך. כמו חוב כספי, יש עליו ריבית.
 long: null
-lessons: []
+lessons:
+- m40-l5
 see:
 - code-review
 - roadmap

@@ -1,0 +1,19 @@
+id: data-contract
+en: Data contract
+he: חוזה נתונים
+what: 'הסכם בין מפיק לצרכן: סכמה, כללי איכות, SLA ובעלים.'
+author: מפיק וצרכן יחד
+contents:
+- שדות וטיפוסים.
+- כללי איכות.
+- SLA לטריות.
+- בעלים ואיש קשר.
+- מדיניות שינויים.
+when: כשמוסיפים מקור או מוצר נתונים
+mistakes:
+- חוזה שאף אחד לא בודק.
+- שינוי בלי תקופת הודעה.
+repo_ref:
+  path: src/commissions_pipeline/contracts/commission_transactions.yaml
+  symbol: freshness_sla_hours
+status: ready

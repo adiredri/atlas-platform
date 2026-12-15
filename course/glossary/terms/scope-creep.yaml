@@ -1,0 +1,17 @@
+id: scope-creep
+en: scope creep
+he: זחילת תכולה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: תכולה שגדלה בהדרגה בלי החלטה מפורשת ובלי עדכון זמנים ותקציב.
+long: null
+lessons:
+- m41-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,38 @@
+lesson: m44-l4
+questions:
+- id: q1
+  q: איזו תשובה נימוסית ובונה לבקשה מאוחרת?
+  options:
+  - text: No.
+    correct: false
+    explain: מוחלט וחסר נימוס.
+  - text: I understand why it matters. We can add it in the next release, or delay this one. Which do you prefer?
+    correct: true
+    explain: נכון. מכבד, מסביר סיכון ומציע בחירה.
+  - text: Sure, no problem.
+    correct: false
+    explain: הסכמה בלי חשבון מסכנת את השחרור.
+- id: q2
+  q: מה פירוש "out of scope"?
+  options:
+  - text: בתכולה.
+    correct: false
+    explain: זו המשמעות ההפוכה.
+  - text: מחוץ לתכולה שהוסכמה.
+    correct: true
+    explain: נכון. נאמר ללא האשמה, ועם הצעה מתי כן.
+  - text: אין לו פירוש.
+    correct: false
+    explain: יש לו פירוש ברור.
+- id: q3
+  q: מה עושים אחרי שמסכימים על שינוי תכולה?
+  options:
+  - text: שוכחים.
+    correct: false
+    explain: ללא כתיבה אפשר להתווכח שוב.
+  - text: כותבים ביומן החלטות עם תאריך ובעלים.
+    correct: true
+    explain: נכון. כך מונעים זחילת תכולה.
+  - text: מחכים לבקשה הבאה.
+    correct: false
+    explain: לא פעולה מועילה.

@@ -1,0 +1,18 @@
+id: dpia
+en: DPIA
+he: הערכת השפעה על פרטיות
+what: בוחנת סיכוני פרטיות כשמעבדים מידע אישי בהיקף גדול או רגיש, ומציעה צמצום.
+author: ממונה פרטיות ובעל המוצר
+contents:
+- איזה מידע ולמה.
+- בסיס חוקי.
+- סיכונים לנושאי המידע.
+- אמצעי צמצום.
+when: כשמוסיפים מידע אישי או שימוש חדש בו
+mistakes:
+- לכתוב אחרי השחרור.
+- לא לבדוק אם אפשר לאסוף פחות.
+repo_ref:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: DERIVED_PII
+status: ready

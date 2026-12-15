@@ -1,0 +1,32 @@
+id: account-executive
+division: business
+en: Sales / Account Executive
+he: איש/ת מכירות
+summary: 'סוגר עסקאות עם לקוחות: גיוס לקוחות חדשים, הצגת הצעות וניהול מו"מ.'
+day:
+- שיחות מכירה ומצגות.
+- מעקב pipeline ב-CRM.
+- הכנת הצעות מחיר.
+- תחזיות מכירות.
+tools:
+- CRM
+- Salesforce
+- Excel
+- LinkedIn
+works_with:
+- customer-success
+- marketing-manager
+- fpa
+- data-analyst
+data_meets: הוא צרכן דוחות מכירות ושל מי שמזין את ה-CRM. הדאטה תלוי באיכות הנתונים שהוא מזין.
+conflicts:
+- נתוני CRM שלא מעודכנים.
+- מדדי מכירות בהגדרות שונות בין צוותים.
+questions:
+- q: איך משפרים איכות נתונים ב-CRM שמוזנים ידנית?
+  hint: שדות חובה, ולידציות והסבר מה הדוחות נותנים לו בחזרה.
+- q: איך בונים תחזית מכירות אמינה?
+  hint: נתונים היסטוריים, שלבי pipeline והסתברות לכל שלב.
+insurance: בביטוח מכירות מתבצעות גם דרך סוכנים, ולכן נתוני המכירה מגיעים מכמה מערכות.
+status: ready
+term: account-executive

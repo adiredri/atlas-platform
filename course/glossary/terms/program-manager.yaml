@@ -1,0 +1,16 @@
+id: program-manager
+en: Program Manager
+he: מנהל/ת תכנית
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: מנהל כמה פרויקטים קשורים שמובילים יחד למטרה עסקית אחת.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

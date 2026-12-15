@@ -1,0 +1,16 @@
+id: account-executive
+en: Sales / Account Executive
+he: איש/ת מכירות
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'סוגר עסקאות עם לקוחות: גיוס לקוחות חדשים, הצגת הצעות וניהול מו"מ.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -11,7 +11,8 @@ aliases:
 - direct report
 short: מי מנהל מי. קו ישיר מגדיר מי מעריך ביצועים ומאשר חופשות, ואילו קו מקצועי עשוי להיות במקום אחר.
 long: null
-lessons: []
+lessons:
+- m40-l1
 see:
 - org-chart
 - matrix-organization

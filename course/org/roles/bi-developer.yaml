@@ -1,0 +1,31 @@
+id: bi-developer
+division: data
+en: BI Developer
+he: מפתח/ת BI
+summary: בונה דשבורדים ודוחות שמציגים את הנתונים לצרכנים העסקיים.
+day:
+- בניית דשבורדים ושאילתות.
+- איסוף דרישות מהצרכנים.
+- הדרכה ותמיכה.
+- אופטימיזציה של ביצועים.
+tools:
+- Power BI
+- Tableau
+- SQL
+- DAX
+works_with:
+- data-analyst
+- analytics-engineer
+- business-analyst
+- cfo
+data_meets: הוא הפנים של הדאטה אצל רוב העובדים. כל תקלה בנתונים נראית קודם בדשבורד שלו.
+conflicts:
+- דשבורד איטי או לא עקבי עם דוח אחר.
+- בקשות שינוי קטנות בלי סוף.
+questions:
+- q: איך בוחרים מדד ראשי לדשבורד?
+  hint: לפי ההחלטה שהצרכן מקבל, ולא לפי מה שקל למדוד.
+- q: איך מתמודדים עם בקשות שינוי אינסופיות?
+  hint: תהליך בקשה, תעדוף ותקופת הקפאה.
+term: bi-developer
+status: ready

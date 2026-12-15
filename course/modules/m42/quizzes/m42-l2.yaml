@@ -1,0 +1,38 @@
+lesson: m42-l2
+questions:
+- id: q1
+  q: איזה סעיף באפיון חוסך את רוב הוויכוחים בין צוותים?
+  options:
+  - text: שם המסמך.
+    correct: false
+    explain: שם לא מונע ויכוחים.
+  - text: הגדרות מדדים מילה במילה, כולל מה נכלל ומה לא.
+    correct: true
+    explain: נכון. רוב הוויכוחים הם על מה בדיוק נספר ואיך.
+  - text: רשימת המשתתפים בפגישה.
+    correct: false
+    explain: זה לא נוגע למשמעות המדד.
+- id: q2
+  q: למה כותבים "מחוץ לתכולה" באפיון?
+  options:
+  - text: כדי להקטין את המסמך.
+    correct: false
+    explain: 'המטרה אחרת: למנוע ציפיות שגויות.'
+  - text: כדי שאחרי הפגישה לא יהיו הנחות שונות ולא תתרחש זחילת תכולה.
+    correct: true
+    explain: נכון. מה שמוחרג כתוב במפורש, ואפשר לחזור אליו בהחלטה.
+  - text: זה סעיף חובה בחוק.
+    correct: false
+    explain: אין חוק כזה, זו פרקטיקה טובה.
+- id: q3
+  q: בדוח התאמות, איך מוגדר variance בקוד?
+  options:
+  - text: תשלום בפועל פחות מחושב.
+    correct: true
+    explain: נכון. הבדיקה test_reconciliation_variance_is_paid_minus_calculated מוודאת זאת.
+  - text: מחושב פחות תשלום בפועל.
+    correct: false
+    explain: הכיוון הפוך מהקוד ומהבדיקה.
+  - text: סכום העמלות לכל סוכן.
+    correct: false
+    explain: סכום כולל אינו הפרש בין שני ערכים.

@@ -1,0 +1,33 @@
+id: business-analyst
+division: product
+en: Business Analyst
+he: אנליסט/ית עסקי
+summary: מתרגם צורך עסקי לדרישות ברורות ומתעד תהליכים. הוא הגשר בין העסק לפיתוח.
+day:
+- סדנאות דרישות עם בעלי עניין.
+- כתיבת BRD, סיפורי משתמש וכללי עסק.
+- בדיקות קבלה (UAT).
+- תיעוד תהליכים ב-BPMN.
+tools:
+- Confluence
+- Visio
+- BPMN
+- Jira
+- Excel
+works_with:
+- product-manager
+- data-analyst
+- project-manager
+- commissions-accountant
+data_meets: 'הדאטה פוגש אותו בשלב האפיון: הגדרות מדדים, כללי עסק, וקבלה של דוחות. הוא זה שיודע מה "נכון" מבחינת העסק.'
+conflicts:
+- כללי עסק בעל פה שלא תועדו.
+- שינוי דרישות אחרי שהבנייה התחילה.
+questions:
+- q: איך מוודאים שכלל עסקי מתורגם נכון לקוד?
+  hint: דוגמאות בדיקה שהעסק חתם עליהן, ו-UAT.
+- q: איך מתמודדים עם דרישות שמשתנות?
+  hint: תיעוד החלטות, תהליך שינוי קבוע, ותכולה ברורה.
+insurance: בביטוח הוא מתרגם חוזי עמלות ותנאי פוליסה לכללים שאפשר לחשב.
+status: ready
+term: business-analyst

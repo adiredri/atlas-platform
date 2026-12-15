@@ -1,0 +1,31 @@
+id: ml-engineer
+division: data
+en: ML Engineer
+he: מהנדס/ת למידת מכונה
+summary: 'מעלה מודלים לפרודקשן ומתחזק אותם: צינורות אימון, הגשה, ניטור ו-feature store.'
+day:
+- כתיבת צינורות אימון והגשה.
+- ניטור drift ואיכות מודל.
+- אוטומציה ב-CI.
+- שיחות עם Data Scientist על דרישות.
+tools:
+- Python
+- MLflow
+- Kubernetes
+- Feature Store
+works_with:
+- data-scientist
+- data-engineer
+- platform-engineer
+- devops-sre
+data_meets: מחבר בין עולם הדאטה לעולם התשתיות, והוא זה שתלוי הכי הרבה ב-features עקביים ובטבלאות אמינות.
+conflicts:
+- feature שמחושב אחרת בזמן אימון ובהגשה.
+- מודל שלא מתעדכן כי אין בעלים.
+questions:
+- q: מה זה training-serving skew?
+  hint: 'פער בין הנתונים בזמן אימון לבין אלה שבפרודקשן, ופתרון: feature store.'
+- q: איך מנטרים מודל בפרודקשן?
+  hint: ביצועי חיזוי, drift של נתוני קלט ומדדים עסקיים.
+term: ml-engineer
+status: ready

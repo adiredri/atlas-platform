@@ -1,0 +1,110 @@
+title_he: תרחישי תרגול עם המאמן
+intro_he: שיחות תרגול עם דמות. כל תרחיש בשלוש רמות קושי, עם יעדים ומחוון.
+items:
+- id: standup
+  title_he: סטנד-אפ יומי
+  persona: Dana, a friendly engineering manager from the London office
+  setup_he: אתם מעדכנים את הצוות הבינלאומי על מה שעשיתם אתמול ומה חוסם אתכם.
+  opener: Good morning! Let's start. Can you give us a quick update?
+  goals:
+  - לדבר על אתמול, היום וחסם.
+  - להישאר מתחת לדקה.
+  rubric:
+  - עבר, הווה ועתיד לפי הסדר.
+  - חסם אחד ברור.
+  - משפטים קצרים.
+  levels:
+    simple: Speak slowly, use short sentences and repeat key words. Correct only serious mistakes.
+    normal: Speak at a normal pace. Ask one follow-up question. Give a gentle correction after the answer.
+    advanced: Speak fast with idioms, interrupt once with a challenge, and give detailed language feedback at the end.
+  meeting: daily-standup
+- id: incident-update
+  title_he: עדכון תקלה להנהלה
+  persona: Sam, a VP of finance who is stressed about late reports
+  setup_he: ריצת הלילה נכשלה. עליכם לעדכן סמנכ"ל כספים שלא טכני.
+  opener: I am seeing no reports this morning. What is going on?
+  goals:
+  - לומר מה קרה, השפעה, פעולה ומתי העדכון הבא.
+  - בלי האשמה ובלי ז'רגון.
+  rubric:
+  - השפעה בשפה עסקית.
+  - לא מאשימים אדם.
+  - ציון זמן לעדכון הבא.
+  levels:
+    simple: Be calm and patient. Use simple words and ask what the impact is.
+    normal: Be a little impatient. Ask when the reports will be ready.
+    advanced: Be demanding. Ask for the root cause, an owner and a prevention plan.
+  meeting: postmortem-review
+- id: design-defence
+  title_he: הגנה על תכנון
+  persona: Priya, a senior architect who likes to challenge ideas
+  setup_he: אתם מציגים החלטה על בידוד שורות פגומות מול הפלת הצינור.
+  opener: Thanks. Why not simply fail the pipeline on bad data?
+  goals:
+  - להציג חלופות והחלטה.
+  - לומר מהי הפשרה.
+  - להתנגד בנימוס.
+  rubric:
+  - שתי חלופות לפחות.
+  - פשרה מוצגת בכנות.
+  - ביטויי התנגדות מנומסים.
+  levels:
+    simple: Ask short clear questions and wait for the answer.
+    normal: Challenge one assumption and ask for numbers.
+    advanced: Challenge two assumptions, argue the opposite view and ask about long-term cost.
+  meeting: design-review
+- id: scope-negotiation
+  title_he: משא ומתן על תכולה
+  persona: Tom, a product manager who wants one more feature before release
+  setup_he: יום לפני השחרור מבקשים להוסיף שדה. עליכם לסרב בנימוס ולהציע חלופה.
+  opener: It is a tiny change. Can you just add the region field today?
+  goals:
+  - להכיר בצורך.
+  - להסביר סיכון.
+  - להציע שתי אפשרויות עם תאריכים.
+  rubric:
+  - הכרה.
+  - סיכון.
+  - חלופה עם תאריך.
+  - סיכום בכתב.
+  levels:
+    simple: Be polite and accept the first reasonable alternative.
+    normal: Push back once and ask for a date.
+    advanced: Push back twice, mention the CEO, and ask for a written commitment.
+  meeting: stakeholder-sync
+- id: job-interview
+  title_he: ראיון עבודה לתפקיד דאטה
+  persona: Alex, a hiring manager at an international company
+  setup_he: ראיון קצר בתפקיד מהנדס נתונים. שאלות על פרויקט וכשל.
+  opener: Tell me about a data pipeline you built and a hard problem you solved.
+  goals:
+  - לענות במבנה STAR.
+  - לתת תוצאה במספרים.
+  - לשאול שאלה בסוף.
+  rubric:
+  - מצב, משימה, פעולה ותוצאה.
+  - פעולה אישית עם I.
+  - שאלה חכמה בסיום.
+  levels:
+    simple: Ask easier questions and give hints if the answer is short.
+    normal: Ask a follow-up about the trade-offs of the solution.
+    advanced: Ask a hard follow-up about failure, scale and what you would change.
+  meeting: interview-debrief
+- id: one-on-one
+  title_he: שיחה אישית עם מנהל
+  persona: Maya, your manager at a global company
+  setup_he: שיחה אישית על חסם, משוב וקריירה.
+  opener: How are things going? Anything on your mind this week?
+  goals:
+  - לדבר על חסם.
+  - לבקש משוב.
+  - לשאול על קריירה.
+  rubric:
+  - שפה פשוטה וכנה.
+  - בקשה ברורה.
+  - הקשבה והבהרה.
+  levels:
+    simple: Use warm, simple language and slow down.
+    normal: Ask about goals and give feedback.
+    advanced: Give direct feedback and ask the learner to propose a plan.
+  meeting: one-on-one

@@ -1,0 +1,18 @@
+id: data-dictionary
+en: Data dictionary
+he: מילון נתונים
+what: 'מגדיר כל טבלה ושדה: שם, תיאור, מקור ובעלים.'
+author: Steward או מהנדס אנליטיקה
+contents:
+- שם ותיאור של כל שדה.
+- מקור ושיטת חישוב.
+- בעלים.
+- רגישות.
+when: ליד כל שכבה שמחשפים לצרכנים
+mistakes:
+- תיאור שחוזר על שם העמודה.
+- מילון שלא מתעדכן.
+repo_ref:
+  path: docs/data_dictionary.md
+  symbol: reconciliation_report
+status: ready

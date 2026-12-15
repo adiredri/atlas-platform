@@ -1,0 +1,18 @@
+id: single-source-of-truth
+en: single source of truth
+he: מקור אמת יחיד
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- SSOT
+short: מקום אחד שבו מוגדרת כל עובדה, והשאר מפנים אליו. בקורס, ה-ADR והחוזה הם מקורות האמת.
+long: null
+lessons:
+- m42-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

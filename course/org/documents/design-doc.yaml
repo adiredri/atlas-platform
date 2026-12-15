@@ -1,0 +1,20 @@
+id: design-doc
+en: Technical design doc / RFC
+he: מסמך תכנון טכני
+what: מציג תכנון טכני עם חלופות, החלטה וסיכונים, כדי שאחרים יוכלו לבקר אותו לפני בנייה.
+author: מהנדס או ארכיטקט
+contents:
+- הקשר ובעיה.
+- דרישות ואילוצים.
+- חלופות ופשרות.
+- ההחלטה והסיבה.
+- סיכונים ותוכנית בדיקה.
+when: לפני קוד גדול או שינוי שקשה להחזיר
+mistakes:
+- מציגים פתרון אחד כאילו הוא היחיד.
+- מסמך ארוך שאף אחד לא קורא.
+template: design-doc
+repo_ref:
+  path: docs/architecture.md
+  symbol: '@file'
+status: ready

@@ -1,0 +1,16 @@
+id: security-engineer
+en: Security Engineer
+he: מהנדס/ת אבטחה
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מיישם אבטחה בקוד ובתשתית: סריקות, הצפנה, ניהול סודות והגנות.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

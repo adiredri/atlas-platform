@@ -1,0 +1,20 @@
+id: m43
+order: 123
+stage: career
+coverage: theory
+title_he: מוצר וכספים למנהל דאטה
+title_en: Product and finance for a data leader
+summary: 'איך חושבים על נתונים כמוצר: קנבס, תעדוף, מדדי אימוץ ואמון. ואיך מדברים כספים: תקציב, עלות כוללת, החזר השקעה ו-FinOps, עם דוגמאות מהפרויקט.'
+lessons:
+- m43-l1
+- m43-l2
+- m43-l3
+- m43-l4
+- m43-l5
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 2
+  platform: 3
+  architect: 3
+  head: 3

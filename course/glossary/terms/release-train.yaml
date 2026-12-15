@@ -1,0 +1,17 @@
+id: release-train
+en: release train
+he: לוח שחרורים קבוע
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases: []
+short: שחרורים בימים ושעות קבועים, בלי קשר למה שמוכן. כך הצרכנים יודעים מתי לצפות לשינוי.
+long: null
+lessons:
+- m41-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

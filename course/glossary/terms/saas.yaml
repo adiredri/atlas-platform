@@ -12,7 +12,8 @@ aliases:
 - iaas paas saas
 short: תוכנה שמשתמשים בה דרך האינטרנט ומשלמים עליה כמנוי, בלי להתקין או לתחזק שרתים. IaaS ו-PaaS הם שכבות תשתית מתחתיה.
 long: null
-lessons: []
+lessons:
+- m40-l4
 see:
 - cloud-computing
 - tco
