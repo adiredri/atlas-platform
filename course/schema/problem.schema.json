@@ -67,71 +67,6 @@
     "prompt": {
       "$ref": "common.schema.json#/$defs/hebrewText"
     },
-    "setup": {
-      "description": "sql: tables created before the learner's query runs. python: files / variables made available.",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "tables": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "name",
-              "columns",
-              "rows"
-            ],
-            "properties": {
-              "name": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*$"
-              },
-              "columns": {
-                "type": "array",
-                "minItems": 1,
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "name",
-                    "type"
-                  ],
-                  "properties": {
-                    "name": {
-                      "type": "string",
-                      "pattern": "^[a-z][a-z0-9_]*$"
-                    },
-                    "type": {
-                      "enum": [
-                        "INTEGER",
-                        "BIGINT",
-                        "DOUBLE",
-                        "DECIMAL(12,2)",
-                        "VARCHAR",
-                        "DATE",
-                        "TIMESTAMP",
-                        "BOOLEAN"
-                      ]
-                    }
-                  }
-                }
-              },
-              "rows": {
-                "type": "array",
-                "items": {
-                  "type": "array"
-                }
-              }
-            }
-          }
-        },
-        "python_prelude": {
-          "description": "Python run before the learner's code (defines input data).",
-          "type": "string"
-        }
-      }
-    },
     "starter": {
       "description": "Starting code in the editor.",
       "type": "string"
@@ -148,108 +83,6 @@
       "description": "sql: a query. python: code that sets a variable named `result`.",
       "type": "string",
       "minLength": 1
-    },
-    "expected": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "columns",
-        "rows",
-        "compare"
-      ],
-      "properties": {
-        "columns": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string"
-          }
-        },
-        "rows": {
-          "type": "array",
-          "items": {
-            "type": "array"
-          }
-        },
-        "compare": {
-          "enum": [
-            "ordered",
-            "unordered",
-            "tolerance"
-          ]
-        },
-        "tolerance": {
-          "description": "Absolute tolerance for numeric cells when compare is 'tolerance' (rows are compared in order).",
-          "type": "number",
-          "exclusiveMinimum": 0
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "compare": {
-                "const": "tolerance"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "tolerance"
-            ]
-          }
-        }
-      ]
-    },
-    "diagnostics": {
-      "description": "Known wrong answers mapped to a Hebrew hint (the spec's 2400/980 messages).",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "when",
-          "message_he"
-        ],
-        "properties": {
-          "when": {
-            "description": "How the checker recognises the wrong answer.",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "row_count": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "column_count": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "cell": {
-                "description": "A cell equals this value: {key: <first column value>, column: <name>, equals: <value>}.",
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "key",
-                  "column",
-                  "equals"
-                ],
-                "properties": {
-                  "key": {},
-                  "column": {
-                    "type": "string"
-                  },
-                  "equals": {}
-                }
-              }
-            },
-            "minProperties": 1
-          },
-          "message_he": {
-            "$ref": "common.schema.json#/$defs/hebrewText"
-          }
-        }
-      }
     },
     "explanation": {
       "$ref": "common.schema.json#/$defs/hebrewText"
@@ -285,11 +118,120 @@
       "items": {
         "$ref": "common.schema.json#/$defs/hebrewText"
       }
+    },
+    "engine": {
+      "description": "sql problems only: the engine the solution is validated on, and the one the site runs it on. sqlite is the default and the light one; duckdb is needed for QUALIFY / MERGE / PIVOT / ASOF JOIN / list types (ADR 0015).",
+      "enum": [
+        "sqlite",
+        "duckdb"
+      ]
+    },
+    "dataset": {
+      "description": "sql: the name of a shared dataset in course/datasets/<name>.yaml.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "inline_dataset": {
+      "description": "sql: a dataset used by this problem only (tables, optional setup_sql). The build publishes it as datasets/<problem-id>.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tables"
+      ],
+      "properties": {
+        "tables": {
+          "$ref": "dataset.schema.json#/$defs/tables"
+        },
+        "setup_sql": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "python_prelude": {
+      "description": "python: code run before the learner's code (defines the input data).",
+      "type": "string"
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "dataset.schema.json#/$defs/cell"
+            }
+          }
+        }
+      }
+    },
+    "compare": {
+      "description": "Mirrors the site checker's CompareOptions (site/src/engines/check). ordered: rows in order. unordered: rows as a multiset. tolerance: unordered with numeric tolerance (default 0.01). Numbers otherwise compare within 1e-6.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "ordered",
+            "unordered",
+            "tolerance"
+          ]
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ignore_column_names": {
+          "type": "boolean"
+        },
+        "ignore_column_order": {
+          "type": "boolean"
+        }
+      }
+    },
+    "diagnostics": {
+      "description": "Known wrong answers -> Hebrew hint. First match wins. `when` is the site checker's DiagnosticWhen.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "when",
+          "message_he"
+        ],
+        "properties": {
+          "when": {
+            "$ref": "#/$defs/when"
+          },
+          "message_he": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          }
+        }
+      }
     }
   },
   "allOf": [
     {
-      "description": "Runnable problems (sql, python) need an expected result and a verified date; design cases are rubric-graded instead.",
+      "description": "sql and python problems are runnable: they need a starter, an expected result and compare options.",
       "if": {
         "properties": {
           "lang": {
@@ -303,7 +245,79 @@
       "then": {
         "required": [
           "expected",
+          "compare",
           "starter"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "sql"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "engine"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "dataset"
+            ],
+            "not": {
+              "required": [
+                "inline_dataset"
+              ]
+            }
+          },
+          {
+            "required": [
+              "inline_dataset"
+            ],
+            "not": {
+              "required": [
+                "dataset"
+              ]
+            }
+          }
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "engine"
+              ]
+            },
+            {
+              "required": [
+                "dataset"
+              ]
+            },
+            {
+              "required": [
+                "inline_dataset"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "design"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rubric"
         ]
       }
     },
@@ -320,20 +334,257 @@
           "verified"
         ]
       }
-    },
-    {
-      "if": {
-        "properties": {
-          "lang": {
-            "const": "design"
+    }
+  ],
+  "$defs": {
+    "when": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "column_count"
+            },
+            "eq": {
+              "type": "integer"
+            },
+            "ne": {
+              "type": "integer"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "eq"
+              ]
+            },
+            {
+              "required": [
+                "ne"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "names"
+          ],
+          "properties": {
+            "type": {
+              "const": "columns_missing"
+            },
+            "names": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "row_count"
+            },
+            "eq": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ne": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gt": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lt": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "eq"
+              ]
+            },
+            {
+              "required": [
+                "ne"
+              ]
+            },
+            {
+              "required": [
+                "gt"
+              ]
+            },
+            {
+              "required": [
+                "lt"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "key_col",
+            "key",
+            "col",
+            "equals"
+          ],
+          "properties": {
+            "type": {
+              "const": "cell"
+            },
+            "key_col": {
+              "type": "string"
+            },
+            "key": {
+              "$ref": "dataset.schema.json#/$defs/cell"
+            },
+            "col": {
+              "type": "string"
+            },
+            "equals": {
+              "$ref": "dataset.schema.json#/$defs/cell"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "row"
+          ],
+          "properties": {
+            "type": {
+              "const": "contains_row"
+            },
+            "row": {
+              "type": "array",
+              "items": {
+                "$ref": "dataset.schema.json#/$defs/cell"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "row"
+          ],
+          "properties": {
+            "type": {
+              "const": "missing_row"
+            },
+            "row": {
+              "type": "array",
+              "items": {
+                "$ref": "dataset.schema.json#/$defs/cell"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "order_only"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "has_nulls"
+            },
+            "col": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "duplicate_rows"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "of"
+          ],
+          "properties": {
+            "type": {
+              "const": "all"
+            },
+            "of": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/when"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "of"
+          ],
+          "properties": {
+            "type": {
+              "const": "any"
+            },
+            "of": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/when"
+              }
+            }
           }
         }
-      },
-      "then": {
-        "required": [
-          "rubric"
-        ]
-      }
+      ]
     }
-  ]
+  }
 }

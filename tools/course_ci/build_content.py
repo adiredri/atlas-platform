@@ -6,7 +6,8 @@ Output (site/public/content/), every file <= 100 KB so the site can fetch() it b
   path-N.json              lessons: front matter + the 10 sections as safe HTML + quiz + code links
   glossary-N.json          terms (all fields) ; glossary domains are in manifest.json["domains"]
   library-N.json           extended entries as HTML (terms with `long`)
-  problems-N.json          arena problems
+  problems-N.json          arena problems (inline datasets moved out, `dataset: <name>` instead)
+  datasets/<name>.json     SQL datasets in the engines' DatasetSpec shape, one file each
   hub-N.json               project hub table cards
   search-N.json            search index (one small record per lesson / term / problem / table)
 
@@ -231,11 +232,47 @@ def build_search(c: Content, lessons: list[dict]) -> list[dict]:
     return sorted(recs, key=lambda r: (r["k"], r["id"]))
 
 
+def write_datasets(c: Content, out: Path) -> tuple[dict, list[dict]]:
+    """datasets/<name>.json in the site's DatasetSpec shape (one file each; the engines fetch by
+    name). Shared datasets come from course/datasets/, a problem's inline_dataset is published as
+    datasets/<problem-id>.json. Returns (manifest entry, problems with `dataset` resolved)."""
+    ddir = out / "datasets"
+    ddir.mkdir(exist_ok=True)
+    for old in ddir.glob("*.json"):
+        old.unlink()
+    specs: dict[str, dict] = {n: dict(d.data) for n, d in c.datasets.items()}
+    problems = []
+    for pid, d in sorted(c.problems.items()):
+        p = dict(d.data)
+        if isinstance(p.get("inline_dataset"), dict):
+            specs[pid] = {"name": pid, **p.pop("inline_dataset")}
+            p["dataset"] = pid
+        problems.append(p)
+    files, lookup = [], {}
+    for name, spec in sorted(specs.items()):
+        data = _dump(spec).encode("utf8")
+        if len(data) > CHUNK_LIMIT:
+            raise ValueError(
+                f"dataset {name} is {len(data)} bytes, over the {CHUNK_LIMIT} byte limit; shrink it"
+            )
+        (ddir / f"{name}.json").write_bytes(data)
+        files.append(
+            {
+                "name": f"datasets/{name}.json",
+                "bytes": len(data),
+                "hash": hashlib.sha1(data).hexdigest()[:10],
+            }
+        )  # noqa: S324
+        lookup[name] = f"datasets/{name}.json"
+    return {"count": len(specs), "files": files, "lookup": lookup}, problems
+
+
 def build(c: Content, out: Path, sha: str | None = None) -> dict:
     sha = sha or git_sha(c.repo)
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.json"):
         old.unlink()
+    datasets_entry, problems = write_datasets(c, out)
     lessons = build_lessons(c, sha)
     terms, library = build_glossary(c, sha)
     areas = {
@@ -243,7 +280,8 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
         "path": write_area(out, "path", lessons),
         "glossary": write_area(out, "glossary", terms),
         "library": write_area(out, "library", library),
-        "problems": write_area(out, "problems", [d.data for _, d in sorted(c.problems.items())]),
+        "problems": write_area(out, "problems", problems),
+        "datasets": datasets_entry,
         "hub": write_area(out, "hub", [d.data for _, d in sorted(c.tables.items())]),
         "search": write_area(out, "search", build_search(c, lessons), key="id"),
     }

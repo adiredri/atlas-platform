@@ -122,6 +122,7 @@ class Content:
     terms: dict[str, Doc] = field(default_factory=dict)
     domains: dict[str, dict] = field(default_factory=dict)
     problems: dict[str, Doc] = field(default_factory=dict)
+    datasets: dict[str, Doc] = field(default_factory=dict)
     tables: dict[str, Doc] = field(default_factory=dict)
 
     # ---- helpers -------------------------------------------------------------------------
@@ -161,6 +162,7 @@ class Content:
         self._load_modules_and_lessons()
         self._load_glossary()
         self._load_problems()
+        self._load_datasets()
         self._load_tables()
         return self
 
@@ -249,6 +251,15 @@ class Content:
                 self.error("load", pf, f"duplicate problem id {pid}")
                 continue
             self.problems[pid] = Doc(pf, data)
+
+    def _load_datasets(self) -> None:
+        ddir = self.root / "datasets"
+        for df in sorted(ddir.glob("*.y*ml")) if ddir.is_dir() else []:
+            data = self._read_yaml(df, "load")
+            if data is None:
+                continue
+            name = str(data.get("name", df.stem)) if isinstance(data, dict) else df.stem
+            self.datasets[name] = Doc(df, data)
 
     def _load_tables(self) -> None:
         tdir = self.root / "hub" / "tables"

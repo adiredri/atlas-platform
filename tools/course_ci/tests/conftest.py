@@ -32,6 +32,14 @@ class Sandbox:
         assert old in text, f"{old!r} not found in {rel}"
         self.write(rel, text.replace(old, new, 1))
 
+    def mutate(self, rel: str, fn) -> None:
+        """Load a YAML file, let `fn` change the document in place, write it back."""
+        import yaml
+
+        doc = yaml.safe_load(self.read(rel))
+        fn(doc)
+        self.write(rel, yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000))
+
     def run(self, only: list[str] | None = None, **kw):
         content, cov = validate(self.root, only, **kw)
         return content.findings

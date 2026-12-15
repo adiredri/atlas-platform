@@ -1,0 +1,30 @@
+name: supabase-keepalive
+
+# Free Supabase projects pause after 7 days without requests. One cheap request per day keeps data-atlas awake.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call public.ping()
+        env:
+          # Both values are public by design (they ship in the site bundle). Override with repo variables if the project changes.
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://osbugkcgmjrcieovfcvw.supabase.co' }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY || 'sb_publishable_mwlZ_NHogdXfszx3bcX_7g_uyd__JwH' }}
+        run: |
+          for attempt in 1 2 3; do
+            body=$(curl -sS -m 30 -w '\n%{http_code}' -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H 'Content-Type: application/json' -d '{}') || true
+            code=$(echo "$body" | tail -n1)
+            echo "attempt $attempt: HTTP $code $(echo "$body" | head -n1)"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Supabase did not answer; the project may be paused. Restore it in the dashboard."
+          exit 1

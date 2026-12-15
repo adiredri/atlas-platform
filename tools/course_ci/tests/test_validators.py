@@ -14,7 +14,9 @@ def test_golden_examples_pass_every_check():
     c, cov = validate(EXAMPLES)
     errors = [str(f) for f in c.findings if f.severity == "error"]
     assert errors == []
-    assert len(c.lessons) == 1 and len(c.problems) == 2 and len(c.tables) == 1
+    assert (
+        len(c.lessons) == 1 and len(c.problems) == 3 and len(c.tables) == 1 and len(c.datasets) == 1
+    )
     assert cov is not None and cov["significant"] > 50  # the repo is actually scanned
 
 
@@ -47,7 +49,7 @@ def test_schema_rejects_underscore_term_id(sandbox):
 
 
 def test_schema_requires_three_hints(sandbox):
-    sandbox.replace("problems/sql/sql-017.yaml", "  - שימו לב לסדר.", "  - X\n  - שימו לב לסדר.")
+    sandbox.mutate("problems/sql/sql-017.yaml", lambda d: d["hints"].append("רמז רביעי"))
     assert sandbox.errors("schema")
 
 
@@ -210,43 +212,105 @@ def test_bidi_checks_yaml_strings_too(sandbox):
 
 
 # ---------------------------------------------------------------- problems
+SQL17 = "problems/sql/sql-017.yaml"
+SQL18 = "problems/sql/sql-018.yaml"
+PY1 = "problems/python/py-001.yaml"
+
+
 def test_problems_wrong_expected_result_fails(sandbox):
-    sandbox.replace("problems/sql/sql-017.yaml", "- [A-7, 680]", "- [A-7, 980]")
-    assert any("expected result" in e for e in sandbox.errors("problems"))
+    sandbox.mutate(SQL17, lambda d: d["expected"]["rows"].__setitem__(1, ["A-7", 980]))
+    assert any("judged" in e for e in sandbox.errors("problems"))
 
 
 def test_problems_broken_sql_fails(sandbox):
-    sandbox.replace("problems/sql/sql-017.yaml", "FROM latest", "FROM latests")
-    assert any("does not run" in e for e in sandbox.errors("problems"))
+    sandbox.mutate(
+        SQL17, lambda d: d.update(solution=d["solution"].replace("FROM latest", "FROM latests"))
+    )
+    assert any("does not run on sqlite" in e for e in sandbox.errors("problems"))
+
+
+def test_problems_run_on_the_declared_engine(sandbox):
+    # QUALIFY exists in DuckDB but not in SQLite: the same solution passes on one and fails on the other
+    assert sandbox.errors("problems") == []
+    sandbox.mutate(SQL18, lambda d: d.update(engine="sqlite"))
+    assert any("does not run on sqlite" in e for e in sandbox.errors("problems"))
+
+
+def test_problems_sql_must_declare_an_engine(sandbox):
+    sandbox.mutate(SQL17, lambda d: d.pop("engine"))
+    assert any("engine" in e for e in sandbox.errors("schema"))
+
+
+def test_problems_engine_only_for_sql(sandbox):
+    sandbox.mutate(PY1, lambda d: d.update(engine="duckdb"))
+    assert sandbox.errors("schema")
+
+
+def test_problems_dataset_must_exist_and_be_exclusive(sandbox):
+    sandbox.mutate(SQL17, lambda d: d.update(dataset="nope"))
+    assert any("nope" in e for e in sandbox.errors("problems"))
+    sandbox.mutate(
+        SQL17,
+        lambda d: d.update(
+            dataset="payments",
+            inline_dataset={
+                "tables": {"t": {"columns": [{"name": "a", "type": "TEXT"}], "rows": []}}
+            },
+        ),
+    )
+    assert sandbox.errors("schema")  # dataset and inline_dataset together
+
+
+def test_datasets_rows_must_match_columns(sandbox):
+    sandbox.mutate(
+        "datasets/payments.yaml", lambda d: d["tables"]["fact_payments_raw"]["rows"].append(["P-9"])
+    )
+    assert any("row" in e and "cells" in e for e in sandbox.errors("schema"))
 
 
 def test_problems_python_solution_runs_in_cpython_and_is_checked(sandbox):
-    sandbox.replace(
-        "problems/python/py-001.yaml",
-        "- timedelta(days=1)).isoformat()",
-        "- timedelta(days=2)).isoformat()",
+    sandbox.mutate(
+        PY1,
+        lambda d: d.update(
+            solution=d["solution"].replace("timedelta(days=1)", "timedelta(days=2)")
+        ),
     )
-    assert any("expected result" in e for e in sandbox.errors("problems"))
+    assert any("judged" in e for e in sandbox.errors("problems"))
 
 
 def test_problems_python_must_set_result(sandbox):
-    sandbox.replace("problems/python/py-001.yaml", "result = []\n  for", "res = []\n  for")
-    assert sandbox.errors("problems")
+    sandbox.mutate(
+        PY1,
+        lambda d: d.update(
+            solution=d["solution"]
+            .replace("result = []", "res = []")
+            .replace("result.append", "res.append")
+        ),
+    )
+    assert any("result" in e for e in sandbox.errors("problems"))
 
 
 def test_problems_diagnostic_must_not_match_the_correct_answer(sandbox):
-    sandbox.replace("problems/sql/sql-017.yaml", "equals: 2400", "equals: 1200")
+    sandbox.mutate(SQL17, lambda d: d["diagnostics"][0]["when"].update(equals=1200))
     assert any("also matches the correct result" in e for e in sandbox.errors("problems"))
 
 
-def test_problems_unordered_mode_ignores_row_order_but_ordered_does_not(sandbox):
-    sandbox.replace(
-        "problems/sql/sql-017.yaml",
-        "    - [A-1042, 1200]\n    - [A-7, 680]\n",
-        "    - [A-7, 680]\n    - [A-1042, 1200]\n",
+def test_problems_diagnostic_shape_is_validated(sandbox):
+    sandbox.mutate(
+        SQL17,
+        lambda d: d["diagnostics"].append(
+            {"when": {"type": "no_such_type"}, "message_he": "שגיאה"}
+        ),
     )
-    assert any("expected result" in e for e in sandbox.errors("problems"))  # ordered
-    sandbox.replace("problems/sql/sql-017.yaml", "compare: ordered", "compare: unordered")
+    assert sandbox.errors("schema")
+
+
+def test_problems_compare_mode_ordered_vs_unordered(sandbox):
+    sandbox.mutate(SQL17, lambda d: d["expected"]["rows"].reverse())
+    assert any(
+        "judged 'diagnostic'" in e for e in sandbox.errors("problems")
+    )  # ordered: order_only fires
+    sandbox.mutate(SQL17, lambda d: d["compare"].update(mode="unordered"))
     assert sandbox.errors("problems") == []
 
 
