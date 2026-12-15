@@ -1,0 +1,21 @@
+id: pandas-on-spark
+en: pandas API on Spark
+he: ממשק pandas על Spark
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- koalas
+- pyspark.pandas
+short: ממשק שמאפשר לכתוב קוד בסגנון pandas שרץ בצורה מבוזרת על Spark.
+long: null
+lessons: []
+see:
+- pandas
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

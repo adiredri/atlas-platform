@@ -1,0 +1,20 @@
+id: google-composer
+en: Cloud Composer
+he: Cloud Composer
+kind: tool
+domains:
+- orchestration
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: Apache Airflow מנוהל של גוגל.
+long: null
+lessons: []
+see:
+- apache-airflow
+- google-cloud-platform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

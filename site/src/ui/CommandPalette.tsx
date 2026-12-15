@@ -32,12 +32,16 @@ export function CommandPalette({
   const container = usePortalContainer();
   const device = useDevice();
   const [query, setQuery] = useState('');
-  const [groups, setGroups] = useState<Group[]>([]);
+  /** the groups and the query they answer travel together, so one render never mixes new text with old results */
+  const [shown, setShown] = useState<{ query: string; groups: Group[] }>({ query: '', groups: [] });
+  const groups = shown.groups;
   const [active, setActive] = useState(0);
   const focus = useRestoreFocus();
   const listId = useId();
   const listRef = useRef<HTMLDivElement>(null);
   const missTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** Enter pressed before the results catch up with the typed text waits for them, instead of opening a stale result */
+  const enterPending = useRef(false);
   const onMissRef = useRef(onMiss);
   useEffect(() => {
     onMissRef.current = onMiss;
@@ -59,7 +63,7 @@ export function CommandPalette({
     ).then((all) => {
       if (cancelled) return;
       const found = all.filter((g) => g.results.length > 0);
-      setGroups(found);
+      setShown({ query, groups: found });
       setActive(0);
       if (found.length === 0 && query.trim().length >= 2) {
         // wait a beat: a person still typing has not "missed" anything yet
@@ -84,9 +88,17 @@ export function CommandPalette({
 
   const choose = (r: SearchResult | undefined) => {
     if (!r) return;
+    enterPending.current = false;
     onOpenChange(false);
     onSelect(r);
   };
+
+  useEffect(() => {
+    if (!enterPending.current || shown.query !== query) return;
+    enterPending.current = false;
+    choose(shown.groups[0]?.results[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
 
   const abs = container ? 'absolute' : 'fixed';
 
@@ -94,7 +106,10 @@ export function CommandPalette({
     <D.Root
       open={open}
       onOpenChange={(o) => {
-        if (!o) setQuery('');
+        if (!o) {
+          setQuery('');
+          enterPending.current = false;
+        }
         onOpenChange(o);
       }}
     >
@@ -144,7 +159,8 @@ export function CommandPalette({
                   setActive((a) => (flat.length ? (a - 1 + flat.length) % flat.length : 0));
                 } else if (e.key === 'Enter') {
                   e.preventDefault();
-                  choose(flat[active]);
+                  if (shown.query !== query) enterPending.current = true;
+                  else choose(flat[active]);
                 }
               }}
             />

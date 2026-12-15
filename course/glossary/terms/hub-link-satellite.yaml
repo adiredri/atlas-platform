@@ -1,0 +1,22 @@
+id: hub-link-satellite
+en: Hub, link and satellite
+he: האב, הקישור והלוויין
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- hub
+- satellite
+- link table
+short: 'שלושת רכיבי Data Vault: hub מחזיק מפתחות עסקיים, link מחבר ביניהם, ו-satellite שומר תכונות והיסטוריה.'
+long: null
+lessons: []
+see:
+- data-vault
+- surrogate-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

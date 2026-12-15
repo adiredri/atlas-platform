@@ -11,11 +11,13 @@ aliases:
 - recursive query
 short: ביטוי WITH RECURSIVE שמפנה לעצמו כדי לעבור על היררכיה או רצף, רמה אחר רמה, עד שאין שורות חדשות.
 long: null
-lessons: []
+lessons:
+- m25-l5
 see:
 - cte
 - self-join
+- window-function
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

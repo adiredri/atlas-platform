@@ -1,16 +1,22 @@
 id: data-literacy
-en: data literacy
+en: Data literacy
 he: אוריינות נתונים
 kind: term
 domains:
-- roles
-- governance
+- business
+- foundations
 tier: 2
 icon: null
-aliases: []
-short: היכולת של אנשים בארגון להבין נתונים, לשאול שאלות נכונות ולהשתמש בנתונים נכון. חלק מתפקיד ראש נתונים.
+aliases:
+- data fluency
+- אוריינות דאטה
+short: היכולת של כלל העובדים לקרוא נתונים, להבין מגבלותיהם ולהחליט על פיהם. מטרה של הרבה תוכניות בארגונים.
+long: null
 lessons: []
 see:
-- head-of-data
-- data-governance
-status: stub
+- business-intelligence
+- change-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

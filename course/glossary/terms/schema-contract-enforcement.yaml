@@ -1,0 +1,21 @@
+id: schema-contract-enforcement
+en: Schema enforcement
+he: אכיפת סכמה
+kind: term
+domains:
+- quality
+- storage
+tier: 1
+icon: null
+aliases:
+- schema validation
+short: הטבלה דוחה כתיבה שהמבנה שלה לא תואם. מונע זיהום שקט של נתונים, בניגוד ל-schema evolution שמרחיב מבנה בכוונה.
+long: null
+lessons: []
+see:
+- schema-evolution
+- data-contract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: azure-stream-analytics
+en: Azure Stream Analytics
+he: Azure Stream Analytics
+kind: tool
+domains:
+- streaming
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: שירות עיבוד זרם מנוהל ב-Azure עם שפת SQL, שקורא מ-Event Hubs.
+long: null
+lessons: []
+see:
+- azure-event-hubs
+- stream-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,19 @@
+id: talend
+en: Talend
+he: Talend
+kind: tool
+domains:
+- ingestion
+tier: 3
+icon: talend
+aliases: []
+short: פלטפורמה לאינטגרציית נתונים עם ממשק גרפי, שנרכשה על ידי Qlik.
+long: null
+lessons: []
+see:
+- etl
+- qlik
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

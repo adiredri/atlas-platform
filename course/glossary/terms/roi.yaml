@@ -1,0 +1,21 @@
+id: roi
+en: ROI
+he: החזר על השקעה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- return on investment
+- החזר השקעה
+short: היחס בין הרווח מהשקעה לעלותה. מהנדס נתונים שמבקש תקציב צריך לנסח את ההשקעה במונחים כאלה.
+long: null
+lessons: []
+see:
+- business-case
+- tco
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

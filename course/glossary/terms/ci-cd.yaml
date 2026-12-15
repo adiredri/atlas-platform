@@ -14,7 +14,7 @@ aliases:
 - ci_cd
 short: 'CI מריץ בדיקות אוטומטית על כל שינוי. CD מפרס אותו אוטומטית לסביבה. בפרויקט: ci.yml לבדיקות ו-cd-databricks.yml
   לפריסה.'
-long: null
+long: library/ci-cd.md
 lessons: []
 see:
 - github-actions

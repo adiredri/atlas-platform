@@ -1,0 +1,20 @@
+id: pinecone
+en: Pinecone
+he: Pinecone
+kind: tool
+domains:
+- ml-ai
+- storage
+tier: 3
+icon: null
+aliases: []
+short: מסד וקטורים מנוהל לחיפוש דמיון, שמשמש ביישומי RAG.
+long: null
+lessons: []
+see:
+- vector-database
+- embedding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

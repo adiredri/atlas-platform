@@ -1,0 +1,21 @@
+id: promotion
+en: Promotion
+he: קידום
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- career ladder
+- קידום בדרגה
+short: מעבר לדרגה או תפקיד בכיר יותר. סולם קריירה ברור מגדיר מה נדרש בכל דרגה, ממהנדס לארכיטקט.
+long: null
+lessons: []
+see:
+- performance-review
+- career-ladder
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

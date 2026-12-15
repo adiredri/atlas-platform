@@ -1,0 +1,83 @@
+id: py-092
+lang: python
+title_he: פונקציית parse_amount מול טבלת מקרים
+difficulty: medium
+topics:
+- python-function
+- python-exception
+- pytest
+- casting
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  cases = ["1,234.50", "₪99", "(45.00)", "-12", "", "  7  ", "abc", "NaN"]
+starter: |
+  def parse_amount(s):
+      # החזירו float, None לטקסט ריק, או זרקו ValueError לטקסט שאינו סכום
+      ...
+python_epilogue: |
+  result = []
+  for c in cases:
+      try:
+          out = repr(parse_amount(c))
+      except ValueError:
+          out = "ValueError"
+      result.append({"input": c, "output": out})
+prompt: |-
+  כתבו `parse_amount(s)` שמקבלת טקסט של סכום מקובץ חיצוני ומחזירה `float`. הכללים: פסיקי אלפים ותו `₪` מוסרים, רווחים בקצוות מוסרים, סוגריים `(45.00)` פירושם שלילי (כמו בהנהלת חשבונות), טקסט ריק מחזיר `None`, וכל דבר שאינו מספר סופי, כולל `"NaN"`, זורק `ValueError`.
+
+  הבדיקה (בדיוק כמו טבלת `pytest.mark.parametrize`) מריצה את הפונקציה על `cases` ומדפיסה לכל קלט את הפלט או `ValueError`.
+hints:
+- 'נקו את הטקסט קודם: `strip`, הסרת `₪` ו-`,`, וזיהוי סוגריים בנפרד.'
+- '`float("abc")` זורק `ValueError` לבד, אבל `float("NaN")` מצליח. בדקו עם `math.isfinite`.'
+- טקסט ריק מחזיר `None` לפני שמנסים להמיר.
+solution: |
+  import math
+
+  def parse_amount(s):
+      t = s.strip()
+      if not t:
+          return None
+      neg = t.startswith("(") and t.endswith(")")
+      if neg:
+          t = t[1:-1]
+      t = t.replace("₪", "").replace(",", "").strip()
+      v = float(t)
+      if not math.isfinite(v):
+          raise ValueError(f"not a finite number: {s!r}")
+      return -v if neg else v
+expected:
+  columns:
+  - input
+  - output
+  rows:
+  - - 1,234.50
+    - '1234.5'
+  - - ₪99
+    - '99.0'
+  - - (45.00)
+    - '-45.0'
+  - - '-12'
+    - '-12.0'
+  - - ''
+    - None
+  - - '  7  '
+    - '7.0'
+  - - abc
+    - ValueError
+  - - NaN
+    - ValueError
+compare:
+  mode: ordered
+explanation: 'פונקציית פרסור טובה היא טבלת מקרים: כל שורה היא בדיקה, והמקרים הקשים (ריק, סוגריים, `NaN`)
+  הם הערך האמיתי. `float` מקבל גם `"nan"` ו-`"inf"`, וזה מקור קלאסי לסכומים לא חוקיים שעוברים בשקט. בפרויקט
+  אמיתי הטבלה הזו הייתה `@pytest.mark.parametrize`.'
+interviewer_checks: 'בודקים אסטרטגיית בדיקות (מקרי קצה בטבלה), שגיאה מפורשת לקלט פסול, והכרת NaN. בונוס:
+  `Decimal` במקום `float` לכסף.'
+lessons:
+- m30-l8
+- m35-l1
+verified: '2026-12-15'
+status: ready

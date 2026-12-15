@@ -10,11 +10,12 @@ aliases: []
 short: דקורטור שיוצר __init__, __repr__ ו-__eq__ אוטומטית מתוך רשימת שדות עם טיפוסים. עם frozen=True העצם
   בלתי ניתן לשינוי.
 long: null
-lessons: []
+lessons:
+- m31-l2
 see:
 - python-class
 - pydantic
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

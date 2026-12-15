@@ -1,0 +1,21 @@
+id: partition-key
+en: Partition key
+he: מפתח מחיצה
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- message key
+- kafka key
+short: ערך שקובע לאיזו מחיצה הודעה נכנסת. הודעות עם אותו מפתח נשארות בסדר, ולכן בוחרים מזהה כמו מספר סוכן.
+long: null
+lessons: []
+see:
+- topic
+- data-skew
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

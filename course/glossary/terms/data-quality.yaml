@@ -12,8 +12,10 @@ aliases:
 - data_quality
 short: המידה שבה הנתונים נכונים, שלמים, עדכניים ועקביים. נמדדת בבדיקות אוטומטיות שרצות לפני שהנתונים מגיעים
   לצרכן.
-long: null
-lessons: []
+long: library/data-quality.md
+lessons:
+- m07-l1
+- m23-l4
 see:
 - expectations
 - quarantine

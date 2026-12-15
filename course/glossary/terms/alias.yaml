@@ -9,12 +9,16 @@ icon: null
 aliases:
 - as
 - כינוי
+- column alias
+- table alias
 short: שם חדש לעמודה, לחישוב או לטבלה בתוך שאילתה, בעזרת AS. הוא לא משנה את הטבלה עצמה.
 long: null
-lessons: []
+lessons:
+- m20-l1
 see:
+- cte
 - select
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

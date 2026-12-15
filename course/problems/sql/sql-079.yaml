@@ -1,0 +1,50 @@
+id: sql-079
+lang: sql
+title_he: שלושת הסוכנים החדשים ביותר
+difficulty: easy
+topics:
+- order-by
+- limit
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו את agent_id ו-hire_date של שלושת הסוכנים שהצטרפו אחרונים. בשוויון, agent_id קטן קודם.
+starter: |
+  SELECT agent_id, hire_date
+  FROM agents
+  -- השלימו
+  ;
+hints:
+- קודם מיון, ואז הגבלה.
+- 'הצורה: ORDER BY hire_date DESC, agent_id.'
+- 'הצורה: ORDER BY hire_date DESC, agent_id LIMIT 3'
+solution: |
+  SELECT agent_id, hire_date
+  FROM agents
+  ORDER BY hire_date DESC, agent_id
+  LIMIT 3;
+expected:
+  columns:
+  - agent_id
+  - hire_date
+  rows:
+  - - AGT014
+    - '2026-03-02'
+  - - AGT013
+    - '2025-09-15'
+  - - AGT012
+    - '2025-02-03'
+compare:
+  mode: ordered
+diagnostics: []
+explanation: LIMIT בלי ORDER BY מחזיר שורות שרירותיות. הסדר מוגדר קודם, ואז חותכים.
+interviewer_checks: בודקים שהמועמד מוסיף שבירת שוויון.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l3
+verified: '2026-12-15'
+status: ready

@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: קובץ Python שאפשר לייבא ממנו שמות עם import. חבילה (package) היא תיקייה של מודולים.
 long: null
-lessons: []
+lessons:
+- m31-l3
 see:
 - python-wheel
 - python
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

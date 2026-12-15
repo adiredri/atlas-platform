@@ -1,0 +1,20 @@
+id: npm
+en: npm
+he: npm
+kind: tool
+domains:
+- devops
+- languages
+tier: 2
+icon: npm
+aliases: []
+short: מנהל החבילות של ג'אווה סקריפט ומאגר הספריות הגדול שלו.
+long: null
+lessons: []
+see:
+- node-js
+- dependency-pinning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

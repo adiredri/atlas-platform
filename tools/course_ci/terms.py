@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 
 from .common import Content
+from .link_lessons import stale
 from .markup import match_ref, ref_links, term_refs
 
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -53,6 +54,18 @@ def check_glossary(c: Content) -> None:
             "glossary",
             c.rel(c.root / "glossary"),
             f"{len(stubs)} stub term(s): {', '.join(stubs[:8])}{' ...' if len(stubs) > 8 else ''}",
+        )
+
+
+def check_lesson_links(c: Content) -> None:
+    """`lessons:` in a term file mirrors the lessons that introduce it. Report-only: a lesson PR that lands first
+    makes the list stale for a while, and `python -m tools.course_ci link-lessons` fixes it in one command."""
+    old = stale(c)
+    if old:
+        c.warn(
+            "glossary",
+            c.rel(c.root / "glossary"),
+            f"{len(old)} term(s) have an out-of-date `lessons:` list; run `python -m tools.course_ci link-lessons`",
         )
 
 
@@ -122,4 +135,5 @@ def check_lessons(c: Content) -> None:
 
 def check(c: Content) -> None:
     check_glossary(c)
+    check_lesson_links(c)
     check_lessons(c)

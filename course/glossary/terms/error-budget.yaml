@@ -1,0 +1,21 @@
+id: error-budget
+en: Error budget
+he: תקציב טעויות
+kind: term
+domains:
+- quality
+- devops
+tier: 3
+icon: null
+aliases:
+- error budgets
+short: כמות הכשלים שמותר לשירות לחוות ועדיין לעמוד ביעד. כשהתקציב נגמר, עוצרים פיצ'רים ומטפלים ביציבות.
+long: null
+lessons: []
+see:
+- sla-vs-slo
+- observability-logs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

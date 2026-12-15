@@ -10,6 +10,8 @@ aliases:
 - function calling
 - tool calling
 - קריאה לכלים
+- Tool use (function calling)
+- tools
 short: היכולת של מודל לבקש הפעלה של כלי, כמו קריאת קובץ, שאילתה או חיפוש, ולקבל את התוצאה כהקשר להמשך.
 long: null
 lessons:

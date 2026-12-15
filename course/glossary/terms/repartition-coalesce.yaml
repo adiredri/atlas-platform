@@ -1,0 +1,21 @@
+id: repartition-coalesce
+en: Repartition and coalesce
+he: חלוקה מחדש ואיחוד מחיצות
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- repartition
+- coalesce partitions
+short: repartition מחלק את הנתונים מחדש לפי מספר או עמודה ומבצע shuffle. coalesce מקטין את מספר המחיצות בלי shuffle מלא.
+long: null
+lessons: []
+see:
+- shuffle
+- partitioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

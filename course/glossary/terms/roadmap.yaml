@@ -1,0 +1,20 @@
+id: roadmap
+en: Roadmap
+he: מפת דרכים
+kind: term
+domains:
+- product-management
+tier: 1
+icon: null
+aliases:
+- product roadmap
+short: תוכנית עד כמה רבעונים שמראה כיוון ועדיפויות, ולא התחייבות לתאריכים. נבנית יחד עם בעלי עניין.
+long: null
+lessons: []
+see:
+- okr
+- prioritization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

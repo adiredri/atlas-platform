@@ -1,0 +1,20 @@
+id: negotiation
+en: Negotiation
+he: משא ומתן
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- vendor negotiation
+short: תהליך הסכמה על תנאים. מנהל נתונים מנהל משא ומתן עם ספקים על מחיר ועם צוותים על עדיפויות.
+long: null
+lessons: []
+see:
+- procurement
+- stakeholder
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

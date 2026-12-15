@@ -1,0 +1,21 @@
+id: actuary
+en: Actuary
+he: אקטואר
+kind: role
+domains:
+- business
+- roles
+tier: 2
+icon: null
+aliases:
+- אקטוארית
+short: מומחה מתמטי לסיכון, שמתמחר ביטוח ומחשב עתודות. שותף מרכזי לצוות נתונים בחברת ביטוח.
+long: null
+lessons: []
+see:
+- underwriting
+- insurance-premium
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

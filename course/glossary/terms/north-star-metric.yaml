@@ -1,0 +1,22 @@
+id: north-star-metric
+en: North Star metric
+he: מדד כוכב הצפון
+kind: term
+domains:
+- business
+- product-management
+tier: 2
+icon: null
+aliases:
+- north star
+- nsm
+short: המדד היחיד שמסכם את הערך שהמוצר נותן ללקוחות ומכוון את כל הצוות, למשל מספר עמלות ששולמו נכון בזמן.
+long: null
+lessons: []
+see:
+- kpi
+- okr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

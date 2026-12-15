@@ -1,0 +1,20 @@
+id: mvcc
+en: MVCC
+he: בקרת מקביליות מרובת גרסאות
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- multi-version concurrency control
+short: המסד שומר כמה גרסאות של אותה שורה, כדי שקוראים יראו מצב עקבי בלי לנעול את הכותבים.
+long: null
+lessons: []
+see:
+- snapshot-isolation
+- transaction
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

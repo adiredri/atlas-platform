@@ -1,14 +1,24 @@
 id: crypto-shredding
-en: "crypto-shredding"
-he: "מחיקה בהצפנה"
+en: crypto-shredding
+he: מחיקה בהצפנה
 kind: term
 domains:
 - security
 - governance
 tier: 2
 icon: null
-aliases: []
-short: "מצפינים את המידע האישי של כל אדם במפתח משלו. כדי לממש מחיקה לפי GDPR מוחקים את המפתח, והנתונים בכל ההעתקים נהיים בלתי קריאים."
-lessons: []
-see: []
-status: stub
+aliases:
+- crypto shredding
+- key deletion
+short: מצפינים את המידע האישי של כל אדם במפתח משלו. כדי לממש מחיקה לפי GDPR מוחקים את המפתח, והנתונים בכל ההעתקים נהיים בלתי קריאים.
+lessons:
+- m10-l4
+see:
+- encryption
+- gdpr
+- key-management
+- right-to-be-forgotten
+status: ready
+in_project: false
+verified: '2026-12-15'
+used_by_site: false

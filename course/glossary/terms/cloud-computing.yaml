@@ -14,7 +14,8 @@ aliases:
 short: שכירת שרתים, אחסון ושירותים מנוהלים מספק חיצוני (Azure, AWS, GCP) ותשלום לפי שימוש, במקום לתחזק
   חומרה בעצמך.
 long: null
-lessons: []
+lessons:
+- m-1-l8
 see:
 - microsoft-azure
 - amazon-web-services

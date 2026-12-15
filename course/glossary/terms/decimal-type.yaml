@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: טיפוס מספרי עשרוני מדויק בבסיס 10, בניגוד ל-float. מתאים לכסף. יוצרים אותו מטקסט, לא מ-float.
 long: null
-lessons: []
+lessons:
+- m31-l8
 see:
 - data-type
 - casting
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

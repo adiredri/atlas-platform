@@ -1,0 +1,22 @@
+id: runbook
+en: Runbook
+he: ספר הפעלה
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases:
+- playbook
+- נוהל תפעול
+short: מסמך שמתאר צעד אחר צעד איך מטפלים בתקלה או במשימה חוזרת, כך שגם מי שלא כתב אותו יוכל לפעול.
+long: null
+lessons: []
+see:
+- postmortem
+- alerting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

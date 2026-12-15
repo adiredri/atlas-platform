@@ -1,0 +1,21 @@
+id: api-pagination-cursor
+en: Cursor-based pagination
+he: עימוד במצביע
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- cursor pagination
+- keyset pagination
+short: במקום מספר עמוד מקבלים מצביע לרשומה האחרונה שנקראה. עמיד יותר לשינויים בנתונים בזמן הקריאה.
+long: null
+lessons: []
+see:
+- pagination
+- rest-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: pivot-unpivot
+en: Pivot and unpivot
+he: סיבוב טבלה
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases:
+- pivot
+- unpivot
+- transpose
+short: pivot הופך ערכים בעמודה לעמודות נפרדות. unpivot עושה את ההפך ומחזיר מבנה ארוך של שורות.
+long: null
+lessons: []
+see:
+- group-by
+- aggregate-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

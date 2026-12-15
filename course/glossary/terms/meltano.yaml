@@ -1,0 +1,19 @@
+id: meltano
+en: Meltano
+he: Meltano
+kind: tool
+domains:
+- ingestion
+tier: 3
+icon: null
+aliases: []
+short: פלטפורמת ELT בקוד פתוח המבוססת על Singer taps ו-targets.
+long: null
+lessons: []
+see:
+- airbyte
+- elt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

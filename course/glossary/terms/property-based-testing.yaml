@@ -1,0 +1,21 @@
+id: property-based-testing
+en: Property-based testing
+he: בדיקה מבוססת תכונות
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- hypothesis
+- generative testing
+short: במקום לתת דוגמאות ידניות, מגדירים תכונה שחייבת להתקיים (למשל מיזוג פעמיים נותן אותה תוצאה) והכלי מייצר מאות קלטים.
+long: null
+lessons: []
+see:
+- pytest
+- idempotency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

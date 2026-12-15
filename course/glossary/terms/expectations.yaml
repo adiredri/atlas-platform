@@ -14,7 +14,8 @@ aliases:
 short: 'כללים שאומרים מה צריך להיות נכון בנתונים: לא NULL, ייחודי, חיובי, בתוך קבוצה. בפרויקט: not_null,
   unique, positive ב-dq/expectations.py.'
 long: library/expectations.md
-lessons: []
+lessons:
+- m07-l1
 see:
 - data-quality
 - quarantine

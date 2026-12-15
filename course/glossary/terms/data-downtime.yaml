@@ -1,0 +1,20 @@
+id: data-downtime
+en: Data downtime
+he: זמן השבתת נתונים
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- data incident
+short: פרק זמן שבו הנתונים חסרים, שגויים או לא עדכניים, והעסק לא יכול לסמוך עליהם. המדד המרכזי של data observability.
+long: null
+lessons: []
+see:
+- data-observability
+- data-freshness
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

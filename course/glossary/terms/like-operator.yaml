@@ -10,12 +10,17 @@ aliases:
 - like
 - wildcard
 - תו כללי
+- wildcards
+- ilike
 short: אופרטור שמשווה טקסט לתבנית עם % (כל מספר תווים) ו-_ (תו אחד).
 long: null
-lessons: []
+lessons:
+- m20-l5
 see:
 - regex
+- string-function
+- where-clause
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

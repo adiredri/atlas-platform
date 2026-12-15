@@ -1,0 +1,22 @@
+id: data-sharing-agreement
+en: Data sharing agreement
+he: הסכם שיתוף נתונים
+kind: term
+domains:
+- governance
+- business
+tier: 3
+icon: null
+aliases:
+- dsa
+- data processing agreement
+short: הסכם משפטי שמגדיר למה מותר להשתמש בנתונים שמועברים בין גופים, ואילו הגנות נדרשות.
+long: null
+lessons: []
+see:
+- data-sharing
+- compliance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

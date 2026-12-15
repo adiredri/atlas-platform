@@ -1,0 +1,21 @@
+id: claims
+en: Insurance claim
+he: תביעה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- claim
+- תביעות ביטוח
+short: בקשה של מבוטח לפיצוי על אירוע מכוסה. תהליך התביעות הוא בין הגדולים בחברת ביטוח, וגם מקור מרכזי לנתונים.
+long: null
+lessons: []
+see:
+- policy
+- underwriting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

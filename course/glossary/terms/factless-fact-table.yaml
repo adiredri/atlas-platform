@@ -1,0 +1,21 @@
+id: factless-fact-table
+en: Factless fact table
+he: טבלת עובדות ללא מדדים
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- factless fact
+- fact-less
+short: עובדה שרושמת שאירוע קרה בלי מדד מספרי, כמו נוכחות בהכשרה או זכאות לעמלה. סופרים בה שורות.
+long: null
+lessons: []
+see:
+- fact-table
+- grain
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

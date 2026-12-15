@@ -1,0 +1,21 @@
+id: full-text-search
+en: Full-text search
+he: חיפוש טקסט חופשי
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- fts
+- inverted index
+short: חיפוש בתוכן טקסטואלי בעזרת אינדקס הפוך, עם דירוג רלוונטיות, בניגוד להשוואה מדויקת של ערכים.
+long: null
+lessons: []
+see:
+- elasticsearch
+- index
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

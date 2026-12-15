@@ -1,0 +1,23 @@
+id: hot-warm-cold
+en: Hot, warm and cold storage
+he: אחסון חם, פושר וקר
+kind: term
+domains:
+- storage
+- cloud
+tier: 2
+icon: null
+aliases:
+- storage tiers
+- storage tiering
+- שכבות אחסון
+short: חלוקת הנתונים לפי תדירות הגישה. נתונים חמים בשכבה מהירה ויקרה, נתונים קרים בשכבה זולה ואיטית.
+long: null
+lessons: []
+see:
+- object-storage
+- cost-optimization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

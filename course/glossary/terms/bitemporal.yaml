@@ -1,0 +1,21 @@
+id: bitemporal
+en: Bitemporal modeling
+he: מידול דו-זמני
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- bi-temporal
+- valid time transaction time
+short: 'שמירה של שני צירי זמן: מתי העובדה נכונה בעולם, ומתי המערכת למדה עליה. מאפשר לתקן עבר בלי לאבד מה ידענו אז.'
+long: null
+lessons: []
+see:
+- scd2
+- late-arriving-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

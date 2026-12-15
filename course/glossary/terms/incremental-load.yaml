@@ -15,7 +15,10 @@ aliases:
 short: קליטה או עיבוד של מה שהשתנה מאז הפעם הקודמת בלבד, בעזרת watermark או CDC. מהירה וזולה, אבל דורשת
   טיפול בנתונים מאחרים.
 long: null
-lessons: []
+lessons:
+- m02-l2
+- m06-l1
+- m23-l6
 see:
 - watermark
 - cdc

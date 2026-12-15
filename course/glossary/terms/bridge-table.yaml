@@ -1,0 +1,21 @@
+id: bridge-table
+en: Bridge table
+he: טבלת גשר
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- many to many
+- m2m
+short: טבלה שפותרת קשר רבים-לרבים בין עובדה לממד, למשל סוכן שמשויך לכמה סוכנויות.
+long: null
+lessons: []
+see:
+- dimension
+- foreign-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,70 @@
+id: py-110
+lang: python
+title_he: עמלה מדורגת (שיעור שולי) בלי apply
+difficulty: hard
+topics:
+- pandas
+- numpy
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import pandas as pd
+  import numpy as np
+  t = pd.DataFrame({
+      "agent_id": ["A1", "A2", "A3", "A4", "A5", "A6"],
+      "total":    [0.0, 800.0, 1000.0, 3000.0, 5000.0, 7500.0],
+  })
+starter: |
+  import pandas as pd
+  import numpy as np
+  # t מוגדר כבר: סך המכירות של כל סוכן
+  result = t
+prompt: |-
+  העמלה מחושבת בשיעור **שולי** (כמו מדרגות מס): על 1,000 הראשונים 5%, על החלק מ-1,000 עד 5,000 שיעור 8%, ועל כל מה שמעל 5,000 שיעור 12%. (מי שמכר 3,000 מקבל 5% על 1,000 ועוד 8% על 2,000.)
+
+  חשבו `commission` (מעוגל לשתי ספרות) לכל סוכן **בלי `apply` ובלי לולאה**, בעזרת פעולות וקטוריות. החזירו `agent_id` ו-`commission`.
+hints:
+- 'חשבו את הסכום שנופל בכל מדרגה בנפרד: `np.clip(total, 0, 1000)` למדרגה הראשונה.'
+- 'מדרגה שנייה: `np.clip(total - 1000, 0, 4000)`. שלישית: `np.maximum(total - 5000, 0)`.'
+- העמלה היא סכום המכפלות של כל חלק בשיעור שלו.
+solution: |
+  x = t["total"]
+  tier1 = np.clip(x, 0, 1000)
+  tier2 = np.clip(x - 1000, 0, 4000)
+  tier3 = np.maximum(x - 5000, 0)
+  out = t.assign(commission=(tier1 * 0.05 + tier2 * 0.08 + tier3 * 0.12).round(2))
+  result = out[["agent_id", "commission"]]
+expected:
+  columns:
+  - agent_id
+  - commission
+  rows:
+  - - A1
+    - 0.0
+  - - A2
+    - 40.0
+  - - A3
+    - 50.0
+  - - A4
+    - 210.0
+  - - A5
+    - 370.0
+  - - A6
+    - 670.0
+compare:
+  mode: ordered
+explanation: טעות נפוצה היא להחיל את השיעור הגבוה על כל הסכום (שיעור "מדרגה" במקום "שולי"). פירוק לחלקים
+  עם `clip` עושה את החישוב וקטורי, מהיר פי מאות מ-`apply` על שורות, ואפשר לבדוק כל מדרגה בנפרד. בפרויקט
+  אמיתי טבלת המדרגות נשמרת כנתונים ולא כקבועים בקוד.
+interviewer_checks: 'בודקים שהמועמד מבין שיעור שולי לעומת שיעור על כל הסכום, ומעדיף וקטוריזציה על apply.
+  בונוס: `pd.cut`, ומקרי קצה על גבולות (1000 בדיוק).'
+spark_note: 'ב-Spark: `F.least`/`F.greatest` (או `F.when`) מחליפים את `clip`. אין צורך ב-UDF, וה-Catalyst
+  מבצע אופטימיזציה לביטוי.'
+lessons:
+- m33-l8
+verified: '2026-12-15'
+status: ready

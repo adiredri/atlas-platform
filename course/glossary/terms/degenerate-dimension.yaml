@@ -12,7 +12,8 @@ aliases:
 short: 'degenerate: מזהה (כמו מספר חשבונית) שנשמר בטבלת העובדות בלי טבלת ממד. junk: איחוד דגלים קטנים
   בטבלה אחת.'
 long: null
-lessons: []
+lessons:
+- m05-l2
 see:
 - dimension
 - fact-table

@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: האובייקט שדרכו קוראים נתונים ומריצים שאילתות ב-Spark. נקרא בדרך כלל `spark`. בענן הוא כבר קיים, ומקומית בונים אותו.
-lessons: []
+lessons:
+- m34-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

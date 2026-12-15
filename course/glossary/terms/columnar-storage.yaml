@@ -1,0 +1,24 @@
+id: columnar-storage
+en: Columnar storage
+he: אחסון עמודתי
+kind: term
+domains:
+- storage
+- processing
+tier: 1
+icon: null
+aliases:
+- column store
+- עמודתי
+- column-oriented
+short: שומר כל עמודה ברצף במקום כל שורה. שאילתה אנליטית קוראת רק את העמודות שהיא צריכה, והדחיסה יעילה יותר.
+long: null
+lessons: []
+see:
+- apache-parquet
+- compression
+- olap-cube
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

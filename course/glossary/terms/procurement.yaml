@@ -1,0 +1,21 @@
+id: procurement
+en: Procurement
+he: רכש
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- vendor selection
+- פרוקיורמנט
+short: 'התהליך שבו הארגון בוחר וקונה כלים ושירותים: הצעות מחיר, אבטחה ומשפט. בארגון גדול קונים כך כלי נתונים.'
+long: null
+lessons: []
+see:
+- vendor-lock-in
+- tco
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -12,7 +12,8 @@ aliases:
 short: העברת שורות בין מחשבים ברשת כדי שיגיעו למקום הנכון, למשל ב-join או groupBy. הפעולה היקרה ביותר
   ב-Spark.
 long: null
-lessons: []
+lessons:
+- m04-l3
 see:
 - broadcast-join
 - data-skew

@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: טרנספורמציה (select, filter, join) רק מתארת חישוב. פעולה (count, show, write) מפעילה אותו בפועל.
-lessons: []
+lessons:
+- m34-l2
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

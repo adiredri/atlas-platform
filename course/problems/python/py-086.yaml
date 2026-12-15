@@ -1,0 +1,65 @@
+id: py-086
+lang: python
+title_he: 'תשלומים יתומים: Anti-join אחרי נרמול מפתח'
+difficulty: medium
+topics:
+- pandas
+- anti-join
+- merge
+- data-quality
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  payments = pd.DataFrame({
+      "payment_id": ["P1", "P2", "P3", "P4", "P5"],
+      "policy_id":  ["pol-1", " POL-2 ", "pol-9", None, "pol-1"],
+      "amount":     [100.0, 80.0, 60.0, 40.0, 25.0],
+  })
+  policies = pd.DataFrame({
+      "policy_id": ["POL-1", "POL-2", "POL-2", "POL-3"],
+      "status":    ["active", "active", "active", "lapsed"],
+  })
+starter: |
+  import pandas as pd
+  # payments ו-policies מוגדרים כבר
+  result = payments
+prompt: |-
+  מצאו תשלומים "יתומים": תשלום שאין לו פוליסה ב-`policies`. לפני ההשוואה נרמלו את `policy_id` בתשלומים (הסרת רווחים ואותיות גדולות). תשלום בלי `policy_id` (null) נחשב יתום.
+
+  שימו לב: `policies` מכילה את `POL-2` פעמיים. החזירו את `payment_id`, `policy_id` (המקורי, לא המנורמל) ו-`amount` של היתומים, ממוינים לפי `payment_id`, בלי כפילויות.
+hints:
+- 'צרו עמודה מנורמלת: `payments["policy_id"].str.strip().str.upper()`.'
+- אפשר `merge(..., how="left", indicator=True)` על פוליסות ייחודיות, או `~isin(...)`.
+- אם משתמשים ב-merge ולא מסירים כפילויות ב-policies קודם, שורות התשלום יוכפלו.
+solution: |
+  norm = payments["policy_id"].str.strip().str.upper()
+  known = set(policies["policy_id"])
+  mask = ~norm.isin(known)
+  result = payments.loc[mask, ["payment_id", "policy_id", "amount"]].sort_values("payment_id").reset_index(drop=True)
+expected:
+  columns:
+  - payment_id
+  - policy_id
+  - amount
+  rows:
+  - - P3
+    - pol-9
+    - 60.0
+  - - P4
+    - null
+    - 40.0
+compare:
+  mode: ordered
+explanation: 'Anti-join הוא "שורות בצד אחד בלי התאמה בצד שני". `isin` הוא הדרך הבטוחה כי הוא לא מכפיל
+  שורות כשבצד הימני יש כפילויות, ו-null אף פעם לא "נמצא" ולכן הוא יתום. נרמול מפתחות לפני join הוא רוב
+  העבודה האמיתית: בלעדיו כל התשלומים עם רווח או אות קטנה היו מדווחים כיתומים.'
+interviewer_checks: 'בודקים נרמול מפתחות, טיפול ב-null, והבנה שמיזוג עם כפילויות מכפיל שורות. בונוס: `NOT
+  EXISTS` מול `LEFT JOIN ... IS NULL` ב-SQL.'
+spark_note: 'ב-Spark: `payments.join(policies, "policy_id", "left_anti")`. ה-join הזה לא מכפיל שורות.'
+lessons:
+- m33-l4
+verified: '2026-12-15'
+status: ready

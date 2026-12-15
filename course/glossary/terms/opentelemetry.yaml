@@ -1,0 +1,20 @@
+id: opentelemetry
+en: OpenTelemetry
+he: OpenTelemetry
+kind: tool
+domains:
+- devops
+tier: 3
+icon: opentelemetry
+aliases:
+- otel
+short: תקן וכלים פתוחים לאיסוף לוגים, מדדים ו-traces מיישומים, בלי תלות בספק ניטור מסוים.
+long: null
+lessons: []
+see:
+- observability-three-pillars
+- prometheus-grafana
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

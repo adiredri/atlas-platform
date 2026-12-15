@@ -10,11 +10,12 @@ aliases: []
 short: פונקציה ש-sorted, min ו-max מפעילים על כל איבר כדי להחליט לפי מה להשוות. מפתח שהוא tuple ממיין
   לפי כמה שדות.
 long: null
-lessons: []
+lessons:
+- m30-l9
 see:
 - lambda-function
 - order-by
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

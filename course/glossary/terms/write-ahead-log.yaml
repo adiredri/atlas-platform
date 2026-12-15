@@ -1,0 +1,22 @@
+id: write-ahead-log
+en: Write-ahead log
+he: יומן כתיבה מקדים
+kind: term
+domains:
+- storage
+- ingestion
+tier: 3
+icon: null
+aliases:
+- wal
+- redo log
+short: המסד כותב כל שינוי ליומן לפני שהוא מבצע אותו, כדי לשחזר אחרי קריסה. גם המקור ל-CDC מבוסס יומן.
+long: null
+lessons: []
+see:
+- transaction-log
+- change-data-capture-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

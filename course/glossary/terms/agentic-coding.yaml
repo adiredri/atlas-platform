@@ -1,0 +1,23 @@
+id: agentic-coding
+en: Agentic coding
+he: פיתוח סוכני
+kind: term
+domains:
+- ai-architecture
+- devops
+tier: 1
+icon: null
+aliases:
+- vibe coding
+- ai coding
+- ai pair programming
+short: 'עבודה שבה סוכן קוד מבצע משימות פיתוח שלמות: קורא קוד, מריץ בדיקות ועורך. המפתח מגדיר מטרה וסוקר.'
+long: null
+lessons: []
+see:
+- claude-code
+- human-in-the-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

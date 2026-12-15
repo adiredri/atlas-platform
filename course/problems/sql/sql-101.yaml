@@ -1,0 +1,52 @@
+id: sql-101
+lang: sql
+title_he: פוליסות לכל קו עסקים
+difficulty: medium
+topics:
+- join
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: ספרו פוליסות לכל line_of_business (מטבלת products) בשם policies. ממוינים לפי policies יורד ואז line_of_business.
+starter: |
+  SELECT pr.line_of_business, COUNT(*) AS policies
+  FROM policies p
+  -- השלימו
+  GROUP BY pr.line_of_business
+  ORDER BY policies DESC, pr.line_of_business;
+hints:
+- צירוף לטבלת הממד הקטנה.
+- צד אחד לאחד, ולכן אין הכפלה.
+- 'הצורה: JOIN products pr ON pr.product_id = p.product_id'
+solution: |
+  SELECT pr.line_of_business, COUNT(*) AS policies
+  FROM policies p
+  JOIN products pr ON pr.product_id = p.product_id
+  GROUP BY pr.line_of_business
+  ORDER BY policies DESC, pr.line_of_business;
+expected:
+  columns:
+  - line_of_business
+  - policies
+  rows:
+  - - Property & Casualty
+    - 30
+  - - Health
+    - 18
+  - - Life
+    - 10
+compare:
+  mode: ordered
+diagnostics: []
+explanation: מפתח product_id ייחודי בטבלת products, ולכן הצירוף לא מכפיל. טבלת הממד קטנה, ובספארק תשודר (broadcast).
+interviewer_checks: בודקים אם המועמד מוודא ייחוד מפתח בממד.
+spark_note: ב-Spark הממד הקטן מתאים ל-BroadcastHashJoin.
+lessons:
+- m24-l3
+verified: '2026-12-15'
+status: ready

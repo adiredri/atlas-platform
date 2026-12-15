@@ -12,7 +12,9 @@ aliases:
 - schema_evolution
 short: היכולת של פורמט או טבלה לקבל שינויי מבנה (הוספת עמודה, הרחבת טיפוס) בלי לשכתב את כל הנתונים.
 long: null
-lessons: []
+lessons:
+- m01-l3
+- m07-l4
 see:
 - schema-drift
 - delta-lake

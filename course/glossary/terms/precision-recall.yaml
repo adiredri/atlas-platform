@@ -1,15 +1,22 @@
 id: precision-recall
-en: precision and recall
-he: דיוק התראה ותפיסה (precision ו-recall)
+en: Precision and recall
+he: דיוק ושליפה
 kind: term
 domains:
 - ml-ai
-tier: 1
+tier: 2
 icon: null
-aliases: []
-short: precision הוא כמה מההתראות היו נכונות, ו-recall הוא כמה מהמקרים האמיתיים נתפסו. הסף קובע את האיזון ביניהם.
+aliases:
+- precision
+- recall
+- f1
+short: 'דיוק: מתוך מה שסימנו, כמה נכון. שליפה: מתוך מה שהיה נכון, כמה מצאנו. בין השניים יש תמיד מחיר.'
+long: null
 lessons: []
 see:
-- class-imbalance
-- baseline-model
-status: stub
+- anomaly-detection
+- overfitting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

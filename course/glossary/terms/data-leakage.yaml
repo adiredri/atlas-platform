@@ -1,15 +1,22 @@
 id: data-leakage
-en: data leakage
-he: דליפת נתונים (ב-ML)
+en: Data leakage
+he: דליפת נתונים בלמידה
 kind: term
 domains:
 - ml-ai
-tier: 1
+- quality
+tier: 2
 icon: null
-aliases: []
-short: 'מידע שלא יהיה זמין בזמן החיזוי האמיתי נכנס לאימון. התוצאה: מדדים מצוינים באימון ומודל שנכשל בייצור.'
+aliases:
+- target leakage
+- label leakage
+short: כשמידע מהעתיד או מהתשובה עצמה חדר לנתוני האימון, והמודל נראה מצוין באימון וגרוע בייצור.
+long: null
 lessons: []
 see:
-- point-in-time-correctness
-- label
-status: stub
+- train-test-split
+- point-in-time
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

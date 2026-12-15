@@ -1,0 +1,23 @@
+id: azure-active-directory
+en: Microsoft Entra ID
+he: Microsoft Entra ID
+kind: tool
+domains:
+- security
+- cloud
+tier: 2
+icon: null
+aliases:
+- azure ad
+- active directory
+- aad
+short: שירות הזהויות של Microsoft, בעבר Azure Active Directory. מנהל משתמשים, קבוצות ו-service principals.
+long: null
+lessons: []
+see:
+- service-principal
+- authentication
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: model-serving
+en: Model serving
+he: הגשת מודלים
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- model deployment
+- endpoint
+short: הפעלת מודל כשירות שאפשר לקרוא לו מיישומים, עם סקיילינג, ניטור וגרסאות.
+long: null
+lessons: []
+see:
+- inference
+- mlops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

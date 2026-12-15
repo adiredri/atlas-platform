@@ -1,14 +1,25 @@
 id: auto-cdc
-en: "AUTO CDC flow"
-he: "זרם CDC אוטומטי"
+en: AUTO CDC flow
+he: זרם CDC אוטומטי
 kind: term
 domains:
 - processing
 - ingestion
 tier: 2
 icon: null
-aliases: []
-short: "הצהרה ב-Lakeflow שמחילה שינויים (יצירה, עדכון, מחיקה) על טבלת יעד לפי מפתח וסדר, כולל טיפול באירועים שהגיעו בסדר שגוי."
-lessons: []
-see: []
-status: stub
+aliases:
+- apply_changes
+- create_auto_cdc_flow
+short: הצהרה ב-Lakeflow שמחילה שינויים (יצירה, עדכון, מחיקה) על טבלת יעד לפי מפתח וסדר, כולל טיפול באירועים שהגיעו בסדר שגוי.
+long: library/auto-cdc.md
+lessons:
+- m09-l3
+see:
+- cdc
+- declarative-pipelines
+- scd2
+- tombstone
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

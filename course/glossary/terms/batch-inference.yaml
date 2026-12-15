@@ -1,0 +1,20 @@
+id: batch-inference
+en: Batch inference
+he: הסקה באצווה
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- batch scoring
+short: הרצת מודל על כמות גדולה של נתונים בבת אחת, בתזמון, בניגוד להסקה בזמן אמת. זולה ופשוטה כשאין צורך בתשובה מיידית.
+long: null
+lessons: []
+see:
+- inference
+- batch-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

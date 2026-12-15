@@ -18,7 +18,7 @@ Hebrew sections: מה זה, מתי משתמשים, דוגמה, חלופות, ע�
 | `aliases` | Spellings that search must match: Hebrew spellings, abbreviations, and the `snake_case` form of the id. |
 | `short` | One or two sentences in Hebrew. |
 | `long` | Path to the extended entry, relative to `course/`, or `null`. |
-| `lessons` | Filled in by the lesson authors as lessons land. Empty now. |
+| `lessons` | Lessons that introduce the term. Do not edit by hand: run `python -m tools.course_ci link-lessons` (CI warns when a list is stale). |
 | `see` | Ids of related entries. Every id must exist. |
 | `in_project` | True when `adiredri/insurance-agent-commissions` uses it. |
 | `used_by_site` | True when the course site itself runs on it (Supabase, Vercel, JWT and so on). |
@@ -39,6 +39,16 @@ Hebrew sections: מה זה, מתי משתמשים, דוגמה, חלופות, ע�
 The first 63 come from the spec `#library` demo and keep its wording. The rest were added by domain.
 Entries marked `used_by_site` were added at the request of the plan v2 change (accounts and hosting).
 
+## Batch 2 (WS-D), 2026-12-15
+
+819 entries (365 before): 412 new from this batch (nine of them folded into the AI track's entries when both landed, so 777 counting only this batch plus main, then the AI track's additions), 48 lesson-thread stubs completed, 61 extended entries (21 new, each checked against real paths in the repo).
+New domains: `business` (org, strategy, finance), `product-management` (agile, documents, meetings) and `ai-architecture` (LLM applications, Claude, agents).
+Other threads (org and business, AI track) add their own stubs under the same format. If a stub has the same id as an entry here, keep this one and merge the aliases.
+
+The library UI is `site/src/features/library/` (routes `/library` and `/term/:id`, plus palette search). Tool logos come from
+`icons.data.json`, generated from the `icon:` slugs by `npm run gen:icons` in `site/`; a test fails when it is out of date.
+The sort "popularity" is `tier`, then entries the repo uses, then entries with an extended entry or lessons (`popularityRank` in `model.ts`).
+
 ## Popularity and tier: sources and limits
 
 Tiers are an editorial judgement from public signals, not a computed rank. What was actually consulted:
@@ -58,9 +68,14 @@ Tiers are an editorial judgement from public signals, not a computed rank. What 
 - Fabric is billed by capacity units plus OneLake storage. No prices are quoted in entries.
 - Databricks pipelines naming: "Lakeflow Spark Declarative Pipelines" (earlier "Lakeflow Declarative Pipelines", earlier Delta Live Tables).
 
+- Qlik completed its acquisition of Talend on 2023-05-16 (Qlik press release and trade press).
+- Azure Active Directory was renamed Microsoft Entra ID (announced 2023-07-11, Microsoft Learn).
+- Databricks Workflows is now called Lakeflow Jobs (Databricks blog, 2025).
+- Entries added in batch 2 otherwise state no version, price or limit, so they need no dated source.
+
 ## Known gaps
 
-- `lessons` is empty everywhere until lesson authors link terms.
+- A term only gets `lessons` once a lesson lists it in `terms`; many batch 2 entries have none yet.
 - Extended entries that mention ADR 0015 (DuckDB) point to a decision WS-C has not merged yet.
-- WS-B's term schema is not merged yet. These files follow the spec `#tech` field list. Field names may need one pass once `course/schema/term.schema.json` lands.
-- Tiers 2 and 3 for the next batches (to 400 and 600 terms) are not started.
+- Popularity is editorial. A measured count (job posts, GitHub stars) is a follow-up.
+- The library has no entry preview sheet: a card opens the entry page, and lessons show a small definition card (Prose.tsx).

@@ -1,0 +1,22 @@
+id: mock
+en: Mock and stub
+he: דמה בבדיקות
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- stub
+- fake
+- test double
+short: רכיב מזויף שמחליף תלות אמיתית, כמו מסד או API, כדי שהבדיקה תהיה מהירה ויציבה.
+long: null
+lessons: []
+see:
+- pytest
+- test-pyramid
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

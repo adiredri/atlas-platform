@@ -11,11 +11,14 @@ aliases:
 - left outer join
 short: צירוף ששומר את כל שורות הטבלה השמאלית. כשאין התאמה, עמודות הצד הימני הן NULL.
 long: null
-lessons: []
+lessons:
+- m21-l4
 see:
-- join
 - anti-join
+- inner-join
+- join
+- 'null'
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

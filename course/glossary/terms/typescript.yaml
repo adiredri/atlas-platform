@@ -1,0 +1,20 @@
+id: typescript
+en: TypeScript
+he: TypeScript
+kind: language
+domains:
+- languages
+tier: 2
+icon: typescript
+aliases:
+- ts
+short: JavaScript עם טיפוסים סטטיים, שמתקמפל לג'אווה סקריפט. האתר שאתם גולשים בו כתוב בה.
+long: null
+lessons: []
+see:
+- javascript
+- type-checking
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

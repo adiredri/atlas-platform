@@ -1,0 +1,19 @@
+id: alation
+en: Alation
+he: Alation
+kind: tool
+domains:
+- governance
+tier: 3
+icon: null
+aliases: []
+short: קטלוג נתונים ארגוני שמאפשר חיפוש ושיתוף ידע על נתונים.
+long: null
+lessons: []
+see:
+- data-catalog-tool
+- metadata-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

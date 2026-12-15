@@ -1,0 +1,22 @@
+id: self-service-analytics
+en: Self-service analytics
+he: אנליטיקה בשירות עצמי
+kind: term
+domains:
+- serving-bi
+- business
+tier: 2
+icon: null
+aliases:
+- self service bi
+- self-service
+short: מאפשרת לאנשי עסק לשאול שאלות על הנתונים בעצמם, בלי להזמין דוח מצוות הנתונים. דורשת נתונים נקיים ושכבה סמנטית.
+long: null
+lessons: []
+see:
+- semantic-layer
+- data-literacy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

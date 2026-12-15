@@ -1,0 +1,60 @@
+id: sql-086
+lang: sql
+title_he: פוליסות מבוטלות עם שם מוצר
+difficulty: easy
+topics:
+- inner-join
+- join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו policy_id ו-product_name של פוליסות עם policy_status = 'Cancelled'. ממוינות לפי policy_id.
+starter: |
+  SELECT p.policy_id, pr.product_name
+  FROM policies p
+  -- השלימו
+  ORDER BY p.policy_id;
+hints:
+- צריך עמודה מטבלת products.
+- JOIN לפי product_id.
+- 'הצורה: JOIN products pr ON pr.product_id = p.product_id WHERE p.policy_status = ''Cancelled'''
+solution: |
+  SELECT p.policy_id, pr.product_name
+  FROM policies p
+  JOIN products pr ON pr.product_id = p.product_id
+  WHERE p.policy_status = 'Cancelled'
+  ORDER BY p.policy_id;
+expected:
+  columns:
+  - policy_id
+  - product_name
+  rows:
+  - - POL0017
+    - Homeowners
+  - - POL0019
+    - Supplemental Health
+  - - POL0020
+    - Supplemental Health
+  - - POL0028
+    - Personal Umbrella
+  - - POL0035
+    - Homeowners
+  - - POL0041
+    - Supplemental Health
+  - - POL0042
+    - Renters
+compare:
+  mode: ordered
+diagnostics: []
+explanation: צירוף פנימי משאיר רק שורות שיש להן התאמה בשני הצדדים. הסינון אחרי הצירוף לא משנה את התוצאה, והמנוע
+  דוחף אותו מוקדם.
+interviewer_checks: בודקים שהמועמד מצרף לפי מפתח ולא לפי מכפלה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l3
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,58 @@
+id: py-091
+lang: python
+title_he: ספירת ערכים חסרים בכל עמודה
+difficulty: easy
+topics:
+- python-dict
+- 'null'
+- data-profiling
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  rows = [
+      {"policy_id": "P1", "agent_id": "A1", "premium": 100.0},
+      {"policy_id": "P2", "agent_id": "",   "premium": None},
+      {"policy_id": "P3", "agent_id": "  ", "premium": 80.0},
+      {"policy_id": "P4", "premium": 60.0},
+      {"policy_id": None, "agent_id": "A2", "premium": 0.0},
+  ]
+  columns = ["policy_id", "agent_id", "premium"]
+starter: |
+  # rows ו-columns מוגדרים כבר
+  result = {}
+prompt: |-
+  בנו מילון: לכל עמודה ב-`columns`, כמה שורות "חסרות" בה. ערך חסר הוא: המפתח לא קיים בשורה, או `None`, או מחרוזת ריקה / רק רווחים. הערך `0` אינו חסר.
+
+  החזירו מילון בצורה `{עמודה: כמות}`.
+hints:
+- 'עוברים על כל עמודה ועל כל שורה: `row.get(col)` מחזיר `None` כשהמפתח חסר.'
+- 'מחרוזת חסרה: `isinstance(v, str) and v.strip() == ""`.'
+- 'שימו לב שלא תכתבו `if not v`: זה היה סופר גם את `0.0`.'
+solution: |
+  def missing(v):
+      return v is None or (isinstance(v, str) and v.strip() == "")
+
+  result = {c: sum(1 for r in rows if missing(r.get(c))) for c in columns}
+expected:
+  columns:
+  - policy_id
+  - agent_id
+  - premium
+  rows:
+  - - 1
+    - 3
+    - 1
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: 'כמעט תמיד "חסר" אינו רק `None`: יש גם מפתח שלא קיים (JSON חופשי) ומחרוזות ריקות. הבדיקה
+  `if not v` מוציאה החוצה גם `0`, שהוא ערך עסקי חוקי, ולכן בודקים במפורש. זה הצעד הראשון בכל profiling.'
+interviewer_checks: בודקים שהמועמד מבדיל בין 0, מחרוזת ריקה ו-null, ולא מסתמך על truthiness.
+lessons:
+- m30-l4
+- m30-l6
+- m33-l6
+verified: '2026-12-15'
+status: ready

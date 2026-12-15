@@ -10,12 +10,18 @@ aliases:
 - date_trunc
 - strftime
 - date_format
+- date functions
+- datediff
+- date_add
 short: 'פונקציה שגוזרת או מחשבת על תאריכים: חודש משנה, הפרש ימים, תחילת חודש. השמות משתנים בין מנועים.'
 long: null
-lessons: []
+lessons:
+- m21-l6
 see:
+- casting
+- string-function
 - timezone
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

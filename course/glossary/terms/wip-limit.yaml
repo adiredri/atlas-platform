@@ -1,0 +1,20 @@
+id: wip-limit
+en: WIP limit
+he: הגבלת עבודה פתוחה
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- work in progress
+short: הגבלה על כמה משימות נמצאות בו זמנית בשלב מסוים. מאלצת לסיים לפני שמתחילים עוד.
+long: null
+lessons: []
+see:
+- kanban
+- cycle-time
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

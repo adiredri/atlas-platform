@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: הטיפוס של כל הערכים בעמודה, כמו int64, float64, object או datetime64. הוא קובע אילו פעולות מותרות ומה מהירותן.
-lessons: []
+lessons:
+- m33-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

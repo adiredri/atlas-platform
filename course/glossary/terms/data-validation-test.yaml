@@ -1,0 +1,22 @@
+id: data-validation-test
+en: Data test vs unit test
+he: בדיקת נתונים מול בדיקת קוד
+kind: term
+domains:
+- quality
+- devops
+tier: 2
+icon: null
+aliases:
+- data tests
+- data unit test
+short: בדיקת קוד בודקת שהלוגיקה נכונה על קלט מדומה. בדיקת נתונים בודקת שהנתונים האמיתיים עומדים בכללים. צריך את שתיהן.
+long: null
+lessons: []
+see:
+- test-pyramid
+- expectations
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

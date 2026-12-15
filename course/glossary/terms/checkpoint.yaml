@@ -1,14 +1,25 @@
 id: checkpoint
-en: "checkpoint"
-he: "נקודת בדיקה"
+en: checkpoint
+he: נקודת בדיקה
 kind: term
 domains:
 - streaming
 - ingestion
 tier: 2
 icon: null
-aliases: []
-short: "מקום שבו זרם או Job שומר איפה עצר ומה כבר עיבד. הרצה חדשה ממשיכה משם, בלי לעבד שוב ובלי לדלג."
-lessons: []
-see: []
-status: stub
+aliases:
+- checkpoint location
+- checkpointing
+short: מקום שבו זרם או Job שומר איפה עצר ומה כבר עיבד. הרצה חדשה ממשיכה משם, בלי לעבד שוב ובלי לדלג.
+long: library/checkpoint.md
+lessons:
+- m02-l4
+see:
+- auto-loader
+- micro-batch
+- offset
+- stateful-processing
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

@@ -1,0 +1,22 @@
+id: trigger-available-now
+en: Trigger availableNow
+he: הפעלה חד-פעמית של סטרימינג
+kind: term
+domains:
+- streaming
+- orchestration
+tier: 3
+icon: null
+aliases:
+- availablenow
+- trigger once
+short: הרצת זרם שמעבד את כל הנתונים שהצטברו ונעצר. מאפשר להשתמש ב-checkpoint ובקוד סטרימינג בתזמון של Job רגיל.
+long: null
+lessons: []
+see:
+- checkpoint
+- micro-batch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

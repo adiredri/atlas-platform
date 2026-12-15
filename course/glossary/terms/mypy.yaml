@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: כלי שבודק הערות טיפוסים בקוד פייתון ומדווח על שימושים שאינם מתאימים להן.
-lessons: []
+lessons:
+- m35-l4
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

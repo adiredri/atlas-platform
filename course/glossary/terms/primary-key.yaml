@@ -13,7 +13,8 @@ aliases:
 - primary_key
 short: עמודה (או כמה) שמזהה כל שורה באופן חד-ערכי. ב-payments זה payment_id.
 long: null
-lessons: []
+lessons:
+- m-1-l4
 see:
 - foreign-key
 - surrogate-key

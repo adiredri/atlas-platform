@@ -9,10 +9,11 @@ icon: null
 aliases: []
 short: לקיחת קטע מרשימה או מטקסט עם [התחלה:סוף:צעד]. אינדקס שלילי סופר מהסוף, והחיתוך מחזיר עותק חדש.
 long: null
-lessons: []
+lessons:
+- m30-l3
 see:
 - python-list
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

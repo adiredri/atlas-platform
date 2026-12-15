@@ -9,10 +9,11 @@ icon: null
 aliases: []
 short: 'עצם שמשמש עם with: קוד כניסה לפני הבלוק וקוד יציאה אחריו, גם אם היתה חריגה. כך סוגרים קבצים וחיבורים.'
 long: null
-lessons: []
+lessons:
+- m31-l4
 see:
 - python-exception
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

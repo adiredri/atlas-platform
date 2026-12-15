@@ -1,0 +1,22 @@
+id: amazon-rds
+en: Amazon RDS
+he: Amazon RDS
+kind: tool
+domains:
+- storage
+- cloud
+tier: 2
+icon: null
+aliases:
+- rds
+- aurora
+short: שירות מסדי נתונים יחסיים מנוהל של AWS, כמו PostgreSQL ו-MySQL, עם גיבויים ושדרוגים שמנוהלים על ידי הספק.
+long: null
+lessons: []
+see:
+- postgresql
+- mysql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

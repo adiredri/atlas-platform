@@ -11,7 +11,7 @@ aliases:
 - mcp server
 short: תקן פתוח שמגדיר איך מודל שפה מתחבר לכלים ולמקורות נתונים חיצוניים דרך שרתים אחידים. מאפשר לסוכן
   לגשת ל-Databricks, GitHub ועוד.
-long: null
+long: library/mcp.md
 lessons: []
 see:
 - ai-agent

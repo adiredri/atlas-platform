@@ -1,0 +1,21 @@
+id: gross-margin
+en: Gross margin
+he: רווח גולמי
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- gross profit
+- margin
+short: ההכנסה פחות עלות ישירה, באחוזים. מראה כמה נשאר מכל שקל מכירה לפני הוצאות כלליות.
+long: null
+lessons: []
+see:
+- roi
+- unit-economics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

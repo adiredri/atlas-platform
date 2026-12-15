@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: פורמט שבו כל שורה בקובץ היא אובייקט JSON שלם. אפשר להוסיף שורות בסוף ולקרוא כל שורה בנפרד.
-lessons: []
+lessons:
+- m32-l3
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

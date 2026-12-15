@@ -1,0 +1,20 @@
+id: azure-functions
+en: Azure Functions
+he: Azure Functions
+kind: tool
+domains:
+- cloud
+- processing
+tier: 2
+icon: null
+aliases: []
+short: פונקציות ללא שרת ב-Azure, שמופעלות בתגובה לאירוע או בתזמון.
+long: null
+lessons: []
+see:
+- serverless-function
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

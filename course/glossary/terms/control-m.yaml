@@ -1,0 +1,19 @@
+id: control-m
+en: Control-M
+he: Control-M
+kind: tool
+domains:
+- orchestration
+tier: 3
+icon: null
+aliases: []
+short: מתזמן עבודות ארגוני מסורתי, נפוץ בבנקים ובחברות ביטוח, שמנהל תלויות בין משימות במערכות ישנות וחדשות.
+long: null
+lessons: []
+see:
+- orchestration
+- cron
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

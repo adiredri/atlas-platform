@@ -1,0 +1,21 @@
+id: decision-making-with-data
+en: Data-driven decision making
+he: קבלת החלטות מבוססת נתונים
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- data driven
+- data informed
+short: שימוש שיטתי בנתונים כבסיס להחלטות במקום אינטואיציה בלבד. מוגבל כשהנתונים לא אמינים או לא מובנים.
+long: null
+lessons: []
+see:
+- kpi
+- data-literacy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

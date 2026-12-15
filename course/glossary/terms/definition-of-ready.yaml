@@ -1,0 +1,21 @@
+id: definition-of-ready
+en: Definition of ready and done
+he: הגדרת מוכנות והגדרת סיום
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- dor
+- dod
+short: 'ready: מה צריך להיות ידוע לפני שמתחילים משימה. done: מה נדרש כדי שנחשיב אותה גמורה, כולל בדיקות ותיעוד.'
+long: null
+lessons: []
+see:
+- acceptance-criteria
+- backlog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

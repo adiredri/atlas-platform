@@ -13,7 +13,10 @@ aliases:
 short: השארת שורה אחת לכל מפתח, בדרך כלל האחרונה, בעזרת ROW_NUMBER. הכרחי כי מקורות מוסרים אירועים יותר
   מפעם אחת.
 long: null
-lessons: []
+lessons:
+- m04-l5
+- m06-l2
+- m22-l7
 see:
 - window-function
 - idempotency

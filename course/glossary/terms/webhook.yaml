@@ -1,0 +1,21 @@
+id: webhook
+en: Webhook
+he: וובהוק
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- web hook
+- callback url
+short: כתובת באתר שלנו שמערכת חיצונית קוראת לה כשקורה אירוע. דרך נפוצה לקבל נתונים בלי לשאול שוב ושוב.
+long: null
+lessons: []
+see:
+- api
+- push-vs-pull
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

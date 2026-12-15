@@ -12,7 +12,8 @@ aliases:
 - workflow
 short: 'ניהול הסדר, התזמון והתלויות בין משימות ב-pipeline: מה רץ, מתי, אחרי מה, ומה קורה כשמשהו נכשל.'
 long: library/orchestration.md
-lessons: []
+lessons:
+- m08-l1
 see:
 - dag
 - backfill

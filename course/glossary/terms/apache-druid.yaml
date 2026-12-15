@@ -1,0 +1,21 @@
+id: apache-druid
+en: Apache Druid
+he: Apache Druid
+kind: tool
+domains:
+- storage
+- serving-bi
+tier: 3
+icon: apachedruid
+aliases:
+- druid
+short: מסד אנליטי לשאילתות מהירות על נתוני זרם ואירועים בזמן אמת, למשל עבור דשבורדים חיים.
+long: null
+lessons: []
+see:
+- olap-cube
+- apache-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

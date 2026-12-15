@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && node scripts/check-tokens.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",
+    "gen:icons": "node scripts/gen-library-icons.mjs",
     "test": "vitest run && node --test scripts/vercel-ignore.test.mjs",
     "test:e2e": "playwright test --trace off",
     "test:e2e:update": "playwright test --trace off --update-snapshots",

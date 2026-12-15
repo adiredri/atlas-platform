@@ -1,0 +1,22 @@
+id: career-ladder
+en: Career ladder
+he: סולם קריירה
+kind: term
+domains:
+- business
+- roles
+tier: 2
+icon: null
+aliases:
+- levels
+- junior mid senior
+short: הגדרה של דרגות בתחום, מג'וניור ועד בכיר וראש, עם ציפיות לכל דרגה. עוזרת לתכנן קידום.
+long: null
+lessons: []
+see:
+- promotion
+- staff-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

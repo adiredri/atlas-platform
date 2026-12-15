@@ -1,0 +1,56 @@
+id: sql-092
+lang: sql
+title_he: כל הסוכנים עם עסקה או החזר
+difficulty: medium
+topics:
+- union
+- distinct
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו רשימה של agent_id יחיד שמופיע בטבלת העסקאות או בטבלת ההחזרים, ממוינת לפי agent_id, בלי כפילויות.
+starter: |
+  SELECT agent_id FROM commission_transactions
+  -- השלימו
+  ORDER BY agent_id;
+hints:
+- איחוד שתי תוצאות עם אותה עמודה.
+- UNION מסיר כפילויות.
+- 'הצורה: UNION SELECT agent_id FROM chargebacks'
+solution: |
+  SELECT agent_id FROM commission_transactions
+  UNION
+  SELECT agent_id FROM chargebacks
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  rows:
+  - - AGT001
+  - - AGT002
+  - - AGT003
+  - - AGT004
+  - - AGT005
+  - - AGT006
+  - - AGT007
+  - - AGT008
+  - - AGT009
+  - - AGT010
+  - - AGT011
+  - - AGT012
+  - - AGT013
+  - - AGT014
+compare:
+  mode: ordered
+diagnostics: []
+explanation: UNION מסיר כפילויות (ועולה במיון פנימי), UNION ALL משאיר הכול וזול יותר.
+interviewer_checks: בודקים מתי UNION ALL עדיף.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l3
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,20 @@
+id: topic
+en: Topic
+he: נושא
+kind: term
+domains:
+- streaming
+tier: 1
+icon: null
+aliases:
+- kafka topic
+short: ערוץ בעל שם שאליו נכתבות הודעות ומתוכו נקראות, למשל payment-events. ב-Kafka הוא מחולק למחיצות.
+long: null
+lessons: []
+see:
+- message-broker
+- partition-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

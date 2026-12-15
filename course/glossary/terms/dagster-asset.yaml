@@ -1,0 +1,21 @@
+id: dagster-asset
+en: Dagster software-defined asset
+he: נכס מוגדר בקוד ב-Dagster
+kind: term
+domains:
+- orchestration
+tier: 3
+icon: null
+aliases:
+- sda
+- software defined assets
+short: גישה שבה מגדירים נכסי נתונים ותלויותיהם, והמתזמן גוזר מהם את סדר ההרצה, במקום להגדיר משימות.
+long: null
+lessons: []
+see:
+- dagster
+- dag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

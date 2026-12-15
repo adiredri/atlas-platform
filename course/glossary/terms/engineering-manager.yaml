@@ -1,0 +1,22 @@
+id: engineering-manager
+en: Engineering manager
+he: מנהל צוות הנדסה
+kind: role
+domains:
+- business
+- roles
+tier: 2
+icon: null
+aliases:
+- em
+- מנהל צוות
+short: מנהל את האנשים, הקצב והמסירה של צוות הנדסה. פחות כותב קוד, יותר מסיר חסמים ומפתח אנשים.
+long: null
+lessons: []
+see:
+- tech-lead
+- head-of-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

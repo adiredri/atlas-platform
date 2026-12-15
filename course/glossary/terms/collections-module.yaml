@@ -10,11 +10,12 @@ aliases: []
 short: 'מודול בספרייה הסטנדרטית עם אוספים מיוחדים: Counter לספירה, defaultdict למילון עם ברירת מחדל, deque
   לתור.'
 long: null
-lessons: []
+lessons:
+- m31-l7
 see:
 - python-dict
 - python-module
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

@@ -12,7 +12,9 @@ aliases:
 short: סימון ל"אין ערך" או "לא ידוע". זה לא אפס ולא מחרוזת ריקה, והשוואה רגילה אליו מחזירה NULL ולא true
   או false.
 long: null
-lessons: []
+lessons:
+- m-1-l2
+- m20-l4
 see:
 - null-safe-equality
 - coalesce

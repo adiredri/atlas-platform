@@ -1,0 +1,22 @@
+id: vp-data
+en: VP Data
+he: סמנכ"ל נתונים
+kind: role
+domains:
+- business
+- roles
+tier: 2
+icon: null
+aliases:
+- vp of data
+- vice president data
+short: בכיר שמוביל את תחום הנתונים בחברה, כולל הנדסה, אנליטיקה ומדע נתונים, ומדווח להנהלה.
+long: null
+lessons: []
+see:
+- head-of-data
+- cdo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

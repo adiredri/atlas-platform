@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: 'הדפוס שמאחורי groupby: מפצלים את הנתונים לקבוצות, מחשבים משהו על כל קבוצה, ומאחדים לטבלה אחת.'
-lessons: []
+lessons:
+- m33-l3
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

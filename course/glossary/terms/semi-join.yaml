@@ -12,11 +12,12 @@ aliases:
 - left anti join
 short: צירוף שמחזיר שורות מהצד השמאלי שיש להן התאמה בימני, בלי להכפיל. כך מתורגמים EXISTS ו-IN.
 long: null
-lessons: []
+lessons:
+- m24-l3
 see:
 - anti-join
 - join
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

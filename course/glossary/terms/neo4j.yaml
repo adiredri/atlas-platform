@@ -1,0 +1,19 @@
+id: neo4j
+en: Neo4j
+he: Neo4j
+kind: tool
+domains:
+- storage
+tier: 3
+icon: neo4j
+aliases: []
+short: מסד גרפים שמאחסן ישויות וקשרים ביניהן ומתאים לשאילתות של רשתות, כמו זיהוי הונאות.
+long: null
+lessons: []
+see:
+- graph-database
+- nosql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: attention
+en: Attention mechanism
+he: מנגנון תשומת לב
+kind: term
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- self attention
+- attention
+short: שיטה שבה המודל שוקל את הקשר של כל מילה בקלט לכל האחרות, ובכך מבין הקשר רחב.
+long: null
+lessons: []
+see:
+- transformer
+- token
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

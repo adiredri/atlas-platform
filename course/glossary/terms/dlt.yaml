@@ -1,0 +1,19 @@
+id: dlt
+en: dlt
+he: dlt
+kind: tool
+domains:
+- ingestion
+tier: 3
+icon: null
+aliases: []
+short: ספריית פייתון בקוד פתוח לבניית צינורות טעינה, עם יצירת סכמה אוטומטית ועדכון הדרגתי.
+long: null
+lessons: []
+see:
+- python
+- elt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: role-playing-dimension
+en: Role-playing dimension
+he: ממד בתפקידים
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- role playing
+short: אותו ממד משמש כמה פעמים בעובדה אחת בתפקידים שונים. למשל ממד תאריך כתאריך הנפקה, תאריך תשלום ותאריך ביטול.
+long: null
+lessons: []
+see:
+- dimension
+- conformed-dimension
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,91 @@
+id: py-094
+lang: python
+title_he: retry עם backoff מעריכי
+difficulty: hard
+topics:
+- retry
+- exponential-backoff
+- python-exception
+- idempotency
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  class Flaky:
+      def __init__(self, failures, exc=ConnectionError):
+          self.left = failures
+          self.exc = exc
+          self.calls = 0
+      def __call__(self):
+          self.calls += 1
+          if self.left > 0:
+              self.left -= 1
+              raise self.exc("boom")
+          return "ok"
+starter: |
+  def call_with_retry(fn, max_attempts, base_delay, sleep):
+      # נסו עד max_attempts פעמים. בין ניסיונות המתינו base_delay * 2**(מספר הכישלונות-1) דרך sleep(שניות).
+      # מנסים שוב רק על ConnectionError. כל שגיאה אחרת נזרקת מיד.
+      ...
+python_epilogue: |
+  result = []
+  for name, failures, exc, attempts in [("recovers", 3, ConnectionError, 5), ("gives_up", 99, ConnectionError, 3), ("not_retryable", 1, ValueError, 5)]:
+      f = Flaky(failures, exc)
+      delays = []
+      try:
+          outcome = call_with_retry(f, attempts, 1, delays.append)
+      except Exception as e:
+          outcome = type(e).__name__
+      result.append({"scenario": name, "outcome": outcome, "calls": f.calls, "delays": ",".join(str(d) for d in delays)})
+prompt: |-
+  כתבו `call_with_retry(fn, max_attempts, base_delay, sleep)`. היא קוראת ל-`fn()` ומחזירה את התוצאה. על `ConnectionError` ממתינים ומנסים שוב, עם השהיה שמכפילה את עצמה: `base_delay`, `2*base_delay`, `4*base_delay`... ההשהיה מבוצעת בקריאה ל-`sleep(שניות)` (מקבלים אותה כפרמטר כדי שהבדיקה לא תחכה באמת).
+
+  שלושה כללים שחשוב לקיים: לא ממתינים אחרי הניסיון **האחרון**; אחרי `max_attempts` כישלונות זורקים את השגיאה האחרונה; כל שגיאה שאינה `ConnectionError` נזרקת מיד, בלי ניסיון חוזר.
+hints:
+- לולאה על מספר הניסיון, עם `try`/`except ConnectionError`.
+- 'מחשבים השהיה רק אם זה לא הניסיון האחרון: `base_delay * 2 ** (attempt - 1)` כש-attempt מתחיל מ-1.'
+- בניסיון האחרון עושים `raise` (בלי sleep). `ValueError` לא נתפס בכלל, ולכן עובר החוצה לבד.
+solution: |
+  def call_with_retry(fn, max_attempts, base_delay, sleep):
+      for attempt in range(1, max_attempts + 1):
+          try:
+              return fn()
+          except ConnectionError:
+              if attempt == max_attempts:
+                  raise
+              sleep(base_delay * 2 ** (attempt - 1))
+expected:
+  columns:
+  - scenario
+  - outcome
+  - calls
+  - delays
+  rows:
+  - - recovers
+    - ok
+    - 4
+    - 1,2,4
+  - - gives_up
+    - ConnectionError
+    - 3
+    - 1,2
+  - - not_retryable
+    - ValueError
+    - 1
+    - ''
+compare:
+  mode: ordered
+explanation: 'שלוש טעויות נפוצות: להמתין גם אחרי הניסיון האחרון (זמן מבוזבז לפני הכשל), לתפוס `Exception`
+  רחב ולנסות שוב על באגים כמו `ValueError` (הם לא יתוקנו מעצמם), ולשכוח לזרוק בסוף. בפועל מוסיפים jitter
+  (רעש אקראי) כדי שמאות לקוחות לא ינסו שוב באותה שנייה, תקרה להשהיה, ומנסים שוב רק פעולות שהן idempotent.'
+interviewer_checks: 'בודקים שהמועמד מגדיר אילו שגיאות ניתנות לניסיון חוזר, לא ממתין בסוף, ומעלה jitter
+  ו-idempotency בלי שמבקשים. בונוס: דקורטור `@retry`.'
+lessons:
+- m30-l8
+- m31-l5
+- m32-l6
+- m35-l7
+verified: '2026-12-15'
+status: ready

@@ -1,16 +1,21 @@
 id: tumbling-window
-en: tumbling window
-he: חלון נופל
+en: Tumbling window
+he: חלון לא חופף
 kind: term
 domains:
 - streaming
-- processing
 tier: 2
 icon: null
-aliases: []
-short: חלון זמן בגודל קבוע ובלי חפיפה, למשל שעה, שמקבץ אירועים לחישוב.
+aliases:
+- fixed window
+- חלון קבוע
+short: חלון זמן בגודל קבוע שלא חופף לחלון הבא, למשל כל חמש דקות. כל אירוע שייך לחלון אחד.
+long: null
 lessons: []
 see:
 - window-streaming
 - watermark
-status: stub
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

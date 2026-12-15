@@ -1,13 +1,22 @@
 id: portability
-en: "portability"
-he: "ניידות"
+en: portability
+he: ניידות
 kind: term
 domains:
 - architecture
 tier: 2
 icon: null
-aliases: []
-short: "היכולת להריץ את אותו קוד בסביבות שונות (מחשב נייד, CI, ספק ענן אחר) בלי שינוי. מחיר של שימוש ביכולות ייחודיות לספק."
-lessons: []
-see: []
-status: stub
+aliases:
+- portable
+- vendor neutral
+short: היכולת להריץ את אותו קוד בסביבות שונות (מחשב נייד, CI, ספק ענן אחר) בלי שינוי. מחיר של שימוש ביכולות ייחודיות לספק.
+lessons:
+- m09-l4
+see:
+- docker
+- infrastructure-as-code
+- vendor-lock-in
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

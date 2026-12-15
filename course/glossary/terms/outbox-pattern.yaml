@@ -1,0 +1,21 @@
+id: outbox-pattern
+en: Outbox pattern
+he: תבנית תיבת יוצאים
+kind: term
+domains:
+- architecture
+- ingestion
+tier: 3
+icon: null
+aliases:
+- transactional outbox
+short: השירות כותב את השינוי ואת האירוע לטבלה אחת באותה טרנזקציה, ותהליך נפרד מפרסם את האירועים. מונע אובדן או כפילות בין מסד להודעה.
+long: null
+lessons: []
+see:
+- cdc
+- at-least-once-delivery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

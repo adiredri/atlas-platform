@@ -9,7 +9,7 @@ icon: null
 aliases:
 - retrieval augmented generation
 short: מודל שפה שמקבל לפני התשובה מסמכים רלוונטיים מתוך מאגר, כדי לענות לפי הנתונים של הארגון.
-long: null
+long: library/rag.md
 lessons: []
 see:
 - llm

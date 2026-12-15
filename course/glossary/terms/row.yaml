@@ -11,7 +11,8 @@ aliases:
 - record
 short: 'רשומה אחת בטבלה: למשל תשלום אחד, או סוכן אחד, עם ערך לכל עמודה.'
 long: null
-lessons: []
+lessons:
+- m-1-l1
 see:
 - table
 - column

@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: 'עמודה של True ו-False שמסננת שורות: רק שורות שבהן הערך True נשארות. נוצרת מתנאי כמו `df[''x''] > 5`.'
-lessons: []
+lessons:
+- m33-l2
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

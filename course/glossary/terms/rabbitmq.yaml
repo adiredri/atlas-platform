@@ -1,0 +1,19 @@
+id: rabbitmq
+en: RabbitMQ
+he: RabbitMQ
+kind: tool
+domains:
+- streaming
+tier: 2
+icon: rabbitmq
+aliases: []
+short: מתווך הודעות מבוסס תורים, נפוץ באפליקציות לתקשורת בין שירותים. שונה מ-Kafka שהוא יומן אירועים.
+long: null
+lessons: []
+see:
+- message-broker
+- apache-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -12,7 +12,8 @@ aliases:
 - data_engineer
 short: בונה ומתחזק את הצנרת והתשתית שמביאות נתונים אמינים, בזמן ובעלות סבירה, למי שצריך אותם.
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - analytics-engineer
 - data-architect

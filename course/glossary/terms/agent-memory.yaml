@@ -1,0 +1,21 @@
+id: agent-memory
+en: Agent memory
+he: זיכרון סוכן
+kind: term
+domains:
+- ai-architecture
+tier: 3
+icon: null
+aliases:
+- long term memory
+- memory store
+short: מנגנון ששומר ידע בין שיחות או משימות, כמו הערות וקבצים, כי המודל עצמו לא זוכר בין הרצות.
+long: null
+lessons: []
+see:
+- context-engineering
+- claude-md
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

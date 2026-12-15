@@ -1,14 +1,23 @@
 id: dependency-conflict
-en: "dependency conflict"
-he: "התנגשות תלויות"
+en: dependency conflict
+he: התנגשות תלויות
 kind: term
 domains:
 - devops
 - languages
 tier: 2
 icon: null
-aliases: []
-short: "שתי חבילות דורשות גרסאות שונות של אותה ספרייה, או שהתקנה משדרגת ספרייה שהסביבה כבר מכילה. בפרויקט: numpy ו-pandas בסביבה serverless."
-lessons: []
-see: []
-status: stub
+aliases:
+- version conflict
+- pip conflict
+short: 'שתי חבילות דורשות גרסאות שונות של אותה ספרייה, או שהתקנה משדרגת ספרייה שהסביבה כבר מכילה. בפרויקט: numpy ו-pandas בסביבה serverless.'
+lessons:
+- m11-l6
+see:
+- dependency-pinning
+- python-wheel
+- virtual-environment
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

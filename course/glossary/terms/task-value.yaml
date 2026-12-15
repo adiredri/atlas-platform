@@ -1,13 +1,22 @@
 id: task-value
-en: "task value"
-he: "ערך משימה"
+en: task value
+he: ערך משימה
 kind: term
 domains:
 - orchestration
 tier: 2
 icon: null
-aliases: []
-short: "ערך קטן שמשימה אחת בצינור מפרסמת כדי שמשימות אחריה יוכלו להסתעף לפיו, למשל האם מקור מסוים הגיע."
-lessons: []
-see: []
-status: stub
+aliases:
+- task values
+- taskvalues
+short: ערך קטן שמשימה אחת בצינור מפרסמת כדי שמשימות אחריה יוכלו להסתעף לפיו, למשל האם מקור מסוים הגיע.
+lessons:
+- m08-l3
+see:
+- fan-out
+- orchestration
+- sensor
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

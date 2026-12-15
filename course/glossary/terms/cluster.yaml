@@ -12,7 +12,8 @@ aliases:
 - אשכול
 short: קבוצת מחשבים שמריצה עבודה מבוזרת כמערכת אחת. ב-Databricks אפשר ליצור אשכול או להשתמש ב-serverless.
 long: null
-lessons: []
+lessons:
+- m04-l1
 see:
 - serverless
 - driver-executor

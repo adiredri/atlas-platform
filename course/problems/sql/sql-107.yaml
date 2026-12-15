@@ -1,0 +1,64 @@
+id: sql-107
+lang: sql
+title_he: כמה סוכנים בכל עומק בהיררכיה
+difficulty: hard
+topics:
+- recursive-cte
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: חשבו כמה סוכנים נמצאים בכל עומק בהיררכיה (0 למנהל עליון). החזירו depth ו-agents, ממוינים לפי depth. השתמשו
+  ב-WITH RECURSIVE.
+starter: |
+  WITH RECURSIVE h(agent_id, depth) AS (
+    -- בסיס ורקורסיה
+  )
+  SELECT depth, COUNT(*) AS agents
+  FROM h
+  GROUP BY depth
+  ORDER BY depth;
+hints:
+- 'בסיס: מנהלים עליונים בעומק 0.'
+- בכל צעד מוסיפים את הכפופים ומגדילים עומק ב-1.
+- 'הצורה: SELECT agent_id, 0 FROM agents WHERE upline_agent_id IS NULL UNION ALL SELECT a.agent_id, h.depth + 1
+  FROM h JOIN agents a ON a.upline_agent_id = h.agent_id'
+solution: |
+  WITH RECURSIVE h(agent_id, depth) AS (
+    SELECT agent_id, 0 FROM agents WHERE upline_agent_id IS NULL
+    UNION ALL
+    SELECT a.agent_id, h.depth + 1
+    FROM h
+    JOIN agents a ON a.upline_agent_id = h.agent_id
+  )
+  SELECT depth, COUNT(*) AS agents
+  FROM h
+  GROUP BY depth
+  ORDER BY depth;
+expected:
+  columns:
+  - depth
+  - agents
+  rows:
+  - - 0
+    - 3
+  - - 1
+    - 4
+  - - 2
+    - 5
+  - - 3
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: הרקורסיה נעצרת כשהצעד לא מחזיר שורות חדשות. התפלגות עומק מגלה אם ההיררכיה שטוחה או עמוקה.
+interviewer_checks: בודקים מעגל ומגבלת עומק.
+spark_note: ב-Spark OSS בדקו תמיכה ב-WITH RECURSIVE לפי גרסה.
+lessons:
+- m25-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,21 @@
+id: alert-fatigue
+en: Alert fatigue
+he: עייפות מהתראות
+kind: term
+domains:
+- quality
+- devops
+tier: 2
+icon: null
+aliases:
+- noisy alerts
+short: כשיש יותר מדי התראות, אנשים מפסיקים לשים לב אליהן ופספסים את החשובות. פותרים בפחות התראות, מדויקות יותר.
+long: null
+lessons: []
+see:
+- alerting
+- sla-vs-slo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

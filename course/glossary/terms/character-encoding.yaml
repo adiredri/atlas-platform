@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: הכלל שמתרגם בתים לתווים. UTF-8 הוא הקידוד הנפוץ, וקובץ שנקרא בקידוד שגוי מציג תווים מקולקלים או נכשל.
-lessons: []
+lessons:
+- m32-l2
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

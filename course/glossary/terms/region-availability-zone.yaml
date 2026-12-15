@@ -1,0 +1,22 @@
+id: region-availability-zone
+en: Region and availability zone
+he: אזור וזמינות
+kind: term
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- region
+- az
+- availability zone
+short: אזור (region) הוא מיקום גאוגרפי של ספק ענן. availability zone הוא מרכז נתונים נפרד בתוכו, שמאפשר שרידות לתקלות.
+long: null
+lessons: []
+see:
+- disaster-recovery
+- cloud-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

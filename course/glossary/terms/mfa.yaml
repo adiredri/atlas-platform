@@ -1,0 +1,22 @@
+id: mfa
+en: Multi-factor authentication
+he: אימות רב-שלבי
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- mfa
+- 2fa
+- two factor
+short: דרישה ליותר מדרך אחת להוכיח זהות, כמו סיסמה וקוד בנייד. מקטינה מאוד סיכון של סיסמה שדלפה.
+long: null
+lessons: []
+see:
+- authentication
+- single-sign-on
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

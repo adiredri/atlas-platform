@@ -1,0 +1,21 @@
+id: javascript
+en: JavaScript
+he: JavaScript
+kind: language
+domains:
+- languages
+tier: 1
+icon: javascript
+aliases:
+- js
+- ג'אווה סקריפט
+short: שפת התכנות של הדפדפן, וגם של שרתים עם Node.js. מהנדס נתונים פוגש אותה ב-API, באפליקציות ובדשבורדים.
+long: null
+lessons: []
+see:
+- typescript
+- node-js
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

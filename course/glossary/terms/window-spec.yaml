@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: 'ההגדרה של חלון ב-Spark: לפי איזו עמודה מחלקים לקבוצות (`partitionBy`) ולפי מה ממיינים בכל קבוצה (`orderBy`).'
-lessons: []
+lessons:
+- m34-l3
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,71 @@
+id: sql-089
+lang: sql
+title_he: עסקאות באוקטובר לכל סוכן
+difficulty: medium
+topics:
+- date-function
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: ספרו לכל סוכן כמה עסקאות היו לו באוקטובר 2026, בשם txns. החזירו רק סוכנים עם לפחות עסקה אחת. ממוינים לפי
+  agent_id.
+starter: |
+  SELECT agent_id, COUNT(*) AS txns
+  FROM commission_transactions
+  WHERE -- השלימו
+  GROUP BY agent_id
+  ORDER BY agent_id;
+hints:
+- סינון תאריכים כטווח.
+- 'חצי-פתוח: מ-1 לאוקטובר עד לפני 1 לנובמבר.'
+- 'הצורה: transaction_date >= ''2026-10-01'' AND transaction_date < ''2026-11-01'''
+solution: |
+  SELECT agent_id, COUNT(*) AS txns
+  FROM commission_transactions
+  WHERE transaction_date >= '2026-10-01' AND transaction_date < '2026-11-01'
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - txns
+  rows:
+  - - AGT001
+    - 3
+  - - AGT002
+    - 6
+  - - AGT003
+    - 4
+  - - AGT004
+    - 3
+  - - AGT005
+    - 3
+  - - AGT006
+    - 1
+  - - AGT007
+    - 4
+  - - AGT008
+    - 1
+  - - AGT009
+    - 3
+  - - AGT010
+    - 2
+  - - AGT011
+    - 2
+  - - AGT012
+    - 1
+compare:
+  mode: ordered
+diagnostics: []
+explanation: טווח חצי-פתוח עובד גם כשיש רכיב שעה, ונשאר ניתן לאינדקס.
+interviewer_checks: בודקים שימוש בטווח ולא בפונקציה על העמודה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l6
+verified: '2026-12-15'
+status: ready

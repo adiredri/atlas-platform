@@ -10,11 +10,12 @@ aliases: []
 short: אות שגיאה ש-Python זורק (raise) ואפשר לתפוס (try/except). חריגה לא נתפסת מפילה את התוכנית ומדפיסה
   traceback.
 long: null
-lessons: []
+lessons:
+- m30-l8
 see:
 - retry
 - python-function
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

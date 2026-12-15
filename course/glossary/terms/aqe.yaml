@@ -11,7 +11,8 @@ aliases:
 short: 'יכולת של Spark לשנות את תוכנית ההרצה תוך כדי, לפי גדלים אמיתיים: למשל לאחד מחיצות קטנות או להחליף
   join ל-broadcast.'
 long: null
-lessons: []
+lessons:
+- m04-l4
 see:
 - shuffle
 - data-skew

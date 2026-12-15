@@ -1,0 +1,20 @@
+id: aws-iam
+en: AWS IAM
+he: AWS IAM
+kind: tool
+domains:
+- security
+- cloud
+tier: 1
+icon: null
+aliases: []
+short: 'שירות הזהויות וההרשאות של AWS: משתמשים, תפקידים ומדיניות שקובעת מי רשאי לעשות מה.'
+long: null
+lessons: []
+see:
+- rbac
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

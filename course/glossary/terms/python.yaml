@@ -11,7 +11,8 @@ aliases:
 - py
 short: 'השפה המרכזית של עולם הדאטה: Spark, pandas, Airflow ו-ML. רוב הקוד בפרויקט כתוב בה.'
 long: library/python.md
-lessons: []
+lessons:
+- m-1-l6
 see:
 - pandas
 - apache-spark

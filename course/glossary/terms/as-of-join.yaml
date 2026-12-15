@@ -13,7 +13,10 @@ aliases:
 - point in time join
 short: צירוף עובדה לגרסת הממד שהייתה בתוקף בתאריך העובדה.
 long: null
-lessons: []
+lessons:
+- m05-l3
+- m23-l2
+- m25-l4
 see:
 - scd2
 - fact-table

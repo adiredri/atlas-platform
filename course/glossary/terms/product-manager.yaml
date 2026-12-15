@@ -1,0 +1,23 @@
+id: product-manager
+en: Product manager
+he: מנהל מוצר
+kind: role
+domains:
+- business
+- product-management
+- roles
+tier: 1
+icon: null
+aliases:
+- pm
+- מנהל מוצר
+short: 'מחליט מה לבנות ולמה: מגדיר בעיה, מתעדף ומתאם בין לקוחות, עיצוב והנדסה. לא קובע איך לבנות.'
+long: null
+lessons: []
+see:
+- product-owner
+- roadmap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

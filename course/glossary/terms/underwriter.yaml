@@ -1,0 +1,21 @@
+id: underwriter
+en: Underwriter
+he: חתם
+kind: role
+domains:
+- business
+- roles
+tier: 2
+icon: null
+aliases:
+- חיתום
+short: מחליט אם לבטח לקוח ובאיזה מחיר, לפי הערכת סיכון. מקבל החלטות על סמך נתונים ושיקול דעת.
+long: null
+lessons: []
+see:
+- underwriting
+- actuary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

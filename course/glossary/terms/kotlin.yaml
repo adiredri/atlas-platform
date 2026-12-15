@@ -1,0 +1,19 @@
+id: kotlin
+en: Kotlin
+he: Kotlin
+kind: language
+domains:
+- languages
+tier: 3
+icon: kotlin
+aliases: []
+short: שפה מודרנית על ה-JVM, תואמת ל-Java, נפוצה באנדרואיד ובשירותי צד שרת.
+long: null
+lessons: []
+see:
+- java
+- scala
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

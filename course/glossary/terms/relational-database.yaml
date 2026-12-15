@@ -13,7 +13,8 @@ aliases:
 - relational_database
 short: 'מסד שמארגן נתונים בטבלאות עם קשרים ביניהן, ונשאל ב-SQL. דוגמאות: PostgreSQL, SQL Server, Oracle.'
 long: null
-lessons: []
+lessons:
+- m-1-l4
 see:
 - sql
 - primary-key

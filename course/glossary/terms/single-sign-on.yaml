@@ -1,0 +1,21 @@
+id: single-sign-on
+en: Single sign-on
+he: כניסה אחת
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- sso
+- saml
+short: כניסה אחת למערכות רבות דרך ספק זהות מרכזי, כך שמנהלים משתמשים ונעילות במקום אחד.
+long: null
+lessons: []
+see:
+- authentication
+- azure-active-directory
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

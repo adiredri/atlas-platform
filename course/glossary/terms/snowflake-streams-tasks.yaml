@@ -1,0 +1,20 @@
+id: snowflake-streams-tasks
+en: Snowflake streams and tasks
+he: Snowflake streams ו-tasks
+kind: tool
+domains:
+- processing
+- orchestration
+tier: 3
+icon: snowflake
+aliases: []
+short: stream עוקב אחרי שינויים בטבלה, ו-task מריץ SQL בתזמון. יחד הם מאפשרים עיבוד מצטבר בתוך Snowflake.
+long: null
+lessons: []
+see:
+- snowflake
+- cdc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

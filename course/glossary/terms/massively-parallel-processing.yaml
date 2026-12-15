@@ -1,0 +1,20 @@
+id: massively-parallel-processing
+en: Massively parallel processing
+he: עיבוד מקבילי רחב
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- mpp
+short: מסד שמפצל שאילתה לחלקים ומריץ אותם במקביל על הרבה צמתים. כך עובדים מחסני נתונים כמו Redshift ו-Snowflake.
+long: null
+lessons: []
+see:
+- distributed-computing
+- data-warehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
