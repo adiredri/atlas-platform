@@ -1,0 +1,95 @@
+id: sql-034
+lang: sql
+title_he: הפוליסה הראשונה של כל סוכן
+difficulty: medium
+topics:
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: 'החזירו לכל סוכן שיש לו פוליסות את הפוליסה הראשונה שלו לפי issue_date: agent_id, policy_id, issue_date.
+  אם שתי פוליסות באותו תאריך, הקטנה לפי policy_id. מיינו לפי agent_id.'
+starter: |
+  SELECT agent_id, policy_id, issue_date
+  FROM policies
+  ORDER BY agent_id, issue_date;
+hints:
+- ממספרים את הפוליסות של כל סוכן מהישנה לחדשה.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY issue_date, policy_id).'
+- מסננים rn = 1 מעל CTE.
+solution: |
+  WITH ranked AS (
+    SELECT agent_id, policy_id, issue_date,
+           ROW_NUMBER() OVER (
+             PARTITION BY agent_id
+             ORDER BY issue_date, policy_id
+           ) AS rn
+    FROM policies
+  )
+  SELECT agent_id, policy_id, issue_date
+  FROM ranked
+  WHERE rn = 1
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - policy_id
+  - issue_date
+  rows:
+  - - AGT001
+    - POL0001
+    - '2025-09-12'
+  - - AGT002
+    - POL0002
+    - '2025-09-25'
+  - - AGT003
+    - POL0003
+    - '2025-10-08'
+  - - AGT004
+    - POL0007
+    - '2025-11-17'
+  - - AGT005
+    - POL0004
+    - '2025-10-19'
+  - - AGT007
+    - POL0005
+    - '2025-10-30'
+  - - AGT008
+    - POL0009
+    - '2026-08-03'
+  - - AGT009
+    - POL0006
+    - '2025-11-04'
+  - - AGT010
+    - POL0027
+    - '2026-09-21'
+  - - AGT011
+    - POL0008
+    - '2025-11-24'
+  - - AGT012
+    - POL0017
+    - '2026-08-28'
+  - - AGT013
+    - POL0012
+    - '2026-08-19'
+  - - AGT014
+    - POL0022
+    - '2026-09-07'
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 13
+  message_he: קיבלתם יותר משורה לסוכן.
+explanation: אותו דפוס של 'שורה אחת לכל קבוצה', הפעם הראשונה ולא האחרונה. הכיוון של המיון הוא ההבדל היחיד.
+interviewer_checks: בודקים שהמועמד מזהה את הדפוס ומשנה רק את כיוון המיון.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l4
+verified: '2026-12-15'
+status: ready

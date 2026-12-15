@@ -1,0 +1,19 @@
+id: self-join
+en: Self-join
+he: צירוף עצמי
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- self join
+short: צירוף של טבלה לעצמה, בעזרת שני כינויים, כדי להשוות שורה לשורה אחרת באותה טבלה, למשל עובד ומנהל.
+long: null
+lessons: []
+see:
+- join
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

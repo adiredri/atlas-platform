@@ -1,0 +1,97 @@
+/*
+  Rules that react to the preference attributes on <html> (see prefs.ts). Components know nothing about them.
+  Colours and sizes come from tokens: the palettes for high contrast and colour blindness are in ui/tokens.css.
+*/
+
+/* Wider spacing (WCAG 1.4.12): line height 1.8, letters 0.06em, words 0.16em. Unlayered, so it beats utility classes. */
+html[data-spacing='wide'] body,
+html[data-spacing='wide'] body :where(*:not(svg, svg *)) {
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  word-spacing: 0.16em;
+}
+html[data-spacing='wide'] body :where(p, li, dd) {
+  margin-block-end: 0.5em;
+}
+
+/* The device's own font, for people who read better with it. Code stays monospace. */
+html[data-font='system'] {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Arial Hebrew', Arial, sans-serif;
+  --font-latin: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Reduced motion on request, even when the device does not ask for it. Same rule as the media query in tokens.css. */
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Links you can find without colour, and a focus ring you cannot lose. */
+html[data-links='strong'] :where(p, li, dd, td, label, h1, h2, h3, h4) a,
+html[data-contrast='high'] :where(p, li, dd, td, label, h1, h2, h3, h4) a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
+}
+html[data-links='strong'] :focus-visible,
+html[data-contrast='high'] :focus-visible {
+  outline: 0.1875rem solid var(--t1);
+  outline-offset: 0.1875rem;
+  box-shadow: 0 0 0 0.3125rem var(--bg);
+}
+
+/* High contrast also draws the edges (the stronger border tokens are in ui/tokens.css). */
+html[data-contrast='high'] :where(button, input, select, textarea, [role='radio'], [role='switch']) {
+  border-color: var(--bd);
+}
+
+/* Colour-blind mode: every status also has a shape. A dot becomes a circle (ok), a triangle (warn) or a diamond (bad),
+   and a chip starts with a symbol, so the colour is never the only signal. */
+html[data-cb='on'] [data-status-dot] {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 0;
+}
+html[data-cb='on'] [data-status-dot][data-tone='ok'] {
+  border-radius: 50%;
+}
+html[data-cb='on'] [data-status-dot][data-tone='warn'] {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+html[data-cb='on'] [data-status-dot][data-tone='bad'] {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+html[data-cb='on'] [data-chip][data-tone='ok']::before {
+  content: '✓';
+}
+html[data-cb='on'] [data-chip][data-tone='warn']::before {
+  content: '▲';
+}
+html[data-cb='on'] [data-chip][data-tone='bad']::before {
+  content: '✕';
+}
+html[data-cb='on'] [data-chip]::before {
+  font-size: 0.8em;
+  font-weight: 800;
+}
+
+/* Lesson reading mode: one narrow column with no bars, on lesson pages only. The top bar stays, so the way out is one tap away. */
+html[data-reading='on'][data-page='lesson'] [data-chrome] {
+  display: none;
+}
+html[data-reading='on'][data-page='lesson'] [data-shell='desktop'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-reading='on'][data-page='lesson'] #main-content {
+  max-inline-size: 42rem;
+  padding-block-end: 4rem;
+}
+html[data-reading='on'][data-page='lesson'] #main-content :where(p, li) {
+  line-height: 1.9;
+}

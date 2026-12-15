@@ -8,7 +8,7 @@ backend/
   supabase/
     config.toml                 local stack (CI) and function settings
     migrations/                 the only way the schema changes
-    functions/                  Edge Functions (Deno): signup, login, recover, admin-reset, admin-invites
+    functions/                  Edge Functions (Deno): signup, login, recover, admin-reset, admin-invites, gap-admin
       _shared/                  http.ts (CORS, errors, rate-limit helpers), rules.ts (pure, unit tested)
     tests/database/*.sql        pgTAP: RLS, privacy tiers, progress engine, signup guard
     tests/functions/            rules.test.ts (unit), e2e.test.ts (against the local stack)
@@ -39,7 +39,7 @@ CI (`.github/workflows/backend.yml`) does the same on every change under `backen
 ## Deploying Edge Functions
 `supabase functions deploy <name> --project-ref osbugkcgmjrcieovfcvw` (needs `SUPABASE_ACCESS_TOKEN`), or the Supabase MCP
 `deploy_edge_function` with the function files plus `_shared/`. `signup`, `login` and `recover` are public (`verify_jwt` off, protected
-by invite codes and rate limits); the two `admin-*` functions require a valid admin JWT.
+by invite codes and rate limits); the `admin-*` functions and `gap-admin` require a valid admin JWT.
 
 ## Keepalive
 `.github/workflows/supabase-keepalive.yml` calls the public `ping()` function daily so the free project never pauses after 7 idle days.

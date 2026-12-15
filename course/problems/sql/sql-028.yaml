@@ -1,0 +1,61 @@
+id: sql-028
+lang: sql
+title_he: סוכנים שהיו להם החזרי עמלה
+difficulty: medium
+topics:
+- subquery
+- where-clause
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו את agent_id ו-first_name של סוכנים שיש להם לפחות החזר עמלה אחד בטבלה chargebacks, בלי לצרף את הטבלאות.
+  מיינו לפי agent_id.
+starter: |
+  SELECT agent_id, first_name
+  FROM agents
+  ORDER BY agent_id;
+hints:
+- צריך רשימה של agent_id מתוך chargebacks.
+- IN בודק אם ערך נמצא ברשימה שמחזירה תת-שאילתה.
+- 'הצורה: WHERE agent_id IN (SELECT agent_id FROM chargebacks)'
+solution: |
+  SELECT agent_id, first_name
+  FROM agents
+  WHERE agent_id IN (SELECT agent_id FROM chargebacks)
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - first_name
+  rows:
+  - - AGT004
+    - Omer
+  - - AGT005
+    - Tamar
+  - - AGT007
+    - Lior
+  - - AGT009
+    - Amir
+  - - AGT011
+    - Gal
+  - - AGT012
+    - Eden
+  - - AGT014
+    - Roni
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: duplicate_rows
+  message_he: יש כפילויות. סוכן עם כמה החזרים מופיע כמה פעמים. השתמשו ב-IN במקום ב-JOIN.
+explanation: IN עם תת-שאילתה לא מכפיל שורות, בניגוד ל-JOIN עם טבלה שיש בה כמה שורות לכל סוכן.
+interviewer_checks: מחפשים הבנה שחצי-צירוף (semi-join) לא מכפיל שורות, ומודעות לסיכון של NOT IN עם NULL.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l1
+verified: '2026-12-15'
+status: ready

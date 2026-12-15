@@ -1,0 +1,89 @@
+id: sql-030
+lang: sql
+title_he: עמלה נטו אחרי החזרים
+difficulty: hard
+topics:
+- cte
+- left-join
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'חשבו לכל סוכן את העמלה נטו: סכום העמלות פחות החזרים (סכומי החזרים שמורים כערכים שליליים). סוכן בלי החזרים
+  נשאר בתוצאה. עמודות: agent_id ו-net_commission (מעוגל לשתי ספרות). מיינו לפי agent_id. השתמשו בשני CTE.'
+starter: |
+  SELECT agent_id, ROUND(SUM(commission_amount), 2) AS net_commission
+  FROM commission_transactions
+  GROUP BY agent_id
+  ORDER BY agent_id;
+hints:
+- 'שני סיכומים נפרדים: עמלות והחזרים. מחשבים כל אחד ב-CTE משלו.'
+- מחברים אותם עם LEFT JOIN כדי שסוכן בלי החזרים לא ייעלם.
+- COALESCE(cb.total, 0) מחליף NULL באפס לפני החיבור.
+solution: |
+  WITH gross AS (
+    SELECT agent_id, SUM(commission_amount) AS gross
+    FROM commission_transactions
+    GROUP BY agent_id
+  ),
+  cb AS (
+    SELECT agent_id, SUM(chargeback_amount) AS cb
+    FROM chargebacks
+    GROUP BY agent_id
+  )
+  SELECT g.agent_id,
+         ROUND(g.gross + COALESCE(c.cb, 0), 2) AS net_commission
+  FROM gross g
+  LEFT JOIN cb c ON c.agent_id = g.agent_id
+  ORDER BY g.agent_id;
+expected:
+  columns:
+  - agent_id
+  - net_commission
+  rows:
+  - - AGT001
+    - 3261.05
+  - - AGT002
+    - 1319.11
+  - - AGT003
+    - 6165.77
+  - - AGT004
+    - 2114.68
+  - - AGT005
+    - 1032.71
+  - - AGT006
+    - 213.6
+  - - AGT007
+    - 1534.58
+  - - AGT008
+    - 1638.35
+  - - AGT009
+    - 1804.33
+  - - AGT010
+    - 1460.0
+  - - AGT011
+    - 1423.64
+  - - AGT012
+    - 823.06
+  - - AGT013
+    - 790.68
+  - - AGT014
+    - 3214.4
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: has_nulls
+    col: net_commission
+  message_he: יש NULL בעמלה נטו. סוכן בלי החזרים נותן NULL בחיבור. השתמשו ב-COALESCE.
+explanation: מסכמים כל טבלה לחוד לפני החיבור, כדי למנוע הכפלת שורות (fan-out). זה בדיוק הדפוס של agent_commission_summary
+  בפרויקט.
+interviewer_checks: 'מחפשים הבנה של סכום לפני צירוף ושל NULL אחרי LEFT JOIN: gross + NULL נותן NULL.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l2
+verified: '2026-12-15'
+status: ready

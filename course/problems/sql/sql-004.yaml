@@ -1,0 +1,55 @@
+id: sql-004
+lang: sql
+title_he: פוליסות פעילות עם פרמיה גבוהה
+difficulty: easy
+topics:
+- where-clause
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו את policy_id ואת annual_premium של כל הפוליסות בסטטוס Active שהפרמיה השנתית שלהן היא 3000 או יותר.
+starter: |
+  SELECT policy_id, annual_premium
+  FROM policies;
+hints:
+- 'צריך שני תנאים: סטטוס ופרמיה.'
+- תנאי של 'או יותר' הוא >=.
+- 'הצורה: WHERE policy_status = ''Active'' AND annual_premium >= 3000'
+solution: |
+  SELECT policy_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active'
+    AND annual_premium >= 3000;
+expected:
+  columns:
+  - policy_id
+  - annual_premium
+  rows:
+  - - POL0014
+    - 3250.0
+  - - POL0015
+    - 3350.0
+  - - POL0022
+    - 4820.0
+  - - POL0030
+    - 3420.0
+  - - POL0054
+    - 5040.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 20
+  message_he: קיבלתם יותר מדי שורות. ודאו שהסטטוס מסונן וש-3000 הוא סף תחתון.
+explanation: שני תנאים עם AND, ואחד מהם בהשוואת מספרים. אין צורך בגרשיים למספרים.
+interviewer_checks: בודקים השוואת >= מול >, ושהמועמד לא שם גרשיים סביב מספר.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l2
+verified: '2026-12-15'
+status: ready

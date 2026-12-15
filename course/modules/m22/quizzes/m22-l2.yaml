@@ -1,0 +1,38 @@
+lesson: m22-l2
+questions:
+- id: q1
+  q: מה היתרון העיקרי של CTE על תת-שאילתה מקוננת?
+  options:
+  - text: הוא תמיד רץ מהר יותר.
+    correct: false
+    explain: אין הבטחה כזו. ברוב המנועים CTE נפתח כמו תת-שאילתה.
+  - text: הוא נותן שם לשלב ומאפשר לקרוא את השאילתה מלמעלה למטה.
+    correct: true
+    explain: נכון. קריאות ובדיקה של כל שלב בנפרד הם הערך העיקרי.
+  - text: הוא מאחסן את התוצאה בדיסק.
+    correct: false
+    explain: זה לא קורה כברירת מחדל.
+- id: q2
+  q: למה כדאי לסכם כל טבלה ב-CTE נפרד לפני שמחברים אותן?
+  options:
+  - text: כדי להימנע מהכפלת שורות (fan-out) שמנפחת סכומים.
+    correct: true
+    explain: נכון. אם מחברים טבלאות עם כמה שורות לכל מפתח ורק אחר כך מסכמים, כל סכום נספר כמה פעמים.
+  - text: כי SQL לא מאפשר שתי צבירות באותה שאילתה.
+    correct: false
+    explain: הוא מאפשר, אבל הצירוף הוא מקור הבעיה.
+  - text: כדי שהשאילתה תהיה ארוכה יותר.
+    correct: false
+    explain: אורך אינו מטרה.
+- id: q3
+  q: מה קורה כש-`gross + cb` ו-cb הוא NULL?
+  options:
+  - text: הערך נשאר gross.
+    correct: false
+    explain: חיבור עם NULL נותן NULL.
+  - text: התוצאה היא NULL.
+    correct: true
+    explain: נכון. לכן משתמשים ב-COALESCE(cb, 0) לפני החיבור.
+  - text: מתקבלת שגיאה.
+    correct: false
+    explain: אין שגיאה. הערך פשוט NULL.

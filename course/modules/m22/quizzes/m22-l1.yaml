@@ -1,0 +1,38 @@
+lesson: m22-l1
+questions:
+- id: q1
+  q: מה סוג התוצאה של `(SELECT AVG(annual_premium) FROM policies)` בתוך WHERE?
+  options:
+  - text: ערך אחד, כך שאפשר להשוות אליו עם >.
+    correct: true
+    explain: 'נכון. זו תת-שאילתה סקלרית: שורה אחת ועמודה אחת.'
+  - text: רשימה של ערכים.
+    correct: false
+    explain: רשימה מחזירה שאילתה בלי צבירה, וכדאי להשתמש בה עם IN.
+  - text: טבלה שלמה.
+    correct: false
+    explain: טבלה כזו שייכת ל-FROM, לא להשוואה ישירה.
+- id: q2
+  q: איזו מהשאילתות לא מכפילה סוכן עם כמה החזרים?
+  options:
+  - text: '`... JOIN chargebacks c ON c.agent_id = a.agent_id`'
+    correct: false
+    explain: צירוף מחזיר שורה לכל החזר, ולכן סוכן עם שלושה החזרים מופיע שלוש פעמים.
+  - text: '`... WHERE agent_id IN (SELECT agent_id FROM chargebacks)`'
+    correct: true
+    explain: נכון. IN בודק אם הערך קיים ברשימה, ולא מכפיל שורות.
+  - text: אף אחת, שתיהן מכפילות.
+    correct: false
+    explain: IN לא מכפיל.
+- id: q3
+  q: למה `NOT IN (SELECT ...)` מסוכן?
+  options:
+  - text: כי NOT IN איטי תמיד.
+    correct: false
+    explain: הבעיה אינה מהירות.
+  - text: כי אם התת-שאילתה מחזירה NULL, התנאי כולו הופך ללא-ידוע ולא חוזרות שורות.
+    correct: true
+    explain: נכון. NOT EXISTS או LEFT JOIN + IS NULL בטוחים יותר.
+  - text: כי NOT IN לא קיים ב-SQL.
+    correct: false
+    explain: הוא קיים, וזה מה שהופך אותו למלכודת.

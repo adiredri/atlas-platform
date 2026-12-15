@@ -1,0 +1,55 @@
+id: sql-026
+lang: sql
+title_he: החזרי עמלה בנובמבר
+difficulty: medium
+topics:
+- date-function
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו לכל סוכן שהיו לו החזרי עמלה (chargebacks) בנובמבר 2026 את agent_id ואת סכום ההחזרים בעמודה total_chargebacks.
+  השתמשו בטווח תאריכים (מ-2026-11-01 ועד לפני 2026-12-01). מיינו לפי agent_id.
+starter: |
+  SELECT agent_id, SUM(chargeback_amount) AS total_chargebacks
+  FROM chargebacks
+  GROUP BY agent_id;
+hints:
+- צריך לסנן את החודש לפני הקיבוץ.
+- 'כתבו טווח: chargeback_date >= ''2026-11-01'' AND chargeback_date < ''2026-12-01''.'
+- הטווח עדיף על פונקציה על העמודה, כי הוא לא מונע דילוג על נתונים.
+solution: |
+  SELECT agent_id,
+         SUM(chargeback_amount) AS total_chargebacks
+  FROM chargebacks
+  WHERE chargeback_date >= '2026-11-01'
+    AND chargeback_date <  '2026-12-01'
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - total_chargebacks
+  rows:
+  - - AGT004
+    - -602.0
+  - - AGT009
+    - -43.12
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 2
+  message_he: קיבלתם סוכנים מחודשים אחרים. בדקו את הטווח.
+explanation: טווח חצי-פתוח (גדול או שווה לתחילה, קטן מהסוף) עובד לכל סוג תאריך וניתן לביצוע יעיל בכל מנוע.
+interviewer_checks: מחפשים טווח חצי-פתוח במקום BETWEEN או פונקציה על העמודה, ומודעות ל-sargability.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l6
+verified: '2026-12-15'
+status: ready

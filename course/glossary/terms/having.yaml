@@ -1,0 +1,20 @@
+id: having
+en: HAVING
+he: סינון קבוצות
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- having
+short: הסעיף שמסנן קבוצות אחרי GROUP BY, לפי תוצאת פונקציית צבירה. WHERE מסנן שורות לפני הקיבוץ.
+long: null
+lessons: []
+see:
+- group-by
+- where-clause
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

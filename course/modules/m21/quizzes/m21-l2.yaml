@@ -1,0 +1,38 @@
+lesson: m21-l2
+questions:
+- id: q1
+  q: איפה כותבים תנאי על `COUNT(*)`?
+  options:
+  - text: ב-WHERE, כי הוא מסנן.
+    correct: false
+    explain: WHERE רץ לפני הקיבוץ, ולכן הצבירה עדיין לא קיימת.
+  - text: ב-HAVING, אחרי GROUP BY.
+    correct: true
+    explain: נכון. HAVING מסנן קבוצות לפי תוצאת צבירה.
+  - text: ב-ORDER BY.
+    correct: false
+    explain: ORDER BY מסדר, לא מסנן.
+- id: q2
+  q: איך מסננים רק פוליסות פעילות לפני חישוב ממוצע פרמיה?
+  options:
+  - text: עם WHERE policy_status = 'Active' לפני ה-GROUP BY.
+    correct: true
+    explain: נכון. סינון שורות שייך ל-WHERE, ולכן הממוצע יחושב רק עליהן.
+  - text: עם HAVING policy_status = 'Active'.
+    correct: false
+    explain: HAVING מסנן קבוצות. סטטוס הוא עמודה של שורה, ולא תמיד חוקי שם.
+  - text: אי אפשר לסנן לפני צבירה.
+    correct: false
+    explain: אפשר, וכך עושים תמיד כשמסננים שורות.
+- id: q3
+  q: מדוע עדיף להעביר תנאי ל-WHERE כשאפשר?
+  options:
+  - text: כי המנוע מקבץ פחות שורות ועושה פחות עבודה.
+    correct: true
+    explain: נכון. סינון מוקדם מקטין את הנפח שנכנס לקיבוץ.
+  - text: כי HAVING איטי תמיד.
+    correct: false
+    explain: הוא איטי רק אם משתמשים בו לתנאי שיכל להיות ב-WHERE.
+  - text: כי HAVING לא עובד עם COUNT.
+    correct: false
+    explain: הוא עובד, ובדיוק לשם כך נועד.

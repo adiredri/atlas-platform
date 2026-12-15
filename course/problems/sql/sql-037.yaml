@@ -1,0 +1,97 @@
+id: sql-037
+lang: sql
+title_he: סכום מצטבר של עמלות לסוכן
+difficulty: medium
+topics:
+- window-function
+- running-total
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'לסוכן AGT009 החזירו כל עסקת עמלה בסדר כרונולוגי עם סכום מצטבר: transaction_id, transaction_date, commission_amount
+  ו-running_total (מעוגל לשתי ספרות). סדר: transaction_date ואז transaction_id.'
+starter: |
+  SELECT transaction_id, transaction_date, commission_amount
+  FROM commission_transactions
+  WHERE agent_id = 'AGT009'
+  ORDER BY transaction_date, transaction_id;
+hints:
+- סכום מצטבר הוא SUM שרץ על חלון, לא על הקבוצה כולה.
+- SUM(...) OVER (ORDER BY transaction_date, transaction_id) צובר שורה אחרי שורה.
+- עטפו ב-ROUND(..., 2) כדי להימנע מרעש של מספרים עשרוניים.
+solution: |
+  SELECT transaction_id, transaction_date, commission_amount,
+         ROUND(SUM(commission_amount) OVER (
+           ORDER BY transaction_date, transaction_id
+         ), 2) AS running_total
+  FROM commission_transactions
+  WHERE agent_id = 'AGT009'
+  ORDER BY transaction_date, transaction_id;
+expected:
+  columns:
+  - transaction_id
+  - transaction_date
+  - commission_amount
+  - running_total
+  rows:
+  - - T0008
+    - '2026-08-20'
+    - 46.0
+    - 46.0
+  - - T0024
+    - '2026-09-07'
+    - 445.25
+    - 491.25
+  - - T0027
+    - '2026-09-07'
+    - 96.4
+    - 587.65
+  - - T0029
+    - '2026-09-07'
+    - 41.8
+    - 629.45
+  - - T0031
+    - '2026-09-08'
+    - 22.6
+    - 652.05
+  - - T0040
+    - '2026-09-21'
+    - 5.4
+    - 657.45
+  - - T0067
+    - '2026-10-12'
+    - 43.12
+    - 700.57
+  - - T0072
+    - '2026-10-19'
+    - 23.0
+    - 723.57
+  - - T0081
+    - '2026-10-27'
+    - 534.0
+    - 1257.57
+  - - T0086
+    - '2026-11-04'
+    - 589.88
+    - 1847.45
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: transaction_id
+    key: T0001
+    col: running_total
+    equals: 0
+  message_he: הסכום המצטבר לא מתחיל נכון. בדקו ORDER BY בתוך OVER.
+explanation: SUM עם OVER ו-ORDER BY נותן צבירה מצטברת. בלי ORDER BY בחלון, כל שורה מקבלת את הסכום הכולל.
+interviewer_checks: בודקים שהמועמד מבין למה ORDER BY בתוך OVER משנה את המשמעות, ושיש שובר שוויון לתאריכים זהים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

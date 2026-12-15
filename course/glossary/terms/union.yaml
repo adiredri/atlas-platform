@@ -1,0 +1,20 @@
+id: union
+en: UNION
+he: איחוד תוצאות
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- union all
+- set operation
+short: איחוד שורות משתי שאילתות עם אותן עמודות. UNION מסיר כפילויות, UNION ALL משאיר הכול.
+long: null
+lessons: []
+see:
+- distinct
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

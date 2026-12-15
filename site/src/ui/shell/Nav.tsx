@@ -21,7 +21,7 @@ export function BrandMark({ className }: { className?: string }) {
 /** Desktop sidebar: 240px wide, 8 areas, the active one in soft blue. */
 export function Sidebar({ items, activeId, brand = 'אטלס הדאטה', className }: { items: NavItem[]; activeId?: string; brand?: string; className?: string }) {
   return (
-    <aside className={cn('flex flex-col gap-0.5 border-e border-bd bg-s1 px-2.5 py-3', className)}>
+    <aside data-chrome="sidebar" className={cn('flex flex-col gap-0.5 border-e border-bd bg-s1 px-2.5 py-3', className)}>
       <AppLink to="/" className="flex items-center gap-2 rounded-md px-2 pt-1 pb-3 text-t1 no-underline">
         <BrandMark />
         <span className="text-md font-display">{brand}</span>
@@ -54,6 +54,7 @@ export function TabBar({ items, activeId, className }: { items: NavItem[]; activ
   return (
     <nav
       aria-label="ניווט ראשי"
+      data-chrome="tabbar"
       className={cn(
         'grid grid-cols-5 border-t border-bd bg-glass px-1 pt-1.5 backdrop-blur-glass safe-pb',
         className,
@@ -115,7 +116,7 @@ export function TopBar({
         type="button"
         onClick={onSearch}
         aria-keyshortcuts="Meta+K Control+K /"
-        className="flex min-h-touch w-full max-w-search flex-1 items-center gap-2 rounded-md border border-bd bg-s2 px-2.5 text-start text-sm text-t2 lg:min-h-ctl"
+        className="flex min-h-touch w-full min-w-0 max-w-search flex-1 items-center gap-2 rounded-md border border-bd bg-s2 px-2.5 text-start text-sm text-t2 lg:min-h-ctl"
       >
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate">חיפוש מונח, כלי או שיעור</span>

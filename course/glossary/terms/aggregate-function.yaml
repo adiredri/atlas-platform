@@ -1,0 +1,24 @@
+id: aggregate-function
+en: Aggregate function
+he: פונקציית צבירה
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- count
+- sum
+- avg
+- min
+- max
+- aggregation
+short: פונקציה שמצמצמת הרבה שורות לערך אחד, כמו COUNT, SUM, AVG, MIN ו-MAX.
+long: null
+lessons: []
+see:
+- group-by
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

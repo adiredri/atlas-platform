@@ -1,0 +1,54 @@
+id: sql-017
+lang: sql
+title_he: סוכנים עם יותר מ-8 עסקאות
+difficulty: medium
+topics:
+- having
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו את agent_id ואת מספר העסקאות שלו בעמודה transactions, רק לסוכנים שיש להם יותר מ-8 שורות עמלה בטבלה
+  commission_transactions.
+starter: |
+  SELECT agent_id, COUNT(*) AS transactions
+  FROM commission_transactions
+  GROUP BY agent_id;
+hints:
+- התנאי הוא על תוצאת ספירה, לא על שורה בודדת.
+- תנאי על תוצאה של צבירה נכתב ב-HAVING, אחרי GROUP BY.
+- 'הצורה: HAVING COUNT(*) > 8'
+solution: |
+  SELECT agent_id, COUNT(*) AS transactions
+  FROM commission_transactions
+  GROUP BY agent_id
+  HAVING COUNT(*) > 8;
+expected:
+  columns:
+  - agent_id
+  - transactions
+  rows:
+  - - AGT002
+    - 13
+  - - AGT003
+    - 13
+  - - AGT009
+    - 10
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 3
+  message_he: קיבלתם יותר סוכנים מדי. התנאי הוא על הספירה, ולכן שייך ל-HAVING ו-> ולא >=.
+explanation: WHERE פועל על שורות לפני הקיבוץ, ו-HAVING פועל על קבוצות אחרי הקיבוץ.
+interviewer_checks: 'מחפשים הבנה של סדר הביצוע: WHERE, GROUP BY, HAVING.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l2
+verified: '2026-12-15'
+status: ready

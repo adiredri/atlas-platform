@@ -54,3 +54,5 @@ verify_jwt = false
 verify_jwt = true
 [functions.admin-invites]
 verify_jwt = true
+[functions.gap-admin]
+verify_jwt = true

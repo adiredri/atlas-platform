@@ -1,0 +1,21 @@
+id: subquery
+en: Subquery
+he: תת-שאילתה
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- subselect
+- nested query
+- תת שאילתה
+short: שאילתה בתוך שאילתה. יכולה להחזיר ערך אחד, רשימה או טבלה, ומשמשת בתנאי, ב-FROM או ב-SELECT.
+long: null
+lessons: []
+see:
+- cte
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

@@ -1,0 +1,99 @@
+id: sql-033
+lang: sql
+title_he: העמלה האחרונה של כל סוכן
+difficulty: medium
+topics:
+- window-function
+- deduplication
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'החזירו לכל סוכן את העסקה האחרונה שלו: agent_id, transaction_id, transaction_date. אם יש כמה באותו יום,
+  העסקה עם transaction_id הגבוה יותר. מיינו לפי agent_id.'
+starter: |
+  SELECT agent_id, transaction_id, transaction_date
+  FROM commission_transactions
+  ORDER BY agent_id, transaction_date DESC;
+hints:
+- צריך לבחור שורה אחת מכל קבוצה.
+- ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY ... DESC) ממספר שורות בתוך כל סוכן.
+- שימו את החלון ב-CTE או בתת-שאילתה, וסננו על rn = 1.
+solution: |
+  WITH ranked AS (
+    SELECT agent_id, transaction_id, transaction_date,
+           ROW_NUMBER() OVER (
+             PARTITION BY agent_id
+             ORDER BY transaction_date DESC, transaction_id DESC
+           ) AS rn
+    FROM commission_transactions
+  )
+  SELECT agent_id, transaction_id, transaction_date
+  FROM ranked
+  WHERE rn = 1
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - transaction_id
+  - transaction_date
+  rows:
+  - - AGT001
+    - T0089
+    - '2026-11-16'
+  - - AGT002
+    - T0082
+    - '2026-10-27'
+  - - AGT003
+    - T0094
+    - '2026-11-24'
+  - - AGT004
+    - T0091
+    - '2026-11-17'
+  - - AGT005
+    - T0087
+    - '2026-11-13'
+  - - AGT006
+    - T0070
+    - '2026-10-13'
+  - - AGT007
+    - T0085
+    - '2026-10-30'
+  - - AGT008
+    - T0096
+    - '2026-11-25'
+  - - AGT009
+    - T0086
+    - '2026-11-04'
+  - - AGT010
+    - T0079
+    - '2026-10-26'
+  - - AGT011
+    - T0093
+    - '2026-11-24'
+  - - AGT012
+    - T0083
+    - '2026-10-28'
+  - - AGT013
+    - T0095
+    - '2026-11-25'
+  - - AGT014
+    - T0039
+    - '2026-09-21'
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 14
+  message_he: קיבלתם יותר משורה לסוכן. סננו על rn = 1.
+explanation: פונקציית חלון לא מצמצמת שורות. היא מוסיפה עמודה, ולכן מסננים אחריה. שובר שוויון הופך את הבחירה לדטרמיניסטית.
+interviewer_checks: בודקים שהמועמד כותב שובר שוויון, ושהוא מבין למה אי אפשר לסנן על חלון ב-WHERE ישירות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks. ב-Databricks אפשר לקצר עם QUALIFY.
+lessons:
+- m22-l4
+verified: '2026-12-15'
+status: ready

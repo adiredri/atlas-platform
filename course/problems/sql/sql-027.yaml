@@ -1,0 +1,102 @@
+id: sql-027
+lang: sql
+title_he: פוליסות פעילות מעל הממוצע
+difficulty: medium
+topics:
+- subquery
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו את policy_id ו-annual_premium של פוליסות בסטטוס Active שהפרמיה שלהן גבוהה מהפרמיה הממוצעת של כל הפוליסות
+  הפעילות. מיינו לפי policy_id. אסור לכתוב את הממוצע ידנית.
+starter: |
+  SELECT policy_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active'
+  ORDER BY policy_id;
+hints:
+- צריך את הממוצע כערך, ואז להשוות אליו כל שורה.
+- תת-שאילתה בסוגריים שמחזירה ערך אחד יכולה לשמש בתנאי.
+- 'הצורה: annual_premium > (SELECT AVG(annual_premium) FROM policies WHERE policy_status = ''Active'')'
+solution: |
+  SELECT policy_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active'
+    AND annual_premium > (
+          SELECT AVG(annual_premium)
+          FROM policies
+          WHERE policy_status = 'Active'
+        )
+  ORDER BY policy_id;
+expected:
+  columns:
+  - policy_id
+  - annual_premium
+  rows:
+  - - POL0002
+    - 2510.0
+  - - POL0003
+    - 2250.0
+  - - POL0004
+    - 2210.0
+  - - POL0005
+    - 2840.0
+  - - POL0009
+    - 2340.0
+  - - POL0010
+    - 2640.0
+  - - POL0011
+    - 2410.0
+  - - POL0012
+    - 2710.0
+  - - POL0014
+    - 3250.0
+  - - POL0015
+    - 3350.0
+  - - POL0022
+    - 4820.0
+  - - POL0023
+    - 2090.0
+  - - POL0030
+    - 3420.0
+  - - POL0032
+    - 2310.0
+  - - POL0033
+    - 2010.0
+  - - POL0043
+    - 2300.0
+  - - POL0046
+    - 2620.0
+  - - POL0047
+    - 2100.0
+  - - POL0048
+    - 2360.0
+  - - POL0049
+    - 2670.0
+  - - POL0052
+    - 2500.0
+  - - POL0053
+    - 2530.0
+  - - POL0054
+    - 5040.0
+  - - POL0056
+    - 2090.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 25
+  message_he: יותר מדי שורות. הממוצע צריך להיות על פוליסות פעילות, והתנאי הוא 'גבוה מהממוצע'.
+explanation: תת-שאילתה סקלרית מחזירה ערך אחד, והיא מחושבת פעם אחת. כך הסף נגזר מהנתונים ולא מקודד ידנית.
+interviewer_checks: בודקים שהממוצע מחושב על אותה אוכלוסייה (פעילות בלבד), ולא על כל הפוליסות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l1
+verified: '2026-12-15'
+status: ready
