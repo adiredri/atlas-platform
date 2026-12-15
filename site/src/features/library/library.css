@@ -1,0 +1,9 @@
+/* The extended entry (course/library/<id>.md): six fixed sections, each an H2 inside the lesson prose. Tokens only. */
+.library-entry h2 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin-block-start: calc(var(--spacing) * 6);
+}
+.library-entry h2:first-child {
+  margin-block-start: 0;
+}

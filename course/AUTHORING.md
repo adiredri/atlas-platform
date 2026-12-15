@@ -121,7 +121,8 @@ translation, for example "תזמור (orchestration)". Professional English term
 way people say them in interviews.
 
 A missing term: add `course/glossary/terms/<id>.yaml` with `status: stub` and `he`, `en`,
-`short`, `domains` (field list: `course/glossary/README.md`). WS-D completes stubs.
+`short`, `domains` (field list: `course/glossary/README.md`). WS-D completes stubs. Never write a term's `lessons:`
+by hand: `python -m tools.course_ci link-lessons` fills it from the `terms` of the lessons (run it before the PR).
 
 ## 4. Hebrew style
 
