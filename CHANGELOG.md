@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to the platform are listed here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/). The learning site that teaches with this code has its own changelog in [data-atlas](https://github.com/adiredri/data-atlas).
+
+## [Unreleased]
+
+### Added
+- `CHANGELOG.md`, `CLAUDE.md` (with the release routine), `docs/VERSIONING.md`, CODEOWNERS, PR template, a changelog check and monthly Dependabot updates.
+
+### Changed
+- The repository holds the platform only. The Data Atlas learning site (`site/`, `course/`, `backend/`, `tools/course_ci/`, ADRs 0015-0021) moved to [data-atlas](https://github.com/adiredri/data-atlas) with its history (ADR 0022 there). CI and the Databricks CD no longer need `paths-ignore`, and the bundle no longer needs `sync.exclude`.
+- Renamed to `data-atlas-platform` (GitHub redirects the old name `insurance-agent-commissions`).
+
+### Fixed
+### Removed
+
+## 0.1.0 (the version in `pyproject.toml`; the deployed wheel gets a unique dev version on every deploy, ADR 0011)
+
+History before this changelog, by roadmap phase:
+
+- **Phase 7** (2026-12-14): daily multi-source system. Four simulated source systems, orchestrated pipeline job at 20:00 Asia/Jerusalem (sensor, condition, fan-out, retries, backfill), FX failover, three new Gold tables (ADRs 0012-0014).
+- **Phases 3-5** (2026-12-12): Lakeflow Declarative Pipeline alongside the job, governance (PII masking, row-level security via serving views), monitoring and health table, interview prep.
+- **Phase 2** (2026-12-12): incremental, idempotent loads with data contracts and edge cases (late data, duplicates, schema drift).
+- **Phase 1** (2026-12-12): serverless Databricks bundle on Unity Catalog, wheel packaging, GitHub Actions CD.
+- **Phase 0** (2026-12-12): DQ tautology and chargeback join bug fixed, Unity-Catalog-safe lineage, tests and ADRs.
+- **Initial scaffold**: medallion pipeline on PySpark + Delta, synthetic data generator, custom DQ framework, Terraform for Azure.

@@ -1,0 +1,27 @@
+name: changelog
+
+# Every pull request adds a line to CHANGELOG.md. Skip with the label `no-changelog`
+# (Dependabot and CI-only changes carry it).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: CHANGELOG.md is part of the change (or the label no-changelog is set)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          case ",$LABELS," in *,no-changelog,*) echo "no-changelog label: skipped"; exit 0 ;; esac
+          files=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" --jq '.[].filename')
+          echo "$files" | grep -qx 'CHANGELOG.md' && { echo "CHANGELOG.md is touched"; exit 0; }
+          echo "::error::Add a line under Unreleased in CHANGELOG.md, or label the pull request no-changelog."
+          exit 1
