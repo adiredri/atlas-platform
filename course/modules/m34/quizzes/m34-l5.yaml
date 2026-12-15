@@ -1,0 +1,38 @@
+lesson: m34-l5
+questions:
+- id: q1
+  q: למה UDF איטי מפונקציה מובנית?
+  options:
+  - text: כי UDF רץ רק על ה-driver.
+    correct: false
+    explain: הוא רץ על ה-executors.
+  - text: כי Python תמיד איטי יותר.
+    correct: false
+    explain: הבעיה היא העברת הנתונים בין JVM ל-Python.
+  - text: כי כל שורה עוברת סריאליזציה ל-Python ובחזרה, ו-Spark לא יכול לייעל פונקציה שהוא לא רואה.
+    correct: true
+    explain: נכון. זו העלות המרכזית.
+- id: q2
+  q: מה היתרון של pandas UDF?
+  options:
+  - text: הוא מעבד עמודה שלמה בבת אחת באמצעות Arrow ולא שורה בשורה.
+    correct: true
+    explain: נכון. כך יש פחות מעברים בין JVM ל-Python.
+  - text: הוא לא דורש Python.
+    correct: false
+    explain: הוא כן דורש.
+  - text: הוא מוסר את הצורך בסכימה.
+    correct: false
+    explain: עדיין צריך להגדיר טיפוס החזרה.
+- id: q3
+  q: מה קורה כשהביטוי ב-`regexp_extract` לא מתאים לנתיב?
+  options:
+  - text: Spark זורק חריגה ומפיל את המשימה.
+    correct: false
+    explain: זה קורה ב-UDF שמבצע `m.group(1)` על `None`.
+  - text: הפונקציה מחזירה מחרוזת ריקה.
+    correct: true
+    explain: נכון. זה אחד היתרונות של פונקציה מובנית על קוד ידני.
+  - text: השורה נמחקת.
+    correct: false
+    explain: השורה נשארת, והעמודה ריקה.

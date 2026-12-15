@@ -1,0 +1,14 @@
+id: structured-logging
+en: structured logging
+he: לוג מובנה
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases: []
+short: רישום שבו כל הודעה היא רשומה עם שדות (למשל JSON) ולא משפט חופשי, כדי שאפשר יהיה לסנן ולחפש לפי שדה.
+lessons: []
+see: []
+status: stub

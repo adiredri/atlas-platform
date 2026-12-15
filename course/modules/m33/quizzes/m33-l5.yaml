@@ -1,0 +1,38 @@
+lesson: m33-l5
+questions:
+- id: q1
+  q: מה `pd.to_datetime(['2026-11-31'], errors='coerce')` מחזיר?
+  options:
+  - text: את התאריך 2026-11-30.
+    correct: false
+    explain: pandas לא מתקן תאריך לא קיים.
+  - text: NaT, כי התאריך לא קיים.
+    correct: true
+    explain: נכון. `coerce` הופך ערך שלא ניתן לפרש לערך ריק במקום להפיל את הקוד.
+  - text: שגיאה.
+    correct: false
+    explain: עם `coerce` אין שגיאה.
+- id: q2
+  q: למה `datetime.now(timezone.utc).date()` מסוכן לתאריך ריצה של עסק ישראלי?
+  options:
+  - text: כי UTC לא קיים ב-Python.
+    correct: false
+    explain: הוא קיים ומשמש הרבה.
+  - text: כי בשעות הלילה המוקדמות בישראל התאריך ב-UTC הוא של יום קודם.
+    correct: true
+    explain: נכון. מחפשים תיקייה של היום הלא נכון.
+  - text: כי `.date()` לא עובד עם אזורי זמן.
+    correct: false
+    explain: הוא עובד, אבל מחזיר את תאריך אזור הזמן של האובייקט.
+- id: q3
+  q: מתי משתמשים ב-`to_period('M')`?
+  options:
+  - text: כשצריך את הרגע המדויק של האירוע.
+    correct: false
+    explain: תקופה היא לא רגע.
+  - text: כשרוצים לקבץ או להתאים לפי חודש שלם, כמו חודש תשלום.
+    correct: true
+    explain: נכון. התקופה הופכת להיות מפתח קיבוץ פשוט.
+  - text: כשמחשבים הפרש בשניות.
+    correct: false
+    explain: להפרש משתמשים בהפחתה של תאריכים.

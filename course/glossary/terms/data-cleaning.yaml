@@ -1,0 +1,14 @@
+id: data-cleaning
+en: data cleaning
+he: ניקוי נתונים
+kind: term
+domains:
+- quality
+- processing
+tier: 2
+icon: null
+aliases: []
+short: תיקון ערכים חסרים, כפולים ושגויים לפני שמשתמשים בנתונים. חשוב לתעד מה נמחק ולמה.
+lessons: []
+see: []
+status: stub

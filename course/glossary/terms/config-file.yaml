@@ -1,0 +1,14 @@
+id: config-file
+en: configuration file
+he: קובץ תצורה
+kind: term
+domains:
+- devops
+- languages
+tier: 2
+icon: null
+aliases: []
+short: קובץ טקסט (למשל YAML) שמחזיק הגדרות מחוץ לקוד, כך ששינוי התנהגות לא מחייב שינוי קוד.
+lessons: []
+see: []
+status: stub

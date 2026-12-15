@@ -1,0 +1,14 @@
+id: spark-connect
+en: Spark Connect
+he: חיבור לקוח-שרת ל-Spark
+kind: term
+domains:
+- processing
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: ארכיטקטורה שבה הקוד של Python רץ בצד הלקוח ושולח תכנית לשרת Spark מרוחק. כך עובדת למשל מחשוב serverless.
+lessons: []
+see: []
+status: stub

@@ -1,0 +1,38 @@
+lesson: m32-l2
+questions:
+- id: q1
+  q: מה סוג הערך ש-`csv.DictReader` מחזיר עבור העמודה `amount` שבקובץ מכיל `10.5`?
+  options:
+  - text: '`Decimal`, כי זה כסף.'
+    correct: false
+    explain: המודול לא מכיר כסף. מי שרוצה `Decimal` ממיר בעצמו.
+  - text: '`float`, כי זה נראה כמו מספר.'
+    correct: false
+    explain: המודול לא ממיר טיפוסים. כל ערך הוא טקסט.
+  - text: '`str`, וצריך להמיר ידנית.'
+    correct: true
+    explain: נכון. אין טיפוסים ב-CSV, ולכן ההמרה היא באחריות הקורא.
+- id: q2
+  q: למה עדיף `DictReader` על `reader` כשסדר העמודות עלול להשתנות?
+  options:
+  - text: כי הוא ממיר ערכים למספרים אוטומטית.
+    correct: false
+    explain: הוא לא ממיר כלום, גם `reader` וגם `DictReader` מחזירים טקסט.
+  - text: כי הוא מהיר יותר.
+    correct: false
+    explain: ההבדל במהירות זניח. הסיבה היא עמידות.
+  - text: כי הוא ניגש לעמודה לפי שם הכותרת ולא לפי מיקום.
+    correct: true
+    explain: נכון. כך סדר שונה בקובץ לא מזיז ערכים לעמודה הלא נכונה.
+- id: q3
+  q: מה הסיכון בקריאת `agent_id` עם `pandas.read_csv` בלי `dtype=str`?
+  options:
+  - text: '`007` עלול להפוך ל-7 ולהתנגש במזהה אחר.'
+    correct: true
+    explain: נכון. אפסים מובילים נעלמים כשהעמודה נקראת כמספר, ומזהים שונים יכולים להתאחד.
+  - text: pandas יפיל את הקריאה בשגיאה.
+    correct: false
+    explain: אין שגיאה. הבעיה היא שהנתון משתנה בשקט.
+  - text: אין סיכון, pandas תמיד שומר מזהים כטקסט.
+    correct: false
+    explain: pandas מנחש טיפוסים ויכול להמיר עמודה שנראית מספרית.

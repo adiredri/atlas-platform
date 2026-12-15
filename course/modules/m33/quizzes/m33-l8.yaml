@@ -1,0 +1,38 @@
+lesson: m33-l8
+questions:
+- id: q1
+  q: למה `df.apply(f, axis=1)` איטי?
+  options:
+  - text: כי הוא מעתיק את הטבלה לדיסק.
+    correct: false
+    explain: אין כתיבה לדיסק.
+  - text: כי `f` תמיד מורכבת.
+    correct: false
+    explain: המורכבות אינה הסיבה.
+  - text: כי הוא מריץ פונקציית פייתון לכל שורה בלולאה, ולא פעולה מהודרת על עמודה שלמה.
+    correct: true
+    explain: נכון. לכן מעדיפים פעולות וקטוריות.
+- id: q2
+  q: מתי לולאה על שורות בסדר גמור?
+  options:
+  - text: כשיש יותר ממיליון שורות.
+    correct: false
+    explain: דווקא שם הלולאה כואבת.
+  - text: אף פעם.
+    correct: false
+    explain: יש מקרים מוצדקים.
+  - text: כשהתוצאה תלויה בסדר או במצב, כמו מחולל אקראי עם זרע שחייב להישאר דטרמיניסטי.
+    correct: true
+    explain: נכון. וקטוריזציה הייתה משנה את הסדר ואת התוצאות.
+- id: q3
+  q: למה הסימולטור משתמש ב-`zlib.crc32` ולא ב-`hash()` ליצירת הזרע?
+  options:
+  - text: כי `crc32` מצפין.
+    correct: false
+    explain: זה לא הצפנה.
+  - text: כי `hash()` מהיר מדי.
+    correct: false
+    explain: מהירות אינה הסיבה.
+  - text: כי `hash()` של טקסט משתנה בין הרצות של פייתון, והזרע חייב להיות יציב.
+    correct: true
+    explain: נכון. כך אותו יום מייצר אותם נתונים בכל הרצה.

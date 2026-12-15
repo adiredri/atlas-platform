@@ -1,0 +1,13 @@
+id: window-spec
+en: window specification
+he: הגדרת חלון
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: 'ההגדרה של חלון ב-Spark: לפי איזו עמודה מחלקים לקבוצות (`partitionBy`) ולפי מה ממיינים בכל קבוצה (`orderBy`).'
+lessons: []
+see: []
+status: stub

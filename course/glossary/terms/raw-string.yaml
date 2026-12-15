@@ -1,0 +1,13 @@
+id: raw-string
+en: raw string
+he: מחרוזת גולמית
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: מחרוזת בפייתון שמתחילה ב-r. הלוכסן ההפוך בה נשאר כמו שהוא, ולכן היא הדרך הרגילה לכתוב ביטויים רגולריים.
+lessons: []
+see: []
+status: stub

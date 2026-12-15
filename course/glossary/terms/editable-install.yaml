@@ -1,0 +1,13 @@
+id: editable-install
+en: editable install
+he: התקנה ניתנת לעריכה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases: []
+short: התקנה של חבילה כקישור לקוד המקור (`pip install -e .`), כך ששינוי בקוד חל מיד בלי להתקין מחדש.
+lessons: []
+see: []
+status: stub

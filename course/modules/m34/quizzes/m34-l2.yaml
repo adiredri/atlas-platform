@@ -1,0 +1,38 @@
+lesson: m34-l2
+questions:
+- id: q1
+  q: איזו מהפעולות הבאות מפעילה חישוב ב-Spark?
+  options:
+  - text: '`df.count()`'
+    correct: true
+    explain: נכון. `count` היא פעולה שמבקשת תוצאה ומפעילה את כל התכנית.
+  - text: '`df.select(''agent_id'')`'
+    correct: false
+    explain: גם זו טרנספורמציה בלבד.
+  - text: '`df.filter(''amount > 0'')`'
+    correct: false
+    explain: זו טרנספורמציה, והיא רק מתארת.
+- id: q2
+  q: מה קורה כשמריצים `clean.count()` פעמיים על DataFrame שלא נשמר?
+  options:
+  - text: הפעולה השנייה נכשלת.
+    correct: false
+    explain: אין כשל, רק חישוב כפול.
+  - text: החישוב רץ פעם אחת, והשנייה מהזיכרון.
+    correct: false
+    explain: זה קורה רק אם שמרו את התוצאה עם `cache`.
+  - text: כל פעולה מחשבת מחדש את כל השרשרת מהמקור.
+    correct: true
+    explain: נכון. זה היתרון והחיסרון של חישוב עצל.
+- id: q3
+  q: מה היתרון של חישוב עצל?
+  options:
+  - text: אין צורך בשרתים.
+    correct: false
+    explain: יש צורך, אבל הם עובדים רק כשמבקשים תוצאה.
+  - text: הקוד קצר יותר.
+    correct: false
+    explain: אורך הקוד אינו קשור.
+  - text: Spark רואה את כל התכנית ויכול לייעל אותה, למשל לסנן מוקדם.
+    correct: true
+    explain: נכון. תכנית שלמה מאפשרת לייעל לפני שמריצים.

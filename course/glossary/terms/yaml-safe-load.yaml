@@ -1,0 +1,14 @@
+id: yaml-safe-load
+en: yaml.safe_load
+he: טעינת YAML בטוחה
+kind: term
+domains:
+- languages
+- security
+tier: 2
+icon: null
+aliases: []
+short: פונקציה שקוראת YAML לנתונים פשוטים בלבד (מילונים, רשימות, טקסט), בלי להריץ קוד. הדרך היחידה לקרוא YAML שלא אתם כתבתם.
+lessons: []
+see: []
+status: stub

@@ -1,0 +1,38 @@
+lesson: m35-l4
+questions:
+- id: q1
+  q: מה פייתון עושה כשמעבירים `str` לפרמטר שהוצהר `int`?
+  options:
+  - text: ממשיך לרוץ. רק בודק טיפוסים חיצוני יתלונן.
+    correct: true
+    explain: נכון. ההערות הן מידע, לא אכיפה.
+  - text: ממיר אוטומטית ל-`int`.
+    correct: false
+    explain: אין המרה אוטומטית.
+  - text: זורק שגיאה מיד.
+    correct: false
+    explain: פייתון לא אוכף הערות טיפוס.
+- id: q2
+  q: מה mypy לא תופס?
+  options:
+  - text: שימוש בשדה שלא קיים במחלקה.
+    correct: false
+    explain: גם זו שגיאה שהוא מזהה.
+  - text: קריאה לפונקציה עם ארגומנט מסוג לא מתאים.
+    correct: false
+    explain: זו בדיוק הבעיה שהוא תופס.
+  - text: ערך שגוי שמגיע מקובץ JSON בזמן ריצה.
+    correct: true
+    explain: נכון. נתון חיצוני נבדק בזמן ריצה, ולא סטטית.
+- id: q3
+  q: מה `Literal["error", "warn"]` מגדיר?
+  options:
+  - text: שהקוד ייכשל בזמן ריצה אם הערך שונה.
+    correct: false
+    explain: אין אכיפה בזמן ריצה.
+  - text: שהערך חייב להיות אחד משני הטקסטים האלה.
+    correct: true
+    explain: נכון. ערך אחר, כמו `"warning"`, יסומן כטעות בבודק.
+  - text: שהערך חייב להיות רשימה של שני טקסטים.
+    correct: false
+    explain: זו רשימה, לא `Literal`.

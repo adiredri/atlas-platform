@@ -1,0 +1,93 @@
+id: py-050
+lang: python
+title_he: תיעוד טעינה עם logging ורמות
+difficulty: medium
+topics:
+- observability-logs
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import logging
+
+
+  class ListHandler(logging.Handler):
+      def __init__(self):
+          super().__init__()
+          self.lines = []
+
+      def emit(self, record):
+          self.lines.append(f"{record.levelname}:{record.getMessage()}")
+
+
+  rows = [
+      {"payment_id": "P001", "amount": "1200.50"},
+      {"payment_id": "P002", "amount": "abc"},
+      {"payment_id": "P003", "amount": "-5"},
+      {"payment_id": "P004", "amount": "75"},
+  ]
+  handler = ListHandler()
+  log = logging.getLogger("payments")
+  log.handlers.clear()
+  log.addHandler(handler)
+  log.setLevel(logging.INFO)
+  log.propagate = False
+starter: |
+  def load(rows):
+      ...
+python_epilogue: |
+  load(rows)
+  result = handler.lines
+prompt: |-
+  `log` הוא logger מוכן, ו-`handler` אוסף את השורות שנכתבו אליו בצורה `LEVEL:message`. כתבו `load(rows)` שעוברת על התשלומים ורושמת:
+
+  - שורה תקינה: `INFO` עם `loaded <payment_id>`.
+  - סכום שאינו מספר: `WARNING` עם `bad amount <payment_id>`.
+  - סכום שלילי: `WARNING` עם `negative amount <payment_id>`.
+  - בסוף, אם נדחתה לפחות שורה אחת: `ERROR` עם `rejected <n> of <total> rows`.
+
+  כתבו דרך `log` ולא עם `print`, והעבירו את הערכים כארגומנטים ללוגר (`log.info("loaded %s", pid)`).
+hints:
+- '`log.info("loaded %s", pid)`, `log.warning(...)`, `log.error(...)`. הלוגר מרכיב את ההודעה בעצמו.'
+- המירו ל-float בתוך try/except ValueError. שורה פגומה נספרת כנדחתה ועוברים לבאה עם continue.
+- 'ספרו נדחות במשתנה, ובסוף `if rejected: log.error("rejected %d of %d rows", rejected, len(rows))`.'
+solution: |
+  def load(rows):
+      rejected = 0
+      for r in rows:
+          try:
+              amount = float(r["amount"])
+          except ValueError:
+              log.warning("bad amount %s", r["payment_id"])
+              rejected += 1
+              continue
+          if amount < 0:
+              log.warning("negative amount %s", r["payment_id"])
+              rejected += 1
+              continue
+          log.info("loaded %s", r["payment_id"])
+      if rejected:
+          log.error("rejected %d of %d rows", rejected, len(rows))
+expected:
+  columns:
+  - line
+  rows:
+  - - INFO:loaded P001
+  - - WARNING:bad amount P002
+  - - WARNING:negative amount P003
+  - - INFO:loaded P004
+  - - ERROR:rejected 2 of 4 rows
+compare:
+  mode: ordered
+explanation: 'רמות הלוג הן חוזה: INFO מתאר התקדמות רגילה, WARNING שורה שטופלה אבל חשודה, ERROR כישלון
+  שדורש תשומת לב. כך אפשר לסנן ולהתריע לפי רמה. העברת הערכים כארגומנטים (`log.info("loaded %s", pid)`)
+  ולא כ-f-string חוסכת עבודה כשהרמה כבויה, ומאפשרת לכלי איסוף לקבץ הודעות לפי תבנית. ה-handler המותאם
+  כאן הוא אותו מנגנון ש-pytest משתמש בו ב-`caplog`.'
+interviewer_checks: בודקים שהמועמד משתמש ב-logger ולא ב-print, מבחין בין רמות, ומכיר את ההבדל בין lazy
+  formatting ל-f-string בלוגים.
+lessons:
+- m32-l7
+verified: '2026-12-15'
+status: ready

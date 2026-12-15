@@ -1,0 +1,89 @@
+id: py-073
+lang: python
+title_he: מריץ בדיקות קטן בסגנון pytest
+difficulty: medium
+topics:
+- pytest
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  def test_adds():
+      assert 1 + 1 == 2
+
+
+  def test_rounding():
+      assert round(2.675, 2) == 2.68
+
+
+  def test_boom():
+      raise ValueError("boom")
+
+
+  def helper():
+      return 42
+
+
+  suite = {
+      "test_adds": test_adds,
+      "test_rounding": test_rounding,
+      "helper": helper,
+      "test_boom": test_boom,
+  }
+starter: |
+  def run_tests(suite):
+      ...
+python_epilogue: |
+  result = run_tests(suite)
+prompt: 'כתבו `run_tests(suite)` שמקבלת מילון של שם לפונקציה, ומחזירה רשימה של `(name, outcome)` בסדר
+  המילון. רק שמות שמתחילים ב-`test_` נחשבים בדיקות (כמו גילוי הבדיקות ב-pytest). לכל בדיקה: אם לא נזרקה
+  חריגה, `"PASSED"`. אם נזרקה `AssertionError`, `"FAILED"`. כל חריגה אחרת: `"ERROR"`.'
+hints:
+- דלגו על כל שם שלא מתחיל ב-`test_` עם `name.startswith("test_")`.
+- הריצו את הפונקציה בתוך try. `AssertionError` ו-`Exception` הם שני except נפרדים.
+- שימו את `except AssertionError` לפני `except Exception`, כי הראשון הוא תת-סוג של השני.
+solution: |
+  def run_tests(suite):
+      out = []
+      for name, fn in suite.items():
+          if not name.startswith("test_"):
+              continue
+          try:
+              fn()
+              out.append((name, "PASSED"))
+          except AssertionError:
+              out.append((name, "FAILED"))
+          except Exception:
+              out.append((name, "ERROR"))
+      return out
+expected:
+  columns:
+  - test
+  - outcome
+  rows:
+  - - test_adds
+    - PASSED
+  - - test_rounding
+    - FAILED
+  - - test_boom
+    - ERROR
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - helper
+    - PASSED
+  message_he: '`helper` אינה בדיקה כי שמה לא מתחיל ב-`test_`. מריצים רק פונקציות שעומדות במוסכמה.'
+explanation: 'pytest מגלה בדיקות לפי מוסכמת שמות, מריץ כל אחת בנפרד ומבדיל בין שלושה מצבים: עבר, נכשל
+  (assert לא התקיים, כלומר הקוד שנבדק מתנהג אחרת מהציפייה) ושגיאה (חריגה לא צפויה, לרוב באג בבדיקה או
+  בסביבה). ההבחנה חשובה כי לכל אחד טיפול שונה. הבדיקה `round(2.675, 2) == 2.68` נכשלת, כי 2.675 אינו מיוצג
+  במדויק כ-float ויוצא 2.67: דוגמה למה בדיקות יחידה בכסף משתמשות ב-Decimal.'
+interviewer_checks: 'בודקים שהמועמד מבין איך בדיקות מתגלות ולמה כשל שונה משגיאה. בונוס: fixtures ו-parametrize.'
+lessons:
+- m35-l1
+verified: '2026-12-15'
+status: ready

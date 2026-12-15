@@ -1,0 +1,14 @@
+id: entry-point
+en: entry point
+he: נקודת כניסה
+kind: term
+domains:
+- devops
+- orchestration
+tier: 2
+icon: null
+aliases: []
+short: שם שמצביע על פונקציה בחבילה (`מודול:פונקציה`). כשהחבילה מותקנת, אפשר להפעיל את הפונקציה בשם הזה משורת הפקודה או מ-job.
+lessons: []
+see: []
+status: stub

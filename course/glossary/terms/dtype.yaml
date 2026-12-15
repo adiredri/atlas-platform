@@ -1,0 +1,14 @@
+id: dtype
+en: dtype
+he: טיפוס עמודה
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: הטיפוס של כל הערכים בעמודה, כמו int64, float64, object או datetime64. הוא קובע אילו פעולות מותרות ומה מהירותן.
+lessons: []
+see: []
+status: stub

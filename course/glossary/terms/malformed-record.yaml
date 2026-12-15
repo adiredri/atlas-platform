@@ -1,0 +1,14 @@
+id: malformed-record
+en: malformed record
+he: רשומה פגומה
+kind: term
+domains:
+- ingestion
+- quality
+tier: 2
+icon: null
+aliases: []
+short: שורה או אובייקט שלא ניתן לפרש לפי הפורמט, למשל JSON חתוך. צריך להפריד אותה מהשאר ולא להפיל את הריצה.
+lessons: []
+see: []
+status: stub

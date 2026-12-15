@@ -1,0 +1,80 @@
+id: py-080
+lang: python
+title_he: ממשק שורת פקודה עם argparse
+difficulty: easy
+topics:
+- command-line
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  import argparse
+starter: |
+  def build_parser():
+      ...
+python_epilogue: |
+  p = build_parser()
+  a = p.parse_args(["--date", "2026-12-14"])
+  b = p.parse_args(["--date", "2026-12-14", "--batch-size", "50", "--dry-run"])
+  try:
+      p.parse_args([])
+      missing = "no error"
+  except SystemExit:
+      missing = "exit"
+  result = [
+      ("default_batch", a.batch_size),
+      ("default_dry_run", a.dry_run),
+      ("batch", b.batch_size),
+      ("batch_type", type(b.batch_size).__name__),
+      ("dry_run", b.dry_run),
+      ("date", b.date),
+      ("missing_date", missing),
+  ]
+prompt: 'כתבו `build_parser()` שמחזירה `argparse.ArgumentParser` לריצת pipeline: `--date` (טקסט, חובה),
+  `--batch-size` (מספר שלם, ברירת מחדל 500) ו-`--dry-run` (דגל בוליאני, כבוי כברירת מחדל). הקוד שבודק
+  אתכם מנתח רשימות ארגומנטים בלי לגעת בשורת הפקודה האמיתית.'
+hints:
+- 'הגדירו את התאריך כארגומנט חובה: `parser.add_argument("--date", required=True)`.'
+- '`parser.add_argument("--batch-size", type=int, default=500)`. ב-Namespace השם הופך ל-`batch_size`.'
+- דגל בלי ערך הוא `action="store_true"`.
+solution: |
+  def build_parser():
+      parser = argparse.ArgumentParser(prog="run_pipeline")
+      parser.add_argument("--date", required=True)
+      parser.add_argument("--batch-size", type=int, default=500)
+      parser.add_argument("--dry-run", action="store_true")
+      return parser
+expected:
+  columns:
+  - check
+  - value
+  rows:
+  - - default_batch
+    - 500
+  - - default_dry_run
+    - false
+  - - batch
+    - 50
+  - - batch_type
+    - int
+  - - dry_run
+    - true
+  - - date
+    - '2026-12-14'
+  - - missing_date
+    - exit
+compare:
+  mode: ordered
+explanation: נקודת כניסה ברורה (CLI) הופכת סקריפט לכלי שאפשר להפעיל מ-orchestrator, מ-CI או מהטרמינל,
+  עם פרמטרים מפורשים במקום קבועים בקוד. `argparse` נותן בדיקת טיפוסים (`type=int`), ברירות מחדל, חובה
+  והודעת עזרה בחינם, ובהיעדר פרמטר חובה הוא יוצא עם קוד שגיאה. בניית ה-parser בפונקציה נפרדת (במקום ברמת
+  המודול) היא מה שמאפשר לבדוק אותו עם `parse_args([...])` בלי שורת פקודה אמיתית.
+interviewer_checks: 'בודקים שהמועמד מפריד בין בניית ה-parser להרצה, מבין ש-type ממיר, ושדגלים הם store_true.
+  בונוס: entry points ב-pyproject.'
+lessons:
+- m35-l8
+verified: '2026-12-15'
+status: ready

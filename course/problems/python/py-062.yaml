@@ -1,0 +1,78 @@
+id: py-062
+lang: python
+title_he: הגרסה האחרונה של כל תשלום עם null ושוויון
+difficulty: hard
+topics:
+- deduplication
+- ranking
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  events = pd.DataFrame({
+      "payment_id": ["P1", "P1", "P1", "P2", "P2", "P3"],
+      "status": ["PENDING", "PAID", "PAID", "PENDING", "REVERSED", "PAID"],
+      "updated_at": [
+          "2026-12-01 10:00", "2026-12-02 09:00", "2026-12-02 09:00",
+          "2026-12-01 08:00", None, "2026-12-03 12:00",
+      ],
+      "seq": [1, 2, 3, 1, 2, 1],
+  })
+starter: |
+  # events מוגדר כבר
+  result = events
+prompt: 'בטבלת `events` יש כמה גרסאות לכל תשלום. החזירו לכל `payment_id` את הגרסה האחרונה: `payment_id`,
+  `status`, `seq`. הכללים: הגרסה האחרונה היא זו עם `updated_at` הגדול ביותר; בשוויון בוחרים את `seq` הגדול
+  יותר; גרסה בלי `updated_at` נחשבת הוותיקה ביותר (לא ידוע מתי היא נכתבה).'
+hints:
+- המירו את `updated_at` ל-datetime. ערך חסר הופך ל-NaT.
+- 'מיינו לפי `payment_id`, `updated_at`, `seq`. ברירת המחדל מכניסה NaT לסוף, וזה בדיוק ההפך ממה שצריך:
+  `na_position="first"`.'
+- 'אחרי המיון השורה האחרונה של כל תשלום היא המבוקשת: `drop_duplicates("payment_id", keep="last")`.'
+solution: |
+  df = events.assign(updated_at=pd.to_datetime(events["updated_at"]))
+  df = df.sort_values(["payment_id", "updated_at", "seq"], na_position="first")
+  result = df.drop_duplicates("payment_id", keep="last")[["payment_id", "status", "seq"]]
+expected:
+  columns:
+  - payment_id
+  - status
+  - seq
+  rows:
+  - - P1
+    - PAID
+    - 3
+  - - P2
+    - PENDING
+    - 1
+  - - P3
+    - PAID
+    - 1
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - P2
+    - REVERSED
+    - 2
+  message_he: 'בחרתם את הגרסה בלי updated_at כאחרונה. מיון ברירת המחדל שם חסר בסוף, אבל כאן חסר נחשב הוותיק
+    ביותר: na_position="first".'
+explanation: 'דה-דופליקציה של "הגרסה האחרונה" היא אחת השאלות הנפוצות ביותר בהנדסת נתונים, והקשה בה היא
+  הפינות: שוויון בחותמת הזמן (צריך שובר שוויון דטרמיניסטי, כאן `seq`) וחותמת חסרה (צריך להחליט איפה היא
+  נמצאת בסדר). ב-SQL: `ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC NULLS LAST,
+  seq DESC) = 1`. הקשר: תהליך CDC מגיע לעיתים עם אירועים כפולים ומחוץ לסדר, וזה בדיוק הצעד שמרכיב את המצב
+  הנוכחי מהם.'
+interviewer_checks: 'בודקים שהמועמד זוכר ש-NULL ושוויון הם חלק מהשאלה, ולא רק `drop_duplicates`. בונוס:
+  הקשר ל-CDC, SCD2 ו-merge.'
+spark_note: 'ב-PySpark: `row_number()` על חלון `partitionBy("payment_id").orderBy(F.col("updated_at").desc_nulls_last(),
+  F.col("seq").desc())`, ואז `filter(rn == 1)`. ב-Delta אפשר גם `MERGE` שמכיל את ההיגיון הזה.'
+lessons:
+- m33-l6
+verified: '2026-12-15'
+status: ready

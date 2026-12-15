@@ -1,0 +1,113 @@
+- id: iq-pipe-01
+  round: pipeline
+  level: 2
+  q: "מה זה idempotent ואיך השגתם את זה ב-pipeline?"
+  model_answer: "Idempotent פירושו שהרצה חוזרת נותנת אותה תוצאה בלי כפילויות. בפרויקט יש שלושה מנגנונים: manifest של קבצים ב-Bronze, כך שקובץ לא נטען פעמיים, watermark ב-Silver, שבו קוראים רק שורות חדשות, ו-MERGE לפי מפתח עם תנאי 'רק אם חדש יותר'. יש בדיקה שמריצה את כל ה-pipeline פעמיים ומוודאת שלא השתנה כלום. הערך הוא שאפשר להריץ שוב אחרי תקלה בלי פחד."
+  rubric:
+    - "הגדרה נכונה של idempotency"
+    - "לפחות שני מנגנונים קונקרטיים (manifest, watermark, MERGE)"
+    - "הזכרתי בדיקה שמוכיחה את זה"
+    - "קישרתי לערך העסקי: הרצה חוזרת בטוחה"
+  skills: [ingestion, incremental]
+  terms: [idempotency, file-manifest, watermark, merge]
+  adr: ["0006"]
+  code_refs:
+    - {path: tests/unit/test_pipeline_end_to_end.py, symbol: test_rerunning_the_whole_pipeline_is_idempotent}
+  verified: "2026-12-15"
+- id: iq-pipe-02
+  round: pipeline
+  level: 3
+  q: "Schema drift: המקור מוסיף עמודה, מוחק עמודה או משנה את סדר העמודות. מה קורה אצלכם?"
+  model_answer: "עמודה חדשה נכנסת ל-Bronze דרך mergeSchema, ו-Silver רושם עליה אזהרה. עמודה חובה שחסרה עוצרת את הריצה. יש גם מלכודת שקטה: Spark קורא כמה קובצי CSV לפי מיקום העמודות, ולכן קובץ בסדר אחר היה מזיז ערכים לעמודות הלא נכונות בלי שגיאה. פתרנו בקיבוץ קבצים לפי header ובשימוש ב-unionByName. ההגנה האמיתית היא חוזה נתונים שמגדיר מה מותר להשתנות."
+  rubric:
+    - "הבחנתי בין תוספת, מחיקה ושינוי סדר"
+    - "הזכרתי את הסכנה השקטה של קריאה לפי מיקום"
+    - "הצעתי פתרון (קיבוץ לפי header, unionByName)"
+    - "קישרתי לחוזה נתונים"
+  skills: [ingestion, data-quality]
+  terms: [schema-drift, schema-evolution, data-contract]
+  adr: ["0007"]
+  code_refs:
+    - {path: src/commissions_pipeline/ingestion/bronze_ingest.py, symbol: "@file"}
+  verified: "2026-12-15"
+- id: iq-pipe-03
+  round: pipeline
+  level: 3
+  q: "מה זה late-arriving data ואיך טיפלתם בזה?"
+  model_answer: "אלה שורות שמגיעות אחרי שהתקופה שלהן כבר שולמה. לא משייכים אותן לחודש שבו הגיעו וגם לא משכתבים את העבר. שומרים את התקופה האמיתית, מתעדים landed_month, ומייצרים late_adjustments לתשלום בתקופה הבאה. בדוח ההתאמה הפער מסומן LATE_ARRIVAL ולא BREAK."
+  rubric:
+    - "הגדרה נכונה"
+    - "לא שכתבתי תקופה שנסגרה"
+    - "תיעוד של זמן ההגעה ומנגנון התאמה"
+    - "הבחנה בדוח בין הגעה מאוחרת לשבר"
+  skills: [incremental]
+  terms: [late-arriving-data, reconciliation]
+  adr: ["0008"]
+  verified: "2026-12-15"
+- id: iq-pipe-04
+  round: pipeline
+  level: 3
+  q: "Batch או streaming: איך מחליטים, ומתי Lambda ומתי Kappa?"
+  model_answer: "שואלים מה ה-latency שהעסק באמת צריך. אם 'עד הבוקר' מספיק, batch פשוט וזול יותר והרבה יותר קל לבדוק ולהריץ מחדש. streaming מצדיק את עצמו כשיש החלטה שתלויה בדקות או שניות, והמחיר הוא state, watermark, טיפול באיחורים ותפעול רציף. Lambda מחזיק שתי דרכים (batch וסטרימינג) ומשלם בכפל קוד. Kappa מחזיק דרך אחת של סטרימינג עם יכולת replay. לרוב מתחילים ב-batch ומוסיפים streaming רק במקום שנדרש."
+  rubric:
+    - "התחלתי מדרישת ה-latency העסקית"
+    - "ציינתי את המחיר התפעולי של streaming"
+    - "הסברתי Lambda מול Kappa בקצרה"
+  skills: [ingestion, streaming]
+  terms: [batch-processing, stream-processing, lambda-kappa, latency]
+  verified: "2026-12-15"
+- id: iq-pipe-05
+  round: pipeline
+  level: 3
+  q: "צריך להריץ מחדש שלושה חודשים אחורה (backfill) בלי להפיל את הייצור. איך עושים את זה?"
+  model_answer: "הכול תלוי בכך שהשלבים idempotent ומקבלים פרמטר של תקופה. מריצים לכל תקופה בנפרד, לפי סדר, אולי במקביל מוגבל, ושומרים על ריצה רגילה ליד. כותבים לטבלאות לפי partition או MERGE כדי לא לכפול, ובודקים אחרי כל תקופה עם שער איכות והתאמה מול הכספים. לפני כן מוודאים שיש time travel או גיבוי לשחזור. ב-Databricks אפשר להשתמש ב-for_each על רשימת התקופות."
+  rubric:
+    - "שלבים idempotent עם פרמטר תקופה"
+    - "הרצה מבוקרת לפי תקופה, בלי לפגוע בריצה הרגילה"
+    - "בדיקה אחרי כל תקופה"
+    - "דרך חזרה (time travel או גיבוי)"
+  skills: [orchestration, incremental]
+  terms: [backfill, idempotency, time-travel, lakeflow-jobs]
+  adr: ["0013"]
+  verified: "2026-12-15"
+- id: iq-pipe-06
+  round: pipeline
+  level: 3
+  q: "איך מתזמרים pipeline שתלוי בארבעה מקורות שמגיעים בזמנים שונים?"
+  model_answer: "מפרידים בין קליטה לעיבוד. כל מקור נקלט בנפרד, ומשימת sensor בודקת שכל המקורות הנדרשים הגיעו לפני שמתחיל העיבוד. אם מקור קריטי חסר, ה-pipeline לא רץ ומתריע, ואם מקור משני חסר אפשר להמשיך עם סימון. משימות בלתי תלויות רצות במקביל (fan-out) ומתכנסות (fan-in) לפני ההגשה. לכל משימה retries עם backoff, ויש SLA והתראה אם הריצה לא הסתיימה בזמן."
+  rubric:
+    - "הפרדה בין קליטה לעיבוד"
+    - "בדיקת הגעת מקורות לפני עיבוד (sensor או תנאי)"
+    - "טיפול במקור חסר, קריטי מול משני"
+    - "retries ו-SLA"
+  skills: [orchestration]
+  terms: [orchestration, sensor, fan-out, fan-in, sla, dag]
+  adr: ["0012", "0013"]
+  verified: "2026-12-15"
+- id: iq-pipe-07
+  round: pipeline
+  level: 4
+  roles: [engineer, architect, platform, bi_de]
+  q: "מה זה CDC, ומתי עדיף על טעינה מלאה?"
+  model_answer: "CDC (Change Data Capture) מעבד רק שינויים: הוספות, עדכונים ומחיקות, בדרך כלל מתוך ה-transaction log של המקור. הוא עדיף כשהטבלה גדולה, כשצריך זמן קצר מהשינוי עד ההגשה, או כשמחיקות חשובות. טעינה מלאה פשוטה ויציבה יותר כשהטבלה קטנה או שהמקור לא חושף שינויים. החסרונות של CDC: סדר אירועים, מחיקות (tombstones), וצורך להתמודד עם איחורים ועם החלפת סכמה."
+  rubric:
+    - "הסברתי מה CDC עושה"
+    - "קריטריון בחירה מול טעינה מלאה"
+    - "הזכרתי מחיר: סדר, מחיקות, סכמה"
+  skills: [ingestion, incremental]
+  terms: [cdc, full-load, incremental-load, tombstone]
+  verified: "2026-12-15"
+- id: iq-pipe-08
+  round: pipeline
+  level: 4
+  roles: [architect, engineer, head]
+  q: "הנתונים גדלים פי 1000. מה נשבר קודם?"
+  model_answer: "תשובה כנה שמראה הבנה: קודם כל בדיקת DQ שמריצה count נפרד לכל כלל, ויש לאחד אותה למעבר אגרגציה אחד. אחר כך פעולות שעושות collect() של מפתחות אל ה-driver, כמו במיזוג SCD2, ויש להפוך אותן ל-MERGE אחד עם staging. ה-manifest כטבלה אחת שנקראת בדרייבר, ויש לעבור ל-Auto Loader. טבלאות Gold שמחושבות מחדש במלואן, ויש לעבור לעדכון אינקרמנטלי לפי תקופה שהשתנתה. ולבסוף partitioning, שכדאי להחליף ב-Liquid Clustering, עם OPTIMIZE ו-VACUUM מתוזמנים."
+  rubric:
+    - "זיהיתי לפחות שלוש נקודות כשל קונקרטיות"
+    - "לכל נקודה הצעתי תיקון"
+    - "התבססתי על הפרויקט ולא על הכללות"
+    - "הזכרתי clustering ותחזוקת טבלאות"
+  skills: [architecture, spark, incremental]
+  terms: [scalability, auto-loader, liquid-clustering, optimize-vacuum]
+  verified: "2026-12-15"

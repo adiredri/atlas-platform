@@ -1,0 +1,13 @@
+id: gradual-typing
+en: gradual typing
+he: טיפוסים הדרגתיים
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: גישה שבה אפשר להוסיף טיפוסים לקוד בהדרגה, מקום אחרי מקום. קוד בלי טיפוסים ממשיך לעבוד.
+lessons: []
+see: []
+status: stub

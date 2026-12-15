@@ -1,0 +1,14 @@
+id: vectorization
+en: vectorization
+he: וקטוריזציה
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: ביצוע פעולה על עמודה שלמה בבת אחת במקום לולאה על שורות. מהיר בסדרי גודל כי הלולאה רצה בקוד מהודר.
+lessons: []
+see: []
+status: stub
