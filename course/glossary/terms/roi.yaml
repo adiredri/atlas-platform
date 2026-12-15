@@ -1,0 +1,17 @@
+id: roi
+en: return on investment (ROI)
+he: החזר על השקעה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- ROI
+short: (תועלת פחות עלות) לחלק לעלות. התועלת צריכה להיות מוגדרת וניתנת למדידה, אחרת המספר הוא ניחוש.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

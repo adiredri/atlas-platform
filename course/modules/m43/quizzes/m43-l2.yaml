@@ -1,0 +1,38 @@
+lesson: m43-l2
+questions:
+- id: q1
+  q: מהי נוסחת RICE?
+  options:
+  - text: Reach כפול Impact כפול Confidence, חלקי Effort.
+    correct: true
+    explain: נכון. ככל שהמאמץ גבוה יותר, הניקוד נמוך.
+  - text: Reach פלוס Impact פלוס Effort.
+    correct: false
+    explain: RICE אינו סכום.
+  - text: Effort חלקי Reach.
+    correct: false
+    explain: זו נוסחה שגויה.
+- id: q2
+  q: בקשה שמחויבת בחוק, איך מתעדפים אותה?
+  options:
+  - text: מנקדים כמו כל בקשה.
+    correct: false
+    explain: חובה רגולטורית היא Must בלי תחרות ניקוד.
+  - text: כ-Must ב-MoSCoW, ומתכננים לפיה את הקיבולת.
+    correct: true
+    explain: נכון. מה שחובה לא מתחרה בשאר הבקשות.
+  - text: דוחים לרבעון הבא.
+    correct: false
+    explain: אי עמידה בחוק עלולה לעלות הרבה.
+- id: q3
+  q: מה אומר מחיר עיכוב (cost of delay)?
+  options:
+  - text: כמה עולה כל שבוע שהדבר לא מוכן.
+    correct: true
+    explain: נכון. WSJF מחלק אותו בגודל העבודה כדי למצוא מה כדאי קודם.
+  - text: כמה זמן אורך הפרויקט.
+    correct: false
+    explain: זה משך ולא מחיר.
+  - text: כמה כסף חסכנו.
+    correct: false
+    explain: זו תועלת ולא עיכוב.

@@ -1,0 +1,16 @@
+id: business-case
+en: business case
+he: תיק עסקי
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: 'נימוק כתוב להשקעה: בעיה, חלופות, עלויות, תועלות, סיכונים והמלצה. בלי מספרים הוא רק דעה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

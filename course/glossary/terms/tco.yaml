@@ -1,0 +1,17 @@
+id: tco
+en: total cost of ownership (TCO)
+he: עלות בעלות כוללת
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- TCO
+short: 'כל העלויות לאורך חיי הפתרון: רישוי, תשתית, אנשים, תחזוקה והדרכה. לא רק מחיר הרכישה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

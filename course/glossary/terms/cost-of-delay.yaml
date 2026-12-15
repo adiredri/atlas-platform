@@ -1,0 +1,17 @@
+id: cost-of-delay
+en: cost of delay
+he: מחיר העיכוב
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- WSJF
+short: 'כמה עולה לארגון כל שבוע שבו הדבר לא מוכן. הבסיס ל-WSJF: מחיר העיכוב לחלק לגודל העבודה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

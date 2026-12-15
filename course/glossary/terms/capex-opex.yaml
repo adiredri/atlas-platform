@@ -1,0 +1,16 @@
+id: capex-opex
+en: CapEx and OpEx
+he: הוצאה הונית ושוטפת
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: הוצאה הונית היא השקעה בנכס לאורך זמן. הוצאה שוטפת היא תשלום חודשי. בענן רוב העלויות שוטפות, וזה משנה את שיחת התקציב.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub
