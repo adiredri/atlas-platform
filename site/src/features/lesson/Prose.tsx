@@ -13,6 +13,12 @@ const LANGS: Record<string, CodeLang> = { sql: 'sql', python: 'python', py: 'pyt
  * widening the page, and open GitHub links in a new tab. Pure DOM work on already-sanitised HTML.
  */
 export function enhance(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('pre').forEach((pre) => {
+    // a code block that can scroll sideways must be reachable from the keyboard
+    pre.tabIndex = 0;
+    pre.setAttribute('role', 'region');
+    pre.setAttribute('aria-label', 'קטע קוד');
+  });
   root.querySelectorAll<HTMLElement>('pre > code').forEach((code) => {
     if (code.dataset.hl) return;
     const lang = LANGS[(/language-([a-z0-9+-]+)/.exec(code.className) ?? [])[1] ?? ''] ?? 'text';

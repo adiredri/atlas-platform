@@ -8,7 +8,11 @@ export interface PathModule extends PlannedModule {
   lessons: LessonIndexEntry[];
 }
 
-export function mergeModules(built: ModuleData[]): PathModule[] {
+/** Modules with order >= this belong to an academy that has its own page (SQL academy m20-m25 at /sql), not to the path map. */
+export const ACADEMY_ORDER_FROM = 100;
+
+export function mergeModules(allBuilt: ModuleData[]): PathModule[] {
+  const built = allBuilt.filter((m) => m.order < ACADEMY_ORDER_FROM);
   const byId = new Map(built.map((m) => [m.id, m]));
   const merged: PathModule[] = PLANNED.map((p, i) => {
     const b = byId.get(p.id);

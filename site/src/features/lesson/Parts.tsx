@@ -153,7 +153,7 @@ export function CopyCommand({ cmd }: { cmd: string }) {
   return (
     <div dir="ltr" className="flex items-center gap-2 rounded-lg bg-code-bg p-2.5 ps-3.5 font-mono text-sm text-code-t">
       <Terminal className="size-4 shrink-0 text-code-mut" aria-hidden="true" />
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-pre">{cmd}</code>
+      <code tabIndex={0} className="min-w-0 flex-1 overflow-x-auto whitespace-pre">{cmd}</code>
       <button
         type="button"
         aria-label="העתק פקודה"

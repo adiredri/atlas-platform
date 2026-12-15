@@ -47,7 +47,7 @@ export function BugHunt({ lesson }: { lesson: Lesson }) {
 
   return (
     <div className="grid gap-3">
-      <div dir="ltr" role="group" aria-label="הקוד השבור. בחרו שורות" className="overflow-x-auto rounded-lg border border-bd bg-code-bg font-mono text-sm leading-[1.6] text-code-t">
+      <div dir="ltr" role="group" tabIndex={0} aria-label="הקוד השבור. בחרו שורות" className="overflow-x-auto rounded-lg border border-bd bg-code-bg font-mono text-sm leading-[1.6] text-code-t">
         {lines.map((line, i) => {
           const n = i + 1;
           const on = picked.includes(n);
@@ -57,7 +57,6 @@ export function BugHunt({ lesson }: { lesson: Lesson }) {
               key={n}
               type="button"
               aria-pressed={on}
-              aria-label={`שורה ${n}`}
               onClick={() => toggle(n)}
               className={cn(
                 'flex min-h-touch w-full min-w-max items-start gap-3 border-0 bg-transparent px-3 py-0.5 text-start font-mono text-code-t lg:min-h-0',
@@ -69,6 +68,7 @@ export function BugHunt({ lesson }: { lesson: Lesson }) {
               <span aria-hidden="true" className="w-6 shrink-0 select-none text-end text-code-mut">
                 {n}
               </span>
+              <span className="sr-only">שורה {n}: </span>
               <span className="whitespace-pre">
                 {highlight(line || ' ', lang).map((t, k) => (
                   <span key={k} className={TOKEN_CLASS[t.kind]}>

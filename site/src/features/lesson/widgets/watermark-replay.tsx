@@ -74,7 +74,7 @@ export function addReplayOfOld(s: Sim): Sim {
 
 function Table({ rows, caption }: { rows: Row[]; caption: string }) {
   return (
-    <div dir="ltr" className="overflow-x-auto rounded-lg border border-bd">
+    <div dir="ltr" tabIndex={0} role="region" aria-label="מצב הטבלאות" className="overflow-x-auto rounded-lg border border-bd">
       <table className="w-full min-w-max text-start text-sm">
         <caption className="bg-s2 px-3 py-1.5 text-start font-semibold">{caption}</caption>
         <thead>

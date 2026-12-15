@@ -66,7 +66,7 @@ export default function Scd2TimeMachine() {
           { value: 'scd2', label: 'הגרסה שהייתה בתוקף' },
         ]}
       />
-      <div dir="ltr" className="overflow-x-auto rounded-lg border border-bd">
+      <div dir="ltr" tabIndex={0} role="region" aria-label="טבלת גרסאות" className="overflow-x-auto rounded-lg border border-bd">
         <table className="w-full min-w-max text-start text-sm">
           <thead className="bg-s2">
             <tr>

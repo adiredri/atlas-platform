@@ -37,7 +37,7 @@ function ModuleTile({ m, selected, weight }: { m: PathModule; selected: boolean;
     <AppLink
       to={`/path/${m.id}`}
       aria-current={selected ? 'true' : undefined}
-      aria-label={`${m.title_he}${m.built ? '' : ' (בקרוב)'}. חשיבות: ${WEIGHT_HE[weight]}`}
+      aria-label={`${moduleTick(m.id)}. ${m.title_he}${m.built ? '' : ' (בקרוב)'}. חשיבות: ${WEIGHT_HE[weight]}`}
       className={cn(
         'grid min-h-touch min-w-touch place-items-center rounded-md border px-2.5 text-sm font-semibold no-underline',
         selected ? 'border-pri bg-pri text-on-pri' : m.built ? 'border-bd bg-s1 text-t1' : 'border-bd bg-s2 text-t2',

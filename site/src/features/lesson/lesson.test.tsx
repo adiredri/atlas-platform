@@ -53,6 +53,11 @@ describe('path order', () => {
     expect(m.find((x) => x.id === 'm05')?.built).toBe(true);
     expect(m.find((x) => x.id === 'm06')?.built).toBe(false);
   });
+  it('keeps academy modules (order 100 and up) out of the path map', () => {
+    const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m20', 100, ['m20-l1'])]);
+    expect(m.some((x) => x.id === 'm20')).toBe(false);
+    expect(lessonSequence(m).some((l) => l.id === 'm20-l1')).toBe(false);
+  });
   it('lists lessons in lifecycle order and finds neighbours', () => {
     const seq = lessonSequence(mergeModules([mod('m06', 7, ['m06-l1']), mod('m05', 6, ['m05-l1', 'm05-l2'])]));
     expect(seq.map((l) => l.id)).toEqual(['m05-l1', 'm05-l2', 'm06-l1']);
