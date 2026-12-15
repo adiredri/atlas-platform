@@ -11,6 +11,7 @@ aliases:
 - checkpoint location
 - checkpointing
 short: מקום שבו זרם או Job שומר איפה עצר ומה כבר עיבד. הרצה חדשה ממשיכה משם, בלי לעבד שוב ובלי לדלג.
+long: library/checkpoint.md
 lessons:
 - m02-l4
 see:

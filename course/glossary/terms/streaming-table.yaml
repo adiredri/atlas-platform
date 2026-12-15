@@ -10,6 +10,7 @@ icon: null
 aliases:
 - streaming tables
 short: 'טבלה שמתעדכנת מצטבר: כל ריצה מעבדת רק נתונים חדשים שהגיעו מהמקור. ב-Lakeflow משתמשים בה לקליטה ולשינויים שמגיעים בזרם.'
+long: library/streaming-table.md
 lessons:
 - m09-l1
 see:

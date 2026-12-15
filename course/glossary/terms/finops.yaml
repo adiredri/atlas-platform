@@ -10,6 +10,7 @@ icon: null
 aliases:
 - cloud financial management
 short: 'ניהול עלויות ענן כמשמעת עבודה: תיוג, שיוך עלות לצוות או לצינור, מדידה לאורך זמן ואופטימיזציה.'
+long: library/finops.md
 lessons:
 - m12-l4
 see:

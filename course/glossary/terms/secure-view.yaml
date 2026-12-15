@@ -11,6 +11,7 @@ aliases:
 - dynamic view
 - is_account_group_member
 short: תצוגה שמסננת שורות ומסתירה עמודות לפי מי שקורא, למשל עם is_account_group_member. ההגנה תקפה רק אם אין למשתמשים גישה ישירה לטבלה שמתחת.
+long: library/secure-view.md
 lessons:
 - m10-l2
 see:

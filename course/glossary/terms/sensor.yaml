@@ -11,7 +11,7 @@ aliases:
 - trigger on arrival
 short: 'משימה שמחכה לתנאי חיצוני, כמו הגעת קובץ, לפני שהמשך ה-pipeline רץ. בפרויקט: check_sources בודקת
   שהמקורות הגיעו.'
-long: null
+long: library/sensor.md
 lessons:
 - m08-l2
 see:

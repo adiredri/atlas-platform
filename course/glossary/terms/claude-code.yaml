@@ -9,7 +9,7 @@ tier: 1
 icon: claude
 aliases: []
 short: כלי תכנות סוכני של Anthropic שרץ בטרמינל, ב-IDE ובענן, קורא קוד, מריץ פקודות ועורך קבצים לפי משימה.
-long: null
+long: library/claude-code.md
 lessons: []
 see:
 - ai-agent
