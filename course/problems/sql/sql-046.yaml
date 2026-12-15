@@ -1,0 +1,49 @@
+id: sql-046
+lang: sql
+title_he: סוכנים עם יותר משינוי דרגה אחד
+difficulty: medium
+topics:
+- scd2
+- having
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: 'ספרו לכל סוכן כמה שינויי דרגה היו לו (מספר הגרסאות פחות אחת), והחזירו רק סוכנים עם שני שינויים או יותר:
+  agent_id ו-changes. מיינו לפי agent_id.'
+starter: |
+  SELECT agent_id, COUNT(*) AS versions
+  FROM agent_tier_history
+  GROUP BY agent_id;
+hints:
+- שינוי הוא מעבר בין גרסאות, ולכן שורות פחות אחת.
+- 'הצורה: COUNT(*) - 1 AS changes.'
+- 'הצורה: HAVING COUNT(*) - 1 >= 2.'
+solution: |
+  SELECT agent_id, COUNT(*) - 1 AS changes
+  FROM agent_tier_history
+  GROUP BY agent_id
+  HAVING COUNT(*) - 1 >= 2
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - changes
+  rows:
+  - - AGT008
+    - 2
+  - - AGT009
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: בטבלת SCD2 מספר השורות לסוכן הוא מספר הגרסאות. שינויים הם גרסאות פחות אחת.
+interviewer_checks: בודקים שהמועמד מבין את מבנה הגרסאות ולא סופר גרסה ראשונה כשינוי.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

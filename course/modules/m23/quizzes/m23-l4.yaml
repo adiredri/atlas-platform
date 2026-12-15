@@ -1,0 +1,38 @@
+lesson: m23-l4
+questions:
+- id: q1
+  q: איך בודקים ב-SQL שערך חסר?
+  options:
+  - text: '`WHERE col IS NULL`.'
+    correct: true
+    explain: נכון. השוואה עם NULL נעשית רק עם IS NULL.
+  - text: '`WHERE col = NULL`.'
+    correct: false
+    explain: השוואה עם NULL אף פעם לא נכונה, ולכן השאילתה לא מחזירה כלום.
+  - text: '`WHERE col = ''''`.'
+    correct: false
+    explain: מחרוזת ריקה אינה NULL, ויש לבדוק את שניהם בנפרד.
+- id: q2
+  q: איך מוצאים מפתח שמופיע יותר מפעם אחת?
+  options:
+  - text: '`GROUP BY key HAVING COUNT(*) > 1`.'
+    correct: true
+    explain: נכון. HAVING מסנן אחרי הקיבוץ, ולכן אפשר לסנן לפי ספירה.
+  - text: '`WHERE COUNT(*) > 1`.'
+    correct: false
+    explain: WHERE רץ לפני הקיבוץ ולא יכול להשתמש בצבירה.
+  - text: '`SELECT DISTINCT key`.'
+    correct: false
+    explain: DISTINCT מסתיר כפילויות במקום להראות אותן.
+- id: q3
+  q: למה כדאי להחזיר את כל הבדיקות בטבלה אחת (check_name, failed_rows)?
+  options:
+  - text: כך אפשר לשמור, להשוות לאורך זמן ולהתריע על כל בדיקה באותו אופן.
+    correct: true
+    explain: נכון. מבנה אחיד מאפשר לוח בקרה והתראות בלי קוד מיוחד לכל בדיקה.
+  - text: כי SQL לא מאפשר כמה שאילתות.
+    correct: false
+    explain: הוא מאפשר, וזה לא הסיבה.
+  - text: כדי שהתוצאה תהיה קצרה.
+    correct: false
+    explain: קיצור אינו המטרה.

@@ -1,0 +1,66 @@
+id: sql-045
+lang: sql
+title_he: 'ביקורת: עמלה ששולמה בשיעור ישן'
+difficulty: hard
+topics:
+- as-of-join
+- reconciliation
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: מצאו עסקאות מסוג New Business או Renewal שבהן commission_rate בעסקה שונה משיעור התוכנית שהיה בתוקף בתאריך
+  העסקה, לפי דרגת הסוכן באותו יום (כמו בבעיה הקודמת), המוצר וסוג העסקה. החזירו transaction_id, commission_rate,
+  plan_rate. מיינו לפי transaction_id. התעלמו מעסקאות Override.
+starter: |
+  SELECT transaction_id, commission_rate
+  FROM commission_transactions
+  WHERE transaction_type IN ('New Business', 'Renewal');
+hints:
+- 'שני צירופים לפי טווח: דרגת הסוכן ביום העסקה, ואחר כך תוכנית העמלות בתוקף באותו יום.'
+- התוכנית נקבעת לפי product_id, agent_tier, transaction_type, ותאריך בטווח.
+- מסננים ABS(p.commission_rate - t.commission_rate) > 0.00001.
+solution: |
+  SELECT t.transaction_id,
+         t.commission_rate,
+         p.commission_rate AS plan_rate
+  FROM commission_transactions t
+  JOIN agent_tier_history h
+    ON h.agent_id = t.agent_id
+   AND t.transaction_date >= h.effective_start_date
+   AND t.transaction_date <= COALESCE(h.effective_end_date, '9999-12-31')
+  JOIN commission_plans p
+    ON p.product_id = t.product_id
+   AND p.agent_tier = h.tier
+   AND p.transaction_type = t.transaction_type
+   AND t.transaction_date >= p.effective_start_date
+   AND t.transaction_date <= COALESCE(p.effective_end_date, '9999-12-31')
+  WHERE t.transaction_type IN ('New Business', 'Renewal')
+    AND ABS(p.commission_rate - t.commission_rate) > 0.00001
+  ORDER BY t.transaction_id;
+expected:
+  columns:
+  - transaction_id
+  - commission_rate
+  - plan_rate
+  rows:
+  - - T0035
+    - 0.12
+    - 0.132
+  - - T0037
+    - 0.096
+    - 0.1056
+compare:
+  mode: ordered
+diagnostics: []
+explanation: שני as-of joins ברצף, ואחריהם השוואה בטולרנס. זו בדיוק ביקורת שמגלה שיעור ישן שנשאר בשימוש אחרי שהתוכנית
+  התעדכנה.
+interviewer_checks: בודקים טולרנס בהשוואת מספרים עשרוניים, ושם לב ל-Override ששייך לתוכנית אחרת.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

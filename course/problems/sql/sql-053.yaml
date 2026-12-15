@@ -1,0 +1,63 @@
+id: sql-053
+lang: sql
+title_he: תשלומים שהתעדכנו אחרי סימן המים
+difficulty: easy
+topics:
+- watermark
+- incremental-load
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'סימן המים (watermark) של הריצה הקודמת הוא 2026-12-02 12:00:00. החזירו מ-payments_raw את הגרסאות שעודכנו
+  אחריו בלבד (updated_at גדול ממנו): payment_id, updated_at, source_file. מיינו לפי updated_at ואז payment_id.'
+starter: |
+  SELECT payment_id, updated_at, source_file
+  FROM payments_raw
+  ORDER BY updated_at, payment_id;
+hints:
+- טעינה מצטברת קוראת רק מה שחדש.
+- תנאי על updated_at שמשווה לערך הקבוע.
+- 'הצורה: WHERE updated_at > ''2026-12-02 12:00:00'''
+solution: |
+  SELECT payment_id, updated_at, source_file
+  FROM payments_raw
+  WHERE updated_at > '2026-12-02 12:00:00'
+  ORDER BY updated_at, payment_id;
+expected:
+  columns:
+  - payment_id
+  - updated_at
+  - source_file
+  rows:
+  - - PAY-2026-11-009
+    - '2026-12-02 15:00:00'
+    - payments_2026-12-02.csv
+  - - PAY-2026-11-003
+    - '2026-12-03 10:00:00'
+    - payments_2026-12-03.csv
+  - - PAY-2026-11-006
+    - '2026-12-03 13:00:00'
+    - payments_2026-12-03.csv
+  - - PAY-2026-11-013
+    - '2026-12-03 16:00:00'
+    - payments_2026-12-03.csv
+  - - PAY-2026-11-004
+    - '2026-12-05 09:00:00'
+    - payments_2026-12-04.csv
+  - - PAY-2026-11-004
+    - '2026-12-05 09:00:00'
+    - payments_2026-12-05.csv
+compare:
+  mode: ordered
+diagnostics: []
+explanation: סימן מים הוא הנקודה האחרונה שנקלטה. אחרי כל ריצה מתקדמים אליה, והריצה הבאה קוראת רק מה שמעליה.
+interviewer_checks: מחפשים הבנה של > מול >=, ושל הסיכון בנתון שמגיע באיחור עם זמן ישן.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l6
+verified: '2026-12-15'
+status: ready
