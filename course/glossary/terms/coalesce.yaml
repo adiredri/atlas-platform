@@ -11,7 +11,8 @@ aliases:
 - nvl
 short: פונקציית SQL שמחזירה את הערך הראשון ברשימה שאינו NULL. נפוצה להחלפת NULL בערך ברירת מחדל.
 long: null
-lessons: []
+lessons:
+- m20-l4
 see:
 - 'null'
 in_project: false

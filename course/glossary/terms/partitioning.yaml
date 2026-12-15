@@ -12,7 +12,9 @@ aliases:
 - partition pruning
 short: פיצול טבלה לתיקיות לפי ערך עמודה, כדי ששאילתה תקרא רק חלק. יותר מדי מחיצות יוצרות הרבה קבצים קטנים.
 long: library/partitioning.md
-lessons: []
+lessons:
+- m03-l3
+- m24-l4
 see:
 - liquid-clustering
 - small-files-problem

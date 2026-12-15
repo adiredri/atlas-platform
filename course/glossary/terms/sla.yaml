@@ -13,7 +13,8 @@ aliases:
 - service level
 short: התחייבות מדידה, למשל "דוח העמלות מוכן עד 21:00". מתוך SLA גוזרים ניטור והתראות.
 long: null
-lessons: []
+lessons:
+- m08-l4
 see:
 - data-freshness
 - alerting

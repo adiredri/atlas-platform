@@ -1,0 +1,21 @@
+id: performance-review
+en: Performance review
+he: הערכת ביצועים
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- review cycle
+- הערכת עובד
+short: הערכה תקופתית של עבודת העובד, שמשפיעה על שכר וקידום. כדאי להכיר איך היא נעשית בארגון שלכם.
+long: null
+lessons: []
+see:
+- one-on-one
+- promotion
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

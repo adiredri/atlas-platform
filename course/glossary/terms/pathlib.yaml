@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: מודול בספרייה הסטנדרטית של Python שמייצג נתיבי קבצים כאובייקטים, בלי חיבור ידני של טקסטים עם לוכסנים.
-lessons: []
+lessons:
+- m32-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

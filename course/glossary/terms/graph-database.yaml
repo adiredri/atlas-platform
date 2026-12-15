@@ -1,0 +1,21 @@
+id: graph-database
+en: Graph database
+he: מסד גרפים
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- graph db
+- גרף
+short: מסד שמאחסן צמתים וקשרים כישויות מרכזיות, ומתאים לשאלות על חיבורים, כמו מי קשור למי.
+long: null
+lessons: []
+see:
+- neo4j
+- nosql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

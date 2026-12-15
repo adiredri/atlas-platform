@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: הזמן המרבי שמוכנים לחכות לתשובה. בלי מגבלה, קריאה תקועה תוקע את כל המשימה.
-lessons: []
+lessons:
+- m32-l6
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -12,11 +12,12 @@ aliases:
 - generate_series
 short: טבלה או סדרה של כל התאריכים בטווח, שמצרפים אליה נתונים כדי שימים בלי אירועים יופיעו עם אפס.
 long: null
-lessons: []
+lessons:
+- m25-l3
 see:
 - left-join
 - fact-table
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

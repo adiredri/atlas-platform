@@ -1,0 +1,21 @@
+id: jinja
+en: Jinja templating
+he: תבניות Jinja
+kind: term
+domains:
+- languages
+- processing
+tier: 2
+icon: null
+aliases:
+- jinja2
+short: שפת תבניות שמאפשרת לייצר טקסט, כמו SQL, מתוך משתנים ותנאים. dbt משתמש בה כדי להפוך SQL לדינמי.
+long: null
+lessons: []
+see:
+- dbt
+- sql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -12,7 +12,8 @@ aliases:
 short: וריאציה של סכמת כוכב שבה הממדים עצמם מנורמלים לטבלאות משנה. חוסכת מקום, אבל מוסיפה צירופים ומסבכת
   שאילתות.
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - star-schema
 - normalization

@@ -11,7 +11,8 @@ aliases:
 - field
 short: תכונה אחת של כל השורות בטבלה, עם שם וטיפוס קבועים, למשל amount מסוג מספר עשרוני.
 long: null
-lessons: []
+lessons:
+- m-1-l1
 see:
 - row
 - data-type

@@ -13,11 +13,12 @@ aliases:
 short: 'הגרסה של SQL שמנוע מסוים מדבר: אותו בסיס, עם הבדלים בפונקציות, בתאריכים, בהגבלת שורות ובתחביר. דוגמאות:
   SQLite, DuckDB, Spark SQL, T-SQL.'
 long: null
-lessons: []
+lessons:
+- m25-l1
 see:
 - portability
 - sql
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

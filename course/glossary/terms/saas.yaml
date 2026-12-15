@@ -1,0 +1,22 @@
+id: saas
+en: SaaS
+he: תוכנה כשירות
+kind: term
+domains:
+- business
+- cloud
+tier: 1
+icon: null
+aliases:
+- software as a service
+- iaas paas saas
+short: תוכנה שמשתמשים בה דרך האינטרנט ומשלמים עליה כמנוי, בלי להתקין או לתחזק שרתים. IaaS ו-PaaS הם שכבות תשתית מתחתיה.
+long: null
+lessons: []
+see:
+- cloud-computing
+- tco
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

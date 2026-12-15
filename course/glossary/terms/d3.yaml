@@ -1,0 +1,20 @@
+id: d3
+en: D3.js
+he: D3.js
+kind: tool
+domains:
+- serving-bi
+- languages
+tier: 3
+icon: d3
+aliases: []
+short: ספריית ג'אווה סקריפט לוויזואליזציות מותאמות אישית בדפדפן, עם שליטה מלאה בעיצוב.
+long: null
+lessons: []
+see:
+- data-visualization
+- javascript
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

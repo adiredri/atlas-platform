@@ -1,0 +1,22 @@
+id: technical-debt
+en: Technical debt
+he: חוב טכני
+kind: term
+domains:
+- product-management
+- devops
+tier: 1
+icon: null
+aliases:
+- tech debt
+- חוב טכנולוגי
+short: קיצורי דרך בקוד או בתשתית שחוסכים זמן עכשיו ומאטים אחר כך. כמו חוב כספי, יש עליו ריבית.
+long: null
+lessons: []
+see:
+- code-review
+- roadmap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

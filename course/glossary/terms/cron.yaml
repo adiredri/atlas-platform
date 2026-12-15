@@ -14,7 +14,8 @@ aliases:
 short: תחביר קצר להגדרת תזמון, כמו "0 0 20 * * ?" לכל יום ב-20:00. בפרויקט מוגדר ב-Quartz ועם אזור זמן
   Asia/Jerusalem.
 long: null
-lessons: []
+lessons:
+- m08-l4
 see:
 - orchestration
 - timezone

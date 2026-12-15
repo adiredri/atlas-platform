@@ -1,0 +1,22 @@
+id: event-driven-architecture
+en: Event-driven architecture
+he: ארכיטקטורה מונחית אירועים
+kind: term
+domains:
+- architecture
+- streaming
+tier: 2
+icon: null
+aliases:
+- eda
+- event driven
+short: רכיבים מגיבים לאירועים שמתפרסמים במקום לקרוא זה לזה ישירות. מפחית תלות ביניהם ומקל על הרחבה.
+long: null
+lessons: []
+see:
+- pub-sub
+- message-broker
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

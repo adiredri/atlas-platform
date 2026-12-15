@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: אוסף של זוגות מפתח וערך, בסוגריים מסולסלים. חיפוש לפי מפתח מהיר, ושומר על סדר ההכנסה.
 long: null
-lessons: []
+lessons:
+- m30-l4
 see:
 - json
 - python-list
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

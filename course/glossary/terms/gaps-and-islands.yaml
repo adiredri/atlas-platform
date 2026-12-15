@@ -13,11 +13,12 @@ aliases:
 - רצפים
 short: דפוס SQL שמזהה רצפים רצופים (איים) ופערים ביניהם, למשל ימי פעילות ברצף של סוכן.
 long: null
-lessons: []
+lessons:
+- m23-l1
 see:
 - window-function
 - ranking
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

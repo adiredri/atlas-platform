@@ -13,8 +13,11 @@ aliases:
 - tie out
 short: 'השוואה בין שני מקורות או שתי שכבות שצריכים להסכים, כמו סכום הגבייה בפוליסות מול סכום התשלומים.
   בפרויקט: reconciliation_report.'
-long: null
-lessons: []
+long: library/reconciliation.md
+lessons:
+- m06-l3
+- m13-l2
+- m23-l3
 see:
 - data-quality
 - gold-layer

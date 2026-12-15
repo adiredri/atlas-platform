@@ -1,14 +1,24 @@
 id: streaming-table
-en: "streaming table"
-he: "טבלת זרימה"
+en: streaming table
+he: טבלת זרימה
 kind: term
 domains:
 - processing
 - streaming
 tier: 2
 icon: null
-aliases: []
-short: "טבלה שמתעדכנת מצטבר: כל ריצה מעבדת רק נתונים חדשים שהגיעו מהמקור. ב-Lakeflow משתמשים בה לקליטה ולשינויים שמגיעים בזרם."
-lessons: []
-see: []
-status: stub
+aliases:
+- streaming tables
+short: 'טבלה שמתעדכנת מצטבר: כל ריצה מעבדת רק נתונים חדשים שהגיעו מהמקור. ב-Lakeflow משתמשים בה לקליטה ולשינויים שמגיעים בזרם.'
+long: library/streaming-table.md
+lessons:
+- m09-l1
+see:
+- auto-loader
+- declarative-pipelines
+- materialized-view
+- micro-batch
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

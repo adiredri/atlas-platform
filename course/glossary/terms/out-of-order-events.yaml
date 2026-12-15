@@ -1,0 +1,22 @@
+id: out-of-order-events
+en: Out-of-order events
+he: אירועים שהגיעו שלא בסדר
+kind: term
+domains:
+- streaming
+- quality
+tier: 2
+icon: null
+aliases:
+- out of order
+- late events
+short: אירוע מאוחר בזרם יכול להגיע אחרי אירועים חדשים יותר. מערכת סטרימינג משתמשת ב-watermark כדי להחליט כמה זמן להמתין.
+long: null
+lessons: []
+see:
+- watermark
+- event-time
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

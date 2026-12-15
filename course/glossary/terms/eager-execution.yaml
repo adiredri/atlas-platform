@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: כל פעולה מתבצעת ברגע שכותבים אותה. pandas עובד כך, בניגוד ל-Spark שמתכנן קודם ומבצע רק כשמבקשים תוצאה.
-lessons: []
+lessons:
+- m33-l9
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

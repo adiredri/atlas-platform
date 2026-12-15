@@ -1,0 +1,22 @@
+id: compliance
+en: Compliance
+he: ציות
+kind: term
+domains:
+- business
+- governance
+tier: 1
+icon: null
+aliases:
+- regulatory compliance
+- רגולציה
+short: עמידה בחוקים, בתקנות ובמדיניות הפנימית. בביטוח ובפיננסים יש חובות דיווח ושמירה שמשפיעות על מערכות הנתונים.
+long: null
+lessons: []
+see:
+- gdpr
+- audit-log
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

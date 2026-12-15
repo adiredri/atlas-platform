@@ -1,0 +1,21 @@
+id: apache-arrow
+en: Apache Arrow
+he: Apache Arrow
+kind: format
+domains:
+- processing
+- storage
+tier: 2
+icon: null
+aliases:
+- arrow
+short: פורמט זיכרון עמודתי משותף, שמאפשר להעביר נתונים בין מערכות וספריות בלי המרות יקרות.
+long: null
+lessons: []
+see:
+- columnar-storage
+- pandas
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

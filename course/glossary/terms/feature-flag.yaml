@@ -1,0 +1,21 @@
+id: feature-flag
+en: Feature flag
+he: דגל תכונה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- feature toggle
+- feature toggles
+short: מתג שמדליק או מכבה יכולת בלי פריסה חדשה. מאפשר לשחרר בהדרגה ולחזור במהירות.
+long: null
+lessons: []
+see:
+- rollback
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

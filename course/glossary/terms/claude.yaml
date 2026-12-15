@@ -1,0 +1,22 @@
+id: claude
+en: Claude
+he: Claude
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 1
+icon: claude
+aliases:
+- claude ai
+- anthropic claude
+short: משפחת מודלי שפה של Anthropic. זמינה כאפליקציה, כ-API וכחלק מכלי פיתוח כמו Claude Code.
+long: null
+lessons: []
+see:
+- llm
+- claude-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

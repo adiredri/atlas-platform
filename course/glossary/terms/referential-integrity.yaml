@@ -1,0 +1,23 @@
+id: referential-integrity
+en: Referential integrity
+he: שלמות יחסית
+kind: term
+domains:
+- quality
+- modeling
+tier: 1
+icon: null
+aliases:
+- foreign key integrity
+- orphan records
+- רשומות יתומות
+short: כל מפתח זר מצביע על שורה שקיימת. כשהיא נשברת נוצרות רשומות יתומות, למשל תשלום לסוכן שלא קיים.
+long: null
+lessons: []
+see:
+- foreign-key
+- dq-gate
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

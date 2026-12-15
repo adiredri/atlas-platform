@@ -1,0 +1,20 @@
+id: rlhf
+en: RLHF
+he: למידה מחיזוק ממשוב אנושי
+kind: term
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- reinforcement learning from human feedback
+short: שלב אימון שבו בני אדם מדרגים תשובות והמודל לומד להעדיף את הטובות. כך נעשה יישור להעדפות אדם.
+long: null
+lessons: []
+see:
+- fine-tuning
+- pretraining
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

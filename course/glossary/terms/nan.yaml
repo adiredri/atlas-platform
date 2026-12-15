@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: הערך שמציין מספר חסר ב-pandas. הוא לא שווה לעצמו (NaN != NaN), ולכן בודקים אותו עם `isna()`.
-lessons: []
+lessons:
+- m33-l6
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

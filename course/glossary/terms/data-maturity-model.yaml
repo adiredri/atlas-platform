@@ -1,0 +1,21 @@
+id: data-maturity-model
+en: Data maturity model
+he: מודל בגרות נתונים
+kind: term
+domains:
+- business
+- architecture
+tier: 3
+icon: null
+aliases:
+- maturity assessment
+short: מסגרת שמדרגת את בגרות הארגון בנתונים ברמות, מדוחות ידניים ועד קבלת החלטות אוטומטית, ומציעה צעדי שיפור.
+long: null
+lessons: []
+see:
+- data-strategy
+- data-literacy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

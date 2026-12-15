@@ -1,0 +1,20 @@
+id: regression-test
+en: Regression test
+he: בדיקת רגרסיה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- regression
+short: בדיקה שמוודאת שתכונה שעבדה לא נשברה אחרי שינוי. כל באג שתוקן צריך להפוך לבדיקה כזו.
+long: null
+lessons: []
+see:
+- test-pyramid
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

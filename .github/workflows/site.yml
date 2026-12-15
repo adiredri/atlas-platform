@@ -10,10 +10,10 @@ name: site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', '.github/workflows/site.yml']
+    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', 'requirements-course-python.txt', '.github/workflows/site.yml']
   pull_request:
     types: [opened, synchronize, reopened, labeled]
-    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', '.github/workflows/site.yml']
+    paths: ['site/**', 'tools/course_ci/**', 'requirements-course.txt', 'requirements-course-python.txt', '.github/workflows/site.yml']
 
 concurrency:
   group: site-${{ github.ref }}
@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements-course.txt
+          cache-dependency-path: requirements-course*.txt
       - run: npm ci
       - name: Lint (ESLint, logical-only direction rule, token check)
         run: npm run lint

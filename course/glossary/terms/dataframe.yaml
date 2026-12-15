@@ -12,7 +12,8 @@ aliases:
 short: טבלה בזיכרון (או מבוזרת) עם עמודות בעלות שם וטיפוס. ב-pandas ובכל ממשקי Spark זו היחידה המרכזית
   לעבודה.
 long: null
-lessons: []
+lessons:
+- m-1-l6
 see:
 - pandas
 - apache-spark

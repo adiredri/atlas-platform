@@ -14,7 +14,7 @@ aliases:
 - test_pyramid
 short: 'הרבה בדיקות יחידה מהירות על לוגיקה, פחות בדיקות אינטגרציה על pipeline שלם, ומעט בדיקות מקצה לקצה.
   בפרויקט: pytest על Spark מקומי.'
-long: null
+long: library/test-pyramid.md
 lessons: []
 see:
 - pytest

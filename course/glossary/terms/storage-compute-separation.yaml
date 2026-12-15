@@ -1,0 +1,22 @@
+id: storage-compute-separation
+en: Separation of storage and compute
+he: הפרדה בין אחסון לחישוב
+kind: term
+domains:
+- architecture
+- storage
+tier: 1
+icon: null
+aliases:
+- decoupled storage
+- compute storage separation
+short: הנתונים יושבים באחסון זול ומשותף, והחישוב מופעל ונכבה בנפרד. אפשר להגדיל כל צד לבד ולשלם רק על מה שרץ.
+long: null
+lessons: []
+see:
+- lakehouse
+- object-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: user-defined-function
+en: User-defined function
+he: פונקציה שהוגדרה על ידי המשתמש
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases:
+- udf
+short: פונקציה שכותבים בעצמם ומפעילים בשאילתה. ב-Spark UDF בפייתון איטית מפונקציות מובנות, כי המנוע לא יכול לאופטם אותה.
+long: null
+lessons: []
+see:
+- dataframe
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

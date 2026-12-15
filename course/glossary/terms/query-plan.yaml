@@ -1,0 +1,22 @@
+id: query-plan
+en: Query plan
+he: תוכנית ביצוע
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- execution plan
+- explain
+- explain plan
+short: 'הדרך שבה המנוע מחליט להריץ שאילתה: באיזה סדר לצרף, איזה אינדקס להשתמש ואילו שלבים לדלג. מציגים אותה עם EXPLAIN.'
+long: null
+lessons: []
+see:
+- catalyst-optimizer
+- predicate-pushdown
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

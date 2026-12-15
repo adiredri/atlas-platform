@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: בדיקת התאמה בין הטיפוסים שהוצהרו בקוד לבין השימוש בהם, בלי להריץ את הקוד. פועלת בעורך ובשלב ה-CI.
-lessons: []
+lessons:
+- m35-l4
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

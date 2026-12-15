@@ -10,11 +10,12 @@ aliases: []
 short: 'באג קלאסי: רשימה או מילון כברירת מחדל נוצרים פעם אחת בהגדרת הפונקציה ומשותפים לכל הקריאות. הפתרון:
   None ויצירה בתוך הפונקציה.'
 long: null
-lessons: []
+lessons:
+- m30-l7
 see:
 - python-function
 - immutability
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

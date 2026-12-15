@@ -1,0 +1,22 @@
+id: cost-per-token
+en: Cost control for LLMs
+he: בקרת עלות במודלי שפה
+kind: term
+domains:
+- ai-architecture
+- cloud
+tier: 2
+icon: null
+aliases:
+- token cost
+- llm cost
+short: עלות נקבעת בטוקנים של קלט ופלט. מורידים אותה בפרומפט קצר, מטמון, מודל קטן יותר ובחירה מתי להפעיל מודל בכלל.
+long: null
+lessons: []
+see:
+- token
+- finops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

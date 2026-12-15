@@ -1,0 +1,20 @@
+id: consumer-group
+en: Consumer group
+he: קבוצת צרכנים
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- consumer groups
+short: כמה מופעים של אותו צרכן שמתחלקים במחיצות של נושא, כך שכל הודעה מטופלת פעם אחת בקבוצה.
+long: null
+lessons: []
+see:
+- topic
+- partition-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

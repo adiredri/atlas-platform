@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: 'שינוי שפונקציה עושה מחוץ לערך שהיא מחזירה: כתיבה לקובץ, קריאה לרשת, הוספה לטבלה. פעולה עם תופעות לוואי קשה יותר לחזור עליה בבטחה.'
-lessons: []
+lessons:
+- m35-l7
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

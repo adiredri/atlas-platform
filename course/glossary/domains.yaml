@@ -72,6 +72,14 @@
   he: תפקידים
   en: Roles
   stage: career
+- id: business
+  he: עסק וארגון
+  en: Business and organisation
+  stage: cross
+- id: product-management
+  he: ניהול מוצר ופרויקטים
+  en: Product and project management
+  stage: cross
 - id: ai-architecture
   he: ארכיטקטורת AI
   en: AI architecture

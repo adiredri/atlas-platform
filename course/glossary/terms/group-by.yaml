@@ -14,7 +14,10 @@ aliases:
 - group_by
 short: חישוב ערך אחד לכל קבוצת שורות, כמו SUM, COUNT ו-AVG לפי סוכן או חודש. הבסיס של כל דוח.
 long: null
-lessons: []
+lessons:
+- m-1-l5
+- m04-l3
+- m21-l1
 see:
 - sql
 - window-function

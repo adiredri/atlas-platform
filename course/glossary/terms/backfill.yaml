@@ -11,7 +11,9 @@ aliases:
 - reprocessing
 short: 'הרצה של ה-pipeline על תאריכים מהעבר, למשל אחרי תקלה או כשמוסיפים טבלה חדשה. בפרויקט: commissions_backfill.'
 long: null
-lessons: []
+lessons:
+- m06-l4
+- m08-l5
 see:
 - idempotency
 - orchestration

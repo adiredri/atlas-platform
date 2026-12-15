@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: התקנה של חבילה כקישור לקוד המקור (`pip install -e .`), כך ששינוי בקוד חל מיד בלי להתקין מחדש.
-lessons: []
+lessons:
+- m35-l3
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

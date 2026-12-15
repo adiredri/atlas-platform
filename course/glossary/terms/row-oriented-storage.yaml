@@ -1,0 +1,21 @@
+id: row-oriented-storage
+en: Row-oriented storage
+he: אחסון שורתי
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- row store
+- שורתי
+short: שומר כל שורה שלמה יחד. מתאים למערכות תפעוליות שקוראות וכותבות רשומה אחת בכל פעם.
+long: null
+lessons: []
+see:
+- columnar-storage
+- oltp-olap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: דרגת חשיבות של הודעה (DEBUG, INFO, WARNING, ERROR). מגדירים רמה מינימלית, ורק הודעות ברמה הזו ומעלה נרשמות.
-lessons: []
+lessons:
+- m32-l7
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

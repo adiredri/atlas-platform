@@ -14,7 +14,9 @@ aliases:
 short: 'נקודה ב-pipeline שעוצרת את ההמשך אם אחוז השורות הפסולות עולה על סף. בפרויקט: הגבלת כישלון שמונעת
   תשלום על נתונים פגומים.'
 long: null
-lessons: []
+lessons:
+- m07-l2
+- m11-l2
 see:
 - data-quality
 - expectations

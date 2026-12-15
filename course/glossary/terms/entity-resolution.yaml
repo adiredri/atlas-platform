@@ -1,0 +1,23 @@
+id: entity-resolution
+en: Entity resolution
+he: זיהוי ישויות
+kind: term
+domains:
+- quality
+- modeling
+tier: 3
+icon: null
+aliases:
+- record linkage
+- deduplication fuzzy
+- fuzzy matching
+short: קביעה אילו רשומות ממקורות שונים מתארות אותה ישות, גם כשהשמות והמזהים לא זהים לגמרי.
+long: null
+lessons: []
+see:
+- golden-record
+- deduplication
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: processing-time
+en: Processing time
+he: זמן עיבוד
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- ingestion time
+short: הזמן שבו המערכת עיבדה את האירוע, בניגוד ל-event time שהוא הזמן שבו האירוע קרה בפועל.
+long: null
+lessons: []
+see:
+- event-time
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

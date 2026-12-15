@@ -1,0 +1,19 @@
+id: metricflow
+en: MetricFlow
+he: MetricFlow
+kind: tool
+domains:
+- serving-bi
+tier: 3
+icon: null
+aliases: []
+short: מנוע מדדים שמקבל הגדרות ומייצר SQL. משמש ב-dbt Semantic Layer.
+long: null
+lessons: []
+see:
+- semantic-layer
+- dbt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

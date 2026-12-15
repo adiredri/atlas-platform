@@ -1,0 +1,20 @@
+id: snowflake-dimension
+en: Snowflaked dimension
+he: ממד מנורמל
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- snowflaking
+short: ממד שפוצל לכמה טבלאות מנורמלות. חוסך מקום אך מוסיף צירופים, ולכן ברוב המקרים מעדיפים סכמת כוכב.
+long: null
+lessons: []
+see:
+- snowflake-schema
+- normalization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

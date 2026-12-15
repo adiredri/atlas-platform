@@ -1,0 +1,20 @@
+id: snapshot-isolation
+en: Snapshot isolation
+he: בידוד תמונת מצב
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- snapshot
+short: כל קורא רואה את הנתונים כפי שהיו ברגע שהחל, גם כשאחרים כותבים במקביל. קוראים וכותבים לא חוסמים זה את זה.
+long: null
+lessons: []
+see:
+- mvcc
+- acid
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

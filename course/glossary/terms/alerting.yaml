@@ -14,7 +14,8 @@ aliases:
 short: 'הודעה אוטומטית כשמשהו חורג: כישלון משימה, איחור, ירידה בנפח. התראה טובה ניתנת לפעולה, ולא מציפה
   את הצוות.'
 long: null
-lessons: []
+lessons:
+- m12-l2
 see:
 - data-observability
 - sla

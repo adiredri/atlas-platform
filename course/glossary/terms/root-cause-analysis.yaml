@@ -1,0 +1,22 @@
+id: root-cause-analysis
+en: Root cause analysis
+he: חקירת שורש הבעיה
+kind: term
+domains:
+- quality
+- devops
+tier: 2
+icon: null
+aliases:
+- rca
+- 5 whys
+short: בירור מדוע תקלה קרתה, ולא רק מה התקלה. טכניקה נפוצה היא לשאול למה כמה פעמים עד שמגיעים לגורם שאפשר לתקן.
+long: null
+lessons: []
+see:
+- postmortem
+- data-incident
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

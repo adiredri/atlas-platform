@@ -1,0 +1,22 @@
+id: center-of-excellence
+en: Center of excellence
+he: מרכז מצוינות
+kind: term
+domains:
+- business
+- roles
+tier: 3
+icon: null
+aliases:
+- coe
+- ccoe
+short: צוות קטן שמרכז ידע ושיטות עבודה בתחום, כמו אנליטיקה, ומסייע לצוותים אחרים לאמץ אותן.
+long: null
+lessons: []
+see:
+- data-platform-team
+- change-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

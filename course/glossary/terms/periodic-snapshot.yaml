@@ -1,0 +1,21 @@
+id: periodic-snapshot
+en: Periodic snapshot fact
+he: עובדת תמונת מצב תקופתית
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- periodic snapshot
+- daily snapshot
+short: שורה לכל ישות בכל תקופה, למשל יתרה ביום או חודש, גם כשלא קרה דבר. טובה למעקב אחרי מצב לאורך זמן.
+long: null
+lessons: []
+see:
+- fact-table
+- transaction-fact
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

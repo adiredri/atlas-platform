@@ -1,0 +1,21 @@
+id: denormalization
+en: Denormalization
+he: דה-נורמליזציה
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- denormalize
+- שטוח
+short: 'הכנסה מכוונת של כפילות לטבלה כדי לחסוך צירופים ולהאיץ שאילתות אנליטיות. המחיר: קשה יותר לעדכן.'
+long: null
+lessons: []
+see:
+- normalization
+- one-big-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

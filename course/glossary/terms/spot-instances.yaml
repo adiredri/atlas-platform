@@ -1,0 +1,21 @@
+id: spot-instances
+en: Spot instances
+he: מכונות ספוט
+kind: term
+domains:
+- cloud
+tier: 3
+icon: null
+aliases:
+- preemptible
+- spot vm
+short: מכונות זולות בענן שהספק יכול לקחת בחזרה בהתראה קצרה. מתאימות לעבודת אצווה שיכולה לחזור על עצמה.
+long: null
+lessons: []
+see:
+- cost-optimization
+- idempotency
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: אוסף מסודר וניתן לשינוי של ערכים, בסוגריים מרובעים. נגישים לפי אינדקס שמתחיל ב-0.
 long: null
-lessons: []
+lessons:
+- m30-l3
 see:
 - python-tuple
 - python-set
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

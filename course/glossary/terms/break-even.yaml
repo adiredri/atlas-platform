@@ -1,0 +1,20 @@
+id: break-even
+en: Break-even
+he: נקודת איזון
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- break even point
+short: הנקודה שבה ההכנסות שוות להוצאות. מתחתיה מפסידים ומעליה מרוויחים.
+long: null
+lessons: []
+see:
+- budget
+- roi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

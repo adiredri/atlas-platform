@@ -9,12 +9,15 @@ icon: null
 aliases:
 - cumulative sum
 - rolling sum
+- running sum
 short: סכום שגדל שורה אחרי שורה לפי סדר מוגדר, כמו עמלה מצטברת לאורך זמן. נעשה עם SUM ו-OVER.
 long: null
-lessons: []
+lessons:
+- m22-l6
 see:
+- aggregate-function
 - window-function
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

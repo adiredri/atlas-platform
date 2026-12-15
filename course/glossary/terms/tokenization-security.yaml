@@ -1,0 +1,21 @@
+id: tokenization-security
+en: Data tokenization
+he: טוקניזציה של נתונים
+kind: term
+domains:
+- security
+- governance
+tier: 3
+icon: null
+aliases:
+- tokenization pii
+short: החלפת ערך רגיש, כמו מספר כרטיס, באסימון חסר משמעות. הערך האמיתי נשמר בכספת נפרדת.
+long: null
+lessons: []
+see:
+- data-masking
+- pii
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

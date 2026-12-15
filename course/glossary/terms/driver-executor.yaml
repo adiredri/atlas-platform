@@ -15,7 +15,8 @@ aliases:
 short: ב-Spark ה-driver מתכנן ומתאם, וה-executors הם התהליכים שמבצעים את העבודה במקביל על חלקי הנתונים.
   collect מושך הכול ל-driver, ולכן מסוכן.
 long: null
-lessons: []
+lessons:
+- m04-l1
 see:
 - apache-spark
 - distributed-computing

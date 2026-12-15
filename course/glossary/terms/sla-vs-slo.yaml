@@ -1,0 +1,23 @@
+id: sla-vs-slo
+en: SLA, SLO and SLI
+he: הסכם שירות, יעד ומדד
+kind: term
+domains:
+- quality
+- business
+tier: 2
+icon: null
+aliases:
+- slo
+- sli
+- service level
+short: SLI הוא המדד, למשל אחוז הרצות שהסתיימו עד 07:00. SLO הוא היעד לו, SLA הוא ההסכם המחייב עם הלקוח.
+long: null
+lessons: []
+see:
+- sla
+- data-freshness
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,13 +1,22 @@
 id: file-manifest
-en: "file manifest"
-he: "מניפסט קבצים"
+en: file manifest
+he: מניפסט קבצים
 kind: term
 domains:
 - ingestion
 tier: 2
 icon: null
-aliases: []
-short: "טבלה שרושמת אילו קבצים כבר נקלטו (שם, כמות שורות, זמן), כדי שהרצה חוזרת לא תקלוט אותם פעם שנייה."
-lessons: []
-see: []
-status: stub
+aliases:
+- manifest table
+- ingested files
+short: טבלה שרושמת אילו קבצים כבר נקלטו (שם, כמות שורות, זמן), כדי שהרצה חוזרת לא תקלוט אותם פעם שנייה.
+lessons:
+- m02-l2
+see:
+- auto-loader
+- full-vs-delta-extract
+- idempotency
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

@@ -1,0 +1,21 @@
+id: risk-assessment
+en: Risk assessment
+he: הערכת סיכונים
+kind: term
+domains:
+- business
+- governance
+tier: 2
+icon: null
+aliases:
+- risk analysis
+short: זיהוי סיכונים, דירוג לפי הסתברות והשפעה, ובחירת טיפול. בביטוח זה גם הלב העסקי, לא רק ניהול פרויקט.
+long: null
+lessons: []
+see:
+- risk-register
+- underwriting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

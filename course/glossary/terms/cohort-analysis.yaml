@@ -1,0 +1,21 @@
+id: cohort-analysis
+en: Cohort analysis
+he: ניתוח עוקבות
+kind: term
+domains:
+- business
+- serving-bi
+tier: 3
+icon: null
+aliases:
+- cohort
+short: בדיקת התנהגות של קבוצות שהצטרפו באותה תקופה לאורך זמן, כדי להבין שימור ושינויים לאורך זמן.
+long: null
+lessons: []
+see:
+- retention
+- churn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

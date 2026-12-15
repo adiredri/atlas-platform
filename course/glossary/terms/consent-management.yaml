@@ -1,0 +1,21 @@
+id: consent-management
+en: Consent management
+he: ניהול הסכמות
+kind: term
+domains:
+- governance
+tier: 3
+icon: null
+aliases:
+- consent
+- opt in
+short: שמירה ואכיפה של מה שאדם הסכים לעשות עם המידע שלו, וביטול ההסכמה בכל המערכות.
+long: null
+lessons: []
+see:
+- gdpr
+- pii
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

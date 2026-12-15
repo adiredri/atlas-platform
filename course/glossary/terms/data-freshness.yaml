@@ -14,7 +14,8 @@ aliases:
 short: 'כמה זמן עבר מאז שהנתונים התעדכנו לאחרונה. מדד הניטור הבסיסי: "הטבלה עודכנה לפני 3 שעות, והיעד
   הוא פחות מ-26".'
 long: null
-lessons: []
+lessons:
+- m02-l5
 see:
 - sla
 - data-observability

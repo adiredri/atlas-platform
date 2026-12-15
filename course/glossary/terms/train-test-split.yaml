@@ -1,0 +1,21 @@
+id: train-test-split
+en: Train/test split
+he: חלוקה לאימון ובדיקה
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- validation set
+- holdout
+short: הפרדת הנתונים לחלק שהמודל לומד ממנו ולחלק שלא ראה, כדי להעריך ביצועים אמיתיים.
+long: null
+lessons: []
+see:
+- overfitting
+- machine-learning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

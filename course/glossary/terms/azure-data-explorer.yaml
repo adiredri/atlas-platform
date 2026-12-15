@@ -1,0 +1,20 @@
+id: azure-data-explorer
+en: Azure Data Explorer
+he: Azure Data Explorer
+kind: tool
+domains:
+- storage
+- processing
+tier: 3
+icon: null
+aliases: []
+short: שירות אנליטי של Azure לניתוח מהיר של לוגים וטלמטריה, עם שפת השאילתות KQL.
+long: null
+lessons: []
+see:
+- observability-logs
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: partition-pruning
+en: Partition pruning
+he: גיזום מחיצות
+kind: term
+domains:
+- storage
+- processing
+tier: 2
+icon: null
+aliases:
+- partition elimination
+short: המנוע קורא רק את המחיצות שהתנאי בשאילתה יכול להתאים להן, ומדלג על השאר.
+long: null
+lessons: []
+see:
+- partitioning
+- predicate-pushdown
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

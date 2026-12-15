@@ -14,7 +14,9 @@ aliases:
 short: event time הוא מתי האירוע קרה בעולם. processing time הוא מתי המערכת ראתה אותו. הפער ביניהם הוא
   מקור לרוב הבאגים בעיבוד זרמים.
 long: null
-lessons: []
+lessons:
+- m01-l3
+- m06-l3
 see:
 - watermark
 - late-arriving-data

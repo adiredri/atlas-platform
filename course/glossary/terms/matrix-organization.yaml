@@ -1,0 +1,21 @@
+id: matrix-organization
+en: Matrix organisation
+he: ארגון מטריציוני
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- matrix org
+- dotted line
+short: 'עובד מדווח לשני גורמים: מנהל מקצועי ומנהל פרויקט או יחידה עסקית. מוסיף גמישות ומורכבות בתיעדוף.'
+long: null
+lessons: []
+see:
+- org-chart
+- reporting-line
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

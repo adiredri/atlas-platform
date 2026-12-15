@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: עמודות טכניות שמצמידים לכל שורה בעת הקליטה, כמו קובץ המקור, זמן הקליטה ומזהה הריצה. מאפשרות לעקוב מאיפה כל שורה הגיעה.
-lessons: []
+lessons:
+- m34-l6
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

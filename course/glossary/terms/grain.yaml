@@ -12,7 +12,9 @@ aliases:
 short: 'מה שורה אחת בטבלת עובדות מייצגת: תשלום אחד, עמלה אחת, סוכן ליום. ההחלטה הראשונה והחשובה ביותר
   במידול.'
 long: null
-lessons: []
+lessons:
+- m05-l1
+- m13-l1
 see:
 - fact-table
 - data-modeling

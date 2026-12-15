@@ -1,0 +1,22 @@
+id: spec-driven-development
+en: Spec-driven development
+he: פיתוח מונחה מפרט
+kind: term
+domains:
+- ai-architecture
+- product-management
+tier: 3
+icon: null
+aliases:
+- spec first
+- specification driven
+short: כותבים מפרט ברור ובדיקות קבלה לפני שהסוכן כותב קוד. המפרט הוא הממשק בין המפתח לסוכן.
+long: null
+lessons: []
+see:
+- agentic-coding
+- acceptance-criteria
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

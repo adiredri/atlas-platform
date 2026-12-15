@@ -14,7 +14,8 @@ aliases:
 short: בונה מודלים סמנטיים, דוחות ודשבורדים (Power BI, Tableau) ושכבת נתונים להם. נקודת ההתחלה שלך, וגשר
   טבעי להנדסת נתונים.
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - data-analyst
 - analytics-engineer

@@ -1,0 +1,21 @@
+id: data-visualization
+en: Data visualization
+he: ויזואליזציית נתונים
+kind: term
+domains:
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- dataviz
+- ויזואליזציה
+short: הצגת נתונים בגרפים וטבלאות כדי להעביר מסר או לגלות תבנית. הבחירה בסוג הגרף חשובה מהיופי.
+long: null
+lessons: []
+see:
+- dashboard
+- business-intelligence
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

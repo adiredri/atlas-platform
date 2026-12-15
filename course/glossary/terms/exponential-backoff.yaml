@@ -1,14 +1,23 @@
 id: exponential-backoff
-en: "exponential backoff with jitter"
-he: "השהיה מעריכית עם רעש"
+en: exponential backoff with jitter
+he: השהיה מעריכית עם רעש
 kind: term
 domains:
 - ingestion
 - architecture
 tier: 2
 icon: null
-aliases: []
-short: "אסטרטגיית ניסיון חוזר: ממתינים זמן שמכפיל את עצמו אחרי כל כישלון, עם רכיב אקראי כדי שלקוחות רבים לא ינסו באותו רגע."
-lessons: []
-see: []
-status: stub
+aliases:
+- backoff
+- jitter
+short: 'אסטרטגיית ניסיון חוזר: ממתינים זמן שמכפיל את עצמו אחרי כל כישלון, עם רכיב אקראי כדי שלקוחות רבים לא ינסו באותו רגע.'
+lessons:
+- m02-l5
+see:
+- dead-letter-queue
+- rate-limiting
+- retry
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

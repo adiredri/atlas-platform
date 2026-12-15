@@ -1,0 +1,22 @@
+id: staff-engineer
+en: Staff engineer
+he: מהנדס בכיר מאוד
+kind: role
+domains:
+- business
+- roles
+tier: 3
+icon: null
+aliases:
+- principal engineer
+- ic track
+short: דרגה בכירה במסלול הטכני בלי ניהול אנשים. מוביל ארכיטקטורה והחלטות חוצות צוותים.
+long: null
+lessons: []
+see:
+- career-ladder
+- data-architect
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

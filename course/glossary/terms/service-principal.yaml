@@ -1,14 +1,24 @@
 id: service-principal
-en: "service principal"
-he: "זהות שירות"
+en: service principal
+he: זהות שירות
 kind: term
 domains:
 - security
 - cloud
 tier: 2
 icon: null
-aliases: []
-short: "זהות של מערכת ולא של אדם, שמריצה Jobs ופריסות. לא נעלמת כשמישהו עוזב את החברה, וניתן להגביל את ההרשאות שלה."
-lessons: []
-see: []
-status: stub
+aliases:
+- sp
+- service account
+- machine identity
+short: זהות של מערכת ולא של אדם, שמריצה Jobs ופריסות. לא נעלמת כשמישהו עוזב את החברה, וניתן להגביל את ההרשאות שלה.
+lessons:
+- m11-l3
+see:
+- azure-active-directory
+- least-privilege
+- workload-identity-federation
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

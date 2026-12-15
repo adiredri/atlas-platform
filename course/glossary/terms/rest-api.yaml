@@ -13,7 +13,8 @@ aliases:
 - rest_api
 short: 'סגנון נפוץ ל-API בנוי על HTTP: כתובת לכל משאב ופעולות GET, POST, PUT, DELETE. מחזיר בדרך כלל JSON.'
 long: null
-lessons: []
+lessons:
+- m-1-l8
 see:
 - api
 - json

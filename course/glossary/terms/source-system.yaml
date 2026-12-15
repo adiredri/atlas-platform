@@ -13,7 +13,9 @@ aliases:
 short: 'המערכת שיוצרת את הנתון במקור: מערכת פוליסות, שער תשלומים, CRM. הנתונים שלה לא נוצרו בשביל אנליטיקה,
   ולכן הם מלוכלכים ולא יציבים.'
 long: null
-lessons: []
+lessons:
+- m-1-l9
+- m01-l1
 see:
 - ingestion
 - data-contract

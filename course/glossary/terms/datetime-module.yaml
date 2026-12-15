@@ -10,11 +10,12 @@ aliases: []
 short: 'התאריכים והשעות בספרייה הסטנדרטית: date, datetime, timedelta. fromisoformat מפרק טקסט ISO. עם
   zoneinfo עובדים באזורי זמן.'
 long: null
-lessons: []
+lessons:
+- m31-l8
 see:
 - timezone
 - date-function
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

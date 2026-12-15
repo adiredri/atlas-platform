@@ -1,0 +1,21 @@
+id: kpi
+en: KPI
+he: מדד ביצוע מרכזי
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- key performance indicator
+- מדד הצלחה
+short: מספר אחד שמראה אם משהו חשוב מצליח, כמו אחוז הסוכנים שקיבלו עמלה בזמן. מדד טוב מוגדר היטב ויש לו בעלים.
+long: null
+lessons: []
+see:
+- okr
+- metric-definition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: databricks-connect
+en: Databricks Connect
+he: Databricks Connect
+kind: tool
+domains:
+- devops
+- processing
+tier: 3
+icon: databricks
+aliases: []
+short: מאפשר להריץ קוד Spark מה-IDE המקומי על אשכול Databricks מרוחק.
+long: null
+lessons: []
+see:
+- apache-spark
+- databricks
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

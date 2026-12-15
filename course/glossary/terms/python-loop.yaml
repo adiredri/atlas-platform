@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: 'הרצה חוזרת של קוד: for עובר על אוסף, while חוזר כל עוד תנאי מתקיים. break עוצר ו-continue מדלג.'
 long: null
-lessons: []
+lessons:
+- m30-l5
 see:
 - python-conditional
 - list-comprehension
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

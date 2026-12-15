@@ -1,0 +1,21 @@
+id: model-card
+en: Model card
+he: כרטיס מודל
+kind: term
+domains:
+- ai-architecture
+- governance
+tier: 3
+icon: null
+aliases:
+- model documentation
+short: 'מסמך קצר שמתאר מודל: מה אומן עליו, לאיזה שימוש מתאים, מגבלות ומדדי איכות.'
+long: null
+lessons: []
+see:
+- ai-governance
+- mlops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

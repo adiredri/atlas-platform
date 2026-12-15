@@ -14,7 +14,8 @@ aliases:
 short: מערכת שמאחסנת נתונים בצורה מסודרת ומאפשרת לשאול אותם, לעדכן ולהגן עליהם. יש מסדים יחסיים (SQL),
   מסמכים, גרפים ועוד.
 long: null
-lessons: []
+lessons:
+- m-1-l4
 see:
 - relational-database
 - sql

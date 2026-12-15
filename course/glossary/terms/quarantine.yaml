@@ -10,8 +10,9 @@ aliases:
 - quarantine table
 - הסגר
 short: מקום ששורות שנכשלו בבדיקת איכות נשמרות בו עם סיבת הכישלון, במקום להיעלם או לעצור את הכול. ADR 0003.
-long: null
-lessons: []
+long: library/quarantine.md
+lessons:
+- m07-l2
 see:
 - data-quality
 - dead-letter-queue

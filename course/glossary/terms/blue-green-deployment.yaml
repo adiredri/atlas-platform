@@ -1,0 +1,21 @@
+id: blue-green-deployment
+en: Blue-green deployment
+he: פריסה כחול-ירוק
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- blue green
+- canary
+short: מריצים שתי גרסאות במקביל ומעבירים תנועה מהישנה לחדשה בבת אחת, וחוזרים אם צריך. canary מעביר אחוז קטן בלבד קודם.
+long: null
+lessons: []
+see:
+- ci-cd
+- rollback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

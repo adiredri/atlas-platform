@@ -1,0 +1,20 @@
+id: zero-trust
+en: Zero trust
+he: אפס אמון
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- zero trust architecture
+short: 'מודל אבטחה שלא סומך על שום בקשה רק בגלל שהיא מגיעה מרשת פנימית: כל בקשה מאומתת ומורשית בנפרד.'
+long: null
+lessons: []
+see:
+- least-privilege
+- authorization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

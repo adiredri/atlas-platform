@@ -1,0 +1,21 @@
+id: vectorized-execution
+en: Vectorized execution
+he: ביצוע וקטורי
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- photon
+- vectorization
+short: המנוע מעבד קבוצות של ערכים בבת אחת במקום שורה אחרי שורה, ומנצל טוב יותר את המעבד.
+long: null
+lessons: []
+see:
+- columnar-storage
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: postmortem
+en: Blameless postmortem
+he: תחקיר ללא האשמה
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases:
+- post mortem
+- post-incident review
+- תחקיר אירוע
+short: 'מסמך שנכתב אחרי תקלה: מה קרה, למה, מה למדנו ומה משנים. ללא האשמה של אדם, כדי שאנשים ידווחו בכנות.'
+long: null
+lessons: []
+see:
+- root-cause-analysis
+- runbook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

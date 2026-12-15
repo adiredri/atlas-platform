@@ -11,7 +11,8 @@ aliases:
 short: סעיף SQL שמסנן לפי תוצאה של פונקציית חלון, בלי תת-שאילתה. נתמך ב-Databricks SQL, Snowflake, BigQuery
   ו-DuckDB.
 long: null
-lessons: []
+lessons:
+- m25-l2
 see:
 - window-function
 - deduplication

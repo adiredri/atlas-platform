@@ -1,0 +1,23 @@
+id: prioritization
+en: Prioritization frameworks
+he: שיטות תיעדוף
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- rice
+- moscow
+- ice scoring
+- value vs effort
+short: 'שיטות להחלטה מה קודם: RICE, MoSCoW וערך מול מאמץ. מכריחות לדרג בצורה שקופה במקום לפי מי שצועק חזק.'
+long: null
+lessons: []
+see:
+- backlog
+- roadmap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

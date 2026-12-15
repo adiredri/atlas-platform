@@ -10,7 +10,10 @@ aliases:
 - insert or update
 short: 'פעולה שמעדכנת שורה אם המפתח קיים, ומוסיפה אותה אם לא. במנועים שונים: MERGE, INSERT ON CONFLICT.'
 long: null
-lessons: []
+lessons:
+- m03-l4
+- m06-l2
+- m23-l6
 see:
 - merge
 - idempotency

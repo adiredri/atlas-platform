@@ -1,0 +1,22 @@
+id: overfitting
+en: Overfitting
+he: התאמת יתר
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- overfit
+- underfitting
+- התאמת יתר
+short: מודל שלמד את נתוני האימון בעל פה, כולל רעש, ולכן נכשל בנתונים חדשים. בודקים עם נתוני בדיקה נפרדים.
+long: null
+lessons: []
+see:
+- machine-learning
+- train-test-split
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

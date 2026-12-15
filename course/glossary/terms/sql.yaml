@@ -14,7 +14,8 @@ aliases:
 - Spark SQL
 short: השפה של נתונים בטבלאות. הכלי הכי חשוב בכל תפקיד דאטה, ואתה כבר מכיר אותו מ-BI.
 long: library/sql.md
-lessons: []
+lessons:
+- m-1-l5
 see:
 - join
 - window-function

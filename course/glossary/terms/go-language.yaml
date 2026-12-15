@@ -1,0 +1,20 @@
+id: go-language
+en: Go
+he: Go
+kind: language
+domains:
+- languages
+tier: 2
+icon: go
+aliases:
+- golang
+short: שפה מהירה ופשוטה של גוגל, נפוצה בתשתיות ובכלי ענן כמו Kubernetes ו-Terraform.
+long: null
+lessons: []
+see:
+- kubernetes
+- terraform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

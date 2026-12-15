@@ -12,10 +12,11 @@ aliases:
 - random sample
 short: בחירת חלק מהשורות לבדיקה או פיתוח. דגימה דטרמיניסטית נגזרת ממפתח, ולכן חוזרת על עצמה בין ריצות.
 long: null
-lessons: []
+lessons:
+- m24-l6
 see:
 - data-profiling
-in_project: false
+in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: reference-data
+en: Reference data
+he: נתוני ייחוס
+kind: term
+domains:
+- modeling
+- governance
+tier: 2
+icon: null
+aliases:
+- lookup table
+- טבלת התאמה
+short: רשימות קבועות יחסית שמשמשות לסיווג, כמו קודי מדינה, סוגי מוצר ורמות סוכן. משתנות לעיתים רחוקות.
+long: null
+lessons: []
+see:
+- dimension
+- master-data-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
