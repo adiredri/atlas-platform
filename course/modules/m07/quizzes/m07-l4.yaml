@@ -1,0 +1,50 @@
+lesson: m07-l4
+questions:
+- id: q1
+  q: המקור הוסיף עמודה שהחוזה לא מכיר. מה הצנרת עושה?
+  options:
+  - text: שומרת אותה ב-Bronze, רושמת אזהרה וממשיכה.
+    correct: true
+    explain: נכון. זה שינוי שאינו שובר.
+  - text: עוצרת את הריצה.
+    correct: false
+    explain: עצירה שמורה לעמודות חובה שחסרות.
+  - text: מוחקת אותה בשקט.
+    correct: false
+    explain: היא נשמרת ב-Bronze ונרשמת.
+- id: q2
+  q: מה קורה כשעמודת חובה כמו agent_id נעלמת?
+  options:
+  - text: מתווספת כ-null והריצה ממשיכה.
+    correct: false
+    explain: זה מה שקורה לעמודה אופציונלית, לא לחובה.
+  - text: הריצה נעצרת, כי אי אפשר לשלם בלי מזהה סוכן.
+    correct: true
+    explain: נכון. זה שינוי שובר.
+  - text: רק נרשמת אזהרה.
+    correct: false
+    explain: אזהרה לא מספיקה כשחסרים נתונים שחיוניים לתשלום.
+- id: q3
+  q: הסדר של העמודות בקובץ השתנה. מה צריך לקרות?
+  options:
+  - text: הריצה נעצרת.
+    correct: false
+    explain: סדר הוא לא שינוי שובר.
+  - text: הערכים מוזזים לעמודה אחרת.
+    correct: false
+    explain: זה בדיוק מה שהמיפוי לפי שם מונע.
+  - text: כלום. ממפים לפי שם, וכל ערך נוחת בעמודה הנכונה.
+    correct: true
+    explain: נכון, ויש על זה בדיקה.
+- id: q4
+  q: מה ההבדל בין schema drift ל-schema evolution?
+  options:
+  - text: אין הבדל.
+    correct: false
+    explain: 'יש: הראשון לא מתואם והשני מכוון.'
+  - text: drift הוא שינוי לא מתואם במקור, ו-evolution הוא שינוי מכוון שמנוהל בחוזה.
+    correct: true
+    explain: נכון. אחד קורה לנו, והשני אנחנו עושים.
+  - text: drift הוא תמיד שובר ו-evolution אף פעם.
+    correct: false
+    explain: שניהם יכולים להיות שוברים או לא. ההבחנה היא בכוונה.
