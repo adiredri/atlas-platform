@@ -1,0 +1,62 @@
+id: sql-071
+lang: sql
+title_he: לקוחות ייחודיים לכל מוצר
+difficulty: medium
+topics:
+- count-distinct
+- join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: לכל מוצר (product_name) ספרו כמה לקוחות שונים (customer_id) יש לו, בשם customers. החזירו product_name ו-customers,
+  ממוינים לפי customers יורד ואז product_name.
+starter: |
+  SELECT pr.product_name, -- השלימו
+  FROM policies p
+  JOIN products pr ON pr.product_id = p.product_id
+  GROUP BY pr.product_name
+  ORDER BY customers DESC, pr.product_name;
+hints:
+- ספירה של ערכים שונים.
+- 'הצורה: COUNT(DISTINCT ...).'
+- 'הצורה: COUNT(DISTINCT p.customer_id) AS customers'
+solution: |
+  SELECT pr.product_name, COUNT(DISTINCT p.customer_id) AS customers
+  FROM policies p
+  JOIN products pr ON pr.product_id = p.product_id
+  GROUP BY pr.product_name
+  ORDER BY customers DESC, pr.product_name;
+expected:
+  columns:
+  - product_name
+  - customers
+  rows:
+  - - Supplemental Health
+    - 18
+  - - Personal Auto
+    - 12
+  - - Homeowners
+    - 10
+  - - Term Life
+    - 8
+  - - Personal Umbrella
+    - 6
+  - - Renters
+    - 2
+  - - Whole Life
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: COUNT(DISTINCT) יקר כי דורש לשמור את כל הערכים השונים. בנפח גדול משתמשים לפעמים בהערכה (approx_count_distinct)
+  כשאפשר לוותר על דיוק מלא, אבל לדוחות כספיים לא.
+interviewer_checks: 'בודקים: למה COUNT DISTINCT יקר? מתי הערכה מספיקה? איך מסכמים מראש?'
+spark_note: ב-Spark יש approx_count_distinct (HyperLogLog++) עם שגיאה מוגדרת, שחסכונית בזיכרון.
+lessons:
+- m24-l6
+verified: '2026-12-15'
+status: ready

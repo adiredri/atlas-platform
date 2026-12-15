@@ -1,0 +1,38 @@
+lesson: m24-l2
+questions:
+- id: q1
+  q: איזה תנאי ניתן לאינדקס (sargable)?
+  options:
+  - text: '`transaction_date >= ''2026-11-01'' AND transaction_date < ''2026-12-01''`'
+    correct: true
+    explain: נכון. העמודה חשופה, ולכן אינדקס או סטטיסטיקות יכולים להתאים טווח.
+  - text: '`strftime(''%Y-%m'', transaction_date) = ''2026-11''`'
+    correct: false
+    explain: הפונקציה מחושבת לכל שורה ומסתירה את העמודה מהאינדקס.
+  - text: '`CAST(transaction_date AS TEXT) LIKE ''%11%''`'
+    correct: false
+    explain: גם המרה וגם חיפוש עם תו כללי בתחילה מונעים אינדקס.
+- id: q2
+  q: למה `LIKE '%abc'` לא ניצל אינדקס רגיל?
+  options:
+  - text: כי אינדקס ממוין לפי תחילת הערך, ואי אפשר לדלג כשהתחילית לא ידועה.
+    correct: true
+    explain: נכון. LIKE 'abc%' כן ניתן לאינדקס, כי יש תחילית קבועה.
+  - text: כי LIKE לא נתמך באינדקסים.
+    correct: false
+    explain: הוא נתמך כשיש תחילית קבועה.
+  - text: כי אינדקס עובד רק על מספרים.
+    correct: false
+    explain: אינדקס יכול להיות על טקסט.
+- id: q3
+  q: מה החיסרון של אינדקס?
+  options:
+  - text: כל כתיבה צריכה לעדכן גם אותו, והוא תופס מקום.
+    correct: true
+    explain: נכון. לכן אינדקס נבחר בכוונה, ולא על כל עמודה.
+  - text: הוא מאט כל קריאה.
+    correct: false
+    explain: הוא בדרך כלל מזרז קריאות מסוימות.
+  - text: הוא משנה את תוצאות השאילתה.
+    correct: false
+    explain: אינדקס לא משנה תוצאות, רק ביצועים.
