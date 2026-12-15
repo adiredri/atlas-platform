@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test';
-import { hasHorizontalScroll, ready, useLocalFonts } from './helpers';
+import { hasHorizontalScroll, ready, useLocalFonts as loadLocalFonts } from './helpers';
 
 /*
   The social layer with two people at once: one in-memory "database" answers the REST calls of two separate browser contexts, so a
@@ -93,7 +93,7 @@ function sortRows(rows: Row[], order: string | null): Row[] {
 async function connect(browser: Browser, db: FakeDb, me: (typeof PEOPLE)[number]): Promise<{ context: BrowserContext; page: Page }> {
   const context = await browser.newContext({ locale: 'he-IL', reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await useLocalFonts(page);
+  await loadLocalFonts(page);
   const session = { access_token: jwt(me.id), refresh_token: 'r', token_type: 'bearer', expires_in: 7200, expires_at: Math.floor(Date.now() / 1000) + 7200, user: { id: me.id, aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '2026-12-01T00:00:00Z' } };
   await page.addInitScript((s) => localStorage.setItem('atlas.auth', JSON.stringify(s)), session);
   await page.route('**/realtime/**', (r) => r.abort());
@@ -264,7 +264,7 @@ for (const scheme of ['light', 'dark'] as const) {
 }
 
 test('visitors without an account are asked to sign in, not shown an error', async ({ page }) => {
-  await useLocalFonts(page);
+  await loadLocalFonts(page);
   await page.goto('/friends');
   await ready(page);
   await expect(page.getByText('צריך חשבון כדי ללמוד עם חברים')).toBeVisible();
