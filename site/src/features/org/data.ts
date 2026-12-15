@@ -23,6 +23,12 @@ export function indexOrg(items: OrgItem[]): OrgData {
 }
 
 let orgCache: Promise<OrgData> | undefined;
+let orgLoaded: OrgData | undefined;
+/** The org data when it is already in memory, otherwise undefined and a background load starts. Used by the palette so a slow fetch never blocks the other groups. */
+export function peekOrg(): OrgData | undefined {
+  if (!orgLoaded) void loadOrg().then((o) => (orgLoaded = o)).catch(() => undefined);
+  return orgLoaded;
+}
 /** Loads the org area once per session. */
 export function loadOrg(): Promise<OrgData> {
   orgCache ??= content.all<OrgItem>('org').then(indexOrg);

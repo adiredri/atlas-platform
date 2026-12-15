@@ -2,7 +2,7 @@ import { lazy, createElement } from 'react';
 import type { FeatureManifest } from '@/app/features';
 import { Network } from 'lucide-react';
 import { rank } from '@/ui';
-import { loadOrg } from './data';
+import { peekOrg } from './data';
 
 const orgCrumb = { label: 'עולם הארגון', to: '/org' };
 const sub = (label: string, to?: string) => ({ label, ...(to ? { to } : {}) });
@@ -56,7 +56,8 @@ const manifest: FeatureManifest = {
       group: 'עולם הארגון',
       order: 25,
       search: async (q) => {
-        const org = await loadOrg();
+        const org = peekOrg();
+        if (!org) return [];
         const icon = createElement(Network);
         const people = rank(org.people, q, (p) => [p.name_he, org.roles.get(p.role)?.he, org.roles.get(p.role)?.en]).map((p) => ({
           id: `person-${p.id}`,
