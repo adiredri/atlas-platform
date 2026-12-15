@@ -26,17 +26,17 @@ function run(cmd, args, cwd, quiet = false) {
 
 function findPython() {
   const venvPy = join(site, '.cache', 'venv', 'bin', 'python');
-  const probe = 'import yaml, jsonschema, referencing, duckdb, markdown_it, mdit_py_plugins, nh3';
+  const probe = 'import yaml, jsonschema, referencing, duckdb, markdown_it, mdit_py_plugins, nh3, pandas';
   for (const py of [venvPy, process.env.PYTHON, 'python3', 'python'].filter(Boolean)) {
     if (run(py, ['-c', probe], repo, true)) return py;
   }
   const base = ['python3', 'python'].find((p) => run(p, ['--version'], repo, true));
   if (!base) throw new Error('python3 is needed to build the course content (tools/course_ci) and was not found.');
-  console.log('[prepare] installing requirements-course.txt into .cache/venv');
+  console.log('[prepare] installing requirements-course.txt and requirements-course-python.txt into .cache/venv');
   mkdirSync(join(site, '.cache'), { recursive: true });
   if (!run(base, ['-m', 'venv', join(site, '.cache', 'venv')], repo)) throw new Error('could not create a virtualenv');
-  if (!run(venvPy, ['-m', 'pip', 'install', '--disable-pip-version-check', '-q', '-r', 'requirements-course.txt'], repo))
-    throw new Error('pip install -r requirements-course.txt failed');
+  if (!run(venvPy, ['-m', 'pip', 'install', '--disable-pip-version-check', '-q', '-r', 'requirements-course.txt', '-r', 'requirements-course-python.txt'], repo))
+    throw new Error('pip install of the course requirements failed');
   return venvPy;
 }
 
