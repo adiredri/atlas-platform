@@ -21,5 +21,6 @@ supersedes the old one, so the history of *why* stays readable.
 | [0012](0012-multi-source-ingestion.md) | Four source systems, four delivery patterns, one contract layer | Accepted |
 | [0013](0013-orchestration-and-scheduling.md) | Orchestration: sensor, condition, fan-out, schedule in Israel time | Accepted |
 | [0014](0014-fx-rates-failover.md) | FX rates: two providers, survivorship, as-of join, fail on stale | Accepted |
+| [0016](0016-site-shell-and-design-system.md) | Site shell: React SPA, path routes, token-driven design system, Vercel | Accepted |
 
 Template: [`template.md`](template.md).

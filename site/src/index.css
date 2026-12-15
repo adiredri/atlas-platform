@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import './ui/tokens.css';
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--t1);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-block-start: calc(var(--spacing-topbar) + var(--safe-top) + calc(var(--spacing) * 4));
+    color-scheme: light dark;
+  }
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--t1);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition-property: background-color, color;
+    transition-duration: var(--d-state);
+  }
+  @variant lg {
+    body {
+      font-size: var(--text-md);
+      line-height: var(--text-md--line-height);
+    }
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--bd);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    color: var(--pri-ink);
+  }
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+  /* code, SQL and file names are always left-to-right, wherever they sit in Hebrew text */
+  code,
+  kbd,
+  samp,
+  pre {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+  }
+  p {
+    margin: 0;
+  }
+  :focus-visible {
+    outline: var(--bw-strong) solid transparent;
+    outline-offset: var(--lift);
+    box-shadow: var(--ring);
+  }
+  ::selection {
+    background: var(--pri-s);
+  }
+}
+

@@ -1,0 +1,11 @@
+{
+  "duckdb": {},
+  "python": {
+    "packages": [
+      "numpy",
+      "pandas"
+    ],
+    "cdn": "https://cdn.jsdelivr.net/pyodide/v{version}/full/",
+    "version": "314.0.8"
+  }
+}

@@ -1,0 +1,385 @@
+/*
+  Design tokens for אטלס הדאטה (Data Atlas), the single source of truth for every colour, size,
+  radius and duration. Spec: course spec "#design". Nothing outside this file may hard-code a
+  colour or a size; `npm run lint:tokens` enforces that.
+
+  Colours use light-dark(): `color-scheme` decides which side applies, so the same token works
+  for the system setting, for data-theme="light|dark" on <html>, and for a nested preview frame.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* surfaces and text */
+  --bg: light-dark(#f5f5f7, #070b16);
+  --s1: light-dark(#ffffff, #0f1526);
+  --s2: light-dark(#f2f2f7, #161d33);
+  --bd: light-dark(#e6e6ea, #232b45);
+  --t1: light-dark(#1c1c1e, #f5f5f7);
+  --t2: light-dark(#63636e, #a1a7bd);
+  --glass: light-dark(rgb(255 255 255 / 0.72), rgb(15 21 38 / 0.62));
+  --scrim: light-dark(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.6));
+
+  /* brand and accents */
+  --pri: light-dark(#0071e3, #0a84ff);
+  --pri-ink: light-dark(#0062cc, #4da3ff);
+  --on-pri: light-dark(#ffffff, #00122e);
+  --pri-s: light-dark(#eff6ff, rgb(10 132 255 / 0.14));
+  --vio: light-dark(#6e56cf, #8b7bff);
+  --cy: light-dark(#0891b2, #22d3ee);
+  --on-brand: #ffffff;
+
+  /* status */
+  --ok: light-dark(#16a34a, #30d158);
+  --ok-ink: light-dark(#157a3a, #30d158);
+  --ok-s: light-dark(#ecfdf3, rgb(48 209 88 / 0.14));
+  --warn: light-dark(#b45309, #ffd60a);
+  --warn-s: light-dark(#fff7e6, rgb(255 214 10 / 0.12));
+  --bad: light-dark(#dc2626, #ff453a);
+  --bad-ink: light-dark(#c01f1f, #ff6961);
+  --bad-s: light-dark(#fef2f2, rgb(255 69 58 / 0.14));
+
+  /* the brand gradient: only the home title, the logo, an unlocked achievement and the progress ring */
+  --grad: linear-gradient(120deg, #0071e3, #6e56cf 55%, #00b8e6);
+  --grad-a: #0071e3;
+  --grad-b: #6e56cf;
+  --grad-c: #00b8e6;
+
+  /* the seven domain colours, one per lifecycle stage */
+  --dom-foundations: #64748b;
+  --dom-generation: #0284c7;
+  --dom-ingestion: #4f46e5;
+  --dom-storage: #7c3aed;
+  --dom-processing: #c2410c;
+  --dom-serving: #047857;
+  --dom-cross: #be185d;
+
+  /* code panel: always dark, even in light mode, like a real editor */
+  --code-bg: light-dark(#0f1526, #060912);
+  --code-t: #e6e9f2;
+  --code-mut: #8a93b2;
+  --code-line: rgb(255 255 255 / 0.08);
+  --code-dot: #3a425e;
+  --syn-kw: #7ab8ff;
+  --syn-fn: #c3a6ff;
+  --syn-st: #7ee0b5;
+  --syn-nu: #ffc78a;
+  --syn-cm: #8590b3;
+
+  /* depth: 0 = hairline only, 1 = hover lift, 2 = floating layers */
+  --sh1: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), transparent), 0 4px 14px light-dark(rgb(0 0 0 / 0.06), transparent),
+    0 0 0 1px light-dark(transparent, #232b45);
+  --sh2: 0 12px 40px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.6)), 0 0 0 1px light-dark(transparent, #2a3557);
+  --sh-brand: 0 6px 24px rgb(110 86 207 / 0.35);
+  --ring: 0 0 0 3px light-dark(rgb(0 113 227 / 0.28), rgb(10 132 255 / 0.4)),
+    0 0 22px light-dark(transparent, rgb(10 132 255 / 0.3));
+
+  /* motion */
+  --d-press: 120ms;
+  --d-state: 200ms;
+  --d-layer: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* layout constants that components share */
+  --bw: 1px;
+  --bw-strong: 1.5px;
+  --lift: 2px;
+  --press-scale: 0.97;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-start: env(safe-area-inset-left, 0px);
+  --safe-end: env(safe-area-inset-right, 0px);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+/* a nested preview frame (the #ui gallery) can force a theme for its subtree */
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/*
+  Tailwind theme. `inline` keeps utilities pointing at the variables above, so a theme switch
+  needs no rebuild. Spacing is the 4-px grid; the spec steps 4,8,12,16,20,24,32,40,56,80 are
+  p-1,2,3,4,5,6,8,10,14,20.
+*/
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-s1: var(--s1);
+  --color-s2: var(--s2);
+  --color-bd: var(--bd);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-glass: var(--glass);
+  --color-scrim: var(--scrim);
+  --color-pri: var(--pri);
+  --color-pri-ink: var(--pri-ink);
+  --color-on-pri: var(--on-pri);
+  --color-pri-s: var(--pri-s);
+  --color-vio: var(--vio);
+  --color-cy: var(--cy);
+  --color-on-brand: var(--on-brand);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-s: var(--ok-s);
+  --color-warn: var(--warn);
+  --color-warn-s: var(--warn-s);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-bad-s: var(--bad-s);
+  --color-dom-foundations: var(--dom-foundations);
+  --color-dom-generation: var(--dom-generation);
+  --color-dom-ingestion: var(--dom-ingestion);
+  --color-dom-storage: var(--dom-storage);
+  --color-dom-processing: var(--dom-processing);
+  --color-dom-serving: var(--dom-serving);
+  --color-dom-cross: var(--dom-cross);
+  --color-code-bg: var(--code-bg);
+  --color-code-t: var(--code-t);
+  --color-code-mut: var(--code-mut);
+  --color-code-line: var(--code-line);
+  --color-code-dot: var(--code-dot);
+  --color-syn-kw: var(--syn-kw);
+  --color-syn-fn: var(--syn-fn);
+  --color-syn-st: var(--syn-st);
+  --color-syn-nu: var(--syn-nu);
+  --color-syn-cm: var(--syn-cm);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --shadow-*: initial;
+  --shadow-1: var(--sh1);
+  --shadow-2: var(--sh2);
+  --shadow-brand: var(--sh-brand);
+  --shadow-ring: var(--ring);
+
+  --ease-*: initial;
+  --ease-calm: var(--ease);
+  --ease-sheet: var(--ease-sheet);
+}
+
+@theme {
+  --font-*: initial;
+  --font-sans: 'Heebo', 'Geist', ui-sans-serif, -apple-system, system-ui, 'Segoe UI', sans-serif;
+  --font-latin: 'Geist', 'Heebo', ui-sans-serif, -apple-system, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* type scale 12/13/15/17/20/24/30/34, and display 48-64 (home page and module openers only) */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.55;
+  --text-md: 1.0625rem;
+  --text-md--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.35;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.1;
+  --text-display: clamp(3rem, 2.2rem + 3.4vw, 4rem);
+  --text-display--line-height: 1.02;
+
+  --font-weight-*: initial;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-display: 800;
+
+  --tracking-*: initial;
+  --tracking-display: -0.01em;
+  --tracking-label: 0.02em;
+
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-full: 9999px;
+  --radius-none: 0;
+
+  /* 4-px grid, plus named sizes shared by the shell */
+  --spacing: 0.25rem;
+  --spacing-px: 1px;
+  --spacing-touch: 2.75rem;
+  --spacing-ctl: 2.25rem;
+  --spacing-ctl-sm: 2rem;
+  --spacing-sidebar: 15rem;
+  --spacing-tabbar: 3.5rem;
+  --spacing-topbar: 3.5rem;
+  --spacing-sheet-half: 55dvh;
+  --spacing-sheet-full: 92dvh;
+  --spacing-logo: 2.5rem;
+  --spacing-ring: 4rem;
+  --spacing-dot: 0.4375rem;
+  --spacing-stepper: 0.3125rem;
+  --spacing-bar: 0.375rem;
+  --spacing-hair: 1.5px;
+  --spacing-spec: 7rem;
+
+  --container-*: initial;
+  --container-prose: 72ch;
+  --container-page: 77.5rem;
+  --container-dialog: 40rem;
+  --container-menu: 15rem;
+  --container-phone: 24.375rem;
+  --container-toast: 28rem;
+  --container-search: 22.5rem;
+  --container-palette: 35rem;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --blur-*: initial;
+  --blur-glass: 20px;
+
+  --animate-*: initial;
+  --animate-spin-calm: spin-calm 0.8s linear infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-pop: pop-in 160ms var(--ease);
+  --animate-toast: toast-in 320ms var(--ease);
+  --animate-shake: shake 300ms var(--ease);
+  --animate-reveal: reveal 480ms var(--ease) both;
+  --animate-fade-in: fade-in 200ms var(--ease);
+  --animate-fade-out: fade-out 200ms var(--ease) forwards;
+  --animate-dialog-in: dialog-in 320ms var(--ease);
+  --animate-dialog-out: dialog-out 200ms var(--ease) forwards;
+  --animate-sheet-in: sheet-in 320ms var(--ease-sheet);
+  --animate-sheet-out: sheet-out 240ms var(--ease-sheet) forwards;
+  --animate-toast-out: toast-out 200ms var(--ease) forwards;
+
+  @keyframes spin-calm {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-4px);
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+  @keyframes shake {
+    25% {
+      transform: translateX(-4px);
+    }
+    75% {
+      transform: translateX(4px);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  @keyframes dialog-out {
+    to {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(102%);
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      transform: translateY(102%);
+    }
+  }
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+/* Motion utilities: durations are tokens, so the 120/200/320 rule lives in one place. */
+@utility motion-press {
+  transition-duration: var(--d-press);
+  transition-timing-function: var(--ease);
+}
+@utility motion-state {
+  transition-duration: var(--d-state);
+  transition-timing-function: var(--ease);
+}
+@utility motion-layer {
+  transition-duration: var(--d-layer);
+  transition-timing-function: var(--ease);
+}
+@utility bg-grad {
+  background-image: var(--grad);
+}
+@utility safe-pb {
+  padding-block-end: var(--safe-bottom);
+}
+@utility safe-pt {
+  padding-block-start: var(--safe-top);
+}
+@utility safe-ps {
+  padding-inline-start: var(--safe-start);
+}
+@utility safe-pe {
+  padding-inline-end: var(--safe-end);
+}
+
+/* Reduced motion turns every animation and transition off. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

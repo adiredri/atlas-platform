@@ -1,0 +1,15 @@
+{
+  "id": "sql-golden-net-paid",
+  "dataset": "payments_raw",
+  "solution_sql": "WITH latest AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC) AS rn FROM fact_payments_raw WHERE pay_period = '2026-11') SELECT agent_id, SUM(net_payment_amount) AS net_paid FROM latest WHERE rn = 1 AND payment_status = 'PAID' GROUP BY agent_id ORDER BY net_paid DESC",
+  "naive_sql": "SELECT agent_id, SUM(net_payment_amount) AS net_paid FROM fact_payments_raw WHERE pay_period = '2026-11' GROUP BY agent_id ORDER BY net_paid DESC",
+  "check": {
+    "expected": { "columns": ["agent_id", "net_paid"], "rows": [["A-1042", 1200], ["A-7", 680], ["A-311", 610]] },
+    "compare": { "mode": "ordered" },
+    "diagnostics": [
+      { "when": { "type": "column_count", "ne": 2 }, "message_he": "צריך להחזיר שתי עמודות: agent_id ו-net_paid." },
+      { "when": { "type": "cell", "key_col": "agent_id", "key": "A-1042", "col": "net_paid", "equals": 2400 }, "message_he": "A-1042 קיבל 2400 במקום 1200: התשלום P-1 נספר פעמיים, כי יש לו שתי גרסאות." },
+      { "when": { "type": "cell", "key_col": "agent_id", "key": "A-7", "col": "net_paid", "equals": 980 }, "message_he": "A-7 קיבל 980 במקום 680: התשלום P-6 בוטל בגרסה האחרונה שלו, אבל נספר כי הסינון על PAID קרה לפני בחירת הגרסה." }
+    ]
+  }
+}

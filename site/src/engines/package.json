@@ -1,0 +1,22 @@
+{
+  "name": "@atlas/engines",
+  "private": true,
+  "type": "module",
+  "description": "Build-time tooling for the in-browser engines (workers + wasm assets). The runtime code in ../engines has no npm dependencies.",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare-assets.mjs",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "@types/node": "^22.20.8",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "pyodide": "314.0.8",
+    "sql.js": "1.17.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
