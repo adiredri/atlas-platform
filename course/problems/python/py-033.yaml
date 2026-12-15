@@ -1,0 +1,63 @@
+id: py-033
+lang: python
+title_he: קריאת שורות עם generator
+difficulty: hard
+topics:
+- generator
+- string-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  lines = [
+      "# agent payments",
+      "A01, 120.5",
+      "",
+      "  A02,80  ",
+      "# disabled",
+      "A03,42.25",
+  ]
+starter: |
+  def parse_lines(lines):
+      # yield מילון לכל שורה תקינה
+      ...
+python_epilogue: |
+  result = list(parse_lines(lines))
+prompt: 'כתבו generator `parse_lines(lines)` שעובר על שורות טקסט של קובץ נתונים. הוא מדלג על שורות ריקות
+  ועל שורות שמתחילות ב-`#`, ולכל שורה אחרת מחזיר מילון `{"agent": ..., "amount": float}` מהפורמט `agent,amount`.
+  שורה עם רווחים מסביב נחשבת תקינה.'
+hints:
+- קודם מנקים רווחים, ואז בודקים אם השורה ריקה או הערה.
+- continue מדלגת לשורה הבאה.
+- split(",") ואז strip לכל חלק, ו-float לסכום.
+solution: |
+  def parse_lines(lines):
+      for line in lines:
+          line = line.strip()
+          if not line or line.startswith("#"):
+              continue
+          agent, amount = line.split(",")
+          yield {"agent": agent.strip(), "amount": float(amount)}
+expected:
+  columns:
+  - agent
+  - amount
+  rows:
+  - - A01
+    - 120.5
+  - - A02
+    - 80.0
+  - - A03
+    - 42.25
+compare:
+  mode: ordered
+explanation: 'generator כזה הוא הליבה של קורא קבצים: כל שורה מעובדת ונזרקת, אפשר לקרוא קובץ של גיגה בלי
+  לטעון אותו. הסדר חשוב: strip לפני בדיקת ריקות, אחרת "  " לא נתפסת.'
+interviewer_checks: 'בודקים סדר פעולות (strip קודם), continue, ושימוש ב-yield. בונוס: טיפול בשורה פגומה.'
+lessons:
+- m31-l1
+- m30-l2
+verified: '2026-12-15'
+status: ready

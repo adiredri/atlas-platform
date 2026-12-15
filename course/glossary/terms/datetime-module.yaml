@@ -1,0 +1,20 @@
+id: datetime-module
+en: datetime
+he: מודול datetime
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'התאריכים והשעות בספרייה הסטנדרטית: date, datetime, timedelta. fromisoformat מפרק טקסט ISO. עם
+  zoneinfo עובדים באזורי זמן.'
+long: null
+lessons: []
+see:
+- timezone
+- date-function
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

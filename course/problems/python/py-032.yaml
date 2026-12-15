@@ -1,0 +1,49 @@
+id: py-032
+lang: python
+title_he: חלוקה לאצוות
+difficulty: medium
+topics:
+- generator
+- python-list
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+starter: |
+  def batches(items, size):
+      # yield של רשימות באורך size
+      ...
+python_epilogue: |
+  data = list(range(1, 11))
+  result = [(i + 1, len(b)) for i, b in enumerate(batches(data, 4))]
+prompt: כתבו generator `batches(items, size)` שמחזיר רשימות באורך `size` (האחרונה יכולה להיות קצרה יותר).
+  כך שולחים רשומות ל-API באצוות. הקוד שבודק אתכם אוסף את האצוות ומחזיר את אורך כל אחת.
+hints:
+- 'range מקבל צעד: range(0, n, size).'
+- חיתוך items[i:i+size] לא נכשל על הסוף.
+- yield בתוך הלולאה על כל חיתוך.
+solution: |
+  def batches(items, size):
+      for i in range(0, len(items), size):
+          yield items[i:i + size]
+expected:
+  columns:
+  - batch_no
+  - size
+  rows:
+  - - 1
+    - 4
+  - - 2
+    - 4
+  - - 3
+    - 2
+compare:
+  mode: ordered
+explanation: אצוות הן הדרך להתמודד עם גבולות של API (למשל 100 רשומות לבקשה) ועם זיכרון. חיתוך בטוח בקצה
+  הרשימה, ולכן האצווה האחרונה פשוט קצרה יותר.
+interviewer_checks: 'בודקים טיפול נכון בקצה, ושהפתרון עצל (yield) ולא בונה הכול מראש. בונוס: itertools.islice.'
+lessons:
+- m31-l1
+verified: '2026-12-15'
+status: ready

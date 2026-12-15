@@ -1,0 +1,60 @@
+id: py-037
+lang: python
+title_he: context manager שמתעד כניסה ויציאה
+difficulty: medium
+topics:
+- context-manager
+- python-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  from contextlib import contextmanager
+  events = []
+starter: |
+  @contextmanager
+  def step(name):
+      # הוסיפו start בכניסה ו-end ביציאה
+      ...
+python_epilogue: |
+  with step("load"):
+      pass
+  try:
+      with step("transform"):
+          raise ValueError("boom")
+  except ValueError:
+      pass
+  result = list(events)
+prompt: כתבו context manager בשם `step(name)` עם `contextlib.contextmanager` שמוסיף ל-`events` את `"start:<name>"`
+  בכניסה ו-`"end:<name>"` ביציאה, גם אם הקוד שבתוך ה-with זרק חריגה (השתמשו ב-`try/finally`).
+hints:
+- 'ב-contextmanager פונקציה עם yield אחד: מה שלפניו הוא הכניסה ומה שאחריו הוא היציאה.'
+- כדי שהיציאה תרוץ גם בחריגה צריך try/finally סביב ה-yield.
+- 'יש לכם את events כבר: append("start:...") ו-append("end:...").'
+solution: |
+  @contextmanager
+  def step(name):
+      events.append(f"start:{name}")
+      try:
+          yield
+      finally:
+          events.append(f"end:{name}")
+expected:
+  columns:
+  - event
+  rows:
+  - - start:load
+  - - end:load
+  - - start:transform
+  - - end:transform
+compare:
+  mode: ordered
+explanation: 'finally מבטיח שהניקוי ירוץ גם כשיש חריגה: סגירת קבצים, שחרור חיבורים, כתיבת לוג. זו הסיבה
+  שפותחים קבצים עם with. כך בנויים גם מנגנוני טרנזקציה וחיבורים לבסיסי נתונים.'
+interviewer_checks: 'בודקים try/finally והבנה של ה-yield כמפריד. בונוס: __enter__/__exit__ כחלופה.'
+lessons:
+- m31-l4
+verified: '2026-12-15'
+status: ready

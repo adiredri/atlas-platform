@@ -1,0 +1,42 @@
+id: py-019
+lang: python
+title_he: שיטוח רשימות של פוליסות
+difficulty: medium
+topics:
+- list-comprehension
+- python-list
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  policies_by_agent = [["P1", "P2"], ["P2", "P3"], [], ["P4", "P1"]]
+starter: |
+  # policies_by_agent מוגדר כבר
+  result = []
+prompt: לכל סוכן יש רשימת פוליסות. שטחו לרשימה אחת, בלי כפילויות, ממוינת, באמצעות comprehension אחד מקונן
+  (או set ו-comprehension).
+hints:
+- 'comprehension עם שני for: הראשון הוא החיצוני.'
+- '{ ... } עם ערכים בלבד יוצרת קבוצה, ולכן הכפילויות נעלמות.'
+- 'הצורה: sorted({p for lst in policies_by_agent for p in lst})'
+solution: |
+  result = sorted({p for lst in policies_by_agent for p in lst})
+expected:
+  columns:
+  - policy_id
+  rows:
+  - - P1
+  - - P2
+  - - P3
+  - - P4
+compare:
+  mode: ordered
+explanation: 'הסדר של ה-for בתוך comprehension הוא כמו לולאות מקוננות: קודם החיצונית. רשימה ריקה לא מפריעה.
+  זה ה-flatten (או explode ב-Spark).'
+spark_note: 'ב-Spark: F.explode("policies") ואז distinct().'
+lessons:
+- m30-l6
+verified: '2026-12-15'
+status: ready

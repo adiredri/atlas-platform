@@ -1,0 +1,44 @@
+id: py-004
+lang: python
+title_he: שורת דוח עם f-string
+difficulty: easy
+topics:
+- f-string
+- string-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  agent_id = "A017"
+  name = "Dana Cohen"
+  bonus = 1200.5
+starter: |
+  # המשתנים מוגדרים כבר
+  result = ""
+prompt: |-
+  בנו שורת טקסט לדוח עם f-string, בדיוק בפורמט:
+
+    `A017: Dana Cohen | bonus 1,200.50 ILS`
+
+    השם והקוד והבונוס מגיעים מהמשתנים. הבונוס עם פסיק אלפים ושתי ספרות אחרי הנקודה.
+hints:
+- f-string מתחילה ב-f לפני המירכאות, והמשתנים נכנסים בתוך סוגריים מסולסלים.
+- 'אחרי נקודתיים בתוך הסוגריים כותבים את הפורמט: {bonus:,.2f}.'
+- הפורמט `,.2f` נותן פסיק אלפים ושתי ספרות אחרי הנקודה.
+solution: |
+  result = f"{agent_id}: {name} | bonus {bonus:,.2f} ILS"
+expected:
+  columns:
+  - line
+  rows:
+  - - 'A017: Dana Cohen | bonus 1,200.50 ILS'
+compare:
+  mode: unordered
+explanation: 'ב-f-string הפורמט נכתב אחרי נקודתיים: הפסיק מוסיף מפריד אלפים ו-.2f קובע שתי ספרות. כך מייצרים
+  הודעות ולוגים בלי חיבור ידני של מחרוזות.'
+lessons:
+- m30-l2
+verified: '2026-12-15'
+status: ready

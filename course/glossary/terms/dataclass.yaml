@@ -1,0 +1,20 @@
+id: dataclass
+en: dataclass
+he: מחלקת נתונים
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: דקורטור שיוצר __init__, __repr__ ו-__eq__ אוטומטית מתוך רשימת שדות עם טיפוסים. עם frozen=True העצם
+  בלתי ניתן לשינוי.
+long: null
+lessons: []
+see:
+- python-class
+- pydantic
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

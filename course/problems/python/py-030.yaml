@@ -1,0 +1,70 @@
+id: py-030
+lang: python
+title_he: הגרסה האחרונה של כל תשלום
+difficulty: hard
+topics:
+- python-dict
+- sorting-key
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  versions = [
+      {"payment_id": "P1", "amount": 100.0, "updated_at": "2026-12-01T10:00:00", "source_file": "f1.csv"},
+      {"payment_id": "P1", "amount": 110.0, "updated_at": "2026-12-02T09:00:00", "source_file": "f2.csv"},
+      {"payment_id": "P2", "amount": 50.0,  "updated_at": "2026-12-01T08:00:00", "source_file": "f1.csv"},
+      {"payment_id": "P2", "amount": 55.0,  "updated_at": "2026-12-01T08:00:00", "source_file": "f3.csv"},
+      {"payment_id": "P3", "amount": 70.0,  "updated_at": "2026-12-03T12:00:00", "source_file": "f2.csv"},
+  ]
+starter: |
+  # versions מוגדר כבר
+  result = []
+prompt: |-
+  מערכת התשלומים שולחת כמה גרסאות לאותו `payment_id`. השאירו לכל תשלום את הגרסה האחרונה לפי `updated_at`. אם יש שתי גרסאות עם אותו `updated_at`, ההכרעה היא לפי `source_file` (השם הגדול יותר מנצח). החזירו את `payment_id`, `amount` ו-`source_file` של הגרסאות שנשארו, ממוינים לפי payment_id.
+
+    זה אותו עיקרון של הכפילויות בטבלת התשלומים של הפרויקט (`fact_payments`).
+hints:
+- לכל payment_id מחזיקים את הגרסה הטובה ביותר עד כה.
+- 'משווים tuple של (updated_at, source_file): Python משווה איבר איבר.'
+- מחליפים רק כשהגרסה החדשה גדולה מהקיימת.
+solution: |
+  latest = {}
+  for v in versions:
+      key = (v["updated_at"], v["source_file"])
+      cur = latest.get(v["payment_id"])
+      if cur is None or key > (cur["updated_at"], cur["source_file"]):
+          latest[v["payment_id"]] = v
+  result = [
+      {"payment_id": pid, "amount": v["amount"], "source_file": v["source_file"]}
+      for pid, v in sorted(latest.items())
+  ]
+expected:
+  columns:
+  - payment_id
+  - amount
+  - source_file
+  rows:
+  - - P1
+    - 110.0
+    - f2.csv
+  - - P2
+    - 55.0
+    - f3.csv
+  - - P3
+    - 70.0
+    - f2.csv
+compare:
+  mode: ordered
+explanation: 'זה דפוס ה-dedupe הנפוץ ביותר בהנדסת נתונים: "הגרסה האחרונה לכל מפתח" עם שובר שוויון מפורש.
+  ב-SQL זה ROW_NUMBER() OVER (PARTITION BY ... ORDER BY updated_at DESC, source_file DESC), וב-Delta זה
+  MERGE. בלי שובר שוויון התוצאה לא דטרמיניסטית.'
+interviewer_checks: 'בודקים שובר שוויון מפורש ודטרמיניזם. בונוס: להצביע על window function ועל MERGE כמקבילות.'
+spark_note: 'ב-Spark: Window.partitionBy("payment_id").orderBy(F.col("updated_at").desc(), F.col("source_file").desc())
+  עם row_number() == 1.'
+lessons:
+- m30-l5
+- m30-l10
+verified: '2026-12-15'
+status: ready

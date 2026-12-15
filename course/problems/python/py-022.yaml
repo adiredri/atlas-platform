@@ -1,0 +1,71 @@
+id: py-022
+lang: python
+title_he: פונקציה שלא משנה את הקלט
+difficulty: medium
+topics:
+- python-function
+- immutability
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  def add_bonus(payments, bonus):
+      # החזירו רשימה חדשה, בלי לשנות את הקלט
+      ...
+python_epilogue: |
+  new = add_bonus(payments, 10)
+  result = [(
+      round(sum(p["amount"] for p in new if p["status"] == "PAID"), 2),
+      round(sum(p["amount"] for p in payments if p["status"] == "PAID"), 2),
+      len(new),
+      new is payments,
+  )]
+prompt: |-
+  כתבו פונקציה `add_bonus(payments, bonus)` שמחזירה **רשימה חדשה** של מילונים, שבה לכל תשלום בסטטוס `PAID` נוסף `bonus` לסכום. תשלומים אחרים נשארים כמו שהם. הפונקציה לא משנה את הרשימה המקורית ולא את המילונים שבה.
+
+    הקוד שבודק אתכם מראה גם אם הקלט נשאר שלם.
+hints:
+- אם תשנו את p["amount"] ישירות, תשנו את הקלט.
+- dict(p) יוצר עותק של המילון.
+- בנו רשימה חדשה ושנו רק את העותקים.
+solution: |
+  def add_bonus(payments, bonus):
+      out = []
+      for p in payments:
+          q = dict(p)
+          if q["status"] == "PAID":
+              q["amount"] = q["amount"] + bonus
+          out.append(q)
+      return out
+expected:
+  columns:
+  - paid_total
+  - original_paid_total
+  - rows
+  - same_object
+  rows:
+  - - 4600.75
+    - 4560.75
+    - 6
+    - false
+compare:
+  mode: unordered
+explanation: 'מילונים ורשימות הם mutable: פונקציה ששינתה אותם משנה גם את מי שקרא לה. פונקציה "טהורה" מחזירה
+  ערך חדש. זה העיקרון מאחורי טרנספורמציות ב-Spark (DataFrame הוא immutable) וגם מאחורי idempotency.'
+interviewer_checks: 'בודקים הבנת mutability: למה לא לשנות קלט, ואיך מעתיקים. בונוס: deepcopy מול עותק
+  רדוד.'
+lessons:
+- m30-l7
+verified: '2026-12-15'
+status: ready

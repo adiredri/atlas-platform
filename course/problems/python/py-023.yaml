@@ -1,0 +1,60 @@
+id: py-023
+lang: python
+title_he: מלכודת ערך ברירת מחדל משתנה
+difficulty: hard
+topics:
+- python-function
+- mutable-default-argument
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+starter: |
+  def collect(item, bucket=[]):
+      bucket.append(item)
+      return bucket
+python_epilogue: |
+  lengths = [len(collect(x)) for x in ["a", "b", "c"]]
+  result = [(i + 1, n) for i, n in enumerate(lengths)]
+prompt: |-
+  הפונקציה `collect` אמורה להוסיף פריט לרשימה ולהחזיר אותה. אם לא העבירו רשימה, היא אמורה להתחיל רשימה **חדשה** בכל קריאה. כתבו אותה נכון.
+
+    הקוד שבודק אתכם קורא לה שלוש פעמים בלי רשימה, ובודק מה אורך הרשימה שחזרה בכל פעם.
+hints:
+- הרצו את הפונקציה כמו שהיא. מה האורך בקריאה השנייה?
+- ערך ברירת מחדל נוצר פעם אחת, כשהפונקציה מוגדרת.
+- השתמשו ב-None כברירת מחדל ויצרו רשימה חדשה בתוך הפונקציה.
+solution: |
+  def collect(item, bucket=None):
+      if bucket is None:
+          bucket = []
+      bucket.append(item)
+      return bucket
+expected:
+  columns:
+  - call
+  - length
+  rows:
+  - - 1
+    - 1
+  - - 2
+    - 1
+  - - 3
+    - 1
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - 3
+    - 3
+  message_he: 'הרשימה גדלה בין קריאות: ערך ברירת המחדל משותף. השתמשו ב-None ויצרו רשימה חדשה בתוך הפונקציה.'
+explanation: ערך ברירת מחדל מחושב פעם אחת בהגדרת הפונקציה, ולכן רשימה כברירת מחדל משותפת לכל הקריאות.
+  הדפוס `=None` ואז יצירה בתוך הפונקציה הוא התקן. זו אחת משאלות הראיון הנפוצות ב-Python.
+interviewer_checks: זו שאלת ראיון קלאסית. בודקים שהמועמד מסביר מתי נוצר ערך ברירת המחדל, ולא רק מתקן.
+lessons:
+- m30-l7
+verified: '2026-12-15'
+status: ready

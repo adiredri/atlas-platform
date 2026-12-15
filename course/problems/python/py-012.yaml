@@ -1,0 +1,54 @@
+id: py-012
+lang: python
+title_he: קיבוץ תשלומים לפי סוכן
+difficulty: medium
+topics:
+- python-dict
+- python-list
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = []
+prompt: קבצו את מזהי התשלומים לפי סוכן. החזירו רשימה של מילונים עם `agent_id` ו-`payment_ids` (טקסט של
+  המזהים, מופרדים בפסיק, לפי סדר ההופעה ב-`payments`). מיינו לפי agent_id.
+hints:
+- מילון שהערכים בו הם רשימות.
+- setdefault(key, []) מחזיר את הרשימה הקיימת או יוצר חדשה.
+- '",".join(ids) מחבר רשימת טקסטים לטקסט אחד.'
+solution: |
+  groups = {}
+  for p in payments:
+      groups.setdefault(p["agent_id"], []).append(p["payment_id"])
+  result = [{"agent_id": a, "payment_ids": ",".join(ids)} for a, ids in sorted(groups.items())]
+expected:
+  columns:
+  - agent_id
+  - payment_ids
+  rows:
+  - - A01
+    - P001,P003
+  - - A02
+    - P002,P005
+  - - A03
+    - P004,P006
+compare:
+  mode: ordered
+explanation: setdefault מבטיח שיש רשימה לפני ההוספה. זה המקביל של collect_list ב-Spark או של STRING_AGG
+  ב-SQL.
+lessons:
+- m30-l4
+verified: '2026-12-15'
+status: ready

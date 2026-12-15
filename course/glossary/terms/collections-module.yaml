@@ -1,0 +1,20 @@
+id: collections-module
+en: collections
+he: מודול collections
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'מודול בספרייה הסטנדרטית עם אוספים מיוחדים: Counter לספירה, defaultdict למילון עם ברירת מחדל, deque
+  לתור.'
+long: null
+lessons: []
+see:
+- python-dict
+- python-module
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

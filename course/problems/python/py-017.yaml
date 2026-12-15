@@ -1,0 +1,48 @@
+id: py-017
+lang: python
+title_he: סכומים של תשלומים ששולמו
+difficulty: easy
+topics:
+- list-comprehension
+- python-list
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = []
+prompt: החזירו רשימה של הסכומים (`amount`) של התשלומים בסטטוס `PAID` בלבד, לפי סדר ההופעה, באמצעות list
+  comprehension.
+hints:
+- 'list comprehension נראית כך: [ביטוי for x in רשימה if תנאי].'
+- התנאי בסוף מסנן, והביטוי בהתחלה מחליט מה נכנס.
+- 'הצורה: [p["amount"] for p in payments if p["status"] == "PAID"]'
+solution: |
+  result = [p["amount"] for p in payments if p["status"] == "PAID"]
+expected:
+  columns:
+  - amount
+  rows:
+  - - 1200.0
+  - - 450.5
+  - - 2300.0
+  - - 610.25
+compare:
+  mode: ordered
+explanation: comprehension היא דרך קצרה לבנות רשימה מסוננת. השורה אחת שקולה ללולאה עם if ו-append. כשהלוגיקה
+  מסובכת יותר, לולאה רגילה קריאה יותר.
+lessons:
+- m30-l6
+verified: '2026-12-15'
+status: ready

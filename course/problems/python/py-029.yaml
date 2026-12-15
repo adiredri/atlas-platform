@@ -1,0 +1,52 @@
+id: py-029
+lang: python
+title_he: הסוכן הדומיננטי עם ברירת מחדל
+difficulty: medium
+topics:
+- sorting-key
+- python-dict
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  groups = {
+      "a": {"A01": 120.0, "A02": 300.0},
+      "b": {},
+      "c": {"A07": 50.0, "A03": 50.0},
+  }
+starter: |
+  # groups מוגדר כבר
+  result = []
+prompt: 'בשתי הקבוצות יש סכומי מכירות לפי סוכן. החזירו לכל קבוצה את הסוכן עם הסכום הגבוה ביותר. אם הקבוצה
+  ריקה החזירו `"none"`. החזירו רשימה של מילונים עם `group` ו-`top_agent`, בסדר: a ואז b ואז c.'
+hints:
+- max על מילון עובר על המפתחות.
+- max מקבל key ו-default לטיפול ברצף ריק.
+- בתיקו בחרו לפי הקוד הגדול ביותר, כי מפתח tuple (סכום, קוד) נותן A07 על פני A03.
+solution: |
+  result = []
+  for name in ["a", "b", "c"]:
+      sales = groups[name]
+      top = max(sales, key=lambda a: (sales[a], a), default="none")
+      result.append({"group": name, "top_agent": top})
+expected:
+  columns:
+  - group
+  - top_agent
+  rows:
+  - - a
+    - A02
+  - - b
+    - none
+  - - c
+    - A07
+compare:
+  mode: ordered
+explanation: max עם default מונע ValueError על רצף ריק. כאן תיקו נשבר במפורש, כי בלי זה התוצאה תלויה בסדר
+  ההכנסה. תמיד שוברים תיקו באופן מפורש.
+lessons:
+- m30-l9
+verified: '2026-12-15'
+status: ready

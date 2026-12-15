@@ -1,0 +1,52 @@
+id: py-040
+lang: python
+title_he: כסף עם Decimal
+difficulty: hard
+topics:
+- decimal-type
+- data-type
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  prices = ["0.10"] * 10
+starter: |
+  # prices מוגדר כבר (טקסט, כדי ש-Decimal יהיה מדויק)
+  result = {}
+prompt: |-
+  חשבו את סכום 10 תשלומים של 0.10 ₪. עם float התוצאה אינה בדיוק 1.0. חשבו את הסכום עם `Decimal`, עגלו לשתי ספרות עם `ROUND_HALF_UP`, והחזירו אותו כטקסט (`str`) יחד עם הסכום של float, כדי לראות את ההבדל.
+
+    החזירו מילון עם `float_sum` (המספר כפי שהוא, בלי עיגול) ו-`decimal_sum` (טקסט).
+hints:
+- מקבלים את המחירים כטקסט כדי ש-Decimal ייצור אותם מדויק.
+- Decimal("0.10") מדויק, ו-sum צריך ערך התחלתי Decimal("0").
+- quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) מעגל.
+solution: |
+  from decimal import Decimal, ROUND_HALF_UP
+
+  float_sum = sum(float(p) for p in prices)
+  decimal_sum = sum((Decimal(p) for p in prices), Decimal("0")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+  result = {"float_sum": float_sum, "decimal_sum": str(decimal_sum)}
+expected:
+  columns:
+  - float_sum
+  - decimal_sum
+  rows:
+  - - 0.9999999999999999
+    - '1.00'
+compare:
+  mode: tolerance
+  tolerance: 1.0e-09
+  ignore_column_order: true
+explanation: float מייצג מספרים בבסיס 2, ולכן 0.1 אינו מדויק, והסכום יוצא 0.9999999999999999. בכספים משתמשים
+  ב-Decimal (ובטבלאות DECIMAL), ויוצרים אותו מטקסט ולא מ-float. ב-Spark הטיפוס המקביל הוא DecimalType.
+interviewer_checks: 'בודקים שהמועמד יודע למה float לא מתאים לכסף, ושיוצרים Decimal מטקסט. בונוס: DECIMAL(p,s)
+  ב-Delta.'
+spark_note: 'ב-Spark: DecimalType(18, 2). חיבור של Decimal שומר דיוק, וחילוק יכול לשנות scale.'
+lessons:
+- m31-l8
+- m30-l1
+verified: '2026-12-15'
+status: ready

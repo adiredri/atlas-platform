@@ -1,0 +1,19 @@
+id: python-module
+en: module
+he: מודול
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: קובץ Python שאפשר לייבא ממנו שמות עם import. חבילה (package) היא תיקייה של מודולים.
+long: null
+lessons: []
+see:
+- python-wheel
+- python
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

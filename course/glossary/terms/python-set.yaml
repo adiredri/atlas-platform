@@ -1,0 +1,19 @@
+id: python-set
+en: set
+he: קבוצה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: אוסף ערכים ללא כפילויות וללא סדר מובטח. בדיקת חברות מהירה, ותומך בחיתוך, איחוד וחיסור.
+long: null
+lessons: []
+see:
+- python-list
+- deduplication
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

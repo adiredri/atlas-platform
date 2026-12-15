@@ -1,0 +1,56 @@
+id: py-010
+lang: python
+title_he: סכום תשלומים לכל סוכן
+difficulty: easy
+topics:
+- python-dict
+- python-loop
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = []
+prompt: ברשימה `payments` יש תשלומים של כמה סוכנים. חשבו לכל סוכן את הסכום הכולל של התשלומים שלו (כל הסטטוסים).
+  החזירו רשימה של מילונים עם `agent_id` ו-`total`, ממוינת לפי agent_id.
+hints:
+- 'מילון שמצטבר: מפתח הוא הסוכן וערך הוא הסכום עד כה.'
+- totals.get(key, 0) מחזיר 0 אם המפתח עוד לא קיים.
+- בסוף ממירים את המילון לרשימת מילונים ממוינת.
+solution: |
+  totals = {}
+  for p in payments:
+      totals[p["agent_id"]] = totals.get(p["agent_id"], 0) + p["amount"]
+  result = [{"agent_id": a, "total": t} for a, t in sorted(totals.items())]
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - A01
+    - 2180.0
+  - - A02
+    - 600.5
+  - - A03
+    - 2910.25
+compare:
+  mode: tolerance
+  tolerance: 0.001
+explanation: 'זה ה-GROUP BY של Python: מילון שמצטבר ערך לכל מפתח. get עם ערך ברירת מחדל מונע KeyError
+  בפעם הראשונה. ב-pandas זה groupby(...).sum() ובשאילתה GROUP BY agent_id.'
+lessons:
+- m30-l4
+- m30-l5
+verified: '2026-12-15'
+status: ready

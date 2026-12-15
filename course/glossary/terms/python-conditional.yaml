@@ -1,0 +1,18 @@
+id: python-conditional
+en: conditional (if)
+he: תנאי
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'הוראה שמריצה קוד רק אם ביטוי הוא אמת: if, elif, else. ערכים כמו 0, ריק ו-None נחשבים שקר.'
+long: null
+lessons: []
+see:
+- python-loop
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'
