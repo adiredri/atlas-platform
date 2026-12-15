@@ -1,0 +1,51 @@
+id: sql-020
+lang: sql
+title_he: כמה סוכנים בכל סוכנות
+difficulty: easy
+topics:
+- inner-join
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו לכל סוכנות את agency_name ואת מספר הסוכנים בה בעמודה agents. מיינו לפי agency_name.
+starter: |
+  SELECT agency_id, COUNT(*) AS agents
+  FROM agents
+  GROUP BY agency_id;
+hints:
+- שם הסוכנות נמצא בטבלה agencies.
+- מחברים לפי agency_id, ואז מקבצים לפי שם הסוכנות.
+- 'הצורה: JOIN agencies g ON g.agency_id = a.agency_id ... GROUP BY g.agency_name'
+solution: |
+  SELECT g.agency_name,
+         COUNT(*) AS agents
+  FROM agents a
+  JOIN agencies g ON g.agency_id = a.agency_id
+  GROUP BY g.agency_name
+  ORDER BY g.agency_name;
+expected:
+  columns:
+  - agency_name
+  - agents
+  rows:
+  - - Lakeside Partners
+    - 3
+  - - Northwind Insurance Group
+    - 6
+  - - Pacific Shield Agency
+    - 5
+compare:
+  mode: ordered
+diagnostics: []
+explanation: קודם JOIN ואז GROUP BY. הקיבוץ פועל על התוצאה של הצירוף.
+interviewer_checks: 'בודקים שהמועמד מבין את סדר הפעולות: צירוף, קיבוץ, מיון.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l3
+verified: '2026-12-15'
+status: ready

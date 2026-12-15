@@ -1,0 +1,38 @@
+lesson: m21-l1
+questions:
+- id: q1
+  q: מה מחזירה `SELECT agent_id, SUM(commission_amount) FROM commission_transactions GROUP BY agent_id`?
+  options:
+  - text: שורה אחת בלבד עם הסכום הכולל.
+    correct: false
+    explain: זה היה קורה בלי GROUP BY. הקיבוץ יוצר שורה לכל ערך שונה של agent_id.
+  - text: שורה לכל סוכן, עם סכום העמלות שלו.
+    correct: true
+    explain: נכון. כל קבוצה של שורות עם אותו agent_id הופכת לשורה אחת.
+  - text: שורה לכל עסקה, עם הסכום הכולל של הסוכן.
+    correct: false
+    explain: זה מתאר פונקציית חלון. GROUP BY מצמצם את מספר השורות.
+- id: q2
+  q: למה השאילתה `SELECT agent_id, first_name, SUM(x) FROM t GROUP BY agent_id` חשודה?
+  options:
+  - text: כי first_name לא בקבוצה ולא בצבירה, ובמנועים רבים זו שגיאה.
+    correct: true
+    explain: נכון. לכל קבוצה יכולים להיות כמה ערכים בעמודה כזו. במנועים מסוימים מתקבל ערך שרירותי.
+  - text: כי SUM לא עובד יחד עם GROUP BY.
+    correct: false
+    explain: הוא בדיוק מה שעובד איתו.
+  - text: כי אי אפשר לקבץ לפי טקסט.
+    correct: false
+    explain: אפשר לקבץ לפי כל טיפוס.
+- id: q3
+  q: מה קורה לשורות עם NULL בעמודת הקיבוץ?
+  options:
+  - text: הן נמחקות מהתוצאה.
+    correct: false
+    explain: הן לא נמחקות.
+  - text: הן מקובצות יחד לקבוצה אחת.
+    correct: true
+    explain: נכון. NULL הוא קבוצה משלו, ולכן כדאי לסנן או לתייג אותו.
+  - text: הן יוצרות קבוצה נפרדת לכל שורה.
+    correct: false
+    explain: כל ה-NULL נחשבים אותה קבוצה לצורך הקיבוץ.

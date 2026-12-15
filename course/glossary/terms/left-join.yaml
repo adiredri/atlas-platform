@@ -1,0 +1,21 @@
+id: left-join
+en: LEFT JOIN
+he: צירוף שמאלי
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- left join
+- left outer join
+short: צירוף ששומר את כל שורות הטבלה השמאלית. כשאין התאמה, עמודות הצד הימני הן NULL.
+long: null
+lessons: []
+see:
+- join
+- anti-join
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

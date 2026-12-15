@@ -1,0 +1,69 @@
+id: sql-019
+lang: sql
+title_he: פוליסות גדולות עם שם הסוכן
+difficulty: easy
+topics:
+- inner-join
+- join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו את policy_id, את שם הסוכן המלא בעמודה agent_name (שם פרטי, רווח, שם משפחה) ואת annual_premium, לפוליסות
+  בסטטוס Active עם פרמיה של 3000 או יותר. מיינו לפי policy_id.
+starter: |
+  SELECT policy_id, agent_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active' AND annual_premium >= 3000
+  ORDER BY policy_id;
+hints:
+- שם הסוכן נמצא בטבלה agents ולא ב-policies.
+- מחברים את שתי הטבלאות לפי agent_id עם JOIN ... ON.
+- 'הצורה: FROM policies p JOIN agents a ON a.agent_id = p.agent_id'
+solution: |
+  SELECT p.policy_id,
+         a.first_name || ' ' || a.last_name AS agent_name,
+         p.annual_premium
+  FROM policies p
+  JOIN agents a ON a.agent_id = p.agent_id
+  WHERE p.policy_status = 'Active'
+    AND p.annual_premium >= 3000
+  ORDER BY p.policy_id;
+expected:
+  columns:
+  - policy_id
+  - agent_name
+  - annual_premium
+  rows:
+  - - POL0014
+    - Omer Peretz
+    - 3250.0
+  - - POL0015
+    - Shira Dahan
+    - 3350.0
+  - - POL0022
+    - Roni Segal
+    - 4820.0
+  - - POL0030
+    - Lior Friedman
+    - 3420.0
+  - - POL0054
+    - Maya Katz
+    - 5040.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 5
+  message_he: קיבלתם יותר מדי שורות. בדקו את תנאי ה-ON ואת הסינון.
+explanation: INNER JOIN מחזיר רק שורות שיש להן התאמה בשתי הטבלאות. כינויי טבלה (p, a) מקצרים את הכתיבה ומונעים עמימות.
+interviewer_checks: בודקים שתנאי ה-ON נכון ושהמועמד יודע שבלי תנאי ה-JOIN מתקבל מכפלה קרטזית.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l3
+verified: '2026-12-15'
+status: ready

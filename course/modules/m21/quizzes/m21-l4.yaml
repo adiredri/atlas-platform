@@ -1,0 +1,38 @@
+lesson: m21-l4
+questions:
+- id: q1
+  q: מה יהיה בעמודות של הטבלה הימנית בשורה בלי התאמה ב-LEFT JOIN?
+  options:
+  - text: שורה כזו לא תופיע בתוצאה.
+    correct: false
+    explain: זה INNER JOIN. ב-LEFT JOIN השורה נשמרת.
+  - text: NULL.
+    correct: true
+    explain: נכון. לכן אפשר למצוא פערים עם IS NULL בצד הימני.
+  - text: אפס.
+    correct: false
+    explain: הערך הוא NULL ולא אפס. ההבדל חשוב בספירה.
+- id: q2
+  q: אחרי LEFT JOIN, למה `COUNT(*)` מטעה לספירת הפוליסות של סוכן?
+  options:
+  - text: כי הוא סופר גם שורה שנוצרה רק מהצד השמאלי, כך שסוכן בלי פוליסות מקבל 1.
+    correct: true
+    explain: נכון. COUNT(עמודה מהצד הימני) מדלג על NULL ונותן 0.
+  - text: כי COUNT(*) לא עובד עם JOIN.
+    correct: false
+    explain: הוא עובד, אבל סופר שורות.
+  - text: כי COUNT(*) מתעלם מ-NULL.
+    correct: false
+    explain: זו התנהגות של COUNT(עמודה). COUNT(*) סופר הכול.
+- id: q3
+  q: מה ה-Anti-join הנכון למציאת סוכנים בלי פוליסות?
+  options:
+  - text: INNER JOIN עם WHERE p.policy_id IS NULL.
+    correct: false
+    explain: ב-INNER JOIN אין שורות כאלה, ולכן התוצאה ריקה.
+  - text: LEFT JOIN עם WHERE p.policy_id IS NULL.
+    correct: true
+    explain: נכון. קודם שומרים את כל הסוכנים, ואחר כך מסננים את מי שלא נמצא.
+  - text: LEFT JOIN עם WHERE p.policy_id = NULL.
+    correct: false
+    explain: = NULL אף פעם לא אמת. חייבים IS NULL.
