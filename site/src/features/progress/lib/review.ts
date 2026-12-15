@@ -51,7 +51,7 @@ export function resolveCard(id: string, ctx: ReviewContext): ReviewCard | null {
         front: `מה זה ${t.he}?`,
         sub: t.en,
         back: t.short,
-        link: { to: `/library/${t.id}`, label: 'להסבר המלא במילון' },
+        link: { to: `/term/${t.id}`, label: 'להסבר המלא במילון' },
         ...(skill ? { skill } : {}),
         term: slug(termId),
       };

@@ -184,7 +184,7 @@ export function WeakList({ spots, names, action }: { spots: WeakRow[]; names: Ma
 
 export function AchievementGrid({ items }: { items: AchievementState[] }) {
   return (
-    <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-2 p-0">
+    <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:grid-cols-3 gap-2 p-0">
       {items.map((a) => (
         <li key={a.def.id} className={cn('grid gap-1 rounded-lg border p-3', a.done ? 'border-pri bg-pri-s' : 'border-dashed border-bd bg-s1')}>
           <div className="flex items-center gap-2 text-sm font-semibold">

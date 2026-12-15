@@ -85,6 +85,6 @@ export function Section({ id, title, hint, children, className }: { id: string; 
 }
 
 /** A plain bordered panel. */
-export function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-bd bg-s1 p-3.5 lg:p-4', className)}>{children}</div>;
+export function Panel({ children, className, role }: { children: ReactNode; className?: string; role?: 'status' | 'note' }) {
+  return <div role={role} className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-lg border border-bd bg-s1 p-3.5 lg:p-4', className)}>{children}</div>;
 }

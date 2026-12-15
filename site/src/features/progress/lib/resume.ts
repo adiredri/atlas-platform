@@ -121,23 +121,77 @@ async function push() {
     pushed.set(id, body);
     dirty.delete(id);
   }
-  if (dirty.size) timer = setTimeout(() => void push(), 500);
+  for (const id of [...dirtyProblems].slice(0, 20)) {
+    const state = problemState(id);
+    const body = JSON.stringify(state);
+    if (pushedProblems.get(id) !== body) {
+      const { error } = await supabase.rpc('save_resume', { p_kind: 'problem', p_ref: id, p_state: state });
+      if (error) {
+        timer = setTimeout(() => void push(), 30_000);
+        return;
+      }
+      pushedProblems.set(id, body);
+    }
+    dirtyProblems.delete(id);
+  }
+  if (dirty.size || dirtyProblems.size) timer = setTimeout(() => void push(), 500);
 }
 const schedule = (ms = 2500) => {
   clearTimeout(timer);
   timer = setTimeout(() => void push(), ms);
 };
 
-/** Writes one problem's state (code, hints) to the account. For the arena; lessons are handled here. */
-export async function saveProblemResume(problemId: string, state: Record<string, unknown>): Promise<void> {
-  touchProblem(problemId);
-  if (!getAuth().userId) return;
-  await supabase.rpc('save_resume', { p_kind: 'problem', p_ref: problemId, p_state: state });
+/* ───────────── the arena's unsent code ───────────── */
+
+/** The arena keeps each problem's unsent code here (features/arena/progress.ts). Its saveDraft announces `atlas:draft`. */
+const DRAFT_KEY = 'atlas.arena.code.v1';
+const DRAFT_AT_KEY = 'atlas.resume.draftAt.v1';
+const dirtyProblems = new Set<string>();
+const pushedProblems = new Map<string, string>();
+
+function readJson<T extends object>(key: string): T {
+  try {
+    const v = JSON.parse(localStorage.getItem(key) ?? '{}') as unknown;
+    return v && typeof v === 'object' ? (v as T) : ({} as T);
+  } catch {
+    return {} as T;
+  }
 }
-export async function loadProblemResume(problemId: string): Promise<Record<string, unknown> | null> {
-  if (!getAuth().userId) return null;
-  const { data } = await supabase.from('resume_state').select('state').eq('ref_kind', 'problem').eq('ref_id', problemId).maybeSingle();
-  return (data as { state: Record<string, unknown> } | null)?.state ?? null;
+const writeJson = (key: string, v: object) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(v));
+  } catch {
+    /* private mode or full: the draft stays in this visit's memory only */
+  }
+};
+export const readDrafts = (): Record<string, string> => readJson<Record<string, string>>(DRAFT_KEY);
+
+/** The state of one problem as it goes to the account: just the unsent code (null once it is back to the starter). */
+export const problemState = (id: string): { code: string | null } => ({ code: readDrafts()[id]?.slice(0, 6000) ?? null });
+
+/** Takes the account's code for a problem into this browser, unless this browser edited it more recently. Returns whether it wrote. */
+export function adoptRemoteDraft(id: string, remote: Record<string, unknown>, remoteAt: string): boolean {
+  const drafts = readDrafts();
+  const at = readJson<Record<string, string>>(DRAFT_AT_KEY);
+  if (at[id] && at[id]! >= remoteAt) return false;
+  if (typeof remote.code === 'string' && remote.code) {
+    if (drafts[id] === remote.code) return false;
+    writeJson(DRAFT_KEY, { ...drafts, [id]: remote.code });
+  } else if (id in drafts) {
+    const rest = { ...drafts };
+    delete rest[id];
+    writeJson(DRAFT_KEY, rest);
+  } else return false;
+  return true;
+}
+
+function onDraft(e: Event) {
+  const id = (e as CustomEvent<{ id?: string }>).detail?.id;
+  if (!id || hydrating) return;
+  writeJson(DRAFT_AT_KEY, { ...readJson<Record<string, string>>(DRAFT_AT_KEY), [id]: new Date().toISOString() });
+  dirtyProblems.add(id);
+  touchProblem(id);
+  schedule();
 }
 
 /** Pulls the account's positions into this browser (union merge), then pushes whatever this browser knows that the account does not. */
@@ -152,6 +206,8 @@ export async function hydrate(userId: string): Promise<void> {
     for (const r of rows) {
       if (r.ref_kind === 'problem') {
         if (!pointer.problemAt || r.updated_at > pointer.problemAt) writePointer({ ...pointer, problem: r.ref_id, problemAt: r.updated_at });
+        adoptRemoteDraft(r.ref_id, r.state, r.updated_at);
+        pushedProblems.set(r.ref_id, JSON.stringify({ code: typeof r.state.code === 'string' && r.state.code ? r.state.code : null }));
         continue;
       }
       if (!newest) newest = r;
@@ -167,7 +223,8 @@ export async function hydrate(userId: string): Promise<void> {
     hydratedFor = userId;
     // anything this browser has that the account lacks (made before signing in, or offline)
     for (const id of Object.keys(progress.get().lessons)) if (!pushed.has(id) || pushed.get(id) !== JSON.stringify(packState(progress.lesson(id)))) dirty.add(id);
-    if (dirty.size) schedule(300);
+    for (const id of Object.keys(readDrafts())) if (!pushedProblems.has(id) || pushedProblems.get(id) !== JSON.stringify(problemState(id))) dirtyProblems.add(id);
+    if (dirty.size || dirtyProblems.size) schedule(300);
   } catch {
     setTimeout(() => void maybeHydrate(), 20_000);
   } finally {
@@ -182,6 +239,8 @@ function maybeHydrate() {
     hydratedFor = null;
     pushed.clear();
     dirty.clear();
+    pushedProblems.clear();
+    dirtyProblems.clear();
   }
   return undefined;
 }
@@ -204,6 +263,7 @@ export function startResumeSync(): void {
     }
     if (dirty.size) schedule();
   });
+  window.addEventListener('atlas:draft', onDraft);
   supabase.auth.onAuthStateChange(() => queueMicrotask(() => void maybeHydrate()));
   void maybeHydrate();
   // the auth store may settle after this runs: look again shortly

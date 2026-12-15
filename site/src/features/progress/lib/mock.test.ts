@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planMock, rng, scoreAnswer, summarizeMock } from './mock';
+import { flatten, formatClock, planMock, rng, scoreAnswer, stageRemainingMs, summarizeMock } from './mock';
 import type { BankQuestion, Round } from './types';
 
 const rounds: Round[] = ['sql', 'python', 'modeling', 'system-design', 'behavioral', 'ai-design'].map((id) => ({
@@ -91,5 +91,25 @@ describe('scoring', () => {
       expect(v).toBeGreaterThanOrEqual(0);
       expect(v).toBeLessThan(1);
     }
+  });
+});
+
+describe('the clock', () => {
+  it('runs the stages back to back', () => {
+    const p = planMock(bank, rounds, 'engineer', { seed: 3 });
+    const t0 = '2026-12-15T10:00:00.000Z';
+    const at = (min: number) => new Date(t0).getTime() + min * 60_000;
+    expect(stageRemainingMs(p, t0, 'warm', at(4))).toBe(6 * 60_000);
+    expect(stageRemainingMs(p, t0, 'core', at(4))).toBe(26 * 60_000);
+    expect(stageRemainingMs(p, t0, 'design', at(40))).toBe(5 * 60_000);
+    expect(stageRemainingMs(p, t0, 'warm', at(20))).toBeLessThan(0);
+  });
+  it('skips the time of an empty stage and flattens in asking order', () => {
+    const p = planMock(bank, rounds, 'engineer', { seed: 3 });
+    const empty = { ...p, stages: [{ ...p.stages[0]!, questions: [] }, p.stages[1]!, p.stages[2]!] };
+    expect(stageRemainingMs(empty, '2026-12-15T10:00:00.000Z', 'core', new Date('2026-12-15T10:00:00.000Z').getTime())).toBe(20 * 60_000);
+    expect(flatten(p).map((x) => x.stage.id)).toEqual([...Array(3).fill('warm'), ...Array(4).fill('core'), ...Array(2).fill('design')]);
+    expect(formatClock(125_000)).toBe('2:05');
+    expect(formatClock(-5)).toBe('0:00');
   });
 });

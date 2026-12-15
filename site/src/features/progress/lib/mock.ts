@@ -125,3 +125,52 @@ export function bumpMockCount() {
   listeners.forEach((l) => l());
 }
 export const useMockCount = () => useSyncExternalStore((l) => (listeners.add(l), () => listeners.delete(l)), mockCount, () => 0);
+
+/* ───────── a run in progress, kept on this device so a closed tab can be resumed ───────── */
+
+export interface MockRun {
+  roleId: string;
+  seed: number;
+  weak: string[];
+  startedAt: string;
+  /** index into the flat list of questions */
+  i: number;
+  scores: Record<string, number>;
+}
+const RUN_KEY = 'atlas.mock.run.v1';
+export function loadRun(): MockRun | null {
+  try {
+    const r = JSON.parse(localStorage.getItem(RUN_KEY) ?? 'null') as MockRun | null;
+    return r && typeof r.seed === 'number' && typeof r.i === 'number' && r.scores ? r : null;
+  } catch {
+    return null;
+  }
+}
+export function saveRun(r: MockRun | null) {
+  try {
+    if (r) localStorage.setItem(RUN_KEY, JSON.stringify(r));
+    else localStorage.removeItem(RUN_KEY);
+  } catch {
+    /* private mode: the run cannot be resumed after closing the tab */
+  }
+}
+
+/** The questions of a plan in the order they are asked, each with its stage. */
+export function flatten(plan: MockPlan): Array<{ stage: MockStage; q: BankQuestion }> {
+  return plan.stages.flatMap((stage) => stage.questions.map((q) => ({ stage, q })));
+}
+
+/** Milliseconds left in a stage: the stages run back to back, each with its own minutes (empty stages take no time). */
+export function stageRemainingMs(plan: MockPlan, startedAt: string, stageId: MockStage['id'], now: number): number {
+  let end = new Date(startedAt).getTime();
+  for (const s of plan.stages) {
+    if (s.questions.length) end += s.minutes * 60_000;
+    if (s.id === stageId) return end - now;
+  }
+  return 0;
+}
+
+export function formatClock(ms: number): string {
+  const s = Math.max(0, Math.round(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}

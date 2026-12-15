@@ -43,8 +43,8 @@ export function useRoleChoice(): [string, (id: string) => void] {
   return [stored ?? track ?? 'bi_de', set];
 }
 
-/** Glossary entries for some term ids (each fetched from its own chunk, once). Unknown ids are left out. */
-export function useTerms(ids: readonly string[]): Map<string, Term> {
+/** Glossary entries for some term ids (each fetched from its own chunk, once). Unknown ids are left out. `ready` is false while they load. */
+export function useTermsState(ids: readonly string[]): { terms: Map<string, Term>; ready: boolean } {
   const key = useMemo(() => [...new Set(ids)].sort().join('|'), [ids]);
   const res = useAsync(
     () =>
@@ -53,5 +53,6 @@ export function useTerms(ids: readonly string[]): Map<string, Term> {
       ),
     key,
   );
-  return res.status === 'ready' ? res.data : new Map();
+  return useMemo(() => ({ terms: res.status === 'ready' ? res.data : new Map<string, Term>(), ready: res.status !== 'loading' }), [res]);
 }
+export const useTerms = (ids: readonly string[]): Map<string, Term> => useTermsState(ids).terms;
