@@ -41,7 +41,7 @@ Entries marked `used_by_site` were added at the request of the plan v2 change (a
 
 ## Batch 2 (WS-D), 2026-12-15
 
-777 entries (365 before): 412 new, 48 lesson-thread stubs completed, 61 extended entries (21 new, each checked against real paths in the repo).
+819 entries (365 before): 412 new from this batch (nine of them folded into the AI track's entries when both landed, so 777 counting only this batch plus main, then the AI track's additions), 48 lesson-thread stubs completed, 61 extended entries (21 new, each checked against real paths in the repo).
 New domains: `business` (org, strategy, finance), `product-management` (agile, documents, meetings) and `ai-architecture` (LLM applications, Claude, agents).
 Other threads (org and business, AI track) add their own stubs under the same format. If a stub has the same id as an entry here, keep this one and merge the aliases.
 

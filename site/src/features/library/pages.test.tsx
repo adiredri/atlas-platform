@@ -22,7 +22,7 @@ const DOMAINS: GlossaryDomain[] = [
   { id: 'storage', he: 'אחסון', en: 'Storage', stage: 'storage' },
   { id: 'orchestration', he: 'תזמור', en: 'Orchestration', stage: 'cross' },
 ];
-const base = { icon: null, aliases: [], short: '', long: null, lessons: [], see: [], status: 'ready' } as const;
+const base: Pick<GlossaryTerm, 'icon' | 'aliases' | 'short' | 'long' | 'lessons' | 'see' | 'status'> = { icon: null, aliases: [], short: '', long: null, lessons: [], see: [], status: 'ready' };
 const TERMS: GlossaryTerm[] = [
   { ...base, id: 'scd2', en: 'SCD Type 2', he: 'ממד משתנה לאט', kind: 'term', domains: ['storage'], tier: 1, short: 'כל שינוי יוצר שורה חדשה', in_project: true, has_long: true, lessons: ['m05-l3'], see: ['orchestration'] },
   { ...base, id: 'orchestration', en: 'Orchestration', he: 'תזמור', kind: 'term', domains: ['orchestration'], tier: 1, short: 'ניהול סדר הרצה', aliases: ['תזמון'] },

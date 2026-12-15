@@ -10,7 +10,6 @@ aliases:
 - hooks
 - PreToolUse
 - claude hooks
-- claude hooks
 - lifecycle hooks
 short: פקודה, שרת או בדיקה שמופעלים אוטומטית בנקודה קבועה במחזור החיים של הסוכן, למשל לפני הפעלת כלי. יציאה עם קוד 2 חוסמת את הפעולה.
 long: null
