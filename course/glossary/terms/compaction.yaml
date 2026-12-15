@@ -1,0 +1,23 @@
+id: compaction
+en: Compaction
+he: דחיסת הקשר
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- compact
+- auto-compact
+short: סיכום החלק הישן של השיחה כדי לפנות מקום. מאבדת פרטים, ולכן מבקשים לשמר מה שחשוב, ושומרים מה שחייב
+  להישמר בקובץ.
+long: null
+lessons:
+- m45-l2
+see:
+- context-window
+- claude-md
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

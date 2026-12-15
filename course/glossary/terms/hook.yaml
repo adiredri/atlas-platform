@@ -1,0 +1,23 @@
+id: hook
+en: Hook
+he: הוק (hook)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- hooks
+- PreToolUse
+short: פקודה, שרת או בדיקה שמופעלים אוטומטית בנקודה קבועה במחזור החיים של הסוכן, למשל לפני הפעלת כלי.
+  יציאה עם קוד 2 חוסמת את הפעולה.
+long: null
+lessons:
+- m45-l3
+see:
+- deterministic-control
+- permission-rule
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

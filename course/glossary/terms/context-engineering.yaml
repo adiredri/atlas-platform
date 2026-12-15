@@ -1,0 +1,23 @@
+id: context-engineering
+en: Context engineering
+he: הנדסת הקשר
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- context engineering
+short: 'בחירה מכוונת של מה נכנס לחלון ההקשר: מטרה, אילוצים, דוגמאות, קבצים רלוונטיים ובדיקה, ומה נשאר
+  בחוץ. מחליפה את הניסוח המושלם של משפט אחד.'
+long: null
+lessons:
+- m45-l2
+see:
+- context-window
+- acceptance-criteria
+- prompt-engineering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

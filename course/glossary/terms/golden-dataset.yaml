@@ -1,0 +1,23 @@
+id: golden-dataset
+en: Golden dataset
+he: סט זהב
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- eval set
+- evaluation set
+- ground truth set
+short: אוסף שאלות עם התשובה או המקור הנכונים, שנבנה בעזרת מומחי תחום ומשמש למדידת המערכת בכל שינוי.
+long: null
+lessons:
+- m45-l7
+see:
+- evals
+- recall-at-k
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

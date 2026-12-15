@@ -1,0 +1,23 @@
+id: subagent
+en: Subagent
+he: תת-סוכן
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- sub-agent
+- subagents
+short: סוכן עזר עם הקשר משלו ועם כלים מוגבלים, שהסוכן הראשי מפעיל למשימה ממוקדת. מחזיר סיכום, ולכן שומר
+  על ההקשר הראשי נקי.
+long: null
+lessons:
+- m45-l3
+see:
+- independent-review
+- context-hygiene
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

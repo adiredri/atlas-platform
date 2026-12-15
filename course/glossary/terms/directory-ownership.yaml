@@ -1,0 +1,23 @@
+id: directory-ownership
+en: Directory ownership
+he: בעלות על תיקיות
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- code ownership
+- ownership by directory
+- CODEOWNERS
+short: הכלל שלכל תיקייה יש בעלים אחד שרשאי לערוך בה. מקטין התנגשויות כי שני מסלולים לא נוגעים באותו קובץ.
+long: null
+lessons:
+- m45-l4
+see:
+- work-brief
+- merge-conflict
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

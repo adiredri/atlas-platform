@@ -1,0 +1,22 @@
+id: context-rot
+en: Context rot
+he: רקבון הקשר
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- context rot
+short: ככל שהחלון מתמלא, הדיוק והיכולת להיזכר בפרט נפגעים. יותר הקשר הוא לא תמיד טוב יותר, ולכן מנהלים
+  מה נכנס.
+long: null
+lessons:
+- m45-l2
+see:
+- context-window
+- context-hygiene
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

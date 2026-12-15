@@ -1,0 +1,24 @@
+id: claude-duet
+en: Claude Duet
+he: Claude Duet
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- duet
+- דואט
+- קלוד דואט
+short: אפליקציית סוכן פרואקטיבית לעבודה. היא בודקת כלים מחוברים כמו מייל ויומן, מציעה פעולות ומבקשת אישור
+  לפעולות רגישות. מוצר נפרד מ-Cowork.
+long: null
+lessons:
+- m45-l1
+see:
+- claude-cowork
+- human-in-the-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: hallucination
+en: Hallucination
+he: הזיה (hallucination)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- hallucinations
+- הזיות
+short: תוצאה שנראית בטוחה ומפורטת אבל אינה נכונה, כמו פונקציה שלא קיימת או הפניה שהומצאה. מודל לא מסמן
+  אותה לבד.
+long: null
+lessons:
+- m45-l6
+see:
+- verification-loop
+- grounding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

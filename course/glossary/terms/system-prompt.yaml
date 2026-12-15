@@ -1,0 +1,23 @@
+id: system-prompt
+en: System prompt
+he: פרומפט מערכת
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- system message
+- הוראות מערכת
+short: 'ההוראות הקבועות שמקבל המודל לפני השיחה: תפקיד, כללים וגבולות. בניגוד להודעת משתמש, הן מוגדרות
+  על ידי מי שבנה את המוצר.'
+long: null
+lessons:
+- m45-l2
+see:
+- claude-md
+- context-engineering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

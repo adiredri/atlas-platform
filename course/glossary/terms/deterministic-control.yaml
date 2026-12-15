@@ -1,0 +1,23 @@
+id: deterministic-control
+en: Deterministic control
+he: בקרה דטרמיניסטית
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- deterministic
+- guardrail by code
+short: כלל שמערכת ההרצה כופה בכל פעם, כמו hook, חסימה בהרשאות או בדיקת CI, בניגוד להוראה בטקסט שהמודל
+  מחליט אם לקיים.
+long: null
+lessons:
+- m45-l3
+see:
+- hook
+- claude-md
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

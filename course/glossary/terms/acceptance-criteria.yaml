@@ -1,0 +1,24 @@
+id: acceptance-criteria
+en: Acceptance criteria
+he: קריטריון הצלחה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- success criteria
+- definition of success
+- קריטריוני קבלה
+short: תנאי שאפשר לבדוק, שאומר מתי המשימה הושלמה, למשל בדיקה שעוברת או פלט שזהה לדוגמה. בלעדיו הסוכן עוצר
+  כשזה נראה גמור.
+long: null
+lessons:
+- m45-l2
+see:
+- definition-of-done
+- verification-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

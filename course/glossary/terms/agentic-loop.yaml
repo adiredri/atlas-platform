@@ -1,0 +1,23 @@
+id: agentic-loop
+en: Agentic loop
+he: לולאת סוכן
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- agent loop
+- agentic workflow
+short: הלולאה שבה סוכן מתכנן, קורא לכלי, קורא את התוצאה ומחליט מה הלאה, עד שהמשימה הושלמה או שמשהו עוצר
+  אותו.
+long: null
+lessons:
+- m45-l1
+see:
+- tool-use
+- verification-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

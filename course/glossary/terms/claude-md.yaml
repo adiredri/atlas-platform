@@ -1,0 +1,24 @@
+id: claude-md
+en: CLAUDE.md
+he: CLAUDE.md
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- claude md
+- claudemd
+short: 'קובץ בשורש הפרויקט שנטען בתחילת כל סשן ונותן לסוכן הקשר קבוע: פקודות, מקומות מטעים, גבולות. כדאי
+  לשמור אותו קצר, עד כ-200 שורות.'
+long: null
+lessons:
+- m45-l3
+see:
+- auto-memory
+- path-scoped-rule
+- skill
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

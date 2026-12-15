@@ -1,0 +1,23 @@
+id: skill
+en: Skill
+he: סקיל (skill)
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- skills
+- SKILL.md
+short: חבילת הוראות לנוהל או לידע של הצוות, בקובץ SKILL.md. נטענת רק כשצריך אותה, ולכן קלה להקשר יותר
+  מ-CLAUDE.md.
+long: null
+lessons:
+- m45-l3
+see:
+- claude-md
+- subagent
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

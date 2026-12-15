@@ -1,0 +1,22 @@
+id: prompt-injection
+en: Prompt injection
+he: הזרקת הוראות (prompt injection)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- injection
+- הזרקת פרומפט
+short: ניסיון להשפיע על מודל באמצעות טקסט שנראה כהוראה. בסוכן עם כלים, הוראה כזו עלולה להפוך לפעולה אמיתית.
+long: null
+lessons:
+- m45-l6
+see:
+- indirect-prompt-injection
+- trust-boundary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

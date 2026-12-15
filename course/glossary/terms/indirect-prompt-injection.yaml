@@ -1,0 +1,22 @@
+id: indirect-prompt-injection
+en: Indirect prompt injection
+he: הזרקה עקיפה
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- indirect injection
+short: הוראה זדונית שמסתתרת בתוכן שהסוכן קורא, כמו עמוד אינטרנט, מסמך, הערה ב-PR או תוצאת כלי, ולא בהודעה
+  של המשתמש.
+long: null
+lessons:
+- m45-l6
+see:
+- prompt-injection
+- trust-boundary
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: ai-governance
+en: AI governance
+he: ממשל AI
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- responsible ai
+- ai policy
+short: הכללים והבעלים שמגדירים אילו שימושי AI מותרים, על אילו נתונים, באיזה פיקוח, ואיך מתעדים ובודקים.
+  מתחבר לממשל נתונים.
+long: null
+lessons:
+- m45-l8
+see:
+- data-governance
+- model-risk
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

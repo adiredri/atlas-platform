@@ -1,0 +1,23 @@
+id: vendor-lock-in
+en: Vendor lock-in
+he: תלות בספק
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- lock-in
+- lock in
+short: מצב שבו קשה ויקר להחליף ספק, כי הקוד, הנתונים או הנהלים קשורים למוצר שלו. מקטינים בממשקים אחידים
+  ובסט הערכה שמאפשר להחליף מודל.
+long: null
+lessons:
+- m45-l8
+see:
+- build-vs-buy
+- ai-gateway
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

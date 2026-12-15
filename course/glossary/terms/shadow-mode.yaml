@@ -1,0 +1,21 @@
+id: shadow-mode
+en: Shadow mode
+he: מצב צל
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- shadow deployment
+short: הפעלת המערכת במקביל לתהליך הקיים בלי להציג את התוצאות למשתמשים. משווים לתשובות האנושיות לפני שפותחים.
+long: null
+lessons:
+- m45-l8
+see:
+- pilot-to-production
+- evals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

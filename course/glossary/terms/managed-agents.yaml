@@ -1,0 +1,21 @@
+id: managed-agents
+en: Managed Agents
+he: Managed Agents (סוכנים מנוהלים)
+kind: term
+domains:
+- ai-architecture
+tier: 3
+icon: null
+aliases:
+- managed agents
+short: סוכן ש-Anthropic מריצה כשירות מנוהל, עם ארגז חול בענן או בתשתית שלכם, ומוגדר דרך ה-API.
+long: null
+lessons:
+- m45-l1
+see:
+- claude-agent-sdk
+- sandbox
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

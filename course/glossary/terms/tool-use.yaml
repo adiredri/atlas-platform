@@ -1,0 +1,23 @@
+id: tool-use
+en: Tool use
+he: שימוש בכלים
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- function calling
+- tool calling
+- קריאה לכלים
+short: היכולת של מודל לבקש הפעלה של כלי, כמו קריאת קובץ, שאילתה או חיפוש, ולקבל את התוצאה כהקשר להמשך.
+long: null
+lessons:
+- m45-l1
+see:
+- agentic-loop
+- mcp
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

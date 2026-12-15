@@ -1,0 +1,22 @@
+id: llm-as-judge
+en: LLM as judge
+he: מודל כשופט
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- model-graded eval
+- llm judge
+short: שימוש במודל כדי לדרג תשובות לפי מחוון. מהיר וזול מסקירה אנושית, אבל צריך לכייל אותו מול שיפוט אנושי.
+long: null
+lessons:
+- m45-l7
+see:
+- evals
+- golden-dataset
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
