@@ -29,6 +29,9 @@ export interface RawProblem {
   /** older shape: tables inside `setup` */
   setup?: { tables?: RawTable[]; dataset?: string };
   starter?: string;
+  /** python: code run before / after the learner's code, in the same namespace (never shown) */
+  python_prelude?: string;
+  python_epilogue?: string;
   hints: string[];
   solution: string;
   expected?: { columns: string[]; rows: Cell[][]; compare?: string; tolerance?: number };
@@ -40,8 +43,11 @@ export interface RawProblem {
   lessons?: string[];
 }
 
+export type ArenaLang = 'sql' | 'python';
+
 export interface ArenaProblem {
   id: string;
+  lang: ArenaLang;
   number: number;
   title: string;
   difficulty: Difficulty;
@@ -53,6 +59,9 @@ export interface ArenaProblem {
   datasetName: string | null;
   inlineDataset: DatasetSpec | null;
   starter: string;
+  /** python problems only */
+  pythonPrelude: string;
+  pythonEpilogue: string;
   hints: string[];
   solution: string;
   explanation: string;
@@ -121,7 +130,7 @@ export function problemNumber(id: string): number {
 }
 
 export function normalizeProblem(raw: RawProblem): ArenaProblem {
-  if (raw.lang !== 'sql') throw new Error(`${raw.id}: the SQL arena only runs sql problems`);
+  if (raw.lang !== 'sql' && raw.lang !== 'python') throw new Error(`${raw.id}: the arena only runs sql and python problems`);
   if (!raw.expected) throw new Error(`${raw.id}: missing expected result`);
   const datasetName = raw.dataset ?? raw.setup?.dataset ?? null;
   const inlineRaw = raw.inline_dataset ?? (raw.setup?.tables ? { tables: raw.setup.tables } : null);
@@ -129,6 +138,7 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
   const diagnostics: Diagnostic[] = (raw.diagnostics ?? []).map((d) => ({ when: toDiagnosticWhen(d.when, first), message_he: d.message_he }));
   return {
     id: raw.id,
+    lang: raw.lang,
     number: problemNumber(raw.id),
     title: raw.title_he,
     difficulty: raw.difficulty,
@@ -139,6 +149,8 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     datasetName,
     inlineDataset: inlineRaw ? toDatasetSpec(raw.id, inlineRaw) : null,
     starter: raw.starter ?? '',
+    pythonPrelude: raw.python_prelude ?? '',
+    pythonEpilogue: raw.python_epilogue ?? '',
     hints: raw.hints,
     solution: raw.solution.trim(),
     explanation: raw.explanation,
@@ -152,6 +164,8 @@ export function normalizeProblem(raw: RawProblem): ArenaProblem {
     },
   };
 }
+
+export const LANG_LABEL = { sql: 'SQL', python: 'Python' } as const satisfies Record<ArenaLang, string>;
 
 /** Minutes allowed in interview mode. */
 export const INTERVIEW_MINUTES: Record<Difficulty, number> = { easy: 10, medium: 20, hard: 30 };

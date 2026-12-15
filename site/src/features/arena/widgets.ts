@@ -30,3 +30,20 @@ export const SQL_WIDGETS: Record<string, SqlWidget> = {
 export function sqlWidget(id: string | undefined | null): SqlWidget | null {
   return (id && SQL_WIDGETS[id]) || null;
 }
+
+/**
+ * Lesson widgets of the Python academy. `py-play` is a plain runnable editor, `py-pandas` is the same with pandas
+ * loaded up front. The starter code comes from the lesson's "play" section.
+ */
+export interface PyWidget {
+  pandas: boolean;
+}
+
+export const PY_WIDGETS: Record<string, PyWidget> = {
+  'py-play': { pandas: false },
+  'py-pandas': { pandas: true },
+};
+
+export function pyWidget(id: string | undefined | null): PyWidget | null {
+  return (id && PY_WIDGETS[id]) || null;
+}

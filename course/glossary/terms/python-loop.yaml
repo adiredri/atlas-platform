@@ -1,0 +1,19 @@
+id: python-loop
+en: loop (for, while)
+he: לולאה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'הרצה חוזרת של קוד: for עובר על אוסף, while חוזר כל עוד תנאי מתקיים. break עוצר ו-continue מדלג.'
+long: null
+lessons: []
+see:
+- python-conditional
+- list-comprehension
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

@@ -1,0 +1,19 @@
+id: generator
+en: generator
+he: מחולל
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: פונקציה עם yield שמייצרת ערכים אחד אחרי השני לפי דרישה, בלי להחזיק הכול בזיכרון. נצרך פעם אחת.
+long: null
+lessons: []
+see:
+- iterator
+- python-function
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

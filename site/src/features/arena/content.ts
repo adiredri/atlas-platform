@@ -59,30 +59,34 @@ export async function loadAreaItem<T>(area: string, id: string): Promise<T | nul
   return (items.find((i) => i.id === id) as T | undefined) ?? null;
 }
 
-function isSql(p: RawProblem): boolean {
-  return p.lang === 'sql';
+function isArena(p: RawProblem): boolean {
+  return p.lang === 'sql' || p.lang === 'python';
 }
 
-/** Every SQL problem, sorted by number. Python and design problems belong to other pages. */
-let loadedProblems: ArenaProblem[] | null = null;
+/** Every arena problem (SQL and Python), sorted by language and number. Design problems belong to another page. */
+let loadedAll: ArenaProblem[] | null = null;
 
-export async function loadSqlProblems(): Promise<ArenaProblem[]> {
+export async function loadArenaProblems(): Promise<ArenaProblem[]> {
   const raw = await loadAreaItems<RawProblem>('problems');
-  loadedProblems = raw
-    .filter(isSql)
+  loadedAll = raw
+    .filter(isArena)
     .map(normalizeProblem)
-    .sort((a, b) => a.number - b.number);
-  return loadedProblems;
+    .sort((a, b) => (a.lang === b.lang ? a.number - b.number : a.lang === 'sql' ? -1 : 1));
+  return loadedAll;
 }
+
+export const loadSqlProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'sql');
+export const loadPythonProblems = async (): Promise<ArenaProblem[]> => (await loadArenaProblems()).filter((p) => p.lang === 'python');
 
 /** Synchronous view of the problems if they are already loaded (the palette must not wait for the network). */
-export function peekSqlProblems(): ArenaProblem[] | null {
-  return loadedProblems;
+export function peekArenaProblems(): ArenaProblem[] | null {
+  return loadedAll;
 }
+export const peekSqlProblems = (): ArenaProblem[] | null => loadedAll?.filter((p) => p.lang === 'sql') ?? null;
 
 export async function loadSqlProblem(id: string): Promise<ArenaProblem | null> {
   const raw = await loadAreaItem<RawProblem>('problems', id);
-  return raw && isSql(raw) ? normalizeProblem(raw) : null;
+  return raw && raw.lang === 'sql' ? normalizeProblem(raw) : null;
 }
 
 export async function loadProblemDataset(p: ArenaProblem): Promise<DatasetSpec> {

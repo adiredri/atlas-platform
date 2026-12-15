@@ -1,0 +1,50 @@
+lesson: m30-l4
+questions:
+- id: q1
+  q: מה ההבדל בין `d["x"]` ל-`d.get("x")` כשהמפתח חסר?
+  options:
+  - text: אין הבדל
+    correct: false
+    explain: 'יש הבדל: אחד זורק שגיאה והשני מחזיר ערך.'
+  - text: הראשון זורק KeyError והשני מחזיר None
+    correct: true
+    explain: נכון. get מאפשר ערך ברירת מחדל, ולכן נוח כשחסר זה לגיטימי.
+  - text: הראשון מחזיר None והשני זורק שגיאה
+    correct: false
+    explain: ההפך מהנכון.
+- id: q2
+  q: איזה מפתח לא חוקי במילון?
+  options:
+  - text: ("A01", 2026)
+    correct: false
+    explain: tuple של ערכים בלתי ניתנים לשינוי הוא hashable, ולכן חוקי.
+  - text: '"agent"'
+    correct: false
+    explain: טקסט הוא מפתח רגיל.
+  - text: '["A01", 2026]'
+    correct: true
+    explain: נכון. רשימה ניתנת לשינוי ולכן לא hashable, וזה יזרוק TypeError.
+- id: q3
+  q: מה עושה `d.setdefault("k", [])`?
+  options:
+  - text: מחזיר את הרשימה הקיימת של k, או יוצר ומחזיר רשימה חדשה
+    correct: true
+    explain: נכון. זה הדפוס לקיבוץ בלי לבדוק קיום ידנית.
+  - text: מוחק את k
+    correct: false
+    explain: מחיקה נעשית עם pop או del.
+  - text: תמיד מחליף את הערך ברשימה ריקה
+    correct: false
+    explain: אם כבר יש ערך, הוא נשמר.
+- id: q4
+  q: איזו שורה סופרת הופעות נכון?
+  options:
+  - text: counts[x] += 1
+    correct: false
+    explain: אם x לא במילון עדיין, זה KeyError.
+  - text: counts[x] = counts.get(x, 0) + 1
+    correct: true
+    explain: נכון. get נותן 0 בפעם הראשונה.
+  - text: counts.add(x)
+    correct: false
+    explain: למילון אין add. זו שיטה של קבוצה.

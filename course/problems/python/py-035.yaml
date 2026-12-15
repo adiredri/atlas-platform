@@ -1,0 +1,65 @@
+id: py-035
+lang: python
+title_he: dataclass קפוא וממוין
+difficulty: hard
+topics:
+- dataclass
+- immutability
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  from dataclasses import dataclass
+starter: |
+  @dataclass
+  class Rate:
+      # הפכו אותה לקפואה וניתנת למיון
+      ...
+python_epilogue: |
+  rates = [Rate("LTERM", 4.0), Rate("AUTO", 5.5), Rate("AUTO", 5.0)]
+  try:
+      rates[0].pct = 1.0
+      blocked = False
+  except Exception:
+      blocked = True
+  lookup = {rates[1]: "x"}
+  result = [
+      ("sorted", ",".join(f"{r.product}:{r.pct}" for r in sorted(rates))),
+      ("frozen", blocked),
+      ("hashable", lookup[Rate("AUTO", 5.5)]),
+  ]
+prompt: |-
+  הגדירו `@dataclass(frozen=True, order=True)` בשם `Rate` עם השדות `product` (טקסט) ו-`pct` (מספר). הקוד שבודק אתכם ממיין רשימת Rate, ובודק שאי אפשר לשנות אובייקט קפוא ושאפשר להשתמש בו כמפתח במילון.
+
+    רמז: ב-order=True המיון הוא לפי השדות לפי סדר ההגדרה.
+hints:
+- הפרמטרים של dataclass הם frozen ו-order.
+- 'סדר השדות קובע את סדר ההשוואה: קודם product ואז pct.'
+- '@dataclass(frozen=True, order=True) לפני class Rate.'
+solution: |
+  @dataclass(frozen=True, order=True)
+  class Rate:
+      product: str
+      pct: float
+expected:
+  columns:
+  - check
+  - value
+  rows:
+  - - sorted
+    - AUTO:5.0,AUTO:5.5,LTERM:4.0
+  - - frozen
+    - true
+  - - hashable
+    - x
+compare:
+  mode: ordered
+explanation: frozen הופך את האובייקט ל-immutable וכך גם ל-hashable (אפשר להשתמש בו כמפתח במילון או בקבוצה).
+  order=True מוסיף השוואות לפי סדר השדות. אובייקטים קפואים מונעים באגים של שינוי בטעות.
+interviewer_checks: 'בודקים הבנה של frozen ו-hashable, ושל סדר השדות במיון. בונוס: מתי לא להשתמש ב-order.'
+lessons:
+- m31-l2
+verified: '2026-12-15'
+status: ready

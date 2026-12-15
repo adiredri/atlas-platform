@@ -1,0 +1,19 @@
+id: python-dict
+en: dict
+he: מילון
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: אוסף של זוגות מפתח וערך, בסוגריים מסולסלים. חיפוש לפי מפתח מהיר, ושומר על סדר ההכנסה.
+long: null
+lessons: []
+see:
+- json
+- python-list
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

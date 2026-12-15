@@ -1,0 +1,63 @@
+id: py-020
+lang: python
+title_he: פונקציית עמלה עם ברירות מחדל
+difficulty: easy
+topics:
+- python-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+starter: |
+  def commission(premium, rate=0.05, cap=None):
+      # החזירו את העמלה
+      ...
+python_epilogue: |
+  cases = [(1000, 0.05, None), (1000, 0.1, 50), (200, 0.1, 0), (4000, 0.05, 1000)]
+  result = [(p, r, c, commission(p, r, c)) for p, r, c in cases]
+prompt: |-
+  כתבו פונקציה `commission(premium, rate=0.05, cap=None)` שמחזירה `premium * rate`. אם `cap` לא `None`, העמלה לא תעלה על `cap`. עגלו לשתי ספרות.
+
+    הקוד שבודק אתכם קורא לפונקציה על כמה מקרים ושומר את התוצאות.
+hints:
+- פרמטר עם ערך ברירת מחדל נכתב name=value בחתימה.
+- 'כשיש cap: קחו את הקטן מבין העמלה וה-cap.'
+- בדקו cap is not None ולא רק if cap, כי cap=0 הוא תקף.
+solution: |
+  def commission(premium, rate=0.05, cap=None):
+      value = premium * rate
+      if cap is not None:
+          value = min(value, cap)
+      return round(value, 2)
+expected:
+  columns:
+  - premium
+  - rate
+  - cap
+  - commission
+  rows:
+  - - 1000
+    - 0.05
+    - null
+    - 50.0
+  - - 1000
+    - 0.1
+    - 50
+    - 50
+  - - 200
+    - 0.1
+    - 0
+    - 0
+  - - 4000
+    - 0.05
+    - 1000
+    - 200.0
+compare:
+  mode: unordered
+explanation: 'ברירות מחדל מאפשרות לקרוא לפונקציה בקצרה. הבדיקה `is not None` חשובה: `if cap:` היה מתעלם
+  מ-cap=0. (ערך 0 הוא falsy.) זה באג קלאסי.'
+lessons:
+- m30-l7
+verified: '2026-12-15'
+status: ready

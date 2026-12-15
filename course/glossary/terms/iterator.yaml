@@ -1,0 +1,19 @@
+id: iterator
+en: iterator
+he: איטרטור
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: עצם שאפשר לבקש ממנו את הערך הבא עד שנגמר. לולאת for עובדת על כל iterable דרך iterator.
+long: null
+lessons: []
+see:
+- generator
+- python-loop
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

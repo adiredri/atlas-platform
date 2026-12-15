@@ -1,0 +1,55 @@
+id: py-028
+lang: python
+title_he: מיון לפי שני מפתחות
+difficulty: medium
+topics:
+- sorting-key
+- lambda-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = []
+prompt: מיינו את `payments` כך שהסטטוסים יופיעו באלפבית, ובתוך כל סטטוס הסכומים מהגבוה לנמוך. החזירו את
+  `payment_id` לפי הסדר הזה.
+hints:
+- אפשר למיין לפי tuple.
+- למספר שרוצים ממנו סדר הפוך מוסיפים מינוס.
+- 'הצורה: key=lambda p: (p["status"], -p["amount"])'
+solution: |
+  result = [p["payment_id"] for p in sorted(payments, key=lambda p: (p["status"], -p["amount"]))]
+expected:
+  columns:
+  - payment_id
+  rows:
+  - - P004
+  - - P001
+  - - P006
+  - - P002
+  - - P003
+  - - P005
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: order_only
+  message_he: הערכים נכונים אבל הסדר לא. בדקו שהסטטוס עולה והסכום יורד.
+explanation: מפתח tuple מאפשר מיון לפי כמה שדות, והמינוס הופך כיוון של שדה מספרי בלבד. לטקסט מחזיקים שני
+  מיונים יציבים בזה אחר זה, והמיון היציב של Python מבטיח שהסדר הראשון נשמר בתיקו.
+interviewer_checks: 'בודקים מפתח tuple ושליטה בכיוונים. בונוס: מיון יציב ושני מעברים.'
+lessons:
+- m30-l9
+verified: '2026-12-15'
+status: ready

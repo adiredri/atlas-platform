@@ -1,0 +1,55 @@
+id: py-025
+lang: python
+title_he: ספירת שורות תקינות ופגומות
+difficulty: medium
+topics:
+- python-exception
+- python-loop
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  rows = ["120.5", "80", "n/a", "", "42.25", "1,000"]
+starter: |
+  # rows מוגדר כבר
+  result = {}
+prompt: ברשימה `rows` סכומים כטקסט, חלקם פגומים. עברו על הרשימה, המירו כל אחד למספר, וספרו כמה שורות תקינות,
+  כמה פגומות, ומה סכום התקינות. החזירו מילון עם `valid`, `invalid` ו-`total`.
+hints:
+- לכל שורה ננסה להמיר, ואם נכשל נספור כפגומה.
+- try בתוך הלולאה, כדי ששורה אחת לא תעצור את כולן.
+- 'שימו לב: "1,000" נכשל ב-float כי יש בו פסיק.'
+solution: |
+  valid = 0
+  invalid = 0
+  total = 0.0
+  for r in rows:
+      try:
+          total += float(r)
+          valid += 1
+      except ValueError:
+          invalid += 1
+  result = {"valid": valid, "invalid": invalid, "total": total}
+expected:
+  columns:
+  - valid
+  - invalid
+  - total
+  rows:
+  - - 3
+    - 3
+    - 242.75
+compare:
+  mode: tolerance
+  tolerance: 0.001
+  ignore_column_order: true
+explanation: 'הלולאה כוללת try כדי שכשל בשורה אחת לא יפיל את כל הריצה, והמונה של הפגומות הוא הבסיס ל-DQ:
+  לא רק מדלגים אלא גם מודדים. "1,000" נחשב פגום כאן בכוונה, כי המרה אוטומטית של פורמטים היא החלטה שצריך
+  לקבל במפורש.'
+interviewer_checks: 'בודקים try בתוך הלולאה ומדידת כשלים. בונוס: הצעה להפנות פגומות ל-quarantine.'
+lessons:
+- m30-l8
+verified: '2026-12-15'
+status: ready

@@ -38,6 +38,14 @@ export interface PythonRunOptions {
   /** Packages to load even when the code does not import them. */
   packages?: string[];
   timeoutMs?: number;
+  /** Arena problems: code run before / after the learner's code in the same namespace. */
+  prelude?: string;
+  epilogue?: string;
+  /**
+   * Turn the variable `variable` (usually `result`) into `table` after the run, with the rules in
+   * workers/result_table.py. `columns` names the columns when the value cannot (a list of lists).
+   */
+  capture?: { variable: string; columns?: string[] };
 }
 
 export interface PythonRunResult extends PythonResult {
@@ -88,7 +96,7 @@ export class PythonEngine {
         await this.ensureInit();
         // Downloads get the long budget (and progress events keep it alive); the code itself gets the strict one.
         try {
-          await this.rpc.call('prepare', { code, packages: options.packages ?? [] }, {
+          await this.rpc.call('prepare', { code: [options.prelude, code, options.epilogue].filter(Boolean).join('\n'), packages: options.packages ?? [] }, {
             timeoutMs: this.initTimeoutMs,
             ...(this.onProgress ? { onProgress: this.onProgress } : {}),
           });
@@ -98,7 +106,13 @@ export class PythonEngine {
         }
         const reply = await this.rpc.call<RunReply>(
           'run',
-          { code, files: options.files ?? {} },
+          {
+            code,
+            files: options.files ?? {},
+            ...(options.prelude ? { prelude: options.prelude } : {}),
+            ...(options.epilogue ? { epilogue: options.epilogue } : {}),
+            ...(options.capture ? { capture: options.capture } : {}),
+          },
           { timeoutMs },
         );
         return {

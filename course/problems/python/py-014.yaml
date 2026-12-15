@@ -1,0 +1,58 @@
+id: py-014
+lang: python
+title_he: דרגת עמלה לפי פרמיה
+difficulty: easy
+topics:
+- python-conditional
+- python-loop
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  premiums = [450, 5200, 2000, 1999.99, 8000, 3100]
+starter: |
+  # premiums מוגדר כבר
+  result = []
+prompt: 'לכל פרמיה ברשימה `premiums` קבעו דרגה: `"gold"` מ-5000 ומעלה, `"silver"` מ-2000 עד 4999, ו-`"bronze"`
+  מתחת ל-2000. החזירו רשימה של מילונים עם `premium` ו-`tier`, באותו סדר של הקלט.'
+hints:
+- בודקים מהדרגה הגבוהה לנמוכה עם if, elif, else.
+- 'שימו לב לגבולות: 2000 הוא silver ו-1999.99 הוא bronze.'
+- לכל פרמיה בונים מילון ומוסיפים לרשימה.
+solution: |
+  result = []
+  for p in premiums:
+      if p >= 5000:
+          tier = "gold"
+      elif p >= 2000:
+          tier = "silver"
+      else:
+          tier = "bronze"
+      result.append({"premium": p, "tier": tier})
+expected:
+  columns:
+  - premium
+  - tier
+  rows:
+  - - 450
+    - bronze
+  - - 5200
+    - gold
+  - - 2000
+    - silver
+  - - 1999.99
+    - bronze
+  - - 8000
+    - gold
+  - - 3100
+    - silver
+compare:
+  mode: ordered
+explanation: שרשרת if/elif נבדקת מלמעלה למטה והראשון שמתקיים מנצח, ולכן מסדרים מהגבוה לנמוך. כללי הגבול
+  (>=) הם מקור קלאסי לבאגים, ובמקרה כזה בודקים אותם במפורש.
+lessons:
+- m30-l5
+verified: '2026-12-15'
+status: ready

@@ -4,6 +4,7 @@
 // vercel.json allows exactly that), or engines/pyodide/ when the build self-hosts them
 // (offline development, tests).
 import { serve, workerBase } from './common.mjs';
+import RESULT_TABLE_PY from './result_table.py';
 
 /** @type {any} */
 let py = null;
@@ -78,6 +79,7 @@ serve({
       stderr: (s) => err.push(s),
     });
     py.runPython(HELPERS);
+    py.runPython(RESULT_TABLE_PY);
     return { engine: 'python', version: py.version };
   },
 
@@ -94,7 +96,12 @@ serve({
     return { ok: true };
   },
 
-  async run({ code, files }) {
+  /**
+   * `prelude` and `epilogue` run in the same namespace around the learner's code (arena problems: the prelude
+   * defines the input, the epilogue calls what the learner wrote and sets `result`). `capture` then turns the
+   * variable `result` into a table with workers/result_table.py, the same code the content CI runs.
+   */
+  async run({ code, files, prelude, epilogue, capture }) {
     const t0 = performance.now();
     out = [];
     err = [];
@@ -105,8 +112,18 @@ serve({
       let result = null;
       let table = null;
       try {
+        if (prelude) await py.runPythonAsync(prelude, { globals });
         const value = await py.runPythonAsync(code, { globals });
-        if (value !== undefined && value !== null) {
+        if (epilogue) await py.runPythonAsync(epilogue, { globals });
+        if (capture) {
+          if (!globals.has(capture.variable)) {
+            throw new Error(`NameError: name '${capture.variable}' is not defined`);
+          }
+          const holder = globals.get(capture.variable);
+          const json = py.globals.get('atlas_result_table')(holder, JSON.stringify(capture.columns ?? []));
+          if (holder && typeof holder === 'object' && typeof holder.destroy === 'function') holder.destroy();
+          table = JSON.parse(String(json));
+        } else if (value !== undefined && value !== null) {
           const tbl = py.globals.get('__atlas_table')(value);
           if (tbl) table = JSON.parse(String(tbl));
           result = String(py.globals.get('repr')(value));

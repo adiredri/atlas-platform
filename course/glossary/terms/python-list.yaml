@@ -1,0 +1,19 @@
+id: python-list
+en: list
+he: רשימה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: אוסף מסודר וניתן לשינוי של ערכים, בסוגריים מרובעים. נגישים לפי אינדקס שמתחיל ב-0.
+long: null
+lessons: []
+see:
+- python-tuple
+- python-set
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

@@ -1,0 +1,55 @@
+id: py-024
+lang: python
+title_he: המרה בטוחה למספר
+difficulty: easy
+topics:
+- python-exception
+- python-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+starter: |
+  def safe_float(text):
+      # החזירו float, או None אם ההמרה נכשלת
+      ...
+python_epilogue: |
+  inputs = ["12.5", "n/a", "", "3", " 7.25 "]
+  result = [(t, safe_float(t)) for t in inputs]
+prompt: כתבו פונקציה `safe_float(text)` שמחזירה את הטקסט כמספר, ו-`None` אם אי אפשר להמיר (למשל `"n/a"`
+  או `""`). השתמשו ב-try ו-except.
+hints:
+- float("n/a") זורק חריגה. איזו?
+- 'הריצו כדי לראות: ValueError.'
+- 'try: return float(text) ו-except ValueError: return None.'
+solution: |
+  def safe_float(text):
+      try:
+          return float(text)
+      except ValueError:
+          return None
+expected:
+  columns:
+  - input
+  - value
+  rows:
+  - - '12.5'
+    - 12.5
+  - - n/a
+    - null
+  - - ''
+    - null
+  - - '3'
+    - 3.0
+  - - ' 7.25 '
+    - 7.25
+compare:
+  mode: ordered
+explanation: תופסים רק את החריגה שמצפים לה (ValueError). `except:` חשוף מסתיר באגים אמיתיים. בצינור נתונים
+  כזה מייצרים NULL במקום לקרוס, ובדרך כלל גם סופרים כמה כשלו.
+interviewer_checks: בודקים שתופסים חריגה ספציפית ולא except חשוף.
+lessons:
+- m30-l8
+verified: '2026-12-15'
+status: ready

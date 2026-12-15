@@ -1,0 +1,50 @@
+lesson: m30-l8
+questions:
+- id: q1
+  q: מה עדיף בצינור כשמגיעה שגיאה שלא מכירים?
+  options:
+  - text: לתפוס הכול ולהמשיך
+    correct: false
+    explain: כך נבלעים באגים והצינור מצליח עם נתונים שגויים.
+  - text: להיכשל בקול רם עם הודעה ברורה
+    correct: true
+    explain: נכון. כשל גלוי ניתן לתיקון, תוצאה שגויה בשקט לא.
+  - text: להחזיר None
+    correct: false
+    explain: ערך מיוחד אפשר לשכוח לבדוק.
+- id: q2
+  q: איזה `except` נכון לתפיסת המרה שנכשלה?
+  options:
+  - text: '`except:`'
+    correct: false
+    explain: ריק תופס הכול, גם דברים שלא התכוונו.
+  - text: '`except ValueError:`'
+    correct: true
+    explain: נכון. `float("abc")` זורק `ValueError`, ותופסים רק אותה.
+  - text: '`except Exception: pass`'
+    correct: false
+    explain: בולע שגיאות ומסתיר בעיות.
+- id: q3
+  q: מתי `finally` רץ?
+  options:
+  - text: רק אם הייתה שגיאה
+    correct: false
+    explain: הוא לא תלוי בשגיאה.
+  - text: תמיד, בין אם הייתה חריגה ובין אם לא
+    correct: true
+    explain: נכון. מתאים לניקוי, כמו סגירת קובץ.
+  - text: רק אם לא הייתה שגיאה
+    correct: false
+    explain: לזה משמש `else`.
+- id: q4
+  q: איך שומרים את הגורם המקורי כשזורקים חריגה חדשה?
+  options:
+  - text: '`raise X from e`'
+    correct: true
+    explain: נכון. כך ה-traceback מראה גם את הגורם.
+  - text: '`raise X, e`'
+    correct: false
+    explain: זה לא תחביר חוקי ב-Python 3.
+  - text: '`return X`'
+    correct: false
+    explain: return לא זורק חריגה.

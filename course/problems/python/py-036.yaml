@@ -1,0 +1,45 @@
+id: py-036
+lang: python
+title_he: שני הסטטוסים הנפוצים עם Counter
+difficulty: easy
+topics:
+- collections-module
+- python-module
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  statuses = ["PAID", "PAID", "PENDING", "PAID", "REVERSED", "PENDING", "PAID"]
+starter: |
+  # statuses מוגדר כבר
+  result = []
+prompt: ייבאו את `Counter` מהמודול `collections` והחזירו את שני הסטטוסים הנפוצים ביותר ב-`statuses`, כרשימה
+  של זוגות (סטטוס, כמות) מהנפוץ לנדיר.
+hints:
+- המודול collections מכיל כלים לאוספים.
+- Counter סופר איברים ב-iterable.
+- most_common(n) מחזיר את n הנפוצים.
+solution: |
+  from collections import Counter
+
+  result = Counter(statuses).most_common(2)
+expected:
+  columns:
+  - status
+  - count
+  rows:
+  - - PAID
+    - 4
+  - - PENDING
+    - 2
+compare:
+  mode: ordered
+explanation: 'מודולים של הספרייה הסטנדרטית חוסכים קוד: Counter עושה את הספירה מתרגיל py-011 בשורה אחת.
+  from ... import מייבא שם אחד לתוך הקובץ, וכדאי לייבא בראש הקובץ ולא באמצע.'
+lessons:
+- m31-l3
+- m31-l7
+verified: '2026-12-15'
+status: ready

@@ -71,6 +71,8 @@ async function bundleWorkers() {
       target: 'es2022',
       minify: true,
       legalComments: 'none',
+      // workers/result_table.py is bundled as text (the Python worker runs it in Pyodide)
+      loader: { '.py': 'text' },
       logLevel: 'warning',
       absWorkingDir: root,
       alias: {

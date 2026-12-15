@@ -1,0 +1,46 @@
+id: py-031
+lang: python
+title_he: ריבועים זוגיים עם generator
+difficulty: easy
+topics:
+- generator
+- python-loop
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+starter: |
+  def even_squares(n):
+      # השתמשו ב-yield
+      ...
+python_epilogue: |
+  result = list(even_squares(10))
+prompt: כתבו generator בשם `even_squares(n)` שמחזיר (עם `yield`) את הריבועים של כל המספרים הזוגיים מ-1
+  עד n כולל. הקוד שבודק אתכם מכניס את התוצאה לרשימה.
+hints:
+- פונקציה עם yield מחזירה generator, לא רשימה.
+- range(1, n + 1) כולל את n.
+- i % 2 == 0 בודק זוגיות.
+solution: |
+  def even_squares(n):
+      for i in range(1, n + 1):
+          if i % 2 == 0:
+              yield i * i
+expected:
+  columns:
+  - square
+  rows:
+  - - 4
+  - - 16
+  - - 36
+  - - 64
+  - - 100
+compare:
+  mode: ordered
+explanation: 'generator מייצר ערכים לפי דרישה ולא מחזיק הכול בזיכרון. זה מה שמאפשר לעבד קבצים גדולים.
+  הוא נצרך פעם אחת: אחרי שנגמר, אי אפשר לעבור עליו שוב.'
+lessons:
+- m31-l1
+verified: '2026-12-15'
+status: ready

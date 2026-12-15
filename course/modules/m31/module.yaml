@@ -1,0 +1,24 @@
+id: m31
+order: 111
+stage: processing
+coverage: part
+title_he: Python מעבר לבסיס
+title_en: Beyond the basics
+summary: מחוללים, מחלקות, מודולים, context manager, דקורטורים, רמזי טיפוס, collections ותאריכים. הכלים
+  שמבדילים סקריפט מקוד שאפשר לתחזק.
+lessons:
+- m31-l1
+- m31-l2
+- m31-l3
+- m31-l4
+- m31-l5
+- m31-l6
+- m31-l7
+- m31-l8
+roles:
+  analyst: 2
+  analytics_engineer: 3
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 1

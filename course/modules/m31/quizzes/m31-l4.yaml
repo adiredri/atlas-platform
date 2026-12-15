@@ -1,0 +1,50 @@
+lesson: m31-l4
+questions:
+- id: q1
+  q: מה היתרון של `with open(...)`?
+  options:
+  - text: הקובץ נסגר אוטומטית בסוף הבלוק, גם אחרי שגיאה
+    correct: true
+    explain: נכון. זה הניקוי המובטח.
+  - text: הקריאה מהירה יותר
+    correct: false
+    explain: המהירות לא משתנה.
+  - text: הקובץ נקרא כולו לזיכרון
+    correct: false
+    explain: הקריאה נשארת מה שאתם מגדירים.
+- id: q2
+  q: איפה כותבים קוד ניקוי ב-`@contextmanager`?
+  options:
+  - text: לפני ה-`yield`
+    correct: false
+    explain: זה קוד הכניסה.
+  - text: אחרי ה-`yield`, בתוך `finally`
+    correct: true
+    explain: נכון. כך הוא רץ גם אחרי שגיאה.
+  - text: בתוך הגוף של ה-`with`
+    correct: false
+    explain: הגוף שייך למשתמש, לא למנהל ההקשר.
+- id: q3
+  q: מה מגדיר context manager "ידני"?
+  options:
+  - text: מתודות `__enter__` ו-`__exit__`
+    correct: true
+    explain: נכון. `with` קורא להן בכניסה וביציאה.
+  - text: דקורטור `@property`
+    correct: false
+    explain: הוא שייך למאפיינים.
+  - text: פונקציה עם `return`
+    correct: false
+    explain: זה לא מספיק.
+- id: q4
+  q: למה מציינים `encoding="utf-8"` ב-`open`?
+  options:
+  - text: כדי להאיץ את הקריאה
+    correct: false
+    explain: אין קשר למהירות.
+  - text: כי ברירת המחדל תלויה במערכת ההפעלה והקובץ עלול להיקרא אחרת
+    correct: true
+    explain: נכון. מפורש עדיף על ברירת מחדל.
+  - text: כי Python לא תומך ב-utf-8 אחרת
+    correct: false
+    explain: הוא תומך, אבל לא תמיד כברירת מחדל.

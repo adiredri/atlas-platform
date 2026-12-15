@@ -1,0 +1,20 @@
+id: mutable-default-argument
+en: mutable default argument
+he: ערך ברירת מחדל משתנה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'באג קלאסי: רשימה או מילון כברירת מחדל נוצרים פעם אחת בהגדרת הפונקציה ומשותפים לכל הקריאות. הפתרון:
+  None ויצירה בתוך הפונקציה.'
+long: null
+lessons: []
+see:
+- python-function
+- immutability
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

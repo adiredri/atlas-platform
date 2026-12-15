@@ -12,6 +12,7 @@ import { Quiz } from './Quiz';
 import { percentOf, progress, useProgress } from './progress';
 import { WIDGETS } from './widgets';
 import { SqlLessonWidget } from './widgets/SqlLessonWidget';
+import { PyLessonWidget } from './widgets/PyLessonWidget';
 import type { Lesson } from './types';
 
 /** Which of the 10 sections is under the reading line. The learner's progress is the furthest section reached. */
@@ -75,6 +76,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
               </Suspense>
             )}
             {!Widget && lesson.widget?.startsWith('sql-') && <SqlLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
+            {!Widget && lesson.widget?.startsWith('py-') && <PyLessonWidget widgetId={lesson.widget} playHtml={s.html} />}
             <Prose html={s.html} />
           </>
         );

@@ -1,0 +1,47 @@
+id: py-027
+lang: python
+title_he: שלושת התשלומים הגבוהים
+difficulty: easy
+topics:
+- sorting-key
+- python-list
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = []
+prompt: מיינו את `payments` לפי `amount` מהגבוה לנמוך והחזירו את `payment_id` של שלושת הראשונים, באותו
+  סדר.
+hints:
+- sorted מקבל key ו-reverse.
+- 'key=lambda p: p["amount"] אומר לפי מה למיין.'
+- חתכו את שלושת הראשונים עם [:3].
+solution: |
+  result = [p["payment_id"] for p in sorted(payments, key=lambda p: p["amount"], reverse=True)[:3]]
+expected:
+  columns:
+  - payment_id
+  rows:
+  - - P004
+  - - P001
+  - - P003
+compare:
+  mode: ordered
+explanation: sorted מחזיר רשימה חדשה ולא משנה את המקור. key קובע לפי מה ממיינים, ו-reverse=True הופך את
+  הכיוון.
+lessons:
+- m30-l9
+verified: '2026-12-15'
+status: ready

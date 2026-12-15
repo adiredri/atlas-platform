@@ -1,0 +1,50 @@
+lesson: m30-l3
+questions:
+- id: q1
+  q: מה מחזיר `xs[-2:]` כש-`xs = [1, 2, 3, 4]`?
+  options:
+  - text: '[3, 4]'
+    correct: true
+    explain: נכון. אינדקס שלילי סופר מהסוף, והחיתוך לוקח את שני האחרונים.
+  - text: '[2, 3]'
+    correct: false
+    explain: זה היה `xs[1:3]`. כאן מתחילים משני מהסוף.
+  - text: '4'
+    correct: false
+    explain: חיתוך מחזיר רשימה ולא איבר בודד.
+- id: q2
+  q: איזה אוסף מתאים לשאלה "האם ראיתי כבר את המזהה הזה?" על מיליון מזהים?
+  options:
+  - text: רשימה, כי היא מסודרת
+    correct: false
+    explain: בדיקת חברות ברשימה עוברת על הכול, ולכן איטית על כמות גדולה.
+  - text: קבוצה, כי בדיקת חברות בה מהירה
+    correct: true
+    explain: נכון. קבוצה מבוססת hash ובודקת חברות בזמן כמעט קבוע.
+  - text: tuple, כי הוא בלתי ניתן לשינוי
+    correct: false
+    explain: tuple לא מהיר יותר בחיפוש מרשימה.
+- id: q3
+  q: מה זה `{}`?
+  options:
+  - text: קבוצה ריקה
+    correct: false
+    explain: קבוצה ריקה נכתבת `set()`.
+  - text: מילון ריק
+    correct: true
+    explain: נכון. סוגריים מסולסלים בלי איברים הם מילון.
+  - text: רשימה ריקה
+    correct: false
+    explain: רשימה ריקה נכתבת `[]`.
+- id: q4
+  q: למה אפשר להשתמש ב-tuple כמפתח במילון ולא ברשימה?
+  options:
+  - text: כי הוא קצר יותר
+    correct: false
+    explain: האורך לא קשור. הסיבה היא שינוי.
+  - text: כי tuple לא ניתן לשינוי, ולכן ערך ה-hash שלו יציב
+    correct: true
+    explain: נכון. מפתח צריך להיות hashable, ו-tuple של ערכים בלתי ניתנים לשינוי הוא כזה.
+  - text: כי tuple תמיד מכיל מספרים
+    correct: false
+    explain: tuple יכול להכיל כל טיפוס.

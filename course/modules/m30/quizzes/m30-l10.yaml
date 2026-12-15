@@ -1,0 +1,38 @@
+lesson: m30-l10
+questions:
+- id: q1
+  q: באיזה סדר כדאי לקרוא קוד זר?
+  options:
+  - text: מהשורה הראשונה עד האחרונה
+    correct: false
+    explain: כך מאבדים את התמונה הגדולה.
+  - text: שמות, חתימות ורק אז גוף הפונקציות
+    correct: true
+    explain: נכון. השמות והחתימות מספרים מה כל חלק עושה, וכך יודעים איפה להעמיק.
+  - text: מהסוף להתחלה
+    correct: false
+    explain: אין יתרון בסדר הפוך.
+- id: q2
+  q: מה עושה `sorted({r["k"] for r in keys} - KNOWN)`?
+  options:
+  - text: בונה קבוצה של מפתחות, מחסירה את המוכרים וממיינת את ההפרש
+    correct: true
+    explain: נכון. הבנת קבוצה, חיסור קבוצות וממיינים לדטרמיניזם.
+  - text: סוכמת מפתחות
+    correct: false
+    explain: אין כאן חיבור.
+  - text: מוחקת את המוכרים מהקובץ
+    correct: false
+    explain: הקוד לא משנה שום קובץ.
+- id: q3
+  q: מה עושים כשמשהו בקוד זר לא ברור?
+  options:
+  - text: מנחשים
+    correct: false
+    explain: ניחוש מוביל לטעויות.
+  - text: מריצים אותו על דוגמה קטנה בעורך
+    correct: true
+    explain: נכון. הרצה על קלט קטן מבהירה מה הקוד עושה.
+  - text: מוחקים אותו
+    correct: false
+    explain: אין סיבה למחוק קוד שלא הבנתם.

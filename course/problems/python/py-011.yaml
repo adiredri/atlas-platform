@@ -1,0 +1,52 @@
+id: py-011
+lang: python
+title_he: ספירת תשלומים לפי סטטוס
+difficulty: medium
+topics:
+- python-dict
+- python-loop
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = {}
+prompt: 'ספרו כמה תשלומים יש בכל סטטוס ב-`payments`. החזירו מילון שבו המפתח הוא הסטטוס והערך הוא הכמות,
+  למשל `{"PAID": 4, ...}`.'
+hints:
+- עוברים על התשלומים ומעלים מונה לכל סטטוס.
+- get(status, 0) נותן התחלה של 0.
+- 'הצורה: result[status] = result.get(status, 0) + 1'
+solution: |
+  result = {}
+  for p in payments:
+      result[p["status"]] = result.get(p["status"], 0) + 1
+expected:
+  columns:
+  - PAID
+  - PENDING
+  - REVERSED
+  rows:
+  - - 4
+    - 1
+    - 1
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: ספירה לפי מפתח היא הדפוס הנפוץ ביותר במילונים. (בספרייה הסטנדרטית יש גם collections.Counter
+  שעושה את זה בשורה אחת, ונראה אותו בשיעור על collections.)
+lessons:
+- m30-l4
+verified: '2026-12-15'
+status: ready

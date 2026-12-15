@@ -1,0 +1,50 @@
+lesson: m31-l8
+questions:
+- id: q1
+  q: למה לא מחשבים כסף עם float?
+  options:
+  - text: כי float בבסיס 2 לא מייצג מדויק מספרים כמו 0.1
+    correct: true
+    explain: נכון. שגיאות קטנות מצטברות בחישובים חוזרים.
+  - text: כי float איטי
+    correct: false
+    explain: המהירות לא הסיבה.
+  - text: כי float לא מכיל נקודה עשרונית
+    correct: false
+    explain: הוא כן מכיל, אבל לא בדיוק.
+- id: q2
+  q: איך יוצרים `Decimal` נכון?
+  options:
+  - text: '`Decimal` אי אפשר ליצור'
+    correct: false
+    explain: אפשר, מטקסט או ממספר שלם.
+  - text: '`Decimal("0.10")`, מטקסט'
+    correct: true
+    explain: נכון. מטקסט הערך מדויק.
+  - text: '`Decimal(0.10)`'
+    correct: false
+    explain: זה לוקח את אי-הדיוק של ה-float איתו.
+- id: q3
+  q: איזה `datetime` מתאים לצינור שרץ בענן?
+  options:
+  - text: '`datetime.now()`'
+    correct: false
+    explain: תלוי בהגדרות המחשב שמריץ.
+  - text: '`datetime.today()` בלבד'
+    correct: false
+    explain: גם הוא תלוי באזור המקומי.
+  - text: '`datetime.now(UTC)`'
+    correct: true
+    explain: נכון. שעון אחיד שלא תלוי במיקום השרת.
+- id: q4
+  q: מה יחזיר `date.fromisoformat("2026-12-15").weekday()`?
+  options:
+  - text: 1 (יום שלישי)
+    correct: true
+    explain: נכון. יום שני הוא 0, ולכן 15 בדצמבר 2026 הוא יום שלישי.
+  - text: '15'
+    correct: false
+    explain: זה היום בחודש, לא היום בשבוע.
+  - text: '2026'
+    correct: false
+    explain: זו השנה, ו-weekday מחזיר מספר בין 0 ל-6.
