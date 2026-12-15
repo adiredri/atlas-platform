@@ -12,7 +12,7 @@ npm run typecheck
 npm test             # Vitest
 npm run build
 npm run test:e2e     # Playwright against `vite preview` (serves the production headers); build first
-npm run test:e2e:update   # refresh the visual baselines after an intended visual change
+npm run test:e2e:update   # local baselines, for a quick look only (see the note below)
 ```
 
 ## Adding a feature
@@ -41,3 +41,10 @@ Shell slots (`slots: { accountMenu, notifications }`) are reserved for the accou
 - Hebrew text with Latin words goes through `<IsoNode>` / `<Iso>` / `useIso()`; code and file names use `<Ltr>`.
 - Every internal link is `<AppLink to="/path">`; never a bare `<a href>` for internal navigation.
 - Every component has its states in the `/ui` gallery, and the gallery is covered by visual and axe tests at 360/768/1280, light and dark.
+
+## Visual baselines
+
+Screenshots differ slightly between machines (font hinting, text shaping), so the baselines that count are
+the ones made on the GitHub runner. After an intended visual change: add the label `update-visual` to the
+pull request. The `site` workflow then regenerates `tests/__screenshots__`, commits them to the branch, and
+you remove the label and push once more (a commit made with the workflow token does not start new checks).
