@@ -11,7 +11,10 @@ short: תכולה שגדלה בהדרגה בלי החלטה מפורשת ובל�
 long: null
 lessons:
 - m41-l2
-see: []
+see:
+- raid-log
+- moscow
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

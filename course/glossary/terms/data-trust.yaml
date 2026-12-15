@@ -11,7 +11,10 @@ short: המידה שבה צרכנים סומכים על המספרים בלי ל
 long: null
 lessons:
 - m43-l3
-see: []
+see:
+- data-quality
+- single-source-of-truth
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

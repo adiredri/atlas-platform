@@ -13,4 +13,5 @@ lessons:
 see:
 - data-engineer
 - data-architect
-status: stub
+status: ready
+verified: '2026-12-15'

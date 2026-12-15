@@ -13,7 +13,9 @@ short: 'סנכרון יומי של 15 דקות: מה עשיתי, מה אעשה, 
 long: null
 lessons:
 - m41-l4
-see: []
+see:
+- agile
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

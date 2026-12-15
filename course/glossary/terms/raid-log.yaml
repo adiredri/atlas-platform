@@ -11,7 +11,10 @@ short: רשימה של Risks, Assumptions, Issues ו-Dependencies. לכל פרי
 long: null
 lessons:
 - m41-l2
-see: []
+see:
+- rag-status
+- scope-creep
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

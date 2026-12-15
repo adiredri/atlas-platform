@@ -11,7 +11,9 @@ short: שחרורים בימים ושעות קבועים, בלי קשר למה �
 long: null
 lessons:
 - m41-l3
-see: []
+see:
+- agile
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

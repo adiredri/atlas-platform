@@ -94,5 +94,5 @@ export function averageLevel(levels: Record<string, number>, skills: SkillDef[])
 
 /** Skill id for a module, or null when roles.yaml has none. */
 export function skillOfModule(skills: SkillDef[], moduleId: string): string | null {
-  return skills.find((s) => s.module === moduleId)?.id ?? null;
+  return skills.find((s) => s.module === moduleId)?.id ?? skills.find((s) => s.modules?.includes(moduleId))?.id ?? null;
 }

@@ -74,7 +74,11 @@ export function CodePanel({
           )}
         </span>
       </header>
-      <div className="flex max-h-sheet-half overflow-auto font-mono text-sm leading-[1.6]">
+      <div
+        // a scrollable region needs a keyboard stop when it holds nothing focusable (a read-only listing)
+        {...(readOnly || !onChange ? { tabIndex: 0, role: 'group', 'aria-labelledby': labelId } : {})}
+        className="flex max-h-sheet-half overflow-auto font-mono text-sm leading-[1.6]"
+      >
         <ol aria-hidden="true" className="m-0 shrink-0 list-none select-none py-3 ps-3 pe-2 text-end text-code-mut">
           {lines.map((_, i) => (
             <li key={i}>{i + 1}</li>

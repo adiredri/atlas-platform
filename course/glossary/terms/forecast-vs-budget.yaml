@@ -12,7 +12,9 @@ short: תקציב הוא התחייבות שנקבעה מראש. תחזית מת
 long: null
 lessons:
 - m43-l5
-see: []
+see:
+- fpa
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

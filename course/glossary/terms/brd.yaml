@@ -12,7 +12,10 @@ short: מסמך שמתאר את הצורך העסקי ואת התועלת הצפ
 long: null
 lessons:
 - m42-l1
-see: []
+see:
+- functional-spec
+- business-requirement
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

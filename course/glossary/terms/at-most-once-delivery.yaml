@@ -14,4 +14,5 @@ lessons:
 see:
 - at-least-once-delivery
 - exactly-once
-status: stub
+status: ready
+verified: '2026-12-15'

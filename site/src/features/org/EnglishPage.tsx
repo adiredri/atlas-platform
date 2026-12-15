@@ -97,7 +97,7 @@ function Question({ q, n, chosen, onPick }: { q: LevelQuestion; n: number; chose
   };
   return (
     <fieldset className="grid gap-2 border-0 p-0">
-      <legend className="mb-1 text-md font-semibold"><span className="text-t2">{n}. </span><IsoNode>{q.q}</IsoNode></legend>
+      <legend className="mb-1 text-md font-semibold [overflow-wrap:anywhere]"><span className="text-t2">{n}. </span><IsoNode>{q.q}</IsoNode></legend>
       {q.passage && <blockquote className="m-0 rounded-md border border-bd bg-s2 p-3 text-sm" dir="ltr"><Ltr>{q.passage}</Ltr></blockquote>}
       {q.say && (
         <p className="flex items-center gap-2 text-sm text-t2">

@@ -11,7 +11,9 @@ short: רשימה של החלטות שהתקבלו, מתי, על ידי מי ו�
 long: null
 lessons:
 - m42-l2
-see: []
+see:
+- adr
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

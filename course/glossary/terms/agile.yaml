@@ -11,7 +11,11 @@ short: גישת עבודה בסבבים קצרים עם משוב תכוף. במ�
 long: null
 lessons:
 - m41-l1
-see: []
+see:
+- waterfall
+- shape-up
+- daily-standup
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -83,7 +83,7 @@ export function OrgTree(props: OrgTreeProps) {
           aria-posinset={idx + 1}
           aria-expanded={kids.length > 0 ? open : undefined}
           aria-selected={props.selectedId === p.id}
-          aria-labelledby={labelId}
+          aria-labelledby={props.layout === 'list' && division ? `${labelId} ${labelId}-role ${labelId}-div` : `${labelId} ${labelId}-role`}
           tabIndex={focusId === p.id ? 0 : -1}
           onFocus={(e) => e.target === e.currentTarget && setFocusId(p.id)}
           onKeyDown={(e) => onKey(e, p, kids)}
@@ -103,8 +103,8 @@ export function OrgTree(props: OrgTreeProps) {
                 <IsoNode>{p.name_he}</IsoNode>
                 {p.learner && <span className="ms-1.5 text-xs font-normal text-pri-ink">(זה אתה)</span>}
               </span>
-              <span className="text-xs text-t2"><IsoNode>{role?.he ?? p.role}</IsoNode></span>
-              {props.layout === 'list' && division && <span className="text-xs text-t2"><IsoNode>{division.he}</IsoNode></span>}
+              <span id={`${labelId}-role`} className="text-xs text-t2"><IsoNode>{role?.he ?? p.role}</IsoNode></span>
+              {props.layout === 'list' && division && <span id={`${labelId}-div`} className="text-xs text-t2"><IsoNode>{division.he}</IsoNode></span>}
             </span>
             {kids.length > 0 && (
               <span

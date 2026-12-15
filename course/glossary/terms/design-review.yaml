@@ -12,7 +12,10 @@ long: null
 lessons:
 - m41-l5
 - m42-l3
-see: []
+see:
+- architecture-review-board
+- adr
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

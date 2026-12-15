@@ -11,7 +11,9 @@ short: 'שיטת עבודה בשלבים עוקבים: דרישות, תכנון,
 long: null
 lessons:
 - m41-l1
-see: []
+see:
+- agile
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

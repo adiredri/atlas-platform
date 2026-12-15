@@ -5,6 +5,8 @@ export interface SkillDef {
   he: string;
   en: string;
   module: string | null;
+  /** more modules whose lessons also credit this skill */
+  modules?: string[];
 }
 export interface RoleDef {
   id: string;

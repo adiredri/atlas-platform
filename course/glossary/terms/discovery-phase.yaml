@@ -11,7 +11,10 @@ short: שלב קצר בתחילת פרויקט שבודק זמינות ואיכ�
 long: null
 lessons:
 - m41-l1
-see: []
+see:
+- poc
+- kickoff-meeting
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

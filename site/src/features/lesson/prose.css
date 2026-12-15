@@ -4,6 +4,8 @@
   line-height: var(--text-md--line-height);
   color: var(--t1);
   overflow-wrap: anywhere;
+  /* as a grid item it must be allowed to shrink below its widest table or code block, which scroll on their own */
+  min-inline-size: 0;
 }
 .atlas-prose > * + * {
   margin-block-start: calc(var(--spacing) * 3.5);

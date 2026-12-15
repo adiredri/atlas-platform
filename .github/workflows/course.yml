@@ -43,8 +43,8 @@ jobs:
         run: python -m pytest tools/course_ci/tests -q
       - name: Validate the golden examples
         run: python -m tools.course_ci validate --root course/examples
-      - name: Validate the course content (coverage is report-only)
-        run: python -m tools.course_ci validate --coverage-json coverage-report.json
+      - name: Validate the course content (coverage is enforced)
+        run: python -m tools.course_ci validate --enforce-coverage --coverage-json coverage-report.json
       - name: Build content JSON for the site
         run: python -m tools.course_ci build --out site/public/content
       - name: Coverage summary

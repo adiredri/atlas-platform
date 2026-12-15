@@ -21,6 +21,15 @@ supersedes the old one, so the history of *why* stays readable.
 | [0012](0012-multi-source-ingestion.md) | Four source systems, four delivery patterns, one contract layer | Accepted |
 | [0013](0013-orchestration-and-scheduling.md) | Orchestration: sensor, condition, fan-out, schedule in Israel time | Accepted |
 | [0014](0014-fx-rates-failover.md) | FX rates: two providers, survivorship, as-of join, fail on stale | Accepted |
+| [0015](0015-course-runtime.md) | Course runtime: in-browser SQL and Python, and the tutor function | Accepted |
+| [0016](0016-accounts-and-backend.md) | Accounts and backend for the Data Atlas site: Supabase, username-only auth, RLS, event-log progress | Accepted |
 | [0016](0016-site-shell-and-design-system.md) | Site shell: React SPA, path routes, token-driven design system, Vercel | Accepted |
+| [0017](0017-lesson-renderer-and-learning-path.md) | Lesson renderer, path map and Phase A content | Accepted |
+| [0018](0018-sql-academy-and-arena.md) | SQL academy and arena: datasets, widgets, progress events | Accepted |
+| [0019](0019-project-hub-generated-from-code.md) | The project hub is generated from the repository, with hand-written Hebrew notes on top | Accepted |
+| [0020](0020-org-map-and-business-english.md) | The organisation map is data, not lessons, and business English is a first-class course area | Accepted |
+| [0021](0021-social-layer.md) | The social layer is friends-only, enforced by RLS, with the server's clock deciding races | Accepted |
+
+Note: two ADRs carry the number 0016 because two threads picked the free number at the same time (see lesson m45-l4). Both stay as they are, since ADRs are never renumbered; the next free number is 0022.
 
 Template: [`template.md`](template.md).

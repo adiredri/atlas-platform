@@ -61,8 +61,12 @@ resources/, databricks.yml    # Databricks Asset Bundle (job + schedule definiti
 infra/terraform/              # Azure resources: ADLS Gen2, Databricks workspace, Key Vault
 docker/                       # local dev environment (avoids Windows/Spark friction entirely)
 tests/unit/                   # pytest — generator business rules + transformation logic
-docs/                         # architecture, ERD, data dictionary
-.github/workflows/            # CI, CD-Databricks, CD-Terraform
+docs/                         # architecture, ERD, data dictionary, ADRs
+.github/workflows/            # CI, CD-Databricks, CD-Terraform, course content, site, hub
+course/                       # Data Atlas content: lessons, glossary, problems, org map (Hebrew)
+tools/course_ci/              # validators and builder for the course content
+site/                         # Data Atlas web app (React, Vite), see site/README.md
+backend/                      # Supabase schema, RLS policies, Edge Functions for the site
 ```
 
 ## Getting started
@@ -233,11 +237,19 @@ applied, since Azure requires a paid subscription:
 
 - [`docs/daily_operations_he.md`](docs/daily_operations_he.md) (Hebrew): how the daily
   system works, how to replay a day or a range, what to do when a run fails.
-- [`docs/adr`](docs/adr): fourteen architecture decision records, each with options and trade-offs.
+- [`docs/adr`](docs/adr): the architecture decision records (pipeline, course platform and site), each with options and trade-offs.
 - [`docs/interview_prep_he.md`](docs/interview_prep_he.md) (Hebrew): interview questions from
   Data Engineer to Head of Data, answered with this project, plus STAR stories and a glossary.
 - [`docs/setup_databricks_free_edition.md`](docs/setup_databricks_free_edition.md) (Hebrew):
   step-by-step cloud setup.
+
+## Data Atlas (the learning site)
+
+This repo is also the case study of a Hebrew learning site for the whole data world, built on top of it:
+lessons that link to real code in this repo, a glossary, SQL and Python practice, an interview room and a
+project hub generated from the code. The content checks (`python -m tools.course_ci validate --enforce-coverage`)
+fail when a lesson points to code that moved, and require every significant repo file to be covered by a lesson.
+See [`site/README.md`](site/README.md) and [`course/AUTHORING.md`](course/AUTHORING.md).
 
 ## License
 

@@ -11,7 +11,10 @@ short: יחידה יחסית להערכת גודל עבודה. מודדת מור
 long: null
 lessons:
 - m41-l2
-see: []
+see:
+- t-shirt-sizing
+- agile
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

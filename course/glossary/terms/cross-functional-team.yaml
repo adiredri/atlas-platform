@@ -11,7 +11,9 @@ short: צוות שמחבר תפקידים מכמה תחומים סביב מטר�
 long: null
 lessons:
 - m40-l1
-see: []
+see:
+- agile
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

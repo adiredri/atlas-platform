@@ -13,7 +13,9 @@ short: PLG גדלה מהשימוש במוצר עצמו, SLG גדלה דרך צו
 long: null
 lessons:
 - m40-l4
-see: []
+see:
+- cac-ltv
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

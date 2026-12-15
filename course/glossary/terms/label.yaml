@@ -13,4 +13,5 @@ lessons:
 see:
 - feature
 - data-leakage
-status: stub
+status: ready
+verified: '2026-12-15'

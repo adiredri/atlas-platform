@@ -1,7 +1,9 @@
 # Role tracks and the skill taxonomy for the Data Atlas progress meters (course/roles/roles.yaml).
 # Schema: course/schema/roles.schema.json. Readiness of a role = how close the learner's skill levels are to what the role needs.
 # Weights: 0 not needed, 1 nice to know, 2 important, 3 core. Module weights come from spec section #structure (the role heatmap).
-# A skill belongs to the module in `module`; sql and python are not module skills, so each role lists them under `extra`.
+# A skill belongs to the module in `module`; sql, python and finance are not module skills (they are credited by the arena, the
+# interview room and, through `modules`, by their lessons), so each role lists them under `extra`.
+# `modules` lets a skill collect the lesson XP of more modules without needing a role weight per module.
 
 skills:
   - {id: foundations, he: יסודות, en: "Foundations", module: m-1}
@@ -23,14 +25,14 @@ skills:
   - {id: architecture, he: ארכיטקטורה וענן, en: "Architecture and cloud", module: m15}
   - {id: ml-ai, he: ML ו-AI על הנתונים, en: "ML and AI on data", module: m16}
   - {id: career, he: קריירה וראיונות, en: "Career and interviews", module: m17}
-  - {id: tech-org, he: עולם ההייטק והארגון, en: "The tech world and organisations", module: m18}
-  - {id: pm-docs, he: "ניהול פרויקטים, פגישות ומסמכים", en: "Project management, meetings and documents", module: m19}
-  - {id: product, he: "ניהול מוצר ומוצרי דאטה", en: "Product and data products", module: m20}
-  - {id: finance, he: "כספים ועסקים לדאטה", en: "Finance and business for data", module: m21}
-  - {id: english, he: אנגלית עסקית, en: "Business English", module: m22}
-  - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m23}
-  - {id: sql, he: SQL, en: "SQL", module: null}
-  - {id: python, he: Python, en: "Python", module: null}
+  - {id: tech-org, he: עולם ההייטק והארגון, en: "The tech world and organisations", module: m40}
+  - {id: pm-docs, he: "ניהול פרויקטים, פגישות ומסמכים", en: "Project management, meetings and documents", module: m41, modules: [m42]}
+  - {id: product, he: "ניהול מוצר ומוצרי דאטה", en: "Product and data products", module: m43}
+  - {id: finance, he: "כספים ועסקים לדאטה", en: "Finance and business for data", module: null}
+  - {id: english, he: אנגלית עסקית, en: "Business English", module: m44}
+  - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m45}
+  - {id: sql, he: SQL, en: "SQL", module: null, modules: [m20, m21, m22, m23, m24, m25]}
+  - {id: python, he: Python, en: "Python", module: null, modules: [m30, m31, m32, m33, m34, m35]}
 
 roles:
   - id: bi_de
@@ -58,13 +60,12 @@ roles:
       "m15": 1
       "m16": 1
       "m17": 3
-      "m18": 1
-      "m19": 1
-      "m20": 1
-      "m21": 1
-      "m22": 3
-      "m23": 2
-    extra: {sql: 3, python: 3}
+      "m40": 1
+      "m41": 1
+      "m43": 1
+      "m44": 3
+      "m45": 2
+    extra: {sql: 3, python: 3, finance: 1}
   - id: analyst
     he: "Data Analyst"
     en: "Data Analyst"
@@ -90,13 +91,12 @@ roles:
       "m15": 0
       "m16": 1
       "m17": 2
-      "m18": 1
-      "m19": 1
-      "m20": 2
-      "m21": 1
-      "m22": 2
-      "m23": 2
-    extra: {sql: 3, python: 1}
+      "m40": 1
+      "m41": 1
+      "m43": 2
+      "m44": 2
+      "m45": 2
+    extra: {sql: 3, python: 1, finance: 1}
   - id: analytics_engineer
     he: "Analytics Engineer"
     en: "Analytics Engineer"
@@ -122,13 +122,12 @@ roles:
       "m15": 1
       "m16": 0
       "m17": 2
-      "m18": 1
-      "m19": 1
-      "m20": 2
-      "m21": 1
-      "m22": 2
-      "m23": 2
-    extra: {sql: 3, python: 2}
+      "m40": 1
+      "m41": 1
+      "m43": 2
+      "m44": 2
+      "m45": 2
+    extra: {sql: 3, python: 2, finance: 1}
   - id: engineer
     he: "Data Engineer"
     en: "Data Engineer"
@@ -154,13 +153,12 @@ roles:
       "m15": 2
       "m16": 1
       "m17": 2
-      "m18": 1
-      "m19": 2
-      "m20": 1
-      "m21": 1
-      "m22": 2
-      "m23": 3
-    extra: {sql: 3, python: 3}
+      "m40": 1
+      "m41": 2
+      "m43": 1
+      "m44": 2
+      "m45": 3
+    extra: {sql: 3, python: 3, finance: 1}
   - id: platform
     he: "Platform Engineer"
     en: "Platform Engineer"
@@ -186,13 +184,12 @@ roles:
       "m15": 3
       "m16": 1
       "m17": 1
-      "m18": 1
-      "m19": 1
-      "m20": 0
-      "m21": 1
-      "m22": 2
-      "m23": 3
-    extra: {sql: 1, python: 3}
+      "m40": 1
+      "m41": 1
+      "m43": 0
+      "m44": 2
+      "m45": 3
+    extra: {sql: 1, python: 3, finance: 1}
   - id: architect
     he: "Data Architect"
     en: "Data Architect"
@@ -218,13 +215,12 @@ roles:
       "m15": 3
       "m16": 2
       "m17": 3
-      "m18": 2
-      "m19": 3
-      "m20": 2
-      "m21": 2
-      "m22": 3
-      "m23": 3
-    extra: {sql: 3, python: 2}
+      "m40": 2
+      "m41": 3
+      "m43": 2
+      "m44": 3
+      "m45": 3
+    extra: {sql: 3, python: 2, finance: 2}
   - id: head
     he: "Head of Data"
     en: "Head of Data"
@@ -250,13 +246,12 @@ roles:
       "m15": 3
       "m16": 2
       "m17": 3
-      "m18": 3
-      "m19": 3
-      "m20": 3
-      "m21": 3
-      "m22": 3
-      "m23": 2
-    extra: {sql: 1, python: 1}
+      "m40": 3
+      "m41": 3
+      "m43": 3
+      "m44": 3
+      "m45": 2
+    extra: {sql: 1, python: 1, finance: 3}
   - id: ai_architect
     he: "AI Solution Architect"
     en: "AI Solution Architect"
@@ -282,10 +277,9 @@ roles:
       "m15": 3
       "m16": 3
       "m17": 2
-      "m18": 2
-      "m19": 3
-      "m20": 2
-      "m21": 2
-      "m22": 3
-      "m23": 3
-    extra: {sql: 1, python: 2}
+      "m40": 2
+      "m41": 3
+      "m43": 2
+      "m44": 3
+      "m45": 3
+    extra: {sql: 1, python: 2, finance: 2}

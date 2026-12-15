@@ -38,7 +38,7 @@ export function Quiz({ lessonId, questions }: { lessonId: string; questions: Qui
         const chosen = answers?.[q.id];
         return (
           <fieldset key={q.id} className="grid gap-2 border-0 p-0">
-            <legend className="mb-1 text-md font-semibold">
+            <legend className="mb-1 text-md font-semibold [overflow-wrap:anywhere]">
               <span className="text-t2">{qi + 1}. </span>
               <IsoNode>{q.q}</IsoNode>
             </legend>

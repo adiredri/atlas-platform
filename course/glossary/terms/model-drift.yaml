@@ -13,4 +13,5 @@ lessons:
 see:
 - mlops
 - model-registry
-status: stub
+status: ready
+verified: '2026-12-15'

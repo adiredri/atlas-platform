@@ -11,7 +11,9 @@ short: בהצגת עלות (showback) מראים לכל צוות כמה עלה �
 long: null
 lessons:
 - m43-l5
-see: []
+see:
+- finops
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

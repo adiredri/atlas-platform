@@ -11,7 +11,9 @@ short: אומדן גס ב-S, M, L ו-XL. מתאים כשעדיין אין מספ
 long: null
 lessons:
 - m41-l2
-see: []
+see:
+- story-points
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

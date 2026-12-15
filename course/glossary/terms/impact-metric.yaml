@@ -12,4 +12,5 @@ lessons:
 - m17-l2
 see:
 - data-engineer
-status: stub
+status: ready
+verified: '2026-12-15'
