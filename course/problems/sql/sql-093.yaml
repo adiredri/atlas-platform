@@ -1,0 +1,87 @@
+id: sql-093
+lang: sql
+title_he: סכום מצטבר של סוכן אחד
+difficulty: medium
+topics:
+- running-total
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: לסוכן AGT003 החזירו transaction_id, transaction_date ו-running (סכום מצטבר של commission_amount, מעוגל ל-2
+  ספרות) לפי transaction_date ואז transaction_id. ממוינים באותו סדר.
+starter: |
+  SELECT transaction_id, transaction_date,
+         -- השלימו AS running
+  FROM commission_transactions
+  WHERE agent_id = 'AGT003'
+  ORDER BY transaction_date, transaction_id;
+hints:
+- SUM כפונקציית חלון.
+- OVER עם ORDER BY, בלי PARTITION כי סוכן אחד.
+- 'הצורה: ROUND(SUM(commission_amount) OVER (ORDER BY transaction_date, transaction_id), 2)'
+solution: |
+  SELECT transaction_id, transaction_date,
+         ROUND(SUM(commission_amount) OVER (ORDER BY transaction_date, transaction_id), 2) AS running
+  FROM commission_transactions
+  WHERE agent_id = 'AGT003'
+  ORDER BY transaction_date, transaction_id;
+expected:
+  columns:
+  - transaction_id
+  - transaction_date
+  - running
+  rows:
+  - - T0005
+    - '2026-08-07'
+    - 48.2
+  - - T0011
+    - '2026-08-21'
+    - 113.2
+  - - T0015
+    - '2026-08-28'
+    - 123.8
+  - - T0019
+    - '2026-09-04'
+    - 159.2
+  - - T0021
+    - '2026-09-07'
+    - 199.2
+  - - T0057
+    - '2026-10-07'
+    - 478.51
+  - - T0060
+    - '2026-10-08'
+    - 1261.06
+  - - T0066
+    - '2026-10-12'
+    - 1321.26
+  - - T0077
+    - '2026-10-22'
+    - 1373.66
+  - - T0088
+    - '2026-11-13'
+    - 1407.26
+  - - T0090
+    - '2026-11-16'
+    - 1791.31
+  - - T0092
+    - '2026-11-19'
+    - 5848.51
+  - - T0094
+    - '2026-11-24'
+    - 6165.77
+compare:
+  mode: ordered
+diagnostics: []
+explanation: ORDER BY בתוך OVER הופך את הסכום למצטבר. שבירת שוויון בסדר מונעת תוצאה לא דטרמיניסטית.
+interviewer_checks: בודקים סדר דטרמיניסטי.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

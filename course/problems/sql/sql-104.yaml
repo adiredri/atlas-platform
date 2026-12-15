@@ -1,0 +1,88 @@
+id: sql-104
+lang: sql
+title_he: האירוע האחרון של כל פוליסה
+difficulty: medium
+topics:
+- qualify
+- ranking
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: duckdb
+dataset: events
+prompt: 'החזירו לכל policy_id את האירוע האחרון (לפי occurred_at, ובשוויון event_id גדול): policy_id, event_id, event_type.
+  ממוינים לפי policy_id. השתמשו ב-QUALIFY.'
+starter: |
+  SELECT policy_id, event_id, event_type
+  FROM payment_events
+  -- השלימו
+  ORDER BY policy_id;
+hints:
+- דירוג בתוך כל פוליסה, מהחדש לישן.
+- ROW_NUMBER עם PARTITION BY policy_id.
+- 'הצורה: QUALIFY ROW_NUMBER() OVER (PARTITION BY policy_id ORDER BY occurred_at DESC, event_id DESC) = 1'
+solution: |
+  SELECT policy_id, event_id, event_type
+  FROM payment_events
+  QUALIFY ROW_NUMBER() OVER (PARTITION BY policy_id ORDER BY occurred_at DESC, event_id DESC) = 1
+  ORDER BY policy_id;
+expected:
+  columns:
+  - policy_id
+  - event_id
+  - event_type
+  rows:
+  - - POL0001
+    - E0001
+    - CHARGED
+  - - POL0002
+    - E0002
+    - CHARGED
+  - - POL0003
+    - E0003
+    - CHARGED
+  - - POL0004
+    - E0005
+    - CHARGED
+  - - POL0005
+    - E0006
+    - CHARGED
+  - - POL0006
+    - E0008
+    - REFUNDED
+  - - POL0007
+    - E0009
+    - FAILED
+  - - POL0008
+    - E0010
+    - CHARGED
+  - - POL0009
+    - E0012
+    - CHARGED
+  - - POL0010
+    - E0013
+    - CHARGED
+  - - POL0011
+    - E0014
+    - CHARGED
+  - - POL0012
+    - E0016
+    - REFUNDED
+  - - POL0013
+    - E0017
+    - CHARGED
+  - - POL0014
+    - E0019
+    - CHARGED
+compare:
+  mode: ordered
+diagnostics: []
+explanation: QUALIFY מסנן אחרי חישוב החלון. אירוע כפול (retry) באותו מועד מטופל על ידי שבירת השוויון.
+interviewer_checks: בודקים מי מסדר דטרמיניסטית.
+spark_note: ב-Databricks SQL יש QUALIFY. ב-Spark OSS בדקו את הגרסה, ואחרת CTE.
+lessons:
+- m25-l2
+verified: '2026-12-15'
+status: ready

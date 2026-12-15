@@ -1,0 +1,86 @@
+id: sql-094
+lang: sql
+title_he: ההפרש מהעסקה הקודמת
+difficulty: medium
+topics:
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'לסוכן AGT002 החזירו transaction_id, commission_amount ו-diff: ההפרש בין העמלה לעמלה של העסקה הקודמת של
+  הסוכן (NULL לראשונה), לפי transaction_date ואז transaction_id. ממוינים באותו סדר, diff מעוגל ל-2 ספרות.'
+starter: |
+  SELECT transaction_id, commission_amount,
+         -- השלימו AS diff
+  FROM commission_transactions
+  WHERE agent_id = 'AGT002'
+  ORDER BY transaction_date, transaction_id;
+hints:
+- להסתכל שורה אחורה.
+- LAG עם אותו ORDER BY.
+- 'הצורה: ROUND(commission_amount - LAG(commission_amount) OVER (ORDER BY transaction_date, transaction_id), 2)'
+solution: |
+  SELECT transaction_id, commission_amount,
+         ROUND(commission_amount - LAG(commission_amount) OVER (ORDER BY transaction_date, transaction_id), 2) AS diff
+  FROM commission_transactions
+  WHERE agent_id = 'AGT002'
+  ORDER BY transaction_date, transaction_id;
+expected:
+  columns:
+  - transaction_id
+  - commission_amount
+  - diff
+  rows:
+  - - T0002
+    - 46.8
+    - null
+  - - T0009
+    - 8.0
+    - -38.8
+  - - T0013
+    - 67.0
+    - 59.0
+  - - T0025
+    - 12.8
+    - -54.2
+  - - T0033
+    - 430.1
+    - 417.3
+  - - T0036
+    - 23.0
+    - -407.1
+  - - T0042
+    - 190.51
+    - 167.51
+  - - T0055
+    - 411.7
+    - 221.19
+  - - T0063
+    - 36.8
+    - -374.9
+  - - T0068
+    - 5.0
+    - -31.8
+  - - T0073
+    - 4.6
+    - -0.4
+  - - T0075
+    - 29.4
+    - 24.8
+  - - T0082
+    - 53.4
+    - 24.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: LAG נותן את הערך של שורה קודמת. בשורה הראשונה אין קודמת, והתוצאה NULL.
+interviewer_checks: בודקים טיפול בשורה הראשונה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,41 @@
+id: sql-096
+lang: sql
+title_he: כמה גרסאות הוסרו
+difficulty: medium
+topics:
+- deduplication
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'חשבו כמה שורות מיותרות יש בטבלת payments_raw: מספר השורות הכולל פחות מספר ה-payment_id השונים. החזירו עמודה
+  אחת בשם extra_rows.'
+starter: |
+  SELECT -- השלימו AS extra_rows
+  FROM payments_raw;
+hints:
+- שורות פחות מפתחות שונים.
+- COUNT(*) פחות COUNT(DISTINCT ...).
+- 'הצורה: COUNT(*) - COUNT(DISTINCT payment_id)'
+solution: |
+  SELECT COUNT(*) - COUNT(DISTINCT payment_id) AS extra_rows
+  FROM payments_raw;
+expected:
+  columns:
+  - extra_rows
+  rows:
+  - - 8
+compare:
+  mode: ordered
+diagnostics: []
+explanation: בדיקה פשוטה לכמות כפילויות לפני הסרה. אם התוצאה לא אפס, צריך כלל בחירה של הגרסה.
+interviewer_checks: בודקים אם המועמד מודד לפני שהוא מתקן.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l7
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,45 @@
+id: sql-080
+lang: sql
+title_he: סוכנים ששם המשפחה שלהם מתחיל ב-M
+difficulty: easy
+topics:
+- like-operator
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו agent_id ו-last_name של סוכנים ששם המשפחה שלהם מתחיל באות M. ממוינים לפי agent_id.
+starter: |
+  SELECT agent_id, last_name
+  FROM agents
+  WHERE -- השלימו
+  ORDER BY agent_id;
+hints:
+- חיפוש לפי תחילת טקסט.
+- LIKE עם תו כללי בסוף.
+- 'הצורה: last_name LIKE ''M%'''
+solution: |
+  SELECT agent_id, last_name
+  FROM agents
+  WHERE last_name LIKE 'M%'
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - last_name
+  rows:
+  - - AGT002
+    - Mizrahi
+compare:
+  mode: ordered
+diagnostics: []
+explanation: LIKE 'M%' מחפש לפי תחילית, ולכן הוא יכול להשתמש באינדקס. LIKE '%M' או '%M%' לא.
+interviewer_checks: בודקים אם המועמד יודע שהתחילית קובעת ניצול אינדקס.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l5
+verified: '2026-12-15'
+status: ready

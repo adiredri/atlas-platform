@@ -1,0 +1,50 @@
+id: sql-084
+lang: sql
+title_he: סכום עמלות לפי סוג עסקה
+difficulty: easy
+topics:
+- group-by
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו לכל transaction_type את הסכום של commission_amount (מעוגל ל-2 ספרות) בשם total. ממוינים לפי transaction_type.
+starter: |
+  SELECT transaction_type, -- השלימו
+  FROM commission_transactions
+  GROUP BY transaction_type
+  ORDER BY transaction_type;
+hints:
+- צבירה לכל קבוצה.
+- SUM עם ROUND.
+- 'הצורה: ROUND(SUM(commission_amount), 2) AS total'
+solution: |
+  SELECT transaction_type, ROUND(SUM(commission_amount), 2) AS total
+  FROM commission_transactions
+  GROUP BY transaction_type
+  ORDER BY transaction_type;
+expected:
+  columns:
+  - transaction_type
+  - total
+  rows:
+  - - New Business
+    - 25120.64
+  - - Override
+    - 1459.6
+  - - Renewal
+    - 2253.44
+compare:
+  mode: ordered
+diagnostics: []
+explanation: כל עמודה ב-SELECT שאינה צבירה חייבת להופיע ב-GROUP BY.
+interviewer_checks: בודקים הבנה של GROUP BY.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l1
+verified: '2026-12-15'
+status: ready
