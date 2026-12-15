@@ -1,0 +1,71 @@
+id: sql-083
+lang: sql
+title_he: סטטוס סוכן בעברית
+difficulty: easy
+topics:
+- case-expression
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'החזירו agent_id ו-status_he: ''פעיל'' כשסטטוס הסוכן הוא Active, ואחרת ''לא פעיל''. ממוינים לפי agent_id.'
+starter: |
+  SELECT agent_id,
+         -- השלימו AS status_he
+  FROM agents
+  ORDER BY agent_id;
+hints:
+- CASE בוחר ערך לפי תנאי.
+- 'הצורה: WHEN agent_status = ''Active'' THEN ... ELSE ... END'
+- CASE WHEN agent_status = 'Active' THEN 'פעיל' ELSE 'לא פעיל' END AS status_he
+solution: |
+  SELECT agent_id,
+         CASE WHEN agent_status = 'Active' THEN 'פעיל' ELSE 'לא פעיל' END AS status_he
+  FROM agents
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - status_he
+  rows:
+  - - AGT001
+    - פעיל
+  - - AGT002
+    - פעיל
+  - - AGT003
+    - פעיל
+  - - AGT004
+    - פעיל
+  - - AGT005
+    - פעיל
+  - - AGT006
+    - לא פעיל
+  - - AGT007
+    - פעיל
+  - - AGT008
+    - פעיל
+  - - AGT009
+    - פעיל
+  - - AGT010
+    - לא פעיל
+  - - AGT011
+    - פעיל
+  - - AGT012
+    - פעיל
+  - - AGT013
+    - פעיל
+  - - AGT014
+    - פעיל
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'CASE הוא ביטוי ולא פקודה: הוא מחזיר ערך לכל שורה. תמיד כדאי ELSE, אחרת מקבלים NULL.'
+interviewer_checks: בודקים שהמועמד לא שוכח ELSE.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l7
+verified: '2026-12-15'
+status: ready

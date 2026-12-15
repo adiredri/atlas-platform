@@ -1,0 +1,58 @@
+id: sql-100
+lang: sql
+title_he: תשלומים לפי סטטוס
+difficulty: easy
+topics:
+- group-by
+- reconciliation
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: ספרו תשלומים בטבלת payments לפי payment_status, וחשבו את סכום net_payment_amount (מעוגל ל-2 ספרות) בשם total.
+  החזירו payment_status, payments, total ממוינים לפי payment_status.
+starter: |
+  SELECT payment_status, COUNT(*) AS payments, -- השלימו
+  FROM payments
+  GROUP BY payment_status
+  ORDER BY payment_status;
+hints:
+- שתי צבירות באותה שאילתה.
+- COUNT ו-SUM.
+- 'הצורה: ROUND(SUM(net_payment_amount), 2) AS total'
+solution: |
+  SELECT payment_status, COUNT(*) AS payments, ROUND(SUM(net_payment_amount), 2) AS total
+  FROM payments
+  GROUP BY payment_status
+  ORDER BY payment_status;
+expected:
+  columns:
+  - payment_status
+  - payments
+  - total
+  rows:
+  - - HELD
+    - 1
+    - 1966.25
+  - - PAID
+    - 32
+    - 20291.96
+  - - PENDING
+    - 1
+    - 336.0
+  - - REVERSED
+    - 1
+    - 882.88
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'פירוק לפי סטטוס הוא נקודת התחלה להתאמה: כמה כסף יצא, כמה מחכה וכמה בוטל.'
+interviewer_checks: בודקים שהמועמד מסכם כסף לפי מצב.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l3
+verified: '2026-12-15'
+status: ready

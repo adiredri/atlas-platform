@@ -1,0 +1,46 @@
+id: sql-087
+lang: sql
+title_he: סוכנים בלי אף פוליסה
+difficulty: medium
+topics:
+- left-join
+- anti-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו את agent_id של סוכנים שאין להם אף פוליסה בטבלת policies. ממוינים לפי agent_id. השתמשו ב-LEFT JOIN
+  ובדיקת NULL.
+starter: |
+  SELECT a.agent_id
+  FROM agents a
+  -- השלימו
+  ORDER BY a.agent_id;
+hints:
+- אחרי LEFT JOIN, חוסר התאמה נראה כ-NULL.
+- בדקו NULL בעמודת מפתח מהצד הימני.
+- 'הצורה: LEFT JOIN policies p ON p.agent_id = a.agent_id WHERE p.policy_id IS NULL'
+solution: |
+  SELECT a.agent_id
+  FROM agents a
+  LEFT JOIN policies p ON p.agent_id = a.agent_id
+  WHERE p.policy_id IS NULL
+  ORDER BY a.agent_id;
+expected:
+  columns:
+  - agent_id
+  rows:
+  - - AGT006
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'אנטי-צירוף: LEFT JOIN ואז IS NULL על מפתח הצד הימני. אלטרנטיבה: NOT EXISTS.'
+interviewer_checks: בודקים אם המועמד יודע לבדוק היעדר.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l4
+verified: '2026-12-15'
+status: ready

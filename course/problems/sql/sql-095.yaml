@@ -1,0 +1,75 @@
+id: sql-095
+lang: sql
+title_he: דירוג מוצרים לפי פרמיה כוללת
+difficulty: medium
+topics:
+- ranking
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: 'החזירו product_id, total (סכום annual_premium מעוגל ל-2 ספרות) ו-rnk: דירוג DENSE_RANK לפי total יורד.
+  ממוינים לפי rnk ואז product_id.'
+starter: |
+  WITH t AS (
+    SELECT product_id, ROUND(SUM(annual_premium), 2) AS total
+    FROM policies GROUP BY product_id
+  )
+  SELECT product_id, total,
+         -- השלימו AS rnk
+  FROM t
+  ORDER BY rnk, product_id;
+hints:
+- דירוג צפוף בלי פערים בשוויון.
+- 'הצורה: DENSE_RANK() OVER (ORDER BY ...).'
+- 'הצורה: DENSE_RANK() OVER (ORDER BY total DESC)'
+solution: |
+  WITH t AS (
+    SELECT product_id, ROUND(SUM(annual_premium), 2) AS total
+    FROM policies GROUP BY product_id
+  )
+  SELECT product_id, total,
+         DENSE_RANK() OVER (ORDER BY total DESC) AS rnk
+  FROM t
+  ORDER BY rnk, product_id;
+expected:
+  columns:
+  - product_id
+  - total
+  - rnk
+  rows:
+  - - HLTH
+    - 43330.0
+    - 1
+  - - AUTO
+    - 22000.0
+    - 2
+  - - HOME
+    - 17890.0
+    - 3
+  - - LTERM
+    - 15090.0
+    - 4
+  - - LWHOLE
+    - 9860.0
+    - 5
+  - - UMB
+    - 1960.0
+    - 6
+  - - RENT
+    - 470.0
+    - 7
+compare:
+  mode: ordered
+diagnostics: []
+explanation: ROW_NUMBER נותן מספרים ייחודיים, RANK משאיר פערים אחרי שוויון, DENSE_RANK לא.
+interviewer_checks: בודקים מי מבחין בין שלוש פונקציות הדירוג.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

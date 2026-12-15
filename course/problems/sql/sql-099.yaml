@@ -1,0 +1,54 @@
+id: sql-099
+lang: sql
+title_he: תשלומים שחורגים מהחישוב
+difficulty: hard
+topics:
+- reconciliation
+- join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: recon
+prompt: החזירו agent_id, pay_period והפער gap (net_payment_amount פחות net_commission, מעוגל ל-2 ספרות) לתקופות
+  שבהן התשלום גדול מהחישוב ביותר מ-0.01. רק תקופות שקיימות בשני המקורות. ממוינים לפי agent_id ואז pay_period.
+starter: |
+  SELECT c.agent_id, c.pay_period,
+         -- השלימו AS gap
+  FROM agent_commission_summary c
+  JOIN payments p ON p.agent_id = c.agent_id AND p.pay_period = c.pay_period
+  WHERE -- השלימו
+  ORDER BY c.agent_id, c.pay_period;
+hints:
+- צירוף לפי סוכן ותקופה.
+- ההפרש עם סימן, והסף על ההפרש.
+- 'הצורה: ROUND(p.net_payment_amount - c.net_commission, 2) AS gap, WHERE p.net_payment_amount - c.net_commission
+  > 0.01'
+solution: |
+  SELECT c.agent_id, c.pay_period,
+         ROUND(p.net_payment_amount - c.net_commission, 2) AS gap
+  FROM agent_commission_summary c
+  JOIN payments p ON p.agent_id = c.agent_id AND p.pay_period = c.pay_period
+  WHERE p.net_payment_amount - c.net_commission > 0.01
+  ORDER BY c.agent_id, c.pay_period;
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - gap
+  rows:
+  - - AGT003
+    - 2026-10
+    - 120.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: תשלום יתר הוא סיכון כספי ישיר. הסף מונע רעש עיגול, והסימן מבדיל בין תשלום יתר לתשלום חסר.
+interviewer_checks: בודקים שהמועמד שם סימן וסף.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l3
+verified: '2026-12-15'
+status: ready
