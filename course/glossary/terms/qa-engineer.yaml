@@ -1,0 +1,16 @@
+id: qa-engineer
+en: QA / SDET
+he: מהנדס/ת בדיקות
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מוודא איכות לפני שחרור: תכנון בדיקות, אוטומציה ואיתור באגים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

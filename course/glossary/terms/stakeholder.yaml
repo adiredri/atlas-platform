@@ -1,0 +1,17 @@
+id: stakeholder
+en: stakeholder
+he: בעל עניין
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- stakeholders
+short: אדם או גוף שמושפע מהחלטה או מתוצאה, או שיכול להשפיע עליהן. ניהול ציפיות מולם הוא חצי מהעבודה של ראש תחום דאטה.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,16 @@
+id: org-chart
+en: org chart
+he: תרשים ארגוני
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: ציור של מי כפוף למי בחברה. הוא מראה היררכיה ולא תמיד מי באמת מושפע ממי.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

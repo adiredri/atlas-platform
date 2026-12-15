@@ -1,0 +1,16 @@
+id: data-owner
+en: data owner
+he: בעלים של נתונים
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: מי שאחראי על ההגדרה, האיכות והגישה לנתונים מסוימים. בפרויקט זה השדה owner בכל חוזה נתונים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

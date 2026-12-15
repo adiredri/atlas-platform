@@ -1,0 +1,16 @@
+id: kanban
+en: Kanban
+he: קנבן
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: ניהול עבודה בזרימה רציפה על לוח, עם הגבלת כמות העבודה שנמצאת בתהליך בו-זמנית. מתאים לעבודה שבה משימות מגיעות בלי הפסקה, כמו תפעול.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

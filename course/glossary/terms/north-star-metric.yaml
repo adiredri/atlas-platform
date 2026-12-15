@@ -1,0 +1,16 @@
+id: north-star-metric
+en: north star metric
+he: מדד כוכב הצפון
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases: []
+short: המדד היחיד שמייצג הכי טוב את הערך שהחברה נותנת ללקוחות. כל צוות מקשר אליו את העבודה שלו.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

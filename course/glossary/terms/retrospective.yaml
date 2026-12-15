@@ -1,0 +1,17 @@
+id: retrospective
+en: retrospective
+he: רטרוספקטיבה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- retro
+short: פגישה של הצוות בסוף ספרינט שמסכמת מה עבד, מה לא, ומה משנים. מסתיימת בפעולה אחת או שתיים עם בעלים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

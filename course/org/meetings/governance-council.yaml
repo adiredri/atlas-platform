@@ -1,0 +1,36 @@
+id: governance-council
+en: Governance council
+he: ועדת ממשל נתונים
+purpose: החלטות על הגדרות, בעלות וגישה לנתונים.
+participants: ראש הדאטה, ממונה פרטיות, Steward
+minutes: 60 דק'
+bring:
+- בקשות גישה ושינוי הגדרות.
+- רשימת מקורות ללא בעלים.
+- חריגות איכות ופרטיות.
+how_to_run:
+- כל החלטה נרשמת עם בעלים ותאריך.
+- מבדילים בין הגדרה עסקית להחלטה טכנית.
+- בודקים השלכות על צרכנים.
+- מקצים בעלים לכל מקור.
+phrases:
+- phrase: Who owns this metric definition?
+  he: מי הבעלים של הגדרת המדד הזו?
+- phrase: Access should follow least privilege.
+  he: הגישה צריכה לפעול לפי עיקרון ההרשאה המינימלית.
+- phrase: We need a retention period for this data.
+  he: אנחנו צריכים תקופת שמירה לנתונים האלה.
+- phrase: Let's record the decision.
+  he: בואו נתעד את ההחלטה.
+pitfalls:
+- ועדה בלי סמכות להחליט.
+- החלטות שלא מגיעות לקוד.
+data_angle: 'מתרגמים החלטות לקוד: הרשאות, תגיות והגדרות במילון.'
+documents:
+- data-contract
+- data-dictionary
+- dpia
+repo_ref:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: PII_READERS
+status: ready

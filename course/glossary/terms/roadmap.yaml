@@ -1,0 +1,16 @@
+id: roadmap
+en: roadmap
+he: מפת דרכים
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: תכנית שמראה מה בונים ובאיזה סדר לאורך זמן, ברמת נושאים ולא ברמת משימות.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,16 @@
+id: coo
+en: COO
+he: סמנכ"ל/ית תפעול
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'אחראי שהחברה עובדת ביום-יום: תהליכים, שירות, ספקים וביצוע.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

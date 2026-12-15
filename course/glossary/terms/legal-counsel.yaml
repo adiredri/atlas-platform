@@ -1,0 +1,16 @@
+id: legal-counsel
+en: Legal
+he: יועץ/ת משפטי/ת
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: מייעץ על חוזים, רגולציה וסיכונים משפטיים, ובודק הסכמים עם ספקים ולקוחות.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

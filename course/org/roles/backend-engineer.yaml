@@ -1,0 +1,33 @@
+id: backend-engineer
+division: rnd
+en: Backend Engineer
+he: מפתח/ת Backend
+summary: בונה שירותים ומסדי נתונים תפעוליים. הוא המקור של רוב הנתונים שלך, ושינוי סכמה שלו שובר צינורות.
+day:
+- stand-up וכתיבת שירותים.
+- ביצוע code review לעמיתים.
+- שינויי סכמה ו-migrations.
+- תמיכה בתקלות production.
+tools:
+- IDE
+- PostgreSQL
+- Kafka
+- Docker
+- GitHub
+works_with:
+- data-engineer
+- tech-lead
+- product-manager
+- devops-sre
+data_meets: 'מהנדסי הדאטה פוגשים אותו כל שבוע: חוזה נתונים, שינויי סכמה, אירועים ו-CDC. הקשר הכי קריטי בין צוות הדאטה להנדסה.'
+conflicts:
+- שינוי שם שדה בלי הודעה, ובבוקר הצינור נופל.
+- מחיקת רשומות פיזית כשהדאטה צריך היסטוריה.
+questions:
+- q: איך מונעים מהנדס backend לשבור צינור בלי לעכב אותו?
+  hint: data contract, בדיקות contract ב-CI והודעה מראש.
+- q: מה עושים כשהמקור שולח נתונים בפורמט שונה?
+  hint: זיהוי schema drift, הסגר ושיחה עם הבעלים.
+repo_hint: 'בפרויקט: חוזי המקורות בתיקייה `contracts/` הם ההסכם עם צוותי המקור.'
+status: ready
+term: backend-engineer

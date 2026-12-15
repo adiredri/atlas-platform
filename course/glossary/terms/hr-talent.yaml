@@ -1,0 +1,16 @@
+id: hr-talent
+en: HR / Talent Acquisition
+he: משאבי אנוש וגיוס
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מגייס ומפתח עובדים: גיוס, שכר, הערכות ביצועים ותרבות ארגונית.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,16 @@
+id: scrum
+en: Scrum
+he: סקרום
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: מסגרת אג'ייל עם ספרינטים באורך קבוע של חודש לכל היותר, שלוש אחריות (Product Owner, Scrum Master, Developers) וארבעה אירועים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

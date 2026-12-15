@@ -1,0 +1,31 @@
+id: security-engineer
+division: rnd
+en: Security Engineer
+he: מהנדס/ת אבטחה
+summary: 'מיישם אבטחה בקוד ובתשתית: סריקות, הצפנה, ניהול סודות והגנות. עובד עם ה-CISO ועם הצוותים.'
+day:
+- סריקות חולשות ותיקונים.
+- סקירות אבטחה לשינויים.
+- ניהול סודות והרשאות.
+- תגובה לאירועים.
+tools:
+- Snyk
+- Vault
+- IAM
+- Terraform
+works_with:
+- ciso
+- devops-sre
+- platform-engineer
+- data-engineer
+data_meets: 'הדאטה פוגש אותו כשמעלים נתונים רגישים לענן: הצפנה, סודות ב-Key Vault, הרשאות ו-service principals.'
+conflicts:
+- גישה רחבה מדי שניתנת כדי להזיז פרויקט.
+- סודות בקוד או ב-notebooks.
+questions:
+- q: איך מנהלים סודות בצינור נתונים?
+  hint: secret scope או Key Vault, בלי סודות בקוד ובלוגים.
+- q: מה עקרון המינימום הנדרש?
+  hint: כל זהות מקבלת רק את ההרשאות שהיא צריכה, ותו לא.
+status: ready
+term: security-engineer

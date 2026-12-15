@@ -1,0 +1,31 @@
+id: frontend-engineer
+division: rnd
+en: Frontend Engineer
+he: מפתח/ת Frontend
+summary: 'בונה את מה שהמשתמש רואה: אתרים ואפליקציות. אחראי גם על האירועים שנשלחים לניתוח.'
+day:
+- כתיבת רכיבים ומסכים.
+- הטמעת אירועי analytics.
+- בדיקות ביצועים.
+- code review עם עיצוב.
+tools:
+- React
+- TypeScript
+- Figma
+- Playwright
+works_with:
+- product-designer
+- backend-engineer
+- product-manager
+- qa-engineer
+data_meets: הדאטה תלוי בו כדי שאירועי המוצר יישלחו נכון ובשמות עקביים. הוא זה שמתקין את המדידה.
+conflicts:
+- אירוע שנשלח פעמיים או לא נשלח בכלל.
+- שמות אירועים שמשתנים בין גרסאות.
+questions:
+- q: איך מוודאים שמדידה באפליקציה אמינה?
+  hint: תכנית מעקב (tracking plan), בדיקות אוטומטיות ובדיקת איכות בדאטה.
+- q: מה עושים כשאירוע משתנה?
+  hint: גרסאות לאירועים והודעה מראש.
+status: ready
+term: frontend-engineer

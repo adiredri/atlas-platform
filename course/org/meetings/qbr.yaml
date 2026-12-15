@@ -1,0 +1,31 @@
+id: qbr
+en: QBR / business review
+he: סקירה עסקית רבעונית
+purpose: סקירת תוצאות הרבעון מול יעדים ותכנית לרבעון הבא.
+participants: הנהלה, ראשי תחומים
+minutes: 60 עד 90 דק'
+bring:
+- OKR והתקדמות.
+- מדדים מרכזיים עם מגמה.
+- תוכנית לרבעון ותעדוף.
+how_to_run:
+- מציגים תוצאות מול יעדים, לא רשימת פעולות.
+- מסבירים סטיות בקצרה.
+- מראים מה לומדים ומה משנים.
+- מבקשים משאבים בצורה מנומקת.
+phrases:
+- phrase: Here's how we performed against the OKRs.
+  he: כך ביצענו מול ה-OKR.
+- phrase: We missed the target by 5 percent.
+  he: פספסנו את היעד ב-5 אחוזים.
+- phrase: The main driver was late data.
+  he: הגורם העיקרי היה נתונים מאוחרים.
+- phrase: Next quarter we plan to focus on Y.
+  he: ברבעון הבא נתמקד ב-Y.
+pitfalls:
+- מדדים בלי הקשר.
+- סיפור על מה שנעשה במקום מה שהושג.
+data_angle: 'הדאטה גם מספק את המספרים וגם מציג את המדדים של הצוות עצמו: טריות, עלות, אימוץ.'
+documents:
+- status-report
+status: ready

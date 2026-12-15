@@ -1,0 +1,17 @@
+id: churn
+en: churn
+he: נטישה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- customer churn
+short: אחוז הלקוחות או ההכנסה שאובדים בתקופה. בביטוח נקרא גם ביטול או אי חידוש.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

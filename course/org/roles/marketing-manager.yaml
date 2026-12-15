@@ -1,0 +1,31 @@
+id: marketing-manager
+division: business
+en: Marketing Manager
+he: מנהל/ת שיווק
+summary: 'אחראי על קידום המוצר והמותג: קמפיינים, תקציב פרסום ומדידת תוצאות.'
+day:
+- תכנון קמפיינים.
+- ניתוח ביצועי ערוצים.
+- ניהול תקציב פרסום.
+- ניהול ניסויי A/B.
+tools:
+- Google Analytics
+- HubSpot
+- Meta Ads
+- Looker Studio
+works_with:
+- account-executive
+- data-analyst
+- cfo
+- product-manager
+data_meets: דורש ייחוס (attribution), עלות רכישת לקוח ו-LTV. הדאטה מחבר בין נתוני פרסום לנתוני מכירות.
+conflicts:
+- כל ערוץ מדווח על אותו לקוח כהצלחה שלו.
+- מדידה שמגיעה באיחור.
+questions:
+- q: איך מחשבים CAC נכון?
+  hint: כל העלות לרכישה חלקי לקוחות חדשים בתקופה, עם הגדרה אחת ללקוח חדש.
+- q: איך מתמודדים עם attribution כפול?
+  hint: מודל ייחוס אחד מוסכם ושקיפות על מגבלותיו.
+status: ready
+term: marketing-manager

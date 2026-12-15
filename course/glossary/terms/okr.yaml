@@ -1,0 +1,17 @@
+id: okr
+en: OKR
+he: יעדים ותוצאות מפתח
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- objectives and key results
+short: שיטה להגדיר יעד (Objective) ומדדים (Key Results) שמראים אם הושג. הדאטה מספק את המספרים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

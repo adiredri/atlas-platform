@@ -1,0 +1,17 @@
+id: mvp
+en: MVP
+he: מוצר מינימלי ראשון
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- minimum viable product
+short: 'הגרסה הקטנה ביותר שאפשר לשחרר כדי ללמוד אם יש צורך. בדאטה: טבלה אחת מתועדת במקום פלטפורמה שלמה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

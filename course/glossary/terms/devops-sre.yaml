@@ -1,0 +1,16 @@
+id: devops-sre
+en: DevOps / SRE
+he: מהנדס/ת תשתיות ואמינות
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: אחראי על CI/CD, ניטור, אמינות ו-on-call.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,32 @@
+id: data-steward
+division: data
+en: Data Steward
+he: ממונה/ת נתונים (Data Steward)
+summary: 'אחראי על ההגדרות, האיכות והבעלות של נתוני תחום: מילון נתונים, הגדרת מדדים וטיפול בחריגות איכות.'
+day:
+- ניהול מילון נתונים.
+- בדיקת חריגות איכות.
+- ישיבות governance council.
+- אישור שינויי הגדרות.
+tools:
+- Collibra
+- קטלוג נתונים
+- Excel
+- Confluence
+works_with:
+- head-of-data
+- data-analyst
+- dpo
+- business-analyst
+data_meets: נפגש עם כל מי ש"מגדיר" משהו. לעיתים קרובות זה תפקיד שנוסף לעובד בעסק, לא עובד מלא בדאטה.
+conflicts:
+- הגדרות שנוצרו ללא מי שיאשר.
+- חוסר זמן אצל בעלי נתונים בעסק.
+questions:
+- q: איך מקימים תהליך בעלות על נתונים?
+  hint: בעלים לכל מקור ומדד, ועדת governance ותהליך שינוי.
+- q: איך מטפלים בשני צוותים שמגדירים אותו מדד אחרת?
+  hint: מביאים לוועדה, מחליטים על הגדרה אחת ומתעדים.
+repo_hint: 'בפרויקט: שדה `owner` בכל חוזה נתונים ו-`docs/data_dictionary.md`.'
+status: ready
+term: data-steward

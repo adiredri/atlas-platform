@@ -1,0 +1,33 @@
+id: data-architect
+division: data
+en: Data Architect
+he: ארכיטקט/ית דאטה
+summary: 'מתכנן את הארכיטקטורה: איפה הנתונים חיים, איך הם זורמים, איך מגנים עליהם ובאילו טכנולוגיות. כותב ADR ומוביל design review.'
+day:
+- design reviews וציור ארכיטקטורה.
+- בחינת חלופות ועלויות.
+- ליווי צוותים בבעיות קשות.
+- תיעוד החלטות.
+tools:
+- draw.io
+- ADR בגיט
+- Terraform
+- מסמכי ארכיטקטורה
+works_with:
+- head-of-data
+- data-engineer
+- cto
+- security-engineer
+- platform-engineer
+data_meets: 'נפגש עם כולם סביב החלטות שקשה להחזיר אחורה: מודל נתונים, פלטפורמה, גבולות בין צוותים. הכלי העיקרי שלו הוא מסמך שכתוב היטב.'
+conflicts:
+- בחירה בכלי חדש שנתפסת כהצהרה פוליטית.
+- מסמכים שלא קוראים ולא מתעדכנים.
+questions:
+- q: איך מתעדים החלטה ארכיטקטונית?
+  hint: 'ADR: הקשר, חלופות, החלטה והשלכות.'
+- q: איך מנהלים design review יעיל?
+  hint: מסמך שנקרא מראש, חלופות מפורשות ושאלות ממוקדות.
+term: data-architect
+repo_hint: 'בפרויקט: תיקיית `docs/adr` עם ההחלטות.'
+status: ready

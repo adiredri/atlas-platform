@@ -1,0 +1,17 @@
+id: saas
+en: SaaS
+he: תוכנה כשירות
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- software as a service
+short: תוכנה שמוכרים במנוי ולא ברישיון חד-פעמי. המדדים שלה הם הכנסה חוזרת ונטישה.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

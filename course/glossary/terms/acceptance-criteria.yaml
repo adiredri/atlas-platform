@@ -1,0 +1,17 @@
+id: acceptance-criteria
+en: acceptance criteria
+he: קריטריוני קבלה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- AC
+short: רשימת תנאים שאם הם מתקיימים, העבודה נחשבת גמורה. כותבים אותם לפני שבונים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

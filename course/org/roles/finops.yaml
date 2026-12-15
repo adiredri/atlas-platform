@@ -1,0 +1,32 @@
+id: finops
+division: finance
+en: FinOps
+he: FinOps (ניהול עלויות ענן)
+summary: 'מנהל את עלויות הענן: שקיפות, הקצאה לצוותים, אופטימיזציה ותחזית.'
+day:
+- בדיקת חשבון הענן.
+- הקצאת עלות לפי תגיות.
+- חיפוש בזבוז והמלצות.
+- תחזיות ודוחות showback.
+tools:
+- Cost Explorer
+- Databricks system tables
+- Azure Cost Management
+- Excel
+works_with:
+- cfo
+- platform-engineer
+- head-of-data
+- devops-sre
+data_meets: הדאטה הוא בדרך כלל אחד מצרכני הענן הגדולים ביותר, ולכן הוא פוגש אותו קבוע. התגיות והמדדים בפרויקט נבנו בשבילו.
+conflicts:
+- עלות שלא משויכת לבעלים.
+- אופטימיזציה שפוגעת ב-SLA.
+questions:
+- q: איך מייחסים עלות ענן לצוותים?
+  hint: תגיות עקביות, הקצאה אוטומטית ו-showback או chargeback.
+- q: איך מציגים עלות ליחידה עסקית?
+  hint: עלות ריצה חלקי כמות עסקית, כמו עלות ל-1,000 עמלות.
+term: finops
+repo_hint: 'בפרויקט: `sql/monitoring/cost_per_run.sql` והתג `domain` ב-`commissions_job.yml`.'
+status: ready

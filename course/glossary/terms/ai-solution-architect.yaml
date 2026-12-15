@@ -1,0 +1,16 @@
+id: ai-solution-architect
+en: AI Solution Architect
+he: ארכיטקט/ית פתרונות AI
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מתכנן פתרונות שבהם מודלים ו-agents עובדים על נתוני הארגון: RAG, אוטומציה, הערכת איכות, עלות וסיכונים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

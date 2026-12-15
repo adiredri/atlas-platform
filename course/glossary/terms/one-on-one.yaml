@@ -1,0 +1,17 @@
+id: one-on-one
+en: one-on-one (1:1)
+he: שיחה אישית
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- '1:1'
+short: פגישה קבועה בין מנהל לעובד על חסמים, משוב וקריירה. העובד קובע את הנושאים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

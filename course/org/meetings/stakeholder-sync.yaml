@@ -1,0 +1,34 @@
+id: stakeholder-sync
+en: Stakeholder sync
+he: סנכרון עם בעלי עניין
+purpose: עדכון מצב בקשות וניהול ציפיות מול צרכני הדאטה.
+participants: ה-PM, הצרכנים
+minutes: 30 דק'
+bring:
+- רשימת בקשות עם סטטוס.
+- תאריכים צפויים בטווח.
+- שאלות פתוחות לצרכנים.
+how_to_run:
+- עוברים על הבקשות לפי עדיפות.
+- 'שואלים: עד מתי צריך ולמה.'
+- אומרים בפירוש מה לא ייכנס.
+- מסיימים בסיכום בכתב.
+phrases:
+- phrase: Where do you need this by, and why?
+  he: עד מתי אתם צריכים את זה, ולמה?
+- phrase: That is realistic in two weeks.
+  he: זה ריאלי בעוד שבועיים.
+- phrase: We cannot take that on this quarter.
+  he: אנחנו לא יכולים לקחת את זה ברבעון הזה.
+- phrase: Let me confirm the definition with you.
+  he: תנו לי לאשר איתכם את ההגדרה.
+pitfalls:
+- הבטחות לתאריך בלי אומדן.
+- לא לשאול למה מבקשים.
+data_angle: זה המקום שבו מגלים שני צרכנים מגדירים את אותו מדד אחרת.
+documents:
+- data-product-spec
+repo_ref:
+  path: docs/data_dictionary.md
+  symbol: reconciliation_report
+status: ready

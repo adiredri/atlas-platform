@@ -1,0 +1,16 @@
+id: cfo
+en: CFO
+he: סמנכ"ל/ית כספים
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: אחראי על תקציב, תחזיות, דיווח כספי ותזרים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

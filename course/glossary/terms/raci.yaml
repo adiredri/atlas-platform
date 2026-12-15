@@ -1,0 +1,16 @@
+id: raci
+en: RACI
+he: טבלת אחריות
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: מי אחראי לביצוע (R), מי מאשר (A), מי מתייעץ (C) ומי מיודע (I) לכל משימה. בכל שורה מאשר אחד בלבד.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

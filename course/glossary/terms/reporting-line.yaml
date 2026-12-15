@@ -1,0 +1,16 @@
+id: reporting-line
+en: reporting line
+he: קו דיווח
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: 'למי עובד מדווח. שאלה חשובה בדאטה: האם הצוות כפוף ל-CTO, ל-CFO או למנכ"ל, כי זה משפיע על תעדוף ותקציב.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,20 @@
+id: data-product-spec
+en: Data product spec
+he: אפיון מוצר דאטה
+what: 'אפיון בן שתים עשרה כותרות למוצר דאטה: בעיה, צרכנים, מדדים, הגדרות, חוזה, SLA ופרטיות.'
+author: מנהל מוצר דאטה
+contents:
+- בעיה וצורך.
+- צרכנים ושימוש.
+- מדדי הצלחה.
+- תכולה ואי-תכולה.
+- הגדרות מדדים ו-SLA.
+when: לפני שבונים טבלת Gold או דשבורד
+mistakes:
+- הגדרה עמומה של מדד.
+- בלי בעלים למקור.
+template: data-product-spec
+repo_ref:
+  path: src/commissions_pipeline/aggregations/reconciliation_report.py
+  symbol: BREAK_TOLERANCE
+status: ready

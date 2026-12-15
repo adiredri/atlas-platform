@@ -1,0 +1,19 @@
+id: runbook
+en: Runbook / SOP
+he: מדריך תפעול
+what: מסביר איך מטפלים בתקלה או במשימה חוזרת, צעד אחרי צעד.
+author: בעלי הצוות
+contents:
+- תסמין.
+- בדיקות ראשונות.
+- תיקון.
+- הסלמה ומי מחליט.
+when: לכל תקלה שחוזרת ולכל תורנות
+mistakes:
+- מדריך שנכתב מהזיכרון ולא נבדק.
+- אין הגדרה מתי מסלימים.
+template: runbook
+repo_ref:
+  path: docs/daily_operations_he.md
+  symbol: כשריצה נכשלת
+status: ready

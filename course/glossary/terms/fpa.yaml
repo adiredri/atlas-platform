@@ -1,0 +1,16 @@
+id: fpa
+en: FP&A
+he: תכנון וניתוח פיננסי (FP&A)
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: בונה תקציבים, תחזיות וניתוחי סטיות, ומסביר את המספרים להנהלה.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

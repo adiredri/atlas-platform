@@ -1,0 +1,17 @@
+id: technical-debt
+en: technical debt
+he: חוב טכני
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- tech debt
+short: קיצורי דרך שמאיצים היום ומאטים מחר. מנהלים אותו ברשימה ובתעדוף, לא מתעלמים ממנו.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

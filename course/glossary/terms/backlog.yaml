@@ -1,0 +1,16 @@
+id: backlog
+en: backlog
+he: רשימת עבודה מתועדפת
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: הרשימה המתועדפת של כל מה שצריך לעשות. נקראת גם product backlog.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

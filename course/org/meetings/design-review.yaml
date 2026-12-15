@@ -1,0 +1,35 @@
+id: design-review
+en: Design review / ARB
+he: סקירת תכנון (ארכיטקטורה)
+purpose: 'בחינת תכנון לפני בנייה: חלופות, סיכונים והחלטה.'
+participants: ארכיטקט, מהנדסים, אבטחה
+minutes: 60 דק'
+bring:
+- design doc שנשלח לקריאה מראש.
+- חלופות שנבחנו ומחיר לכל אחת.
+- סיכונים ושאלות פתוחות.
+how_to_run:
+- מבקשים מכולם לקרוא מראש.
+- מתחילים מהבעיה והאילוצים, אחר כך הפתרון.
+- מציגים חלופות, לא רק את הנבחרת.
+- ההחלטה נרשמת כ-ADR.
+phrases:
+- phrase: We considered two options. Here are the trade-offs.
+  he: בחנו שתי אפשרויות. הנה הפשרות.
+- phrase: The main risk is vendor lock-in.
+  he: הסיכון העיקרי הוא תלות בספק.
+- phrase: What happens if this fails?
+  he: מה קורה אם זה נכשל?
+- phrase: I'd like to challenge one assumption.
+  he: הייתי רוצה לערער על הנחה אחת.
+pitfalls:
+- מסמך ארוך שאף אחד לא קרא.
+- ויכוח על כלי בלי אילוצים.
+data_angle: 'מביאים את הדאטה לשולחן: מי הצרכנים, איזו טריות נדרשת, ומה העלות.'
+documents:
+- design-doc
+- adr
+repo_ref:
+  path: docs/adr/template.md
+  symbol: '## Options considered'
+status: ready

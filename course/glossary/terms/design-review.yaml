@@ -1,0 +1,16 @@
+id: design-review
+en: design review
+he: סקירת תכנון
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: פגישה שבה בוחנים תכנון לפני בנייה, עם חלופות וסיכונים. מקבלים החלטה ומתעדים אותה.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,21 @@
+id: m40
+order: 120
+stage: career
+coverage: theory
+title_he: הארגון, החברה והעסק
+title_en: The organisation and the business of tech
+summary: מי עובד בחברה גדולה ועם מי הדאטה נפגש, איך בקשה עוברת בארגון, איך חברות הייטק מתפתחות ומה המספרים שהנהלה מסתכלת עליהם. הכול מוצמד לפרויקט העמלות.
+lessons:
+- m40-l1
+- m40-l2
+- m40-l3
+- m40-l4
+- m40-l5
+- m40-l6
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

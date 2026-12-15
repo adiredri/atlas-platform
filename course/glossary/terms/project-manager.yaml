@@ -1,0 +1,16 @@
+id: project-manager
+en: Project Manager
+he: מנהל/ת פרויקט
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מוביל פרויקט מתחילתו ועד סופו: תכולה, לוח זמנים, תקציב, סיכונים ובעלי עניין.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

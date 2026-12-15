@@ -1,0 +1,21 @@
+id: m41
+order: 121
+stage: career
+coverage: theory
+title_he: ניהול פרויקטים ופגישות
+title_en: Project management and meetings
+summary: 'שיטות עבודה, ניהול סיכונים ואומדן, מדדי מסירה ואמינות, וסוגי הפגישות שבהן מנהלים צוות דאטה: מהסטנד-אפ ועד ועדת היגוי. כולל ביטויים באנגלית לכל פגישה.'
+lessons:
+- m41-l1
+- m41-l2
+- m41-l3
+- m41-l4
+- m41-l5
+- m41-l6
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 3
+  platform: 2
+  architect: 3
+  head: 3

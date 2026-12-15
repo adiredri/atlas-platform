@@ -1,0 +1,16 @@
+id: dpo
+en: DPO
+he: ממונה/ת הגנת פרטיות
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'אחראי על עמידה בחוקי פרטיות (GDPR וחוק הגנת הפרטיות הישראלי): איזה מידע מותר לשמור, כמה זמן ומי רשאי לראות.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

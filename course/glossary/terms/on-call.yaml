@@ -1,0 +1,17 @@
+id: on-call
+en: on-call
+he: תורנות
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- כוננות
+short: תקופה שבה אדם זמין לטפל בתקלות בלילה או בסוף שבוע. דורשת runbook, התראות מדויקות והחלפה הוגנת.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

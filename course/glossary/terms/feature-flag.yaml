@@ -1,0 +1,17 @@
+id: feature-flag
+en: feature flag
+he: מתג יכולת
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- feature toggle
+short: מתג שמדליק או מכבה יכולת בלי פריסה חדשה. מאפשר לשחרר בהדרגה ולחזור אחורה מהר.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

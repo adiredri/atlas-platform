@@ -1,0 +1,32 @@
+id: kickoff
+en: Kick-off
+he: פתיחת פרויקט
+purpose: 'יישור קו בתחילת פרויקט: מטרה, תכולה, תפקידים וסיכונים.'
+participants: כל בעלי העניין
+minutes: 60 דק'
+bring:
+- מצגת תכולה ואי-תכולה.
+- RACI ראשוני.
+- סיכונים ושאלות פתוחות.
+how_to_run:
+- מגדירים מה ההצלחה ולא רק מה הולכים לבנות.
+- מציגים במפורש מה לא בפרויקט.
+- מסכמים תפקידים ובעלים.
+- קובעים מנגנון דיווח.
+phrases:
+- phrase: Let's align on scope and success criteria.
+  he: בואו ניישר קו על התכולה וקריטריוני ההצלחה.
+- phrase: What is out of scope?
+  he: מה מחוץ לתכולה?
+- phrase: Who is accountable for this?
+  he: מי אחראי לזה?
+- phrase: What are the biggest risks?
+  he: מה הסיכונים הגדולים?
+pitfalls:
+- אי-תכולה שנשארת לא כתובה.
+- תפקידים בלי שמות.
+data_angle: מוסיפים בדיקה מוקדמת של זמינות ואיכות נתונים, כי זה הסיכון מספר אחת בפרויקט דאטה.
+documents:
+- raci
+- prd
+status: ready

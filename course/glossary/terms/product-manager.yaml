@@ -1,0 +1,16 @@
+id: product-manager
+en: Product Manager
+he: מנהל/ת מוצר
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מחליט מה בונים ולמה: חזון, roadmap, תעדוף ומדדי הצלחה למוצר.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

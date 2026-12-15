@@ -1,0 +1,31 @@
+id: customer-success
+division: business
+en: Customer Success Manager
+he: מנהל/ת הצלחת לקוחות
+summary: ממקסם את הערך שהלקוח מקבל, מצמצם נטישה ומגדיל חידוש ושימוש.
+day:
+- שיחות מעקב עם לקוחות.
+- זיהוי לקוחות בסיכון נטישה.
+- סקירות רבעוניות.
+- העברת משוב למוצר.
+tools:
+- CRM
+- Gainsight
+- Excel
+- BI
+works_with:
+- account-executive
+- product-manager
+- support-agent
+- data-analyst
+data_meets: מבקש את הציון של בריאות הלקוח ומזהה סיכוני churn. דאטה בונה לו את המדדים.
+conflicts:
+- מדד בריאות לקוח שאי אפשר להסביר.
+- דוחות שמתעדכנים באיחור.
+questions:
+- q: איך בונים מדד בריאות לקוח?
+  hint: שילוב של שימוש, תמיכה ותשלומים, עם משקלים שנבדקים מול נטישה בפועל.
+- q: איך מצמצמים churn בעזרת דאטה?
+  hint: מזהים אותות מוקדמים ומתערבים לפני החידוש.
+status: ready
+term: customer-success

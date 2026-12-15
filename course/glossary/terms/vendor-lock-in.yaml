@@ -1,0 +1,17 @@
+id: vendor-lock-in
+en: vendor lock-in
+he: תלות בספק
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- lock-in
+short: מצב שבו קשה לעזוב ספק כי הנתונים או הקוד כבולים אליו. מצמצמים אותו בפורמטים פתוחים כמו Parquet.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

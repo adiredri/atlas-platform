@@ -1,0 +1,62 @@
+# How a request for data travels through the organisation (spec #org).
+intro: בקשה פשוטה, כמו "למה העמלות ירדו ברבעון?", עוברת בארגון דרך שישה שלבים. בכל שלב יש תפקיד אחר שמחזיק את הכדור,
+  ובכל שלב אפשר להיתקע.
+steps:
+- title: צורך עסקי
+  text: מנהל סוכנויות מבחין שהעמלות ירדו ברבעון ורוצה להבין למה. הוא פונה למנהל מוצר הדאטה או לאנליסט.
+  roles:
+  - agency-manager
+  - data-product-manager
+  - data-analyst
+  meeting: stakeholder-sync
+  document: null
+  stuck: הבקשה מגיעה כמשפט כללי, בלי הגדרה ובלי החלטה שהיא אמורה לשרת.
+- title: הבהרה ואפיון
+  text: מנהל המוצר והאנליסט העסקי מגדירים מה בדיוק נמדד ובאיזו הגדרה, וכותבים אפיון קצר.
+  roles:
+  - data-product-manager
+  - business-analyst
+  - cfo
+  meeting: backlog-refinement
+  document: data-product-spec
+  stuck: '"עמלות" נתפס אחרת אצל כספים ואצל מנהל הסוכנויות.'
+- title: תכנון
+  text: הארכיטקט בודק אם הנתונים כבר קיימים ובאיזו שכבה, ומה צריך לשנות. ממונה הפרטיות ואבטחה נשאלים אם יש מידע
+    רגיש.
+  roles:
+  - data-architect
+  - dpo
+  - ciso
+  meeting: design-review
+  document: design-doc
+  stuck: גילוי מאוחר שהנתון כולל מידע אישי שדורש אישור.
+- title: בנייה
+  text: מהנדס הדאטה ומהנדס האנליטיקה בונים ובודקים. צוות ה-Backend מספק שינוי במקור אם צריך, והתשתית מוודאת ניטור
+    ופריסה.
+  roles:
+  - data-engineer
+  - analytics-engineer
+  - backend-engineer
+  - devops-sre
+  meeting: sprint-planning
+  document: data-contract
+  stuck: שינוי סכמה אצל צוות המקור שלא הוסכם מראש.
+- title: שחרור והגשה
+  text: מפתח ה-BI בונה דשבורד, מנהל המוצר מוודא שהצרכן קיבל הדרכה, ומגדירים SLA.
+  roles:
+  - bi-developer
+  - data-product-manager
+  - agency-manager
+  meeting: sprint-review
+  document: sla-doc
+  stuck: הדשבורד מוכן אבל אף אחד לא יודע שהוא קיים ואיך לקרוא אותו.
+- title: אימוץ ושיפור
+  text: מודדים שימוש ואמון. אם אף אחד לא משתמש בטבלה, זו לא הצלחה, גם אם הצינור יציב.
+  roles:
+  - data-product-manager
+  - head-of-data
+  - data-analyst
+  meeting: qbr
+  document: status-report
+  stuck: אין מדד אימוץ, ולכן אין למידה.
+example: 'בפרויקט הזה כל מסלול כזה מודגם על שקל עמלה אחד: מי באמת היה מבקש את הנתון, ואיפה הוא היה נתקע.'

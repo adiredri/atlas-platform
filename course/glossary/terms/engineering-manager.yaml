@@ -1,0 +1,16 @@
+id: engineering-manager
+en: Engineering Manager
+he: מנהל/ת הנדסה
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מנהל אנשים וביצוע: גיוס, 1:1, תכנון sprint, איכות ותהליכים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

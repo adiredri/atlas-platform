@@ -1,0 +1,31 @@
+id: product-designer
+division: product
+en: Product Designer (UX/UI)
+he: מעצב/ת מוצר
+summary: 'מעצב את חוויית המשתמש והממשק: זרימות, מסכים ורכיבים. דואג שהמוצר יהיה ברור וקל לשימוש.'
+day:
+- סקיצות וזרימות ב-Figma.
+- סקירות עיצוב עם PM והנדסה.
+- בדיקות שמישות.
+- תחזוקת מערכת עיצוב.
+tools:
+- Figma
+- FigJam
+- Storybook
+- Miro
+works_with:
+- product-manager
+- ux-researcher
+- frontend-engineer
+- bi-developer
+data_meets: 'הדאטה נפגש איתו כשבונים דשבורדים ומוצרי הצגה: איך מציגים מדד כך שאנשים מבינים אותו ולא מפרשים אותו לא נכון.'
+conflicts:
+- דשבורד יפה שמסתיר מספרים חשובים.
+- שינויי מסך שמשנים אירועים שנמדדים.
+questions:
+- q: איך מעצבים דשבורד שמנהל יבין בחמש שניות?
+  hint: שאלה אחת למסך, מדד ראשי בולט, והגדרה זמינה.
+- q: איך בודקים אם הצגת הנתונים מובנת?
+  hint: בדיקת שמישות קצרה עם משתמשים אמיתיים.
+status: ready
+term: product-designer

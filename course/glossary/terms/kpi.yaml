@@ -1,0 +1,16 @@
+id: kpi
+en: KPI
+he: מדד ביצוע מרכזי
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: 'מדד שעוקבים אחריו באופן שוטף כדי לדעת אם הדברים מתקדמים. שונה מ-OKR: ה-KPI קבוע, ה-OKR משתנה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

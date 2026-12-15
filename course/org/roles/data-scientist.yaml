@@ -1,0 +1,31 @@
+id: data-scientist
+division: data
+en: Data Scientist
+he: מדען/ית נתונים
+summary: בונה מודלים סטטיסטיים ומודלי למידת מכונה כדי לחזות ולהמליץ.
+day:
+- ניסויים ובניית מודלים.
+- הכנת נתונים ו-feature engineering.
+- הצגת תוצאות.
+- עבודה עם ML Engineer על הטמעה.
+tools:
+- Python
+- Jupyter
+- scikit-learn
+- MLflow
+works_with:
+- ml-engineer
+- data-engineer
+- product-manager
+- data-analyst
+data_meets: תלוי בנתונים איכותיים ובהיסטוריה. הוא מרגיש ראשון כשנתונים משתנים, כי מודל נשבר בלי רעש.
+conflicts:
+- נתוני אימון שלא ניתן לשחזר.
+- מודלים שמוכנים אבל אין להם דרך לעלות לפרודקשן.
+questions:
+- q: מה ההבדל בין data scientist ל-ML engineer?
+  hint: הראשון בונה מודל, השני מעלה אותו לפרודקשן ומתחזק אותו.
+- q: איך מונעים data leakage?
+  hint: הפרדה לפי זמן והצגת רק מה שהיה ידוע בזמן החיזוי.
+term: data-scientist
+status: ready

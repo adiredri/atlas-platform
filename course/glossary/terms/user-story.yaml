@@ -1,0 +1,16 @@
+id: user-story
+en: user story
+he: סיפור משתמש
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: 'תיאור קצר של צורך מנקודת מבט של משתמש: מי, מה הוא רוצה ולמה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub
