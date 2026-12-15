@@ -44,7 +44,7 @@ key (chosen).
   `setup_sql`) turned into `CREATE`/`INSERT` text, so one file loads into both engines.
 - DuckDB: the "blocking" API inside our own worker (no nested worker), single threaded (`eh` bundle; the
   threaded `coi` bundle needs cross-origin isolation). One wasm file, compiled with streaming.
-- 54 translated error rules (SQLite and DuckDB) turn engine messages into short Hebrew. A syntax error next
+- 57 translated error rules (SQLite and DuckDB) turn engine messages into short Hebrew. A syntax error next
   to `QUALIFY`/`MERGE`/`PIVOT`/`ASOF JOIN` on SQLite says "this dialect lacks it, use DuckDB".
 
 ### Python
