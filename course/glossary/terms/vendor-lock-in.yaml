@@ -1,0 +1,22 @@
+id: vendor-lock-in
+en: Vendor lock-in
+he: נעילה אצל ספק
+kind: term
+domains:
+- business
+- architecture
+tier: 2
+icon: null
+aliases:
+- lock in
+- lock-in
+short: תלות בספק מסוים שהופכת מעבר ממנו ליקר. פורמטים פתוחים כמו Delta ו-Iceberg מקטינים אותה.
+long: null
+lessons: []
+see:
+- portability
+- build-vs-buy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

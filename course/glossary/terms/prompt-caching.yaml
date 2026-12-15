@@ -1,0 +1,20 @@
+id: prompt-caching
+en: Prompt caching
+he: מטמון לפרומפט
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- prompt cache
+short: שמירה של חלק קבוע בפרומפט שחוזר בהרבה קריאות, כדי להקטין עלות והשהיה. מתאים להוראות ארוכות ולמסמכים קבועים.
+long: null
+lessons: []
+see:
+- context-window
+- token
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

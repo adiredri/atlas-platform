@@ -13,7 +13,8 @@ aliases:
 short: גישה ל-Streaming שמעבדת את הזרם בקבוצות קטנות מאוד, כל כמה שניות. כך Spark Structured Streaming
   עובד כברירת מחדל.
 long: null
-lessons: []
+lessons:
+- m02-l4
 see:
 - stream-processing
 - apache-spark

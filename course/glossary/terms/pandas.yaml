@@ -11,7 +11,8 @@ aliases:
 - פנדס
 short: טבלאות בזיכרון של Python. מעולה לנתונים קטנים ובינוניים, ונתקע כשהנתונים לא נכנסים לזיכרון.
 long: library/pandas.md
-lessons: []
+lessons:
+- m-1-l6
 see:
 - apache-spark
 - polars

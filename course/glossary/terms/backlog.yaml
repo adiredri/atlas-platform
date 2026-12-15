@@ -1,0 +1,21 @@
+id: backlog
+en: Backlog
+he: רשימת משימות
+kind: term
+domains:
+- product-management
+tier: 1
+icon: null
+aliases:
+- product backlog
+- בקלוג
+short: הרשימה המסודרת של כל מה שרוצים לעשות, מהחשוב אל הפחות חשוב. מתעדכנת כל הזמן.
+long: null
+lessons: []
+see:
+- product-owner
+- prioritization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

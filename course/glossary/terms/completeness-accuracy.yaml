@@ -1,0 +1,25 @@
+id: completeness-accuracy
+en: Data quality dimensions
+he: ממדי איכות נתונים
+kind: term
+domains:
+- quality
+tier: 1
+icon: null
+aliases:
+- completeness
+- accuracy
+- consistency
+- timeliness
+- validity
+- uniqueness
+short: 'שישה ממדים מקובלים: שלמות, דיוק, עקביות, עדכניות, תקפות וייחודיות. עוזרים לנסח במדויק מה גרוע בנתונים.'
+long: null
+lessons: []
+see:
+- data-quality
+- expectations
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

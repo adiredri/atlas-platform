@@ -13,7 +13,8 @@ aliases:
 short: הערך האחרון שעובד. בהרצה הבאה קוראים רק מה שאחריו. ב-Streaming זה גם הגבול של כמה זמן מחכים לאירועים
   מאחרים.
 long: library/watermark.md
-lessons: []
+lessons:
+- m06-l1
 see:
 - incremental-load
 - late-arriving-data

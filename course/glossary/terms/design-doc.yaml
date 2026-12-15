@@ -1,0 +1,22 @@
+id: design-doc
+en: Design doc
+he: מסמך עיצוב טכני
+kind: term
+domains:
+- product-management
+- architecture
+tier: 1
+icon: null
+aliases:
+- technical design
+- rfc
+short: 'מסמך שמתאר פתרון טכני לפני שבונים: הבעיה, חלופות, ההחלטה והסיכונים. הבסיס לדיון בצוות ול-ADR.'
+long: null
+lessons: []
+see:
+- adr
+- prd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -15,7 +15,8 @@ aliases:
 short: התקנה האירופית להגנת מידע אישי, כולל "הזכות להישכח". בישראל חל חוק הגנת הפרטיות. משפיע על שמירה,
   מחיקה והרשאות.
 long: null
-lessons: []
+lessons:
+- m06-l4
 see:
 - pii
 - data-governance

@@ -1,0 +1,21 @@
+id: shared-nothing
+en: Shared-nothing architecture
+he: ארכיטקטורה ללא שיתוף
+kind: term
+domains:
+- architecture
+- processing
+tier: 3
+icon: null
+aliases:
+- shared nothing
+short: כל צומת מחזיק את הנתונים והחישוב שלו ואינו חולק זיכרון או דיסק עם אחרים. ההרחבה היא הוספת צמתים.
+long: null
+lessons: []
+see:
+- distributed-computing
+- scalability
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

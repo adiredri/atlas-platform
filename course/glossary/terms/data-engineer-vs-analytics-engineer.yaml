@@ -1,0 +1,20 @@
+id: data-engineer-vs-analytics-engineer
+en: Data engineer vs analytics engineer
+he: מהנדס נתונים מול אנליטיקס אנג'ינר
+kind: term
+domains:
+- roles
+tier: 2
+icon: null
+aliases:
+- roles comparison
+short: מהנדס נתונים בונה תשתיות וצינורות. אנליטיקס אנג'ינר ממדל נתונים נקיים לצרכי עסק, בדרך כלל ב-SQL ו-dbt.
+long: null
+lessons: []
+see:
+- data-engineer
+- analytics-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

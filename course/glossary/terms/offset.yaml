@@ -1,0 +1,20 @@
+id: offset
+en: Offset
+he: היסט (מיקום בזרם)
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- kafka offset
+short: מספר שמסמן מיקום של הודעה בתוך מחיצה. הצרכן שומר את ה-offset האחרון שעיבד, וכך יודע מאיפה להמשיך.
+long: null
+lessons: []
+see:
+- checkpoint
+- consumer-group
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

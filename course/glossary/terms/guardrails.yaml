@@ -1,0 +1,21 @@
+id: guardrails
+en: Guardrails
+he: מעקות בטיחות
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- ai safety
+- content filter
+short: 'בדיקות לפני ואחרי המודל שמגבילות מה מותר: חסימת נושאים, אימות פלט ובקרת הרשאות של כלים.'
+long: null
+lessons: []
+see:
+- system-prompt
+- human-in-the-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

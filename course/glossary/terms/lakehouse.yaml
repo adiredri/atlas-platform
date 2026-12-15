@@ -13,7 +13,8 @@ aliases:
 short: 'שילוב של אגם ומחסן: קבצים פתוחים באחסון זול, ומעליהם שכבת טבלאות עם טרנזקציות, סכמה וממשל. זו
   הארכיטקטורה של הפרויקט.'
 long: library/lakehouse.md
-lessons: []
+lessons:
+- m00-l3
 see:
 - delta-lake
 - data-lake

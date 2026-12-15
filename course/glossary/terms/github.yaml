@@ -10,7 +10,8 @@ aliases:
 - גיטהאב
 short: פלטפורמה לאירוח ריפו Git, Pull Requests, ביקורת קוד ו-Actions. הפרויקט והקורס יושבים עליה.
 long: null
-lessons: []
+lessons:
+- m-1-l7
 see:
 - git
 - github-actions

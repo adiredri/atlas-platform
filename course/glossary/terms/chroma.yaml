@@ -1,0 +1,19 @@
+id: chroma
+en: Chroma
+he: Chroma
+kind: tool
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases: []
+short: מסד וקטורים בקוד פתוח נוח לפיתוח מקומי ולאבות טיפוס של RAG.
+long: null
+lessons: []
+see:
+- vector-database
+- rag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

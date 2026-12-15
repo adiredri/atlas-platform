@@ -13,7 +13,8 @@ aliases:
 - upserts
 short: פקודה אחת שמעדכנת, מוחקת ומוסיפה שורות לפי התאמה למפתח, בטרנזקציה אחת.
 long: library/merge.md
-lessons: []
+lessons:
+- m06-l2
 see:
 - idempotency
 - delta-lake

@@ -1,0 +1,21 @@
+id: google-cloud-storage
+en: Google Cloud Storage
+he: Google Cloud Storage
+kind: tool
+domains:
+- storage
+- cloud
+tier: 1
+icon: googlecloudstorage
+aliases:
+- gcs
+short: אחסון אובייקטים של גוגל, המקביל ל-S3 ול-ADLS. משמש כאגם נתונים ב-GCP.
+long: null
+lessons: []
+see:
+- object-storage
+- google-cloud-platform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

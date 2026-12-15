@@ -1,0 +1,21 @@
+id: subagent
+en: Subagent
+he: תת-סוכן
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- sub agent
+- delegated agent
+short: סוכן שהסוכן הראשי מפעיל למשימה מוגדרת עם הקשר משלו, ומקבל ממנו תקציר. חוסך הקשר בסוכן הראשי.
+long: null
+lessons: []
+see:
+- multi-agent
+- context-window
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

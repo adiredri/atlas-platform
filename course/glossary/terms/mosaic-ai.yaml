@@ -1,0 +1,19 @@
+id: mosaic-ai
+en: Mosaic AI
+he: Mosaic AI
+kind: tool
+domains:
+- ml-ai
+tier: 3
+icon: databricks
+aliases: []
+short: חבילת היכולות של Databricks ל-ML ול-AI, כולל אימון, שירות מודלים ו-Agents.
+long: null
+lessons: []
+see:
+- databricks
+- mlops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

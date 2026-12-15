@@ -1,0 +1,21 @@
+id: org-chart
+en: Organisation chart
+he: תרשים ארגוני
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- org chart
+- מבנה ארגוני
+short: תרשים של היררכיית התפקידים והדיווח. מראה מי מדווח למי, ועוזר להבין למי פונים בכל נושא.
+long: null
+lessons: []
+see:
+- reporting-line
+- matrix-organization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

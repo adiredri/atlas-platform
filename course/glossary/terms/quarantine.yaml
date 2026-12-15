@@ -11,7 +11,8 @@ aliases:
 - הסגר
 short: מקום ששורות שנכשלו בבדיקת איכות נשמרות בו עם סיבת הכישלון, במקום להיעלם או לעצור את הכול. ADR 0003.
 long: null
-lessons: []
+lessons:
+- m07-l2
 see:
 - data-quality
 - dead-letter-queue

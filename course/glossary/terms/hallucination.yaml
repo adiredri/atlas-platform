@@ -1,0 +1,22 @@
+id: hallucination
+en: Hallucination
+he: הזיה
+kind: term
+domains:
+- ml-ai
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- hallucinations
+- confabulation
+short: תשובה שנשמעת בטוחה אך אינה נכונה. מקטינים אותה בבסיס מידע, בציטוט מקורות ובבדיקה.
+long: null
+lessons: []
+see:
+- rag
+- llm-evaluation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

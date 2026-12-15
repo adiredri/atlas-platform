@@ -1,0 +1,22 @@
+id: data-incident
+en: Data incident
+he: תקלת נתונים
+kind: term
+domains:
+- quality
+- devops
+tier: 2
+icon: null
+aliases:
+- data bug
+- incident
+short: 'מצב שבו נתונים שגויים הגיעו לצרכנים. מטופל כמו תקלת מערכת: זיהוי, תקשורת, תיקון ותחקיר.'
+long: null
+lessons: []
+see:
+- data-downtime
+- postmortem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

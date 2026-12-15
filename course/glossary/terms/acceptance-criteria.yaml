@@ -1,0 +1,21 @@
+id: acceptance-criteria
+en: Acceptance criteria
+he: קריטריוני קבלה
+kind: term
+domains:
+- product-management
+tier: 2
+icon: null
+aliases:
+- definition of done
+- ac
+short: רשימת תנאים שחייבים להתקיים כדי להכריז שהמשימה הושלמה. מסייעת להימנע מוויכוח בסוף.
+long: null
+lessons: []
+see:
+- user-story
+- definition-of-ready
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: log-compaction
+en: Log compaction
+he: דחיסת יומן
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- compacted topic
+short: ב-Kafka שומרים רק את ההודעה האחרונה לכל מפתח. מתאים לנושא שמייצג מצב נוכחי, ולא סדרת אירועים.
+long: null
+lessons: []
+see:
+- topic
+- tombstone
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

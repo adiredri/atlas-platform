@@ -1,0 +1,21 @@
+id: rescued-data-column
+en: Rescued data column
+he: עמודת נתונים שהוצלו
+kind: term
+domains:
+- ingestion
+- quality
+tier: 3
+icon: null
+aliases:
+- _rescued_data
+short: ב-Auto Loader עמודה שאוספת שדות שלא תואמים לסכמה, כך שלא הולכים לאיבוד ואפשר לבדוק אותם אחר כך.
+long: null
+lessons: []
+see:
+- auto-loader
+- schema-drift
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

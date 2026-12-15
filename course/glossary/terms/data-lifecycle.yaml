@@ -14,7 +14,8 @@ aliases:
 short: 'השלבים שהנתון עובר: יצירה, קליטה, אחסון, עיבוד והגשה, ומתחתם ממשל, אבטחה ותזמור. מבנה האתר כולו
   מבוסס עליו.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - pipeline
 - medallion-architecture

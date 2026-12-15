@@ -1,0 +1,20 @@
+id: small-language-model
+en: Small language model
+he: מודל שפה קטן
+kind: term
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- slm
+short: מודל קטן שרץ במהירות ובעלות נמוכה, ואפילו על מכשיר מקומי. מתאים למשימות צרות כשהאיכות מספיקה.
+long: null
+lessons: []
+see:
+- llm
+- ollama
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

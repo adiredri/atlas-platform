@@ -1,0 +1,20 @@
+id: claude-code
+en: Claude Code
+he: Claude Code
+kind: tool
+domains:
+- ai-architecture
+- devops
+tier: 1
+icon: claude
+aliases: []
+short: כלי תכנות סוכני של Anthropic שרץ בטרמינל, ב-IDE ובענן, קורא קוד, מריץ פקודות ועורך קבצים לפי משימה.
+long: null
+lessons: []
+see:
+- ai-agent
+- claude
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

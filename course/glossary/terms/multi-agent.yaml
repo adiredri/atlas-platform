@@ -1,0 +1,21 @@
+id: multi-agent
+en: Multi-agent system
+he: מערכת רב-סוכנים
+kind: term
+domains:
+- ai-architecture
+tier: 3
+icon: null
+aliases:
+- multi agent
+- subagents
+short: כמה סוכנים עם תפקידים שונים שמתאמים עבודה, למשל מתכנן, מבצע ובודק. מוסיף יכולת ומורכבות ועלות תיאום.
+long: null
+lessons: []
+see:
+- ai-agent
+- orchestration
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

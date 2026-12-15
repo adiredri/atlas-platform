@@ -1,0 +1,22 @@
+id: okr
+en: OKR
+he: יעדים ותוצאות מפתח
+kind: term
+domains:
+- business
+- product-management
+tier: 1
+icon: null
+aliases:
+- objectives and key results
+- okrs
+short: 'מסגרת ניהול: יעד שאפתני אחד (Objective) ועוד כמה תוצאות מדידות (Key Results) שמראות אם הושג. נפוצה בצוותי מוצר ונתונים.'
+long: null
+lessons: []
+see:
+- kpi
+- roadmap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

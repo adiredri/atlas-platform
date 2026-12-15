@@ -1,0 +1,19 @@
+id: influxdb
+en: InfluxDB
+he: InfluxDB
+kind: tool
+domains:
+- storage
+tier: 3
+icon: influxdb
+aliases: []
+short: מסד נתונים לסדרות זמן, נפוץ בניטור ו-IoT.
+long: null
+lessons: []
+see:
+- time-series
+- prometheus-grafana
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

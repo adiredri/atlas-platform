@@ -1,14 +1,22 @@
 id: derived-pii
-en: "derived PII"
-he: "מידע אישי נגזר"
+en: derived PII
+he: מידע אישי נגזר
 kind: term
 domains:
 - governance
 - security
 tier: 2
 icon: null
-aliases: []
-short: "עמודה שנוצרה מחישוב על מידע אישי, כמו agent_name שנבנה משם פרטי ומשפחה. שוכחים למסך אותה כי היא לא מופיעה בחוזה."
-lessons: []
-see: []
-status: stub
+aliases:
+- derived personal data
+short: עמודה שנוצרה מחישוב על מידע אישי, כמו agent_name שנבנה משם פרטי ומשפחה. שוכחים למסך אותה כי היא לא מופיעה בחוזה.
+lessons:
+- m10-l1
+see:
+- data-classification
+- data-masking
+- pii
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

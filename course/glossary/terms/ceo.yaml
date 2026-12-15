@@ -1,0 +1,22 @@
+id: ceo
+en: CEO
+he: מנכ"ל
+kind: role
+domains:
+- business
+- roles
+tier: 1
+icon: null
+aliases:
+- chief executive officer
+- מנכל
+short: 'האחראי הבכיר על החברה כולה: אסטרטגיה, תוצאות ותרבות. מדווח לדירקטוריון.'
+long: null
+lessons: []
+see:
+- c-level
+- cfo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

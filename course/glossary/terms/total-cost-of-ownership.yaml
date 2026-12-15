@@ -1,0 +1,22 @@
+id: total-cost-of-ownership
+en: Total cost of ownership
+he: עלות בעלות כוללת
+kind: term
+domains:
+- business
+- cloud
+tier: 2
+icon: null
+aliases:
+- tco
+- עלות כוללת
+short: 'כל העלויות לאורך חיי מערכת, לא רק הרישיון: תשתית, כוח אדם, הדרכה, תחזוקה ומעבר. בסיס להחלטת build vs buy.'
+long: null
+lessons: []
+see:
+- build-vs-buy
+- roi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

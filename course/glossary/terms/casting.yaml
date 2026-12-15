@@ -12,7 +12,8 @@ aliases:
 short: הפיכת ערך מטיפוס אחד לאחר, למשל מחרוזת "2026-12-14" לתאריך. המרה שנכשלת נותנת NULL או שגיאה, תלוי
   במנוע.
 long: null
-lessons: []
+lessons:
+- m07-l3
 see:
 - data-type
 - 'null'

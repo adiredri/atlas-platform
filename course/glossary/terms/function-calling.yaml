@@ -1,0 +1,22 @@
+id: function-calling
+en: Tool use (function calling)
+he: שימוש בכלים
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- function calling
+- tool calling
+- tools
+short: המודל לא רק עונה בטקסט אלא מבקש להפעיל פונקציה או כלי מוגדר, כמו שאילתה למסד, והקוד מריץ אותו ומחזיר תוצאה.
+long: null
+lessons: []
+see:
+- ai-agent
+- mcp
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

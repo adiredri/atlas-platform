@@ -9,12 +9,16 @@ icon: null
 aliases:
 - distinct
 - unique
+- select distinct
 short: מסיר שורות כפולות מהתוצאה. שימושי לשאלה כמה ערכים שונים יש.
 long: null
-lessons: []
+lessons:
+- m20-l6
 see:
 - deduplication
+- group-by
+- union
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

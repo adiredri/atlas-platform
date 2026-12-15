@@ -1,0 +1,22 @@
+id: mcp-authorization
+en: MCP authorization
+he: הרשאות ב-MCP
+kind: term
+domains:
+- ai-architecture
+- security
+tier: 3
+icon: null
+aliases:
+- mcp auth
+- oauth mcp
+short: הדרך שבה שרת MCP מזהה מי קורא לו ומה מותר לו, בדרך כלל עם OAuth. בלי זה כל חיבור הוא גישה רחבה מדי.
+long: null
+lessons: []
+see:
+- mcp-server
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: airflow-sensor
+en: Airflow sensor
+he: חיישן ב-Airflow
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- sensors
+short: משימה שממתינה לתנאי חיצוני, כמו הגעת קובץ, ורק אז מאפשרת לתלויות להמשיך.
+long: null
+lessons: []
+see:
+- sensor
+- apache-airflow
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

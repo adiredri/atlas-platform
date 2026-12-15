@@ -1,0 +1,20 @@
+id: speculative-execution
+en: Speculative execution
+he: ביצוע ספקולטיבי
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- speculation
+short: כשמשימה איטית מהאחרות, המערכת מריצה עותק שלה במקביל וממשיכה עם זה שמסיים ראשון.
+long: null
+lessons: []
+see:
+- data-skew
+- distributed-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

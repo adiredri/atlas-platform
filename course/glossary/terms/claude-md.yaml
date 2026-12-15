@@ -1,0 +1,22 @@
+id: claude-md
+en: CLAUDE.md
+he: CLAUDE.md
+kind: term
+domains:
+- ai-architecture
+- devops
+tier: 1
+icon: null
+aliases:
+- claude md
+- project memory
+short: 'קובץ בריפו שמכיל הוראות והקשר קבועים ל-Claude Code: פקודות בנייה, קונבנציות וכללי עבודה. נטען בתחילת כל שיחה.'
+long: null
+lessons: []
+see:
+- claude-code
+- system-prompt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

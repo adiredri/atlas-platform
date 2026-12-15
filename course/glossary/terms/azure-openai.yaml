@@ -1,0 +1,20 @@
+id: azure-openai
+en: Azure OpenAI Service
+he: Azure OpenAI Service
+kind: tool
+domains:
+- ml-ai
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: גישה למודלי שפה דרך Azure, עם אבטחה וציות של הארגון. נפוץ בארגונים שכבר עובדים ב-Azure.
+long: null
+lessons: []
+see:
+- llm
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

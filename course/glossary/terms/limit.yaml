@@ -10,12 +10,16 @@ aliases:
 - limit
 - top
 - fetch first
+- top n
 short: הסעיף שחותך את התוצאה ל-N שורות. בלי ORDER BY הוא מחזיר שורות שרירותיות.
 long: null
-lessons: []
+lessons:
+- m20-l3
 see:
 - order-by
+- pagination
+- select
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

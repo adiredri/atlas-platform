@@ -13,7 +13,8 @@ aliases:
 - semantic_layer
 short: הגדרה אחת ומרכזית של מדדים ומושגים עסקיים, כדי שכל דוח יחשב "הכנסה" באותה צורה.
 long: null
-lessons: []
+lessons:
+- m13-l3
 see:
 - star-schema
 - metric-definition

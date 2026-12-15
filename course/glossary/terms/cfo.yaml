@@ -1,0 +1,22 @@
+id: cfo
+en: CFO
+he: מנהל כספים
+kind: role
+domains:
+- business
+- roles
+tier: 1
+icon: null
+aliases:
+- chief financial officer
+- סמנכל כספים
+short: אחראי על התקציב, הדיווח הפיננסי והחלטות השקעה. בעל עניין מרכזי בעלויות ענן וב-FinOps.
+long: null
+lessons: []
+see:
+- c-level
+- finops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

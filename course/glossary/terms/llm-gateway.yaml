@@ -1,0 +1,21 @@
+id: llm-gateway
+en: AI gateway
+he: שער AI
+kind: term
+domains:
+- ai-architecture
+tier: 3
+icon: null
+aliases:
+- llm gateway
+- model gateway
+short: 'שכבה אחת שדרכה עוברות כל הקריאות למודלים: ניתוב בין ספקים, בקרת מפתחות, מכסות, לוגים ועלויות.'
+long: null
+lessons: []
+see:
+- openai-api
+- finops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

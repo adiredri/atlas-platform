@@ -1,0 +1,21 @@
+id: optimistic-concurrency
+en: Optimistic concurrency control
+he: בקרת מקביליות אופטימית
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- optimistic locking
+- occ
+short: כותבים מניחים שלא תהיה התנגשות ובודקים רק בסוף. אם מישהו שינה בינתיים את אותם נתונים, הכתיבה נכשלת ומנסים שוב.
+long: null
+lessons: []
+see:
+- delta-lake
+- retry
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

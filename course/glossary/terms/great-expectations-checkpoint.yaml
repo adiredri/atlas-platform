@@ -1,0 +1,20 @@
+id: great-expectations-checkpoint
+en: GX Checkpoint
+he: GX Checkpoint
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- checkpoint gx
+short: ב-Great Expectations, הגדרה שמריצה סט כללים על נתונים ומחליטה מה לעשות בכישלון.
+long: null
+lessons: []
+see:
+- great-expectations
+- expectations
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

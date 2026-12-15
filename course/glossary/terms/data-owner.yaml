@@ -1,0 +1,22 @@
+id: data-owner
+en: Data owner
+he: בעל נתונים
+kind: role
+domains:
+- governance
+- business
+tier: 2
+icon: null
+aliases:
+- owner
+- בעלות על נתונים
+short: 'האדם שאחראי עסקית על קבוצת נתונים: מי מורשה לראות אותה, מה משמעותה ומה רמת האיכות הנדרשת.'
+long: null
+lessons: []
+see:
+- data-steward
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

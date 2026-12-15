@@ -1,0 +1,22 @@
+id: coo
+en: COO
+he: מנהל תפעול
+kind: role
+domains:
+- business
+- roles
+tier: 2
+icon: null
+aliases:
+- chief operating officer
+- סמנכל תפעול
+short: אחראי על ההפעלה היומיומית של החברה. בביטוח מנהל לרוב תהליכי שירות, תביעות וחיתום.
+long: null
+lessons: []
+see:
+- c-level
+- operations-dashboard
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

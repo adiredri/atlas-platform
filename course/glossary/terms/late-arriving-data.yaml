@@ -13,7 +13,9 @@ aliases:
 short: אירוע שקרה בתאריך מסוים אבל מגיע למערכת הרבה אחרי. מחייב MERGE ולא append, ושאלה מה לעשות עם תקופות
   שכבר נסגרו. ADR 0008.
 long: null
-lessons: []
+lessons:
+- m01-l3
+- m06-l3
 see:
 - watermark
 - merge

@@ -1,0 +1,20 @@
+id: ollama
+en: Ollama
+he: Ollama
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 3
+icon: ollama
+aliases: []
+short: כלי להרצת מודלי שפה פתוחים על מחשב מקומי בפקודה אחת.
+long: null
+lessons: []
+see:
+- llm
+- hugging-face
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

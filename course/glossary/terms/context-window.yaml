@@ -1,0 +1,21 @@
+id: context-window
+en: Context window
+he: חלון הקשר
+kind: term
+domains:
+- ml-ai
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- context length
+short: כמות הטקסט, בטוקנים, שהמודל יכול לראות בבת אחת בקלט ובפלט. מה שחורג ממנו לא נראה למודל.
+long: null
+lessons: []
+see:
+- token
+- prompt-engineering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

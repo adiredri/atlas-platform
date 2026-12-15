@@ -1,0 +1,21 @@
+id: customer-lifetime-value
+en: Customer lifetime value
+he: ערך חיי לקוח
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- clv
+- ltv
+short: הערכה כמה הכנסה לקוח צפוי להביא לאורך כל קשרו עם החברה. עוזרת להחליט כמה כדאי להשקיע ברכישתו.
+long: null
+lessons: []
+see:
+- churn
+- roi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

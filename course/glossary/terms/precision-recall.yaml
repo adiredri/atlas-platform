@@ -1,0 +1,22 @@
+id: precision-recall
+en: Precision and recall
+he: דיוק ושליפה
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- precision
+- recall
+- f1
+short: 'דיוק: מתוך מה שסימנו, כמה נכון. שליפה: מתוך מה שהיה נכון, כמה מצאנו. בין השניים יש תמיד מחיר.'
+long: null
+lessons: []
+see:
+- anomaly-detection
+- overfitting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

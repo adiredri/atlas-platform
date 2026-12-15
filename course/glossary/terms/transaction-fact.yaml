@@ -1,0 +1,20 @@
+id: transaction-fact
+en: Transaction fact table
+he: עובדת טרנזקציות
+kind: term
+domains:
+- modeling
+tier: 2
+icon: null
+aliases:
+- transactional fact
+short: שורה אחת לכל אירוע בודד בזמן אמת, בדרגת הפירוט הנמוכה ביותר. הסוג הנפוץ ביותר של טבלת עובדות.
+long: null
+lessons: []
+see:
+- fact-table
+- grain
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

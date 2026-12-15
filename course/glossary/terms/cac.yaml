@@ -1,0 +1,20 @@
+id: cac
+en: CAC
+he: עלות רכישת לקוח
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- customer acquisition cost
+short: כמה עולה בממוצע להביא לקוח חדש. משווים אותה לערך חיי הלקוח כדי לבדוק כדאיות.
+long: null
+lessons: []
+see:
+- customer-lifetime-value
+- sales-funnel
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

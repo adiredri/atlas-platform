@@ -13,7 +13,8 @@ aliases:
 - צנרת
 short: 'רצף שלבים שמעביר נתונים ממקור ליעד ומעבד אותם בדרך. בפרויקט: מקורות, Bronze, Silver, Gold.'
 long: null
-lessons: []
+lessons:
+- m-1-l9
 see:
 - elt
 - orchestration

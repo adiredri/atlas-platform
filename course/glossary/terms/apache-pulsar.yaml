@@ -1,0 +1,20 @@
+id: apache-pulsar
+en: Apache Pulsar
+he: Apache Pulsar
+kind: tool
+domains:
+- streaming
+tier: 3
+icon: apachepulsar
+aliases:
+- pulsar
+short: פלטפורמת הודעות וזרמים, חלופה ל-Kafka עם הפרדה בין שכבת ההודעות לשכבת האחסון.
+long: null
+lessons: []
+see:
+- apache-kafka
+- message-broker
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

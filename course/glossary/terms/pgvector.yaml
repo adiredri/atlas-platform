@@ -1,0 +1,21 @@
+id: pgvector
+en: pgvector
+he: pgvector
+kind: tool
+domains:
+- ml-ai
+- storage
+tier: 3
+icon: null
+aliases:
+- postgres vector
+short: הרחבה ל-PostgreSQL שמוסיפה עמודות וקטוריות וחיפוש דמיון, כך שאפשר להישאר במסד אחד.
+long: null
+lessons: []
+see:
+- vector-database
+- postgresql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

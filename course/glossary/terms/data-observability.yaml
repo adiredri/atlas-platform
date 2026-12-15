@@ -15,7 +15,8 @@ aliases:
 short: 'ניטור בריאות הנתונים עצמם: עדכניות, נפח, סכמה, התפלגות ו-lineage, כדי לגלות בעיות לפני שהמשתמש
   מגלה. בפרויקט: monitoring/health.py.'
 long: null
-lessons: []
+lessons:
+- m12-l1
 see:
 - data-freshness
 - alerting

@@ -1,0 +1,22 @@
+id: audit-trail
+en: Audit trail
+he: שביל ביקורת
+kind: term
+domains:
+- governance
+- security
+tier: 2
+icon: null
+aliases:
+- audit logging
+- who did what
+short: תיעוד בלתי ניתן לשינוי של מי עשה מה ומתי. נדרש בגופים מפוקחים ושימושי בחקירת תקלות.
+long: null
+lessons: []
+see:
+- audit-log
+- compliance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

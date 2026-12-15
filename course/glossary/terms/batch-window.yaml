@@ -1,0 +1,22 @@
+id: batch-window
+en: Batch window
+he: חלון אצווה
+kind: term
+domains:
+- ingestion
+- orchestration
+tier: 2
+icon: null
+aliases:
+- processing window
+- חלון עיבוד
+short: פרק הזמן בלילה שבו מותר לרוץ עיבוד כבד בלי לפגוע בשימוש היומי, ושבסופו הנתונים חייבים להיות מוכנים.
+long: null
+lessons: []
+see:
+- batch-processing
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

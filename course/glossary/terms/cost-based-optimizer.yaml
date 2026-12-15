@@ -1,0 +1,21 @@
+id: cost-based-optimizer
+en: Cost-based optimizer
+he: אופטימייזר מבוסס עלות
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- cbo
+- optimizer
+short: מעריך כמה עולה כל תוכנית ביצוע אפשרית לפי סטטיסטיקות על הנתונים, ובוחר את הזולה ביותר.
+long: null
+lessons: []
+see:
+- query-plan
+- catalyst-optimizer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

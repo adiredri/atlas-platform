@@ -1,0 +1,20 @@
+id: temporal
+en: Temporal
+he: Temporal
+kind: tool
+domains:
+- orchestration
+- architecture
+tier: 3
+icon: temporal
+aliases: []
+short: מערכת להרצת תהליכים ארוכים וחסינים לכשל, בקוד רגיל, עם שמירת מצב וניסיונות חוזרים אוטומטיים.
+long: null
+lessons: []
+see:
+- workflow-as-code
+- retry
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

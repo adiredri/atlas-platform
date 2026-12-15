@@ -13,7 +13,8 @@ aliases:
 short: 'שיטת מידול למחסנים גדולים: hubs (ישויות), links (קשרים) ו-satellites (תכונות והיסטוריה). נועדה
   לשינוי קל ולמעקב מלא, במחיר של יותר טבלאות.'
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - star-schema
 - data-modeling

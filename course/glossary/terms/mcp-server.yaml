@@ -1,0 +1,21 @@
+id: mcp-server
+en: MCP server
+he: שרת MCP
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- model context protocol server
+- mcp tools
+short: שרת שמציג כלים ומקורות מידע בפרוטוקול MCP, כך שכל אפליקציית AI תואמת יכולה להשתמש בהם.
+long: null
+lessons: []
+see:
+- mcp
+- ai-agent
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

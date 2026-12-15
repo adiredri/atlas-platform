@@ -1,0 +1,22 @@
+id: drift-detection
+en: Infrastructure drift
+he: סטיית תשתית
+kind: term
+domains:
+- devops
+- cloud
+tier: 3
+icon: null
+aliases:
+- configuration drift
+- terraform plan
+short: הבדל בין מה שהוגדר בקוד לבין מה שרץ בפועל, למשל אחרי שינוי ידני בקונסולה. terraform plan חושף אותו.
+long: null
+lessons: []
+see:
+- infrastructure-as-code
+- terraform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

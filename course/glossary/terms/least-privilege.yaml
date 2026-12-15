@@ -1,14 +1,23 @@
 id: least-privilege
-en: "least privilege"
-he: "הרשאה מינימלית"
+en: least privilege
+he: הרשאה מינימלית
 kind: term
 domains:
 - security
 - governance
 tier: 2
 icon: null
-aliases: []
-short: "כל משתמש מקבל רק את ההרשאות שהוא צריך לעבודתו. בפרויקט: אנליסטים מקבלים רק את סכמת ה-serving, ולא את הטבלאות הפיזיות."
-lessons: []
-see: []
-status: stub
+aliases:
+- principle of least privilege
+short: 'כל משתמש מקבל רק את ההרשאות שהוא צריך לעבודתו. בפרויקט: אנליסטים מקבלים רק את סכמת ה-serving, ולא את הטבלאות הפיזיות.'
+lessons:
+- m10-l3
+see:
+- rbac
+- row-level-security
+- service-principal
+- zero-trust
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

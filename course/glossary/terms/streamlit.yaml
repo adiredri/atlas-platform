@@ -1,0 +1,20 @@
+id: streamlit
+en: Streamlit
+he: Streamlit
+kind: tool
+domains:
+- serving-bi
+- languages
+tier: 2
+icon: streamlit
+aliases: []
+short: ספריית פייתון ליצירת אפליקציות נתונים אינטראקטיביות עם מעט קוד.
+long: null
+lessons: []
+see:
+- python
+- dashboard
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

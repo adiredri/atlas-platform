@@ -1,0 +1,21 @@
+id: stakeholder-map
+en: Stakeholder map
+he: מפת בעלי עניין
+kind: term
+domains:
+- business
+- product-management
+tier: 2
+icon: null
+aliases:
+- power interest grid
+short: תרשים שממפה כל בעל עניין לפי השפעה והתעניינות, כדי להחליט כמה ואיך לשתף אותו.
+long: null
+lessons: []
+see:
+- stakeholder
+- raci
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

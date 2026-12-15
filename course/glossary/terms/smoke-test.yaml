@@ -1,13 +1,22 @@
 id: smoke-test
-en: "smoke test"
-he: "בדיקת עשן"
+en: smoke test
+he: בדיקת עשן
 kind: term
 domains:
 - devops
 tier: 2
 icon: null
-aliases: []
-short: "הרצה קצרה מקצה לקצה על מעט נתונים, שבודקת שהמערכת עולה ועובדת בכלל. בפרויקט: שני ימי נתונים סינתטיים דרך כל הצינור."
-lessons: []
-see: []
-status: stub
+aliases:
+- sanity test
+- smoke
+short: 'הרצה קצרה מקצה לקצה על מעט נתונים, שבודקת שהמערכת עולה ועובדת בכלל. בפרויקט: שני ימי נתונים סינתטיים דרך כל הצינור.'
+lessons:
+- m11-l1
+see:
+- ci-cd
+- github-actions
+- integration-test
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

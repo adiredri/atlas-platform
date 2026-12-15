@@ -1,0 +1,22 @@
+id: cache-persist
+en: Cache and persist
+he: שמירה בזיכרון
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- cache
+- persist
+- df.cache
+short: שמירת תוצאת ביניים בזיכרון או בדיסק כדי לא לחשב אותה מחדש בכל שימוש. כדאי רק כשמשתמשים בה כמה פעמים.
+long: null
+lessons: []
+see:
+- lazy-evaluation
+- dataframe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

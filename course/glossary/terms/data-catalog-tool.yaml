@@ -1,0 +1,21 @@
+id: data-catalog-tool
+en: Data catalog tool
+he: כלי קטלוג נתונים
+kind: term
+domains:
+- governance
+tier: 2
+icon: null
+aliases:
+- catalog tool
+- data discovery
+short: 'מערכת שמרכזת מידע על נתונים, מאפשרת חיפוש ומציגה בעלים, שושלת ואיכות. דוגמאות: DataHub, Collibra, Alation.'
+long: null
+lessons: []
+see:
+- catalog
+- metadata-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

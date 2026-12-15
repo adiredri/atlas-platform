@@ -1,0 +1,23 @@
+id: observability-three-pillars
+en: Logs, metrics and traces
+he: לוגים, מדדים ועקבות
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases:
+- three pillars
+- opentelemetry
+- tracing
+short: 'שלושת סוגי המידע לניטור: לוגים מתארים אירועים, מדדים מספרים התנהגות לאורך זמן, ו-traces עוקבים אחרי בקשה בין רכיבים.'
+long: null
+lessons: []
+see:
+- observability-logs
+- alerting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

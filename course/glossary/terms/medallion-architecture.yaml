@@ -13,7 +13,9 @@ aliases:
 - medallion_architecture
 short: 'חלוקה לשלוש שכבות: Bronze גולמי, Silver נקי ומאומת, Gold מוכן לעסק. ADR 0001 בפרויקט.'
 long: library/medallion-architecture.md
-lessons: []
+lessons:
+- m00-l1
+- m02-l1
 see:
 - bronze-layer
 - silver-layer

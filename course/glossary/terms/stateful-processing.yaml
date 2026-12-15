@@ -1,0 +1,21 @@
+id: stateful-processing
+en: Stateful stream processing
+he: עיבוד זרם עם מצב
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- stateful
+- state store
+short: חישוב שזוכר מידע בין אירועים, כמו ספירה או צירוף של שני זרמים. המצב נשמר ב-checkpoint כדי לשרוד כשל.
+long: null
+lessons: []
+see:
+- state-management
+- checkpoint
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

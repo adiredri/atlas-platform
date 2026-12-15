@@ -14,7 +14,9 @@ aliases:
 short: 'מצב שבו המקור משנה את המבנה בלי להודיע: עמודה נוספת, שם שונה או טיפוס אחר. בפרויקט drift_report
   מזהה אותו מול החוזה.'
 long: null
-lessons: []
+lessons:
+- m02-l3
+- m07-l4
 see:
 - data-contract
 - schema-evolution

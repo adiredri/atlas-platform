@@ -1,0 +1,21 @@
+id: claude-skills
+en: Agent Skills
+he: Agent Skills
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- skills
+- skill.md
+short: חבילות של הוראות וקבצים שמלמדות סוכן לבצע משימה מסוימת, ונטענות רק כשצריך. מקטינות את הקשר הקבוע.
+long: null
+lessons: []
+see:
+- claude-code
+- context-window
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

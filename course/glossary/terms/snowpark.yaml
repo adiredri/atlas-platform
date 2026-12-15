@@ -1,0 +1,19 @@
+id: snowpark
+en: Snowpark
+he: Snowpark
+kind: tool
+domains:
+- processing
+tier: 3
+icon: snowflake
+aliases: []
+short: ממשק תכנות ב-Snowflake שמאפשר לכתוב עיבוד ב-Python או Java שרץ בתוך המחסן.
+long: null
+lessons: []
+see:
+- snowflake
+- dataframe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

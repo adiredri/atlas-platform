@@ -1,0 +1,20 @@
+id: spark-structured-streaming
+en: Spark Structured Streaming
+he: Spark Structured Streaming
+kind: tool
+domains:
+- streaming
+- processing
+tier: 1
+icon: apachespark
+aliases: []
+short: 'מנוע הזרם של Spark: כותבים אותו קוד כמו ב-DataFrame והמנוע מעבד נתונים חדשים בצורה מצטברת.'
+long: null
+lessons: []
+see:
+- apache-spark
+- micro-batch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

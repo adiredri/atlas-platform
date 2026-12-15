@@ -13,7 +13,8 @@ aliases:
 short: 'עונה על שאלות עסקיות מתוך נתונים: שאילתות, דוחות, ניתוח וסיפור. משתמש בכלי BI ו-SQL, ותלוי בנתונים
   אמינים שהמהנדס מכין.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - bi-developer
 - analytics-engineer

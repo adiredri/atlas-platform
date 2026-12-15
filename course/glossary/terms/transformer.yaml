@@ -1,0 +1,21 @@
+id: transformer
+en: Transformer
+he: טרנספורמר
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- transformers
+- attention is all you need
+short: ארכיטקטורת רשת נוירונים שמבוססת על מנגנון תשומת לב (attention), ושעומדת בבסיס מודלי שפה גדולים.
+long: null
+lessons: []
+see:
+- llm
+- attention
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

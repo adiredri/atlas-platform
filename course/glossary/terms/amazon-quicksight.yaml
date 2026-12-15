@@ -1,0 +1,20 @@
+id: amazon-quicksight
+en: Amazon QuickSight
+he: Amazon QuickSight
+kind: tool
+domains:
+- serving-bi
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: כלי BI מנוהל של AWS לדשבורדים, עם תמחור לפי משתמש וחיבור ישיר ל-Athena ול-Redshift.
+long: null
+lessons: []
+see:
+- business-intelligence
+- amazon-athena
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

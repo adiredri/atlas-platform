@@ -1,0 +1,21 @@
+id: sliding-window
+en: Sliding window
+he: חלון נע
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- hopping window
+- חלון חופף
+short: חלון זמן שזז בצעדים קטנים מגודלו ולכן חופף לחלון הבא. אירוע אחד יכול להשתייך לכמה חלונות.
+long: null
+lessons: []
+see:
+- tumbling-window
+- session-window
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

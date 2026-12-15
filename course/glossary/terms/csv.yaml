@@ -13,7 +13,8 @@ aliases:
 short: קובץ טקסט שבו כל שורה היא רשומה והערכים מופרדים בפסיק. פשוט וקריא, אבל בלי טיפוסים, בלי סכמה ובלי
   דחיסה.
 long: null
-lessons: []
+lessons:
+- m-1-l3
 see:
 - json
 - apache-parquet

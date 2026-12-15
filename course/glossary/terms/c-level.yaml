@@ -1,0 +1,21 @@
+id: c-level
+en: C-level
+he: הנהלה בכירה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- c suite
+- csuite
+short: 'תפקידי ההנהלה הבכירה עם C בראשם: מנכ"ל (CEO), כספים (CFO), טכנולוגיה (CTO), נתונים (CDO) ועוד.'
+long: null
+lessons: []
+see:
+- ceo
+- cdo
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

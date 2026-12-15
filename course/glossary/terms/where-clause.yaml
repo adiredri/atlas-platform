@@ -11,11 +11,14 @@ aliases:
 - filter
 short: הסעיף שמשאיר רק את השורות שמקיימות תנאי. הוא רץ לפני החישובים ולכן חוסך עבודה.
 long: null
-lessons: []
+lessons:
+- m20-l2
 see:
-- select
+- having
 - 'null'
+- predicate-pushdown
+- select
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

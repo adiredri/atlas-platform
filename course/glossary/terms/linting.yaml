@@ -1,0 +1,21 @@
+id: linting
+en: Linting
+he: בדיקת סגנון קוד
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- linter
+- static analysis
+short: ניתוח קוד בלי להריץ אותו כדי למצוא שגיאות נפוצות וחריגות מסגנון. הכלי בפרויקט הוא ruff.
+long: null
+lessons: []
+see:
+- ruff
+- type-checking
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

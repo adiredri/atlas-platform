@@ -1,0 +1,21 @@
+id: data-minimization
+en: Data minimization
+he: צמצום נתונים
+kind: term
+domains:
+- governance
+- security
+tier: 2
+icon: null
+aliases:
+- minimisation
+short: עיקרון לאסוף ולשמור רק את מה שנחוץ למטרה. מקטין סיכון, עלות והיקף חשיפה בדליפה.
+long: null
+lessons: []
+see:
+- pii
+- gdpr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

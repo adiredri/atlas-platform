@@ -1,0 +1,21 @@
+id: risk-register
+en: Risk register
+he: רישום סיכונים
+kind: term
+domains:
+- business
+- product-management
+tier: 2
+icon: null
+aliases:
+- risk log
+short: רשימה של סיכונים בפרויקט, עם הסתברות, השפעה, בעלים ופעולה. מתעדכנת לאורך הפרויקט.
+long: null
+lessons: []
+see:
+- project-manager
+- risk-assessment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

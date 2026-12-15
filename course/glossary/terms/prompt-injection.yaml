@@ -1,0 +1,22 @@
+id: prompt-injection
+en: Prompt injection
+he: הזרקת פרומפט
+kind: term
+domains:
+- ai-architecture
+- security
+tier: 1
+icon: null
+aliases:
+- jailbreak
+- indirect injection
+short: תקיפה שבה טקסט שהמודל קורא, כמו אתר או מסמך, מנסה לשנות את הוראותיו. נפתרת בהפרדת הרשאות ולא רק בניסוח.
+long: null
+lessons: []
+see:
+- guardrails
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

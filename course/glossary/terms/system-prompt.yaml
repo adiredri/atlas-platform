@@ -1,0 +1,20 @@
+id: system-prompt
+en: System prompt
+he: הוראת מערכת
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- system message
+short: 'הוראות שמעצבות את התנהגות המודל לאורך השיחה כולה: תפקיד, סגנון וגבולות. נפרדות מהודעות המשתמש.'
+long: null
+lessons: []
+see:
+- prompt-engineering
+- guardrails
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

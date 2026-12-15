@@ -1,0 +1,22 @@
+id: fine-tuning
+en: Fine-tuning
+he: כיוונון עדין
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- finetuning
+- lora
+- peft
+short: המשך אימון של מודל קיים על נתונים ספציפיים, כדי לשנות סגנון או משימה. לרוב לא דרוש כשפרומפט ו-RAG מספיקים.
+long: null
+lessons: []
+see:
+- llm
+- rag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

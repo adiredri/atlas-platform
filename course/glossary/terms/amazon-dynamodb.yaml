@@ -1,0 +1,22 @@
+id: amazon-dynamodb
+en: Amazon DynamoDB
+he: Amazon DynamoDB
+kind: tool
+domains:
+- storage
+- cloud
+tier: 2
+icon: null
+aliases:
+- dynamodb
+- dynamo
+short: מסד מפתח-ערך ומסמכים מנוהל של AWS, בנוי לעומסי קריאה וכתיבה גדולים בהשהיה נמוכה. מתאים ליישומים, פחות לניתוח.
+long: null
+lessons: []
+see:
+- nosql
+- amazon-web-services
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

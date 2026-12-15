@@ -1,0 +1,19 @@
+id: databricks-notebooks
+en: Databricks notebooks
+he: מחברות Databricks
+kind: tool
+domains:
+- processing
+tier: 1
+icon: databricks
+aliases: []
+short: מחברות שיתופיות שמריצות Python, SQL ו-Scala על אשכול, ומשמשות לפיתוח, חקירה והרצה.
+long: null
+lessons: []
+see:
+- jupyter
+- databricks
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

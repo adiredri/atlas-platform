@@ -1,0 +1,19 @@
+id: databricks-sql
+en: Databricks SQL
+he: Databricks SQL
+kind: tool
+domains:
+- serving-bi
+tier: 2
+icon: databricks
+aliases: []
+short: 'שכבת המחסן ב-Databricks: SQL warehouses, עורך שאילתות ודשבורדים מעל טבלאות Delta.'
+long: null
+lessons: []
+see:
+- sql-warehouse
+- databricks
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

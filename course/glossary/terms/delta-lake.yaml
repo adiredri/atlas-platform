@@ -12,7 +12,8 @@ aliases:
 - delta_lake
 short: שכבה מעל קבצי Parquet שמוסיפה טרנזקציות ACID, MERGE, time travel ואכיפת סכמה. בסיס הפרויקט.
 long: library/delta-lake.md
-lessons: []
+lessons:
+- m03-l1
 see:
 - apache-iceberg
 - apache-parquet

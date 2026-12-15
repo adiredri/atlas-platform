@@ -1,0 +1,23 @@
+id: golden-dataset
+en: Golden dataset
+he: סט נתוני זהב לבדיקות
+kind: term
+domains:
+- quality
+- devops
+tier: 2
+icon: null
+aliases:
+- test fixtures
+- test dataset
+- fixtures
+short: קבוצת נתונים קטנה עם תוצאה צפויה ידועה, שמשמשת לבדוק שהצינור מחשב נכון אחרי כל שינוי.
+long: null
+lessons: []
+see:
+- smoke-test
+- test-pyramid
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: capex-opex
+en: CapEx and OpEx
+he: הוצאה הונית והוצאה שוטפת
+kind: term
+domains:
+- business
+- cloud
+tier: 2
+icon: null
+aliases:
+- capex
+- opex
+short: CapEx היא השקעה ברכוש לאורך שנים, כמו שרתים. OpEx היא הוצאה שוטפת, כמו מנוי ענן. מעבר לענן מעביר מ-CapEx ל-OpEx.
+long: null
+lessons: []
+see:
+- budget
+- cloud-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

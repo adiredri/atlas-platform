@@ -1,0 +1,22 @@
+id: ai-solution-architect
+en: AI Solution Architect
+he: ארכיטקט פתרונות AI
+kind: role
+domains:
+- ai-architecture
+- roles
+tier: 1
+icon: null
+aliases:
+- ai architect
+- ארכיטקט בינה מלאכותית
+short: 'מתכנן פתרונות שמשלבים מודלי שפה בתהליכים ובנתונים של הארגון: ארכיטקטורה, עלות, אבטחה, הערכה וממשל.'
+long: null
+lessons: []
+see:
+- data-architect
+- ai-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

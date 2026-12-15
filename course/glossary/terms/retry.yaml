@@ -13,7 +13,8 @@ aliases:
 short: 'הרצה חוזרת אוטומטית של משימה שנכשלה, בדרך כלל עם המתנה ביניהן. עובד רק אם המשימה אידמפוטנטית.
   בפרויקט: max_retries ב-job.'
 long: null
-lessons: []
+lessons:
+- m02-l5
 see:
 - idempotency
 - orchestration

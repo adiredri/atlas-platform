@@ -11,7 +11,8 @@ aliases:
 - common table expression
 short: חלק מכונה בשם בתוך שאילתה, בעזרת WITH, כדי לפרק שאילתה ארוכה לצעדים קריאים. נקרא Common Table Expression.
 long: null
-lessons: []
+lessons:
+- m22-l2
 see:
 - sql
 - window-function

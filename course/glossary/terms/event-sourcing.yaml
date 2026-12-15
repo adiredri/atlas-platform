@@ -1,0 +1,21 @@
+id: event-sourcing
+en: Event sourcing
+he: אירוע כמקור האמת
+kind: term
+domains:
+- architecture
+- streaming
+tier: 3
+icon: null
+aliases:
+- event store
+short: במקום לשמור את המצב הנוכחי, שומרים את כל האירועים שהובילו אליו. המצב נגזר מהשחזור שלהם, וההיסטוריה זמינה תמיד.
+long: null
+lessons: []
+see:
+- stream-processing
+- cdc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

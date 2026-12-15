@@ -8,13 +8,16 @@ tier: 1
 icon: null
 aliases:
 - having
+- having clause
 short: הסעיף שמסנן קבוצות אחרי GROUP BY, לפי תוצאת פונקציית צבירה. WHERE מסנן שורות לפני הקיבוץ.
 long: null
-lessons: []
+lessons:
+- m21-l2
 see:
+- aggregate-function
 - group-by
 - where-clause
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

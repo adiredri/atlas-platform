@@ -1,0 +1,21 @@
+id: compaction
+en: Compaction
+he: איחוד קבצים
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- file compaction
+- קומפקשן
+short: איחוד של הרבה קבצים קטנים לפחות קבצים גדולים, כדי להאיץ קריאות ולהקטין עומס על המטא-דאטה.
+long: null
+lessons: []
+see:
+- small-files-problem
+- optimize-vacuum
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

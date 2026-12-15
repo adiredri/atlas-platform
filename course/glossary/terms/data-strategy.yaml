@@ -1,0 +1,21 @@
+id: data-strategy
+en: Data strategy
+he: אסטרטגיית נתונים
+kind: term
+domains:
+- business
+- architecture
+tier: 2
+icon: null
+aliases:
+- data and ai strategy
+short: 'תוכנית ארוכת טווח איך הארגון ישתמש בנתונים כדי להשיג מטרות עסקיות: יעדים, יכולות, ארגון, טכנולוגיה וממשל.'
+long: null
+lessons: []
+see:
+- head-of-data
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

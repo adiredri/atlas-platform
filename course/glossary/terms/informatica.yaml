@@ -1,0 +1,20 @@
+id: informatica
+en: Informatica
+he: Informatica
+kind: tool
+domains:
+- ingestion
+- governance
+tier: 3
+icon: null
+aliases: []
+short: חברת תוכנה לכלי אינטגרציה, איכות וניהול נתונים בארגונים גדולים, כולל PowerCenter ו-IDMC.
+long: null
+lessons: []
+see:
+- etl
+- data-quality
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: business-glossary
+en: Business glossary
+he: מילון עסקי
+kind: term
+domains:
+- governance
+- business
+tier: 2
+icon: null
+aliases:
+- glossary
+short: הגדרות אחידות של מושגים עסקיים, כמו מה נחשב לקוח פעיל. מונע ממחלקות לדווח מספרים שונים על אותו מושג.
+long: null
+lessons: []
+see:
+- data-dictionary
+- metric-definition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

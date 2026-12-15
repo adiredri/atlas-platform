@@ -11,7 +11,8 @@ aliases:
 - גיט
 short: שומר היסטוריה של כל שינוי בקוד ומאפשר עבודה במקביל בענפים. כל הפרויקט מנוהל בו.
 long: library/git.md
-lessons: []
+lessons:
+- m-1-l7
 see:
 - git-branch
 - github

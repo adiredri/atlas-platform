@@ -1,0 +1,20 @@
+id: retention
+en: Retention
+he: שימור
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- customer retention
+short: היכולת להשאיר לקוחות או משתמשים לאורך זמן. הצד המשלים של churn.
+long: null
+lessons: []
+see:
+- churn
+- cohort-analysis
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

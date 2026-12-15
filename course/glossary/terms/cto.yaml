@@ -1,0 +1,22 @@
+id: cto
+en: CTO
+he: מנהל טכנולוגיות
+kind: role
+domains:
+- business
+- roles
+tier: 1
+icon: null
+aliases:
+- chief technology officer
+- סמנכל טכנולוגיות
+short: אחראי על האסטרטגיה והארכיטקטורה הטכנולוגית של החברה. לעיתים מנהל גם את תשתיות הנתונים.
+long: null
+lessons: []
+see:
+- c-level
+- data-architect
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

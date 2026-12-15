@@ -1,0 +1,21 @@
+id: tumbling-window
+en: Tumbling window
+he: חלון לא חופף
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- fixed window
+- חלון קבוע
+short: חלון זמן בגודל קבוע שלא חופף לחלון הבא, למשל כל חמש דקות. כל אירוע שייך לחלון אחד.
+long: null
+lessons: []
+see:
+- window-streaming
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

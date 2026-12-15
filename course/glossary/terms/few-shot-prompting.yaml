@@ -1,0 +1,22 @@
+id: few-shot-prompting
+en: Few-shot prompting
+he: פרומפט עם דוגמאות
+kind: term
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- few shot
+- in-context learning
+short: מציגים למודל כמה דוגמאות של קלט ופלט רצוי בתוך הפרומפט, והוא ממשיך באותו דפוס בלי אימון נוסף.
+long: null
+lessons: []
+see:
+- prompt-engineering
+- system-prompt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

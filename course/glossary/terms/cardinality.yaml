@@ -1,0 +1,22 @@
+id: cardinality
+en: Cardinality
+he: עוצמה (מספר ערכים ייחודיים)
+kind: term
+domains:
+- modeling
+- processing
+tier: 1
+icon: null
+aliases:
+- ייחודיות
+- high cardinality
+short: מספר הערכים השונים בעמודה. עמודה עם הרבה ערכים ייחודיים, כמו מזהה, שונה מאוד מעמודה עם מעט ערכים, כמו סטטוס.
+long: null
+lessons: []
+see:
+- primary-key
+- partitioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

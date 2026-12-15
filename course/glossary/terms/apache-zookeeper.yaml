@@ -1,0 +1,19 @@
+id: apache-zookeeper
+en: Apache ZooKeeper
+he: Apache ZooKeeper
+kind: tool
+domains:
+- architecture
+tier: 3
+icon: null
+aliases: []
+short: שירות תיאום למערכות מבוזרות. ב-Kafka הוחלף ב-KRaft.
+long: null
+lessons: []
+see:
+- apache-kafka
+- distributed-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

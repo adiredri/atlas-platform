@@ -1,0 +1,20 @@
+id: vertex-ai
+en: Vertex AI
+he: Vertex AI
+kind: tool
+domains:
+- ml-ai
+- cloud
+tier: 3
+icon: googlecloud
+aliases: []
+short: פלטפורמת ה-ML וה-AI של גוגל בענן, לאימון, פריסה ושימוש במודלים.
+long: null
+lessons: []
+see:
+- machine-learning
+- google-cloud-platform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

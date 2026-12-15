@@ -12,7 +12,8 @@ aliases:
 short: השלב שבו נתונים מגיעים ממערכות המקור אל הפלטפורמה שלנו, ונשמרים כמו שהם. מוסיפים מידע טכני כמו
   מקור וזמן קליטה.
 long: null
-lessons: []
+lessons:
+- m02-l1
 see:
 - bronze-layer
 - auto-loader
