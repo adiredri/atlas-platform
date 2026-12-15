@@ -1,0 +1,41 @@
+id: agencies
+name: agencies
+layer: bronze
+summary: סוכנויות הביטוח שהסוכנים שייכים להן, כפי שהגיעו ממערכת ניהול הסוכנים. נקלטת כצילום מלא בכל הרצה,
+  בלי שום ניקוי.
+grain: שורה אחת לכל סוכנות בכל קובץ שהגיע.
+columns:
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: agency_name
+  type: string
+  nullable: true
+  description: שם הסוכנות.
+- name: agency_type
+  type: string
+  nullable: true
+  description: סוג הסוכנות.
+- name: region
+  type: string
+  nullable: true
+  description: אזור גיאוגרפי של הסוכנות.
+keys:
+  primary:
+  - agency_id
+writer:
+  path: src/commissions_pipeline/ingestion/bronze_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/dim_agency.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.dim_agency
+lessons: []

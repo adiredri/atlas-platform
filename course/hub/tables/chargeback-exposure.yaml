@@ -1,0 +1,68 @@
+id: chargeback-exposure
+name: chargeback_exposure
+layer: gold
+summary: טבלת סיכון. מסמנת סוכנים ששיעור ה-chargebacks שלהם גבוה, סימן מקדים לעסקאות שמתבטלות מהר או לבעיה
+  חמורה יותר.
+grain: שורה אחת לכל סוכן.
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: new_business_commission
+  type: double
+  nullable: true
+  description: עמלה על עסקאות חדשות.
+- name: new_business_count
+  type: bigint
+  nullable: true
+  description: מספר עסקאות חדשות.
+- name: total_chargeback_amount
+  type: double
+  nullable: true
+  description: סך ה-chargebacks לאורך כל התקופה, בערך מוחלט.
+- name: chargeback_count
+  type: bigint
+  nullable: true
+  description: מספר ה-chargebacks.
+- name: chargeback_rate
+  type: double
+  nullable: true
+  description: שיעור ה-chargebacks מתוך עמלת העסקאות החדשות.
+- name: is_high_risk
+  type: boolean
+  nullable: true
+  description: האם שיעור ה-chargebacks גבוה מהסף שהוגדר ל-25 אחוז.
+- name: agent_name
+  type: string
+  nullable: true
+  description: שם הסוכן המלא, שרשור של שם פרטי ושם משפחה. מידע אישי.
+  pii: true
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: tier
+  type: string
+  nullable: true
+  description: דרגת הסוכן. הדרגה קובעת את שיעור העמלה.
+keys:
+  primary:
+  - agent_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+writer:
+  path: src/commissions_pipeline/aggregations/chargeback_exposure.py
+  symbol: run
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_agent
+  - silver.fact_chargebacks
+  - silver.fact_commission_transactions
+  downstream:
+  - serving.chargeback_exposure
+lessons: []

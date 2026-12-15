@@ -1,0 +1,108 @@
+id: fact-premium-collections
+name: fact_premium_collections
+layer: silver
+summary: אירועי הגבייה של ספק הסליקה אחרי פענוח, הסרת כפילויות והמרה לדולר לפי שער as-of. השער שנעשה בו
+  שימוש נשמר בשורה, כך שהתוצאה ניתנת לשחזור.
+grain: שורה אחת לכל אירוע גבייה (event_id).
+columns:
+- name: event_id
+  type: string
+  nullable: true
+  description: מזהה האירוע. זה המפתח שמסיר כפילויות כשהסליקה שולחת אותו אירוע פעמיים.
+- name: event_type
+  type: string
+  nullable: true
+  description: 'סוג האירוע: premium.charged, premium.failed או premium.refunded.'
+- name: occurred_at
+  type: timestamp
+  nullable: true
+  description: מתי האירוע קרה, לפי הסליקה.
+- name: gateway_reference
+  type: string
+  nullable: true
+  description: מספר אסמכתא של ספק הסליקה.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: customer_id
+  type: string
+  nullable: true
+  description: מזהה הלקוח. נחשב מידע אישי ומוסתר (מגובב) בתצוגות המוגנות.
+  pii: true
+- name: billing_period
+  type: string
+  nullable: true
+  description: תקופת החיוב, חודש בפורמט YYYY-MM.
+- name: amount
+  type: double
+  nullable: true
+  description: סכום האירוע במטבע המקורי.
+- name: currency
+  type: string
+  nullable: true
+  description: מטבע החיוב.
+- name: failure_reason
+  type: string
+  nullable: true
+  description: סיבת הכישלון, כשהחיוב נכשל.
+- name: event_date
+  type: date
+  nullable: true
+  description: תאריך האירוע, ללא שעה.
+- name: fx_rate
+  type: double
+  nullable: true
+  description: השער ששימש להמרת האירוע.
+- name: fx_rate_date
+  type: date
+  nullable: true
+  description: תאריך השער ששימש. עד יום האירוע.
+- name: fx_provider
+  type: string
+  nullable: true
+  description: הספק של השער ששימש.
+- name: fx_age_days
+  type: int
+  nullable: true
+  description: כמה ימים לפני האירוע פורסם השער ששימש.
+- name: amount_usd
+  type: double
+  nullable: true
+  description: סכום האירוע בדולר, לפי שער as-of.
+- name: net_collected_usd
+  type: double
+  nullable: true
+  description: 'סכום נטו שנגבה בדולר: חיוב חיובי, זיכוי שלילי.'
+keys:
+  primary:
+  - event_id
+  foreign:
+  - columns:
+    - policy_id
+    references: dim_policy.policy_id
+writer:
+  path: src/commissions_pipeline/transformations/fact_premium_collections.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/premium_collection_recon.py
+  symbol: '@file'
+dq_rules:
+- event_parseable
+- event_id_not_null
+- policy_id_not_null
+- event_type_valid
+- currency_valid
+- amount_positive
+- fx_rate_found
+- fx_rate_fresh
+- schema_required_columns_present
+- schema_no_unexpected_columns
+lineage:
+  upstream:
+  - bronze.payment_events
+  - silver.fx_rates_daily
+  downstream:
+  - gold.premium_collection_recon
+  - serving.fact_premium_collections
+lessons: []

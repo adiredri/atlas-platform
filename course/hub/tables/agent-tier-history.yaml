@@ -1,0 +1,46 @@
+id: agent-tier-history
+name: agent_tier_history
+layer: bronze
+summary: תקופות הדרגה של כל סוכן (Bronze, Silver, Gold, Platinum) כפי שנשלחו. ממנה נבנה ממד הסוכנים עם
+  היסטוריה.
+grain: שורה אחת לכל סוכן לכל תקופת דרגה בכל קובץ שהגיע.
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: tier
+  type: string
+  nullable: true
+  description: דרגת הסוכן. הדרגה קובעת את שיעור העמלה.
+- name: effective_start_date
+  type: string
+  nullable: true
+  description: תחילת התקופה שבה השורה בתוקף.
+- name: effective_end_date
+  type: string
+  nullable: true
+  description: סוף התקופה שבה השורה בתוקף. ריק לגרסה הנוכחית.
+- name: is_current
+  type: string
+  nullable: true
+  description: האם זו הגרסה הנוכחית של הישות.
+keys:
+  primary:
+  - agent_id
+  - effective_start_date
+writer:
+  path: src/commissions_pipeline/ingestion/bronze_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/dim_agent.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.dim_agent
+lessons: []

@@ -1,0 +1,74 @@
+id: serving-dim-agent-crm
+name: dim_agent_crm
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה dim_agent_crm לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל גרסה של סוכן ב-CRM.
+columns:
+- name: agent_crm_sk
+  type: string
+  nullable: true
+  description: מפתח חלופי של גרסת הסוכן ב-CRM.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: email
+  type: string
+  nullable: true
+  description: כתובת דוא"ל. מידע אישי.
+  pii: true
+- name: phone
+  type: string
+  nullable: true
+  description: טלפון. מידע אישי.
+  pii: true
+- name: agent_status
+  type: string
+  nullable: true
+  description: סטטוס הסוכן (למשל פעיל או לא פעיל).
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: op
+  type: string
+  nullable: true
+  description: 'סוג השינוי ב-CDC: r (צילום ראשוני), c (יצירה), u (עדכון), d (מחיקה).'
+- name: lsn
+  type: bigint
+  nullable: true
+  description: מספר רץ שקובע את הסדר האמיתי של השינויים (Log Sequence Number), גם כשהם מגיעים לא לפי הסדר.
+- name: valid_from
+  type: timestamp
+  nullable: true
+  description: תחילת תוקף הגרסה.
+- name: valid_to
+  type: timestamp
+  nullable: true
+  description: סוף תוקף הגרסה. ריק לגרסה הנוכחית.
+- name: is_current
+  type: boolean
+  nullable: true
+  description: האם זו הגרסה הנוכחית של הישות.
+- name: is_deleted
+  type: boolean
+  nullable: true
+  description: האם הגרסה היא קבר (tombstone) של מחיקה.
+- name: is_erased
+  type: boolean
+  nullable: true
+  description: האם המידע האישי נמחק מהגרסה בעקבות בקשת מחיקה.
+keys:
+  primary:
+  - agent_id
+  - lsn
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_agent_crm
+  downstream: []
+lessons: []

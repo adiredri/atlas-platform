@@ -1,0 +1,193 @@
+# Hand-written Hebrew text for the table catalog (course/hub/tables, site hub page).
+# The generator (tools/course_ci/hub) supplies everything that can be derived from the code: columns and
+# types, writer, readers, quality checks, lineage, the job that builds each table. This file supplies what
+# only a person can say: what the table is for, what one row is, and the keys code does not declare.
+#   summary  what the table is and why it exists (Hebrew, two sentences at most)
+#   grain    what one row is
+#   primary  only where it is not the primary key of the table's own data contract
+#   foreign  [{columns: [..], references: table.column}]
+#   source   bronze only: which landing source delivers it (policy_admin, payment_gateway, crm_cdc, fx_vendor)
+#   columns  per-table column descriptions that differ from columns.yaml
+
+# ───────────────────────────── Bronze: raw, as landed, strings only (ADR 0007) ─────────────────────────────
+bronze.agencies:
+  summary: סוכנויות הביטוח שהסוכנים שייכים להן, כפי שהגיעו ממערכת ניהול הסוכנים. נקלטת כצילום מלא בכל הרצה, בלי שום ניקוי.
+  grain: שורה אחת לכל סוכנות בכל קובץ שהגיע.
+  source: policy_admin
+bronze.agents:
+  summary: פרטי הסוכנים (שם, רישיון, סוכנות, סוכן עליון) כפי שנשלחו, כולל כפילויות של קבצי extract חוזרים. מכיל מידע אישי.
+  grain: שורה אחת לכל סוכן בכל קובץ שהגיע.
+  source: policy_admin
+bronze.agent_tier_history:
+  summary: תקופות הדרגה של כל סוכן (Bronze, Silver, Gold, Platinum) כפי שנשלחו. ממנה נבנה ממד הסוכנים עם היסטוריה.
+  grain: שורה אחת לכל סוכן לכל תקופת דרגה בכל קובץ שהגיע.
+  source: policy_admin
+bronze.products:
+  summary: מוצרי הביטוח ושיעור העמלה הבסיסי שלהם, כפי שנשלחו ממערכת ניהול הפוליסות.
+  grain: שורה אחת לכל מוצר בכל קובץ שהגיע.
+  source: policy_admin
+bronze.commission_plans:
+  summary: טבלת שיעורי העמלה לפי מוצר, דרגת סוכן וסוג עסקה לאורך זמן, כפי שנשלחה ממנוע העמלות.
+  grain: שורה אחת לכל תוכנית עמלה לכל תקופת תוקף בכל קובץ שהגיע.
+  source: policy_admin
+bronze.policies:
+  summary: הפוליסות שהסוכנים מכרו. פוליסה נשלחת שוב כשהיא משתנה (למשל Active ואז Cancelled), ולכן אותה פוליסה מופיעה כמה פעמים.
+  grain: שורה אחת לכל גרסה של פוליסה בכל קובץ שהגיע.
+  source: policy_admin
+bronze.commission_transactions:
+  summary: אירועי העמלה (עסקה חדשה, חידוש, override) כפי שמנוע העמלות שלח, כולל שורות עם סימן שגוי וכפילויות.
+  grain: שורה אחת לכל אירוע עמלה בכל קובץ שהגיע.
+  source: policy_admin
+bronze.chargebacks:
+  summary: החזרי עמלה (chargebacks) כשפוליסה בוטלה בתוך חלון הביטול. נקלטת באותו אופן כמו שאר הטבלאות, כמחרוזות.
+  grain: שורה אחת לכל chargeback בכל קובץ שהגיע.
+  source: policy_admin
+bronze.payments:
+  summary: מה שמערכת הכספים שילמה בפועל לכל סוכן בכל תקופת תשלום. ההשוואה שלו למה שחושב היא בקרת ההתאמה.
+  grain: שורה אחת לכל תשלום בכל קובץ שהגיע.
+  source: policy_admin
+bronze.payment_events:
+  summary: אירועי הגבייה של ספק הסליקה (חיוב, כישלון, זיכוי), כשורות JSON גולמיות בעמודה אחת. הפענוח נעשה רק ב-Silver, מול החוזה.
+  grain: שורה אחת לכל שורת טקסט בקובץ אירועים. אותו אירוע יכול להגיע פעמיים (at-least-once).
+  source: payment_gateway
+  primary: [_raw]
+  columns:
+    _raw: שורת ה-JSON כפי שהתקבלה, בלי פענוח. כך שורה קטועה או שדה חדש לא מפילים את הקליטה.
+bronze.crm_agent_cdc:
+  summary: פיד השינויים (CDC) של מערכת ה-CRM על פרטי הקשר של הסוכנים, כשורות JSON גולמיות. הסדר האמיתי נקבע ב-Silver לפי ה-lsn.
+  grain: שורה אחת לכל שורת טקסט בקובץ שינויים. אירוע יכול להגיע כפול או לא לפי הסדר.
+  source: crm_cdc
+  primary: [_raw]
+  columns:
+    _raw: שורת ה-JSON של אירוע השינוי, כפי שהתקבלה.
+bronze.fx_rates:
+  summary: "שערי המרה מדולר ל-EUR, GBP ו-ILS משני ספקים: קובץ של הגזברות (הרשמי) וה-API של הבנק האירופי (גיבוי)."
+  grain: שורה אחת לכל תאריך פרסום, מטבע וספק.
+  source: fx_vendor
+bronze.ingest_log:
+  summary: "יומן הקליטה של קבצי ה-CSV: אילו קבצים כבר נקלטו ולכמה שורות. ממנו יודעים לדלג על קובץ שכבר נקלט, וכך הקליטה חוזרת-בטוחה."
+  grain: שורה אחת לכל קובץ שנקלט, לכל טבלה.
+  primary: [table_name, file_name]
+bronze.source_deliveries:
+  summary: "תיעוד בדיקת ההגעה של ה-sensor, בכל ריצה: לכל מקור, האם הגיע, האם ציפינו לו והאם הוא קריטי."
+  grain: שורה אחת לכל מקור בכל ריצה.
+  primary: [run_date, source, run_id]
+
+# ───────────────────────── Silver: typed against the contract, deduplicated, DQ-gated ─────────────────────────
+silver.dim_agency:
+  summary: ממד הסוכנויות הנקי. נבנה מחדש מצילום Bronze האחרון בכל הרצה.
+  grain: שורה אחת לכל סוכנות.
+  primary: [agency_id]
+silver.dim_agent:
+  summary: ממד הסוכנים מסוג SCD2. כל תקופת דרגה היא שורה, כך שעמלה מחושבת לפי הדרגה שהייתה בתוקף ביום העסקה ולא לפי הדרגה של היום.
+  grain: שורה אחת לכל סוכן לכל תקופת דרגה.
+  primary: [agent_sk]
+  foreign:
+    - {columns: [agency_id], references: dim_agency.agency_id}
+silver.dim_product:
+  summary: מוצרי הביטוח ושיעור העמלה הבסיסי, מנוקים ומוקלדים.
+  grain: שורה אחת לכל מוצר.
+silver.dim_commission_plan:
+  summary: טבלת שיעורי העמלה לפי מוצר, דרגה וסוג עסקה, לפי תקופת תוקף.
+  grain: שורה אחת לכל תוכנית עמלה לכל תקופת תוקף.
+  foreign:
+    - {columns: [product_id], references: dim_product.product_id}
+silver.dim_policy:
+  summary: הפוליסות במצבן העדכני. פוליסה שנשלחה שוב מחליפה את הגרסה הקודמת (SCD1). פוליסה בלי פרמיה עוברת ל-quarantine ולא נמחקת.
+  grain: שורה אחת לכל פוליסה, הגרסה האחרונה שנקלטה.
+  foreign:
+    - {columns: [agent_id], references: dim_agent.agent_id}
+    - {columns: [product_id], references: dim_product.product_id}
+silver.fact_commission_transactions:
+  summary: "אירועי העמלה אחרי ניקוי: מוקלדים, בלי כפילויות, ועם בדיקת סימן. שורות עם סכום לא חיובי עוברות ל-quarantine."
+  grain: שורה אחת לכל אירוע עמלה.
+  foreign:
+    - {columns: [agent_id], references: dim_agent.agent_id}
+    - {columns: [policy_id], references: dim_policy.policy_id}
+silver.fact_chargebacks:
+  summary: החזרי עמלה אחרי ניקוי. הסכום שלילי תמיד, כי זו עמלה שחוזרת.
+  grain: שורה אחת לכל chargeback.
+  foreign:
+    - {columns: [agent_id], references: dim_agent.agent_id}
+    - {columns: [policy_id], references: dim_policy.policy_id}
+silver.fact_payments:
+  summary: תשלומי העמלות בפועל ממערכת הכספים, אחרי ניקוי ובדיקת סטטוס.
+  grain: שורה אחת לכל תשלום לסוכן בתקופת תשלום.
+  foreign:
+    - {columns: [agent_id], references: dim_agent.agent_id}
+silver.fact_premium_collections:
+  summary: אירועי הגבייה של ספק הסליקה אחרי פענוח, הסרת כפילויות והמרה לדולר לפי שער as-of. השער שנעשה בו שימוש נשמר בשורה, כך שהתוצאה ניתנת לשחזור.
+  grain: שורה אחת לכל אירוע גבייה (event_id).
+  foreign:
+    - {columns: [policy_id], references: dim_policy.policy_id}
+silver.dim_agent_crm:
+  summary: היסטוריית השינויים של פרטי הקשר והסטטוס של סוכן ב-CRM, בסגנון SCD2. הגרסאות מסודרות לפי lsn ולא לפי זמן ההגעה. מחיקה ב-CRM מוחקת מידע אישי מכל הגרסאות.
+  grain: שורה אחת לכל גרסה של סוכן ב-CRM.
+silver.fx_rates_daily:
+  summary: שער רשמי אחד לכל מטבע בכל יום פרסום. שער הגזברות קודם, והשער של ה-API משלים ימים שבהם הגזברות לא פרסמה.
+  grain: שורה אחת לכל מטבע בכל תאריך פרסום.
+  primary: [rate_date, quote_currency]
+silver.quarantine_dim_policy:
+  summary: פוליסות שנעצרו בדרך כי אין בהן פרמיה. הן נשמרות כדי שאפשר יהיה לבדוק אותן, ולא נמחקות בשקט.
+  grain: שורה אחת לכל פוליסה שנדחתה.
+silver.quarantine_fact_commission_transactions:
+  summary: אירועי עמלה עם סכום לא חיובי (טעות סימן במקור). לא מתקנים אותם אוטומטית, כי לא מהפכים סימן בנתונים פיננסיים בלי אישור.
+  grain: שורה אחת לכל אירוע עמלה שנדחה.
+silver.quarantine_payment_events:
+  summary: שורות אירוע שלא ניתן לפענח (למשל JSON קטוע), עם הטקסט הגולמי שלהן. שורות כאלה לא מפילות את הריצה, אבל קפיצה בכמותן נעצרת בשער האיכות.
+  grain: שורה אחת לכל שורת טקסט שנדחתה.
+  primary: [_raw]
+silver.dq_log:
+  summary: כל בדיקת איכות שרצה על כל טבלת Silver, בכל ריצה, כולל בדיקות שעברו. ממנה נבנים שער האיכות, דוח הבריאות והדשבורד.
+  grain: שורה אחת לכל בדיקה לכל טבלה בכל ריצה.
+  primary: [table_name, check_name, run_id]
+
+# ───────────────────────── Gold: business marts, built only from Silver and from other Gold ─────────────────────────
+gold.agent_commission_summary:
+  summary: "מארט העמלות המרכזי. לכל סוכן ולכל חודש: כמה עמלה ברוטו לפי סוג עסקה, כמה הוחזר ב-chargebacks, וכמה נטו מגיע לו. זה הטבלה שמהלך תשלום העמלות רץ עליה."
+  grain: שורה אחת לכל סוכן לכל תקופת תשלום (YYYY-MM).
+  primary: [agent_id, pay_period]
+  foreign:
+    - {columns: [agent_id], references: dim_agent.agent_id}
+gold.payment_run_summary:
+  summary: "סיכום של כל ריצת תשלומים לפי סוכנות ואזור, לשימוש הכספים: כמה שולם, כמה נוכה, וכמה תשלומים נעצרו או נכשלו."
+  grain: שורה אחת לכל סוכנות לכל תקופת תשלום.
+  primary: [pay_period, agency_id]
+  foreign:
+    - {columns: [agency_id], references: dim_agency.agency_id}
+gold.chargeback_exposure:
+  summary: טבלת סיכון. מסמנת סוכנים ששיעור ה-chargebacks שלהם גבוה, סימן מקדים לעסקאות שמתבטלות מהר או לבעיה חמורה יותר.
+  grain: שורה אחת לכל סוכן.
+  primary: [agent_id]
+  foreign:
+    - {columns: [agent_id], references: dim_agent.agent_id}
+gold.agent_leaderboard:
+  summary: דירוג הסוכנים לפי עמלה נטו ב-12 החודשים האחרונים. נבנה מ-agent_commission_summary ולא מ-Silver, כדי שהמספרים יהיו תמיד אותם מספרים.
+  grain: שורה אחת לכל סוכן עם דירוג.
+  primary: [agent_id]
+  foreign:
+    - {columns: [agent_id], references: dim_agent.agent_id}
+gold.late_adjustments:
+  summary: עמלה שהגיעה אחרי שתקופת התשלום שלה כבר שולמה. היא לא נמחקת ולא משכתבת את העבר, אלא הופכת להתאמה שמשולמת בתקופה הפתוחה הבאה.
+  grain: שורה אחת לכל אירוע עמלה שהגיע באיחור.
+  primary: [transaction_id]
+gold.reconciliation_report:
+  summary: בקרת ההתאמה. משווה מה שהצינור חישב שמגיע לסוכן למה שמערכת הכספים שילמה בפועל, ומסבירה כל פער (MATCHED, BREAK, איחור ועוד).
+  grain: שורה אחת לכל סוכן לכל תקופת תשלום.
+  primary: [agent_id, pay_period]
+gold.premium_collection_recon:
+  summary: התאמה בין מה שמערכת הפוליסות הייתה אמורה לחייב לבין מה שהסליקה גבתה בפועל, ומסווגת כל פער (MATCHED, SHORT, FAILED, NOT_BILLED ועוד).
+  grain: שורה אחת לכל פוליסה בכל תקופת חיוב שראתה אחת המערכות.
+  primary: [policy_id, billing_period]
+gold.agent_golden_record:
+  summary: רשומת זהב לכל סוכן משתי מערכות (AMS ו-CRM). לכל שדה נקבע מראש איזו מערכת קובעת (survivorship), ולא סתם האחרונה שהגיעה.
+  grain: שורה אחת לכל סוכן.
+  primary: [agent_id]
+gold.agent_master_conflicts:
+  summary: תור הסתירות לאיש הנתונים. כל מקום שבו AMS ו-CRM לא מסכימים, כדי לתקן במקור ולא להסתיר את הבעיה מאחורי רשומת הזהב.
+  grain: שורה אחת לכל סוכן ולכל סוג סתירה.
+  primary: [agent_id, conflict_type]
+gold.pipeline_health:
+  summary: "שורה לכל מקור שעונה על השאלה \"אפשר לסמוך על המספרים של היום?\": רעננות מול ה-SLA, כמה נקלט בריצה האחרונה, ותוצאת בדיקות האיכות."
+  grain: שורה אחת לכל מקור נתונים.
+  primary: [source]

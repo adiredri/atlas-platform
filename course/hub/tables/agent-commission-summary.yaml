@@ -1,0 +1,83 @@
+id: agent-commission-summary
+name: agent_commission_summary
+layer: gold
+summary: 'מארט העמלות המרכזי. לכל סוכן ולכל חודש: כמה עמלה ברוטו לפי סוג עסקה, כמה הוחזר ב-chargebacks,
+  וכמה נטו מגיע לו. זה הטבלה שמהלך תשלום העמלות רץ עליה.'
+grain: שורה אחת לכל סוכן לכל תקופת תשלום (YYYY-MM).
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: new_business_commission
+  type: double
+  nullable: true
+  description: עמלה על עסקאות חדשות.
+- name: renewal_commission
+  type: double
+  nullable: true
+  description: עמלה על חידושים. משולמת בחצי משיעור השנה הראשונה.
+- name: override_commission
+  type: double
+  nullable: true
+  description: עמלת override שמגיעה לסוכן העליון על הייצור של הסוכנים שמתחתיו.
+- name: gross_commission
+  type: double
+  nullable: true
+  description: עמלה ברוטו לפני ניכוי chargebacks.
+- name: chargeback_deductions
+  type: double
+  nullable: true
+  description: סך ה-chargebacks שנוכו בתקופה, שלילי.
+- name: net_commission
+  type: double
+  nullable: true
+  description: עמלה נטו, ברוטו ועוד ניכויי chargebacks. זה מה שמגיע לסוכן.
+- name: agent_name
+  type: string
+  nullable: true
+  description: שם הסוכן המלא, שרשור של שם פרטי ושם משפחה. מידע אישי.
+  pii: true
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: tier
+  type: string
+  nullable: true
+  description: דרגת הסוכן. הדרגה קובעת את שיעור העמלה.
+- name: agent_status
+  type: string
+  nullable: true
+  description: סטטוס הסוכן (למשל פעיל או לא פעיל).
+keys:
+  primary:
+  - agent_id
+  - pay_period
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+writer:
+  path: src/commissions_pipeline/aggregations/agent_commission_summary.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/agent_leaderboard.py
+  symbol: '@file'
+- path: src/commissions_pipeline/aggregations/reconciliation_report.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_agent
+  - silver.fact_chargebacks
+  - silver.fact_commission_transactions
+  downstream:
+  - gold.agent_leaderboard
+  - gold.reconciliation_report
+  - serving.agent_commission_summary
+lessons: []

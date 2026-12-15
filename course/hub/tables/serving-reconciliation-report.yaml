@@ -1,0 +1,57 @@
+id: serving-reconciliation-report
+name: reconciliation_report
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה reconciliation_report לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל סוכן לכל תקופת תשלום.
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: agent_name
+  type: string
+  nullable: true
+  description: שם הסוכן המלא, שרשור של שם פרטי ושם משפחה. מידע אישי.
+  pii: true
+- name: calculated_net_commission
+  type: double
+  nullable: true
+  description: מה שהצינור חישב שמגיע לסוכן.
+- name: recorded_net_payment
+  type: double
+  nullable: true
+  description: מה שמערכת הכספים רשמה כשולם.
+- name: payment_status
+  type: string
+  nullable: true
+  description: סטטוס התשלום (Paid, Held, Scheduled, Failed).
+- name: late_arrival_amount
+  type: double
+  nullable: true
+  description: עמלה שהגיעה באיחור ומסבירה חלק מהפער.
+- name: variance
+  type: double
+  nullable: true
+  description: הפער בין מה ששולם למה שחושב.
+- name: reconciliation_status
+  type: string
+  nullable: true
+  description: 'תוצאת ההתאמה: MATCHED, BREAK, LATE_ARRIVAL ועוד.'
+keys:
+  primary:
+  - agent_id
+  - pay_period
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - gold.reconciliation_report
+  downstream: []
+lessons: []

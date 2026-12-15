@@ -1,0 +1,35 @@
+id: serving-dim-agency
+name: dim_agency
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה dim_agency לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל סוכנות.
+columns:
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: agency_name
+  type: string
+  nullable: true
+  description: שם הסוכנות.
+- name: agency_type
+  type: string
+  nullable: true
+  description: סוג הסוכנות.
+- name: region
+  type: string
+  nullable: true
+  description: אזור גיאוגרפי של הסוכנות.
+keys:
+  primary:
+  - agency_id
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_agency
+  downstream: []
+lessons: []

@@ -1,0 +1,62 @@
+id: serving-fact-chargebacks
+name: fact_chargebacks
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה fact_chargebacks לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל chargeback.
+columns:
+- name: chargeback_id
+  type: string
+  nullable: true
+  description: מזהה ה-chargeback.
+- name: original_transaction_id
+  type: string
+  nullable: true
+  description: אירוע העמלה המקורי שה-chargeback מבטל.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: chargeback_date
+  type: date
+  nullable: true
+  description: תאריך ה-chargeback.
+- name: chargeback_reason
+  type: string
+  nullable: true
+  description: סיבת ה-chargeback.
+- name: chargeback_amount
+  type: double
+  nullable: true
+  description: סכום ההחזר בדולר, שלילי.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: landed_month
+  type: string
+  nullable: true
+  description: החודש שבו השורה הגיעה בפועל, לפי תיקיית הנחיתה.
+keys:
+  primary:
+  - chargeback_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+  - columns:
+    - policy_id
+    references: dim_policy.policy_id
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.fact_chargebacks
+  downstream: []
+lessons: []

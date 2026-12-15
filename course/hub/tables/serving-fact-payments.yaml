@@ -1,0 +1,59 @@
+id: serving-fact-payments
+name: fact_payments
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה fact_payments לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל תשלום לסוכן בתקופת תשלום.
+columns:
+- name: payment_id
+  type: string
+  nullable: true
+  description: מזהה התשלום לסוכן.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: payment_date
+  type: date
+  nullable: true
+  description: תאריך התשלום.
+- name: gross_commission
+  type: double
+  nullable: true
+  description: עמלה ברוטו לפני ניכוי chargebacks.
+- name: chargeback_deductions
+  type: double
+  nullable: true
+  description: סך ה-chargebacks שנוכו בתקופה, שלילי.
+- name: net_payment_amount
+  type: double
+  nullable: true
+  description: הסכום ששולם בפועל לסוכן.
+- name: payment_status
+  type: string
+  nullable: true
+  description: סטטוס התשלום (Paid, Held, Scheduled, Failed).
+- name: payment_method
+  type: string
+  nullable: true
+  description: אמצעי התשלום.
+keys:
+  primary:
+  - payment_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.fact_payments
+  downstream: []
+lessons: []

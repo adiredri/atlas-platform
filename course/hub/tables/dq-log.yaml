@@ -1,0 +1,64 @@
+id: dq-log
+name: dq_log
+layer: silver
+summary: כל בדיקת איכות שרצה על כל טבלת Silver, בכל ריצה, כולל בדיקות שעברו. ממנה נבנים שער האיכות, דוח
+  הבריאות והדשבורד.
+grain: שורה אחת לכל בדיקה לכל טבלה בכל ריצה.
+columns:
+- name: table_name
+  type: string
+  nullable: true
+  description: שם הטבלה שנבדקה או נקלטה.
+- name: check_name
+  type: string
+  nullable: true
+  description: שם בדיקת האיכות.
+- name: description
+  type: string
+  nullable: true
+  description: מה הבדיקה בודקת.
+- name: severity
+  type: string
+  nullable: true
+  description: 'חומרת הבדיקה: error עוצרת את הריצה, warn רק מתריעה.'
+- name: failing_rows
+  type: bigint
+  nullable: true
+  description: כמה שורות נכשלו בבדיקה.
+- name: total_rows
+  type: bigint
+  nullable: true
+  description: כמה שורות נבדקו.
+- name: passed
+  type: boolean
+  nullable: true
+  description: האם הבדיקה עברה, אחרי התחשבות בסף הסובלנות.
+- name: max_failure_ratio
+  type: double
+  nullable: true
+  description: שיעור הכישלון המותר לפני שהבדיקה נחשבת כושלת.
+- name: run_timestamp
+  type: string
+  nullable: true
+  description: מתי הבדיקה רצה.
+- name: run_id
+  type: string
+  nullable: true
+  description: מזהה הריצה. כל הבדיקות של אותה ריצה חולקות אותו.
+keys:
+  primary:
+  - table_name
+  - check_name
+  - run_id
+writer:
+  path: src/commissions_pipeline/dq/expectations.py
+  symbol: log_results
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+lessons: []
