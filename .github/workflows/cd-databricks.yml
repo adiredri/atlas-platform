@@ -12,6 +12,7 @@ on:
       - "course/**"
       - "site/**"
       - "tools/course_ci/**"
+      - "backend/**"
     tags: ["v*"]
   workflow_dispatch:
     inputs:
