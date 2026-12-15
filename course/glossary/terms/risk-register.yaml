@@ -3,18 +3,18 @@ en: Risk register
 he: רישום סיכונים
 kind: term
 domains:
-- business
-- product-management
+- ai-architecture
 tier: 2
 icon: null
 aliases:
 - risk log
-short: רשימה של סיכונים בפרויקט, עם הסתברות, השפעה, בעלים ופעולה. מתעדכנת לאורך הפרויקט.
+short: 'טבלה של סיכונים: מה יכול להשתבש, כמה סביר, כמה חמור, מה המענה ומי הבעלים. מתעדכנת במשך חיי הפרויקט.'
 long: null
-lessons: []
+lessons:
+- m45-l8
 see:
-- project-manager
-- risk-assessment
+- model-risk
+- ai-governance
 in_project: false
 used_by_site: false
 status: ready

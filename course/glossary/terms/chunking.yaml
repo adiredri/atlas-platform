@@ -1,17 +1,19 @@
 id: chunking
 en: Chunking
-he: חלוקה לקטעים
+he: חלוקה למקטעים
 kind: term
 domains:
 - ai-architecture
-tier: 2
+tier: 1
 icon: null
 aliases:
-- document chunking
-- splitting
-short: חיתוך מסמכים ארוכים לקטעים קטנים שמאנדקסים בנפרד. גודל וחפיפה משפיעים הרבה על איכות האחזור.
+- chunks
+- text splitting
+short: פיצול מסמך ארוך למקטעים קטנים לפני יצירת וקטורים. מקטע טוב שומר שלמות של רעיון, למשל סעיף אחד,
+  ונושא מזהה יציב.
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
 - rag
 - embedding

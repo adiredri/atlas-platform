@@ -4,16 +4,19 @@ he: הנדסת הקשר
 kind: term
 domains:
 - ai-architecture
-tier: 2
+tier: 1
 icon: null
 aliases:
-- context management
-short: 'תכנון מה נכנס לחלון ההקשר של המודל בכל צעד: הוראות, כלים, מסמכים והיסטוריה. הבסיס לסוכנים אמינים.'
+- context engineering
+short: 'בחירה מכוונת של מה נכנס לחלון ההקשר: מטרה, אילוצים, דוגמאות, קבצים רלוונטיים ובדיקה, ומה נשאר
+  בחוץ. מחליפה את הניסוח המושלם של משפט אחד.'
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
 - context-window
-- rag
+- acceptance-criteria
+- prompt-engineering
 in_project: false
 used_by_site: false
 status: ready

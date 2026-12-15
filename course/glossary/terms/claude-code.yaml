@@ -1,20 +1,24 @@
 id: claude-code
 en: Claude Code
-he: Claude Code
-kind: tool
+he: Claude Code (סוכן קוד)
+kind: term
 domains:
 - ai-architecture
-- devops
 tier: 1
-icon: claude
-aliases: []
-short: כלי תכנות סוכני של Anthropic שרץ בטרמינל, ב-IDE ובענן, קורא קוד, מריץ פקודות ועורך קבצים לפי משימה.
+icon: null
+aliases:
+- claude code
+- קלוד קוד
+short: 'סוכן שעובד על קוד: קורא את הריפו, עורך קבצים, מריץ פקודות ובדיקות ופותח PR-ים. זמין בטרמינל, ב-IDE,
+  בדסקטופ ובווב, כולם על אותו מנוע.'
 long: library/claude-code.md
-lessons: []
+lessons:
+- m45-l1
 see:
-- ai-agent
-- claude
-in_project: false
+- claude-agent-sdk
+- surface
+- claude-md
+in_project: true
 used_by_site: false
 status: ready
 verified: '2026-12-15'

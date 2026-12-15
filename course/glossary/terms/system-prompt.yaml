@@ -1,6 +1,6 @@
 id: system-prompt
 en: System prompt
-he: הוראת מערכת
+he: פרומפט מערכת
 kind: term
 domains:
 - ai-architecture
@@ -8,12 +8,15 @@ tier: 1
 icon: null
 aliases:
 - system message
-short: 'הוראות שמעצבות את התנהגות המודל לאורך השיחה כולה: תפקיד, סגנון וגבולות. נפרדות מהודעות המשתמש.'
+- הוראות מערכת
+short: 'ההוראות הקבועות שמקבל המודל לפני השיחה: תפקיד, כללים וגבולות. בניגוד להודעת משתמש, הן מוגדרות
+  על ידי מי שבנה את המוצר.'
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
-- prompt-engineering
-- guardrails
+- claude-md
+- context-engineering
 in_project: false
 used_by_site: false
 status: ready

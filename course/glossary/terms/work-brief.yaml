@@ -1,0 +1,23 @@
+id: work-brief
+en: Work brief
+he: תדריך משימה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- brief
+- thread brief
+- תדריך
+short: מסמך קצר שמתאר למסלול עבודה מטרה, נתיבים בבעלותו, מה אסור לו לגעת בו, ממשק לאחרים והגדרת סיום.
+long: null
+lessons:
+- m45-l4
+see:
+- definition-of-done
+- directory-ownership
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

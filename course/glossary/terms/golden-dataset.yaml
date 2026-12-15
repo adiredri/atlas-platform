@@ -1,22 +1,22 @@
 id: golden-dataset
 en: Golden dataset
-he: סט נתוני זהב לבדיקות
+he: סט זהב
 kind: term
 domains:
-- quality
-- devops
-tier: 2
+- ai-architecture
+tier: 1
 icon: null
 aliases:
-- test fixtures
-- test dataset
-- fixtures
-short: קבוצת נתונים קטנה עם תוצאה צפויה ידועה, שמשמשת לבדוק שהצינור מחשב נכון אחרי כל שינוי.
+- eval set
+- evaluation set
+- ground truth set
+short: אוסף שאלות עם התשובה או המקור הנכונים, שנבנה בעזרת מומחי תחום ומשמש למדידת המערכת בכל שינוי.
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
-- smoke-test
-- test-pyramid
+- evals
+- recall-at-k
 in_project: false
 used_by_site: false
 status: ready

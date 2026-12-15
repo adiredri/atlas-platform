@@ -48,3 +48,11 @@ Screenshots differ slightly between machines (font hinting, text shaping), so th
 the ones made on the GitHub runner. After an intended visual change: add the label `update-visual` to the
 pull request. The `site` workflow then regenerates `tests/__screenshots__`, commits them to the branch, and
 you remove the label and push once more (a commit made with the workflow token does not start new checks).
+
+## Deploys
+
+Vercel deploys are metered, so the site is not built on every push. `vercel.json` runs `scripts/vercel-ignore.sh`
+(ignore build step): a build starts only for a commit on `main` whose message contains the deploy tag
+(the word deploy in square brackets, for example at the end of the squash-merge title). Previews of other branches
+and pull requests are skipped. A redeploy started from the Vercel dashboard or the Vercel MCP is not a git push and
+is not affected.

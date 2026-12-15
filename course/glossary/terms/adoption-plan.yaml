@@ -1,0 +1,22 @@
+id: adoption-plan
+en: Adoption plan
+he: תוכנית אימוץ
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- change management
+- rollout plan
+short: 'איך הכלי נכנס לעבודה בפועל: קבוצת פיילוט, הדרכה, מדדי שימוש ואיכות, ערוץ משוב ושלבי הרחבה.'
+long: null
+lessons:
+- m45-l8
+see:
+- pilot-to-production
+- head-of-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -4,18 +4,19 @@ he: ממשל AI
 kind: term
 domains:
 - ai-architecture
-- governance
-tier: 2
+tier: 1
 icon: null
 aliases:
 - responsible ai
 - ai policy
-short: 'מדיניות ובקרה לשימוש בבינה מלאכותית בארגון: פרטיות, הטיה, שקיפות, אחריות וציות לרגולציה.'
+short: הכללים והבעלים שמגדירים אילו שימושי AI מותרים, על אילו נתונים, באיזה פיקוח, ואיך מתעדים ובודקים.
+  מתחבר לממשל נתונים.
 long: null
-lessons: []
+lessons:
+- m45-l8
 see:
 - data-governance
-- guardrails
+- model-risk
 in_project: false
 used_by_site: false
 status: ready

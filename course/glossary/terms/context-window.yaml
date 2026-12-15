@@ -3,18 +3,21 @@ en: Context window
 he: חלון הקשר
 kind: term
 domains:
-- ml-ai
 - ai-architecture
 tier: 1
 icon: null
 aliases:
 - context length
-short: כמות הטקסט, בטוקנים, שהמודל יכול לראות בבת אחת בקלט ובפלט. מה שחורג ממנו לא נראה למודל.
+- חלון ההקשר
+short: 'כל מה שהמודל רואה בבקשה אחת: הוראות מערכת, ההיסטוריה, תוצאות כלים, הגדרות כלים והתשובה עצמה. יש
+  לו גודל מקסימלי.'
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
 - token
-- prompt-engineering
+- context-rot
+- compaction
 in_project: false
 used_by_site: false
 status: ready

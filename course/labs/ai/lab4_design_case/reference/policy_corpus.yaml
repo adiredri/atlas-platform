@@ -1,0 +1,37 @@
+# Invented policy clauses for the lab. They describe no real insurer or product.
+- id: P-001
+  title: Cooling-off period
+  text: A customer may cancel a new life policy within 30 days of issue and receive a full refund of premiums paid.
+- id: P-002
+  title: Grace period for late premiums
+  text: A premium paid within 31 days after the due date keeps the policy in force. After that the policy lapses.
+- id: P-003
+  title: Reinstatement after lapse
+  text: A lapsed policy may be reinstated within 24 months if the customer pays overdue premiums and passes a health declaration.
+- id: P-004
+  title: Commission clawback on early cancellation
+  text: If a policy is cancelled within 12 months of issue, the agent commission paid on it is charged back in the next payment run.
+- id: P-005
+  title: Commission tiers
+  text: Agents in tier Gold earn a higher commission rate on new premiums than agents in tier Silver. Tier is reviewed every quarter.
+- id: P-006
+  title: Payment run schedule
+  text: Commission payments are calculated on the last business day of the month and paid within five business days.
+- id: P-007
+  title: Disputing a commission statement
+  text: An agent may dispute a commission statement within 60 days of receiving it, by submitting the policy number and the expected amount.
+- id: P-008
+  title: Late adjustments
+  text: Premium corrections that arrive after a payment run are applied as a separate adjustment line in the following period.
+- id: P-009
+  title: Beneficiary change
+  text: The policy owner may change the beneficiary at any time by written request, unless the designation is irrevocable.
+- id: P-010
+  title: Exclusions for suicide
+  text: Death by suicide within the first 24 months of issue is excluded, and only the premiums paid are refunded.
+- id: P-011
+  title: Foreign currency premiums
+  text: Premiums in foreign currency are converted to the reporting currency at the daily rate of the payment date.
+- id: P-012
+  title: Data retention
+  text: Policy records are retained for seven years after the policy ends, and personal data is deleted on request when the law allows.

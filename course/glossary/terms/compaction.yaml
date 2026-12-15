@@ -1,20 +1,22 @@
 id: compaction
 en: Compaction
-he: איחוד קבצים
+he: דחיסת הקשר
 kind: term
 domains:
-- storage
+- ai-architecture
 tier: 2
 icon: null
 aliases:
-- file compaction
-- קומפקשן
-short: איחוד של הרבה קבצים קטנים לפחות קבצים גדולים, כדי להאיץ קריאות ולהקטין עומס על המטא-דאטה.
+- compact
+- auto-compact
+short: סיכום החלק הישן של השיחה כדי לפנות מקום. מאבדת פרטים, ולכן מבקשים לשמר מה שחשוב, ושומרים מה שחייב
+  להישמר בקובץ.
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
-- small-files-problem
-- optimize-vacuum
+- context-window
+- claude-md
 in_project: false
 used_by_site: false
 status: ready

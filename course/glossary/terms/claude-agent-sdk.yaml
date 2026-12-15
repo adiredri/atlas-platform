@@ -1,0 +1,24 @@
+id: claude-agent-sdk
+en: Claude Agent SDK
+he: Claude Agent SDK
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- agent sdk
+- sdk
+short: ספרייה ב-Python וב-TypeScript שמריצה את מנוע Claude Code, עם הכלים, ההרשאות, ה-hooks והתת-סוכנים
+  שלו, מתוך תוכנית שלכם.
+long: null
+lessons:
+- m45-l1
+see:
+- claude-code
+- claude-api
+- hook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

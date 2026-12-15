@@ -1,19 +1,21 @@
 id: llm-as-judge
-en: LLM as a judge
+en: LLM as judge
 he: מודל כשופט
 kind: term
 domains:
 - ai-architecture
-tier: 3
+tier: 2
 icon: null
 aliases:
-- model graded eval
-short: שימוש במודל שפה כדי לדרג תשובות של מודל אחר לפי קריטריונים. מהיר וזול, אבל צריך לכייל מול דירוג אנושי.
+- model-graded eval
+- llm judge
+short: שימוש במודל כדי לדרג תשובות לפי מחוון. מהיר וזול מסקירה אנושית, אבל צריך לכייל אותו מול שיפוט אנושי.
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
-- llm-evaluation
-- hallucination
+- evals
+- golden-dataset
 in_project: false
 used_by_site: false
 status: ready

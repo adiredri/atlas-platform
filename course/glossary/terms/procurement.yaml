@@ -14,7 +14,7 @@ long: null
 lessons: []
 see:
 - vendor-lock-in
-- total-cost-of-ownership
+- tco
 in_project: false
 used_by_site: false
 status: ready

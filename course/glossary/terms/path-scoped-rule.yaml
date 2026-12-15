@@ -1,0 +1,22 @@
+id: path-scoped-rule
+en: Path-scoped rule
+he: כלל מוגבל לנתיב
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- rules directory
+- .claude/rules
+short: כלל בקובץ שנטען רק כשהסוכן עובד על קבצים שמתאימים לתבנית נתיב. חוסך הקשר לעומת כלל גלובלי ב-CLAUDE.md.
+long: null
+lessons:
+- m45-l3
+see:
+- claude-md
+- context-hygiene
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

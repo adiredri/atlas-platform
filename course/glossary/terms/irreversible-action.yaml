@@ -1,0 +1,22 @@
+id: irreversible-action
+en: Irreversible action
+he: פעולה בלתי הפיכה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- irreversible
+short: פעולה שאי אפשר לבטל, כמו מחיקה, פריסה לפרודקשן, תשלום, שליחת הודעה או push בכוח. דורשת אישור אנושי
+  מפורש.
+long: null
+lessons:
+- m45-l6
+see:
+- human-in-the-loop
+- blast-radius
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

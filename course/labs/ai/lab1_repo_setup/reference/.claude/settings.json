@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest *)",
+      "Bash(ruff check *)",
+      "Bash(black --check *)",
+      "Bash(python -m tools.course_ci *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/*.tfvars)",
+      "Bash(terraform apply *)",
+      "Bash(databricks bundle deploy *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_bash.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,21 +1,22 @@
 id: token
 en: Token
-he: טוקן
+he: טוקן (token)
 kind: term
 domains:
-- ml-ai
 - ai-architecture
 tier: 1
 icon: null
 aliases:
 - tokens
-- tokenization
-short: יחידת הטקסט שהמודל מעבד, בדרך כלל חלק ממילה. עלות ושימוש במודלים נמדדים בטוקנים.
+- טוקנים
+short: היחידה שבה מודל שפה קורא וכותב טקסט ושעל פיה מחשבים עלות ומגבלות. מילה או חלק ממילה, לא תו ולא
+  מילה שלמה.
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
 - context-window
-- llm
+- claude-api
 in_project: false
 used_by_site: false
 status: ready

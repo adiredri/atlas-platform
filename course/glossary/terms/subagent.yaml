@@ -7,14 +7,16 @@ domains:
 tier: 2
 icon: null
 aliases:
-- sub agent
-- delegated agent
-short: סוכן שהסוכן הראשי מפעיל למשימה מוגדרת עם הקשר משלו, ומקבל ממנו תקציר. חוסך הקשר בסוכן הראשי.
+- sub-agent
+- subagents
+short: סוכן עזר עם הקשר משלו ועם כלים מוגבלים, שהסוכן הראשי מפעיל למשימה ממוקדת. מחזיר סיכום, ולכן שומר
+  על ההקשר הראשי נקי.
 long: null
-lessons: []
+lessons:
+- m45-l3
 see:
-- multi-agent
-- context-window
+- independent-review
+- context-hygiene
 in_project: false
 used_by_site: false
 status: ready

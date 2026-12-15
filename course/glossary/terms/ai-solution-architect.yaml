@@ -4,15 +4,16 @@ he: ארכיטקט פתרונות AI
 kind: role
 domains:
 - ai-architecture
-- roles
 tier: 1
 icon: null
 aliases:
-- ai architect
-- ארכיטקט בינה מלאכותית
-short: 'מתכנן פתרונות שמשלבים מודלי שפה בתהליכים ובנתונים של הארגון: ארכיטקטורה, עלות, אבטחה, הערכה וממשל.'
+- AI architect
+- ארכיטקט AI
+short: 'תפקיד שמתכנן פתרונות AI בארגון: בוחר מודל וארכיטקטורה, מגדיר הערכה וממשל, מעריך עלות וסיכון, ומוביל
+  אימוץ יחד עם צוותי נתונים ועסק.'
 long: null
-lessons: []
+lessons:
+- m45-l8
 see:
 - data-architect
 - ai-governance

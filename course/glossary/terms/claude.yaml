@@ -15,7 +15,7 @@ long: null
 lessons: []
 see:
 - llm
-- anthropic-api
+- claude-api
 in_project: false
 used_by_site: false
 status: ready

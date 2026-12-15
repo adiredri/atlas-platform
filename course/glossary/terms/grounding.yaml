@@ -1,17 +1,18 @@
 id: grounding
 en: Grounding
-he: עיגון במקורות
+he: עיגון בתשובה
 kind: term
 domains:
 - ai-architecture
-tier: 2
+tier: 1
 icon: null
 aliases:
-- grounded generation
-- citations
-short: הצמדת תשובת המודל למקורות אמיתיים שסופקו לו, כך שאפשר לבדוק אותה, ולא להסתמך על זיכרון המודל.
+- groundedness
+- cite sources
+short: דרישה שכל טענה בתשובה תישען על מקור שאוחזר, עם ציון המקור, ושהמערכת תגיד שהיא לא יודעת כשאין מקור.
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
 - rag
 - hallucination

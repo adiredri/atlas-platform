@@ -4,17 +4,19 @@ he: דירוג מחדש
 kind: term
 domains:
 - ai-architecture
-tier: 3
+tier: 2
 icon: null
 aliases:
 - re-ranking
-- cross encoder
-short: שלב שני אחרי האחזור שמסדר מחדש את התוצאות הראשוניות בעזרת מודל מדויק יותר.
+- reranker
+short: שלב שני אחרי האחזור הראשוני, שבו מודל מסדר מחדש את המועמדים לפי הרלוונטיות לשאלה. מעלה דיוק במחיר
+  של זמן.
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
-- retrieval
-- rag
+- hybrid-search
+- recall-at-k
 in_project: false
 used_by_site: false
 status: ready

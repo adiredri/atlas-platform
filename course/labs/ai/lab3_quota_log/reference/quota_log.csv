@@ -1,0 +1,16 @@
+date,task_type,model,effort,minutes,usage_pct,prs_merged,abandoned,restarts
+2026-12-08,planning,opus,high,40,9.0,0,0,0
+2026-12-08,content-writing,sonnet,high,95,14.0,2,0,0
+2026-12-08,debugging,opus,max,60,16.0,1,0,1
+2026-12-09,content-writing,sonnet,high,120,17.0,3,0,0
+2026-12-09,review,sonnet,medium,25,4.0,0,0,0
+2026-12-09,renaming-refactor,opus,high,30,8.0,1,0,0
+2026-12-10,debugging,opus,high,75,13.0,1,0,0
+2026-12-10,content-writing,sonnet,high,80,11.0,2,0,0
+2026-12-10,exploration,opus,high,50,10.0,0,1,0
+2026-12-11,planning,opus,high,35,8.0,0,0,0
+2026-12-11,content-writing,sonnet,high,110,15.0,3,0,1
+2026-12-11,renaming-refactor,sonnet,low,15,2.0,1,0,0
+2026-12-12,debugging,opus,max,90,24.0,0,1,2
+2026-12-12,review,sonnet,medium,30,4.0,0,0,0
+2026-12-13,content-writing,sonnet,high,100,13.0,2,0,0

@@ -1,0 +1,21 @@
+id: auto-memory
+en: Auto memory
+he: זיכרון אוטומטי
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- auto memory
+short: הערות שהסוכן כותב לעצמו בין סשנים, על סמך תיקונים והעדפות. ההפך מ-CLAUDE.md, שאותו אתם כותבים.
+long: null
+lessons:
+- m45-l3
+see:
+- claude-md
+- project-memory
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

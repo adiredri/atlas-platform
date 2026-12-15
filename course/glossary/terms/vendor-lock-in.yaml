@@ -1,21 +1,22 @@
 id: vendor-lock-in
 en: Vendor lock-in
-he: נעילה אצל ספק
+he: תלות בספק
 kind: term
 domains:
-- business
-- architecture
+- ai-architecture
 tier: 2
 icon: null
 aliases:
-- lock in
 - lock-in
-short: תלות בספק מסוים שהופכת מעבר ממנו ליקר. פורמטים פתוחים כמו Delta ו-Iceberg מקטינים אותה.
+- lock in
+short: מצב שבו קשה ויקר להחליף ספק, כי הקוד, הנתונים או הנהלים קשורים למוצר שלו. מקטינים בממשקים אחידים
+  ובסט הערכה שמאפשר להחליף מודל.
 long: null
-lessons: []
+lessons:
+- m45-l8
 see:
-- portability
 - build-vs-buy
+- ai-gateway
 in_project: false
 used_by_site: false
 status: ready

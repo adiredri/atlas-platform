@@ -1,20 +1,23 @@
 id: acceptance-criteria
 en: Acceptance criteria
-he: קריטריוני קבלה
+he: קריטריון הצלחה
 kind: term
 domains:
-- product-management
-tier: 2
+- ai-architecture
+tier: 1
 icon: null
 aliases:
-- definition of done
-- ac
-short: רשימת תנאים שחייבים להתקיים כדי להכריז שהמשימה הושלמה. מסייעת להימנע מוויכוח בסוף.
+- success criteria
+- definition of success
+- קריטריוני קבלה
+short: תנאי שאפשר לבדוק, שאומר מתי המשימה הושלמה, למשל בדיקה שעוברת או פלט שזהה לדוגמה. בלעדיו הסוכן עוצר
+  כשזה נראה גמור.
 long: null
-lessons: []
+lessons:
+- m45-l2
 see:
-- user-story
-- definition-of-ready
+- definition-of-done
+- verification-loop
 in_project: false
 used_by_site: false
 status: ready

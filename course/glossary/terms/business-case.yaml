@@ -1,19 +1,21 @@
 id: business-case
 en: Business case
-he: תיק עסקי
+he: תיק עסקי (business case)
 kind: term
 domains:
-- business
-tier: 2
+- ai-architecture
+tier: 1
 icon: null
 aliases:
-- business-case document
-short: 'מסמך שמצדיק השקעה: הבעיה, האפשרויות, העלות, התועלת והסיכונים. כך מאשרים תקציב ופרויקט.'
+- case for investment
+short: 'ההצדקה להשקעה: בעיה, ערך מוערך, עלות מלאה, סיכונים, חלופות ומדד הצלחה. נכתב לפני הבנייה ונבדק
+  אחריה.'
 long: null
-lessons: []
+lessons:
+- m45-l8
 see:
-- roi
-- stakeholder
+- tco
+- unit-economics
 in_project: false
 used_by_site: false
 status: ready

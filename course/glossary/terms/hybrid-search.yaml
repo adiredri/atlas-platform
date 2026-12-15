@@ -1,18 +1,20 @@
 id: hybrid-search
 en: Hybrid search
-he: חיפוש משולב
+he: חיפוש היברידי
 kind: term
 domains:
 - ai-architecture
-tier: 3
+tier: 2
 icon: null
 aliases:
-- bm25 plus vector
-short: שילוב חיפוש מילות מפתח עם חיפוש וקטורי, כדי לתפוס גם התאמות מדויקות וגם התאמות במשמעות.
+- hybrid retrieval
+short: שילוב של חיפוש לפי מילים (BM25) וחיפוש לפי משמעות (וקטורים). תופס גם מזהים מדויקים וגם ניסוחים
+  שונים.
 long: null
-lessons: []
+lessons:
+- m45-l7
 see:
-- full-text-search
+- embedding
 - vector-database
 in_project: false
 used_by_site: false

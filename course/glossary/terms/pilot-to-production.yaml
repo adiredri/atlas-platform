@@ -1,0 +1,23 @@
+id: pilot-to-production
+en: Pilot to production
+he: מפיילוט לייצור
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- pilot
+- poc to production
+short: המעבר מהדגמה שעובדת על מקרים נבחרים לשירות שעומד בעומס, באבטחה ובמדדי איכות. רוב הכישלונות קורים
+  כאן.
+long: null
+lessons:
+- m45-l8
+see:
+- shadow-mode
+- evals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

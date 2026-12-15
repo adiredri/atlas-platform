@@ -7,14 +7,15 @@ domains:
 tier: 1
 icon: null
 aliases:
-- hitl
-- approval step
-short: עיצוב שבו אדם מאשר או מתקן החלטות של מערכת אוטומטית, במיוחד בפעולות שאי אפשר להחזיר.
+- HITL
+- human approval
+short: תכנון שבו אדם מאשר צעדים מסוימים, בעיקר כאלה שאי אפשר לבטל, ולא רק קורא את הסיכום בסוף.
 long: null
-lessons: []
+lessons:
+- m45-l6
 see:
-- approval-gate
-- ai-agent
+- irreversible-action
+- auto-mode
 in_project: false
 used_by_site: false
 status: ready

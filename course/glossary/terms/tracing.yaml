@@ -1,0 +1,25 @@
+id: tracing
+en: Tracing
+he: תיעוד ריצות (tracing)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- trace
+- traces
+- mlflow tracing
+- span
+short: 'רישום מלא של ריצה אחת: הקלט, כל צעד, כל קריאה לכלי והפלט, עם זמנים. מאפשר להבין למה תשובה יצאה
+  כמו שיצאה.'
+long: null
+lessons:
+- m45-l7
+see:
+- mlflow
+- evals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
