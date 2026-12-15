@@ -1,0 +1,38 @@
+lesson: m03-l1
+questions:
+- id: q1
+  q: מה ההבדל בין Parquet לבין Delta Lake?
+  options:
+  - text: Delta הוא פורמט קבצים חדש שמחליף את Parquet לגמרי.
+    correct: false
+    explain: הקבצים בתוך Delta הם parquet. Delta מוסיף שכבה מעליהם ולא מחליף אותם.
+  - text: Parquet הוא פורמט קובץ, ו-Delta הוא פורמט טבלה שמוסיף יומן טרנזקציות מעל קבצי parquet.
+    correct: true
+    explain: נכון. הקבצים בתוך טבלת Delta הם parquet רגיל, והיומן הוא מה שהופך אותם לטבלה.
+  - text: Parquet תומך ב-ACID ו-Delta לא.
+    correct: false
+    explain: 'ההפך: ACID מגיע מהיומן של Delta. Parquet לא מכיר טרנזקציות.'
+- id: q2
+  q: כתיבה נכשלת באמצע, אחרי שכבר נכתבו חצי מהקבצים. מה רואה קורא של טבלת Delta?
+  options:
+  - text: שגיאה שחוסמת את הקריאה עד שמישהו מתקן.
+    correct: false
+    explain: הקריאה ממשיכה לפי הגרסה האחרונה השלמה, בלי חסימה.
+  - text: את הגרסה האחרונה השלמה, כי הקבצים החדשים לא נרשמו ביומן.
+    correct: true
+    explain: נכון. קובץ שלא נרשם ביומן אינו חלק מהטבלה, ולכן הוא לא נראה.
+  - text: חצי מהנתונים החדשים.
+    correct: false
+    explain: זה מה שקורה בתיקיית parquet רגילה. ב-Delta הכתיבה היא טרנזקציה.
+- id: q3
+  q: מה הקוד ב-write_delta מאפשר לגבי המיקום של הטבלה?
+  options:
+  - text: לבחור בין Parquet ל-Delta לפי גודל הנתונים.
+    correct: false
+    explain: הפורמט תמיד Delta. הבחירה היא רק בין נתיב לשם טבלה.
+  - text: לכתוב רק לנתיב מקומי.
+    correct: false
+    explain: היא תומכת גם ב-Unity Catalog, וזה הרעיון מאחורי ההפרדה.
+  - text: לכתוב לנתיב בבדיקות מקומיות ולשם טבלה של שלושה חלקים ב-Unity Catalog, עם אותו קוד.
+    correct: true
+    explain: נכון. הפונקציה בוחרת save או saveAsTable לפי סוג ההפניה, ולכן אין צורך בקוד נפרד לכל סביבה.
