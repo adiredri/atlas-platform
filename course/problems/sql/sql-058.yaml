@@ -1,0 +1,71 @@
+id: sql-058
+lang: sql
+title_he: פוליסות פעילות בלי חידוש
+difficulty: medium
+topics:
+- anti-join
+- subquery
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו את הפוליסות עם סטטוס Active שהונפקו לפני 2026-10-01 ושאין להן אף עסקה מסוג Renewal. ממוינות לפי policy_id.
+  כתבו בצורה בטוחה מפני NULL.
+starter: |
+  SELECT p.policy_id
+  FROM policies p
+  WHERE p.policy_status = 'Active' AND p.issue_date < '2026-10-01'
+    -- השלימו
+  ORDER BY p.policy_id;
+hints:
+- אתם מחפשים היעדר, לא נוכחות.
+- NOT EXISTS על אותו מפתח.
+- 'הצורה: AND NOT EXISTS (SELECT 1 FROM commission_transactions t WHERE t.policy_id = p.policy_id AND t.transaction_type
+  = ''Renewal'')'
+solution: |
+  SELECT p.policy_id
+  FROM policies p
+  WHERE p.policy_status = 'Active' AND p.issue_date < '2026-10-01'
+    AND NOT EXISTS (
+      SELECT 1 FROM commission_transactions t
+      WHERE t.policy_id = p.policy_id AND t.transaction_type = 'Renewal'
+    )
+  ORDER BY p.policy_id;
+expected:
+  columns:
+  - policy_id
+  rows:
+  - - POL0009
+  - - POL0010
+  - - POL0011
+  - - POL0012
+  - - POL0013
+  - - POL0014
+  - - POL0015
+  - - POL0016
+  - - POL0018
+  - - POL0021
+  - - POL0022
+  - - POL0023
+  - - POL0025
+  - - POL0026
+  - - POL0027
+  - - POL0029
+  - - POL0030
+  - - POL0032
+  - - POL0033
+  - - POL0034
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'NOT EXISTS הוא חצי-צירוף שלילי (anti-join), ובניגוד ל-NOT IN הוא לא נשבר כשיש NULL בעמודה. בפרויקט
+  זה שאלה קבועה: פוליסה פעילה ישנה בלי חידוש היא בדרך כלל חור בנתונים או פוליסה שנשרה.'
+interviewer_checks: 'בודקים: למה NOT EXISTS ולא NOT IN? מה האלטרנטיבה עם LEFT JOIN? מה תעשה עם התוצאה בצינור אמיתי?'
+spark_note: ב-Spark אפשר LEFT ANTI JOIN. NOT IN עלול להפוך ל-broadcast nested loop ולהיות איטי מאוד, וגם נשבר ב-NULL.
+lessons:
+- m24-l3
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,23 @@
+id: m23
+order: 103
+stage: serving
+coverage: part
+title_he: 'אקדמיית SQL, רמה 4: דפוסים של הנדסת נתונים'
+title_en: 'SQL Academy, level 4: data engineering patterns'
+summary: 'שבעה דפוסים שחוזרים בכל צינור: רצפים, ממדים לאורך זמן, התאמות, בדיקות איכות, הפיכת צורה, טעינה מצטברת
+  ועמידות לריצה חוזרת.'
+lessons:
+- m23-l1
+- m23-l2
+- m23-l3
+- m23-l4
+- m23-l5
+- m23-l6
+- m23-l7
+roles:
+  analyst: 2
+  analytics_engineer: 3
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 1

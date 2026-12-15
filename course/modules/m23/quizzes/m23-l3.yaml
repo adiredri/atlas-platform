@@ -1,0 +1,38 @@
+lesson: m23-l3
+questions:
+- id: q1
+  q: איזה צירוף מתאים להתאמה בין שני מקורות כשיש צורך לראות שורות חסרות בכל צד?
+  options:
+  - text: FULL OUTER JOIN, או LEFT JOIN משני הכיוונים עם UNION.
+    correct: true
+    explain: נכון. כך רואים גם עמלה שלא שולמה וגם תשלום בלי חישוב.
+  - text: INNER JOIN.
+    correct: false
+    explain: צירוף פנימי מסתיר בדיוק את השורות הבעייתיות, אלה שחסרות בצד אחד.
+  - text: CROSS JOIN.
+    correct: false
+    explain: הוא יוצר מכפלה ולא מתאים לפי מפתח.
+- id: q2
+  q: למה משווים סכומים עם סף (`ABS(a - b) > 0.01`) ולא עם `=`?
+  options:
+  - text: כי מספרים עשרוניים מעוגלים אחרת בכל מערכת, והשוואה מדויקת תסמן הפרשי אגורות.
+    correct: true
+    explain: נכון. סף מבדיל בין הפרש אמיתי לבין רעש עיגול.
+  - text: כי = לא עובד על מספרים.
+    correct: false
+    explain: הוא עובד, אבל רגיש לעיגול.
+  - text: כי ABS מהיר יותר.
+    correct: false
+    explain: אין קשר לביצועים.
+- id: q3
+  q: מה פירוש סטטוס PAID_WITHOUT_CALCULATION?
+  options:
+  - text: שולם סכום עבור תקופה שאין לה חישוב עמלה.
+    correct: true
+    explain: נכון. זה מקרה חמור, כי כסף יצא בלי בסיס חישובי.
+  - text: חושב סכום ולא שולם.
+    correct: false
+    explain: זה הסטטוס ההפוך, CALCULATED_BUT_NOT_PAID.
+  - text: הסכומים זהים.
+    correct: false
+    explain: אז הסטטוס יהיה MATCH.

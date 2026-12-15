@@ -1,0 +1,57 @@
+id: sql-070
+lang: sql
+title_he: מדגם דטרמיניסטי של פוליסות
+difficulty: medium
+topics:
+- sampling
+- cost-optimization
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: 'הוציאו מדגם דטרמיניסטי של כ-20% מהפוליסות: policy_id שהמספר שבסופו (SUBSTR מהתו הרביעי, כמספר שלם) מתחלק
+  ב-5 ללא שארית. ממוינות לפי policy_id. אל תשתמשו בפונקציה אקראית.'
+starter: |
+  SELECT policy_id
+  FROM policies
+  WHERE -- השלימו
+  ORDER BY policy_id;
+hints:
+- מדגם אקראי לא ניתן לשחזור, ולכן בונים אותו ממפתח.
+- CAST(SUBSTR(policy_id, 4) AS INTEGER) נותן מספר.
+- 'הצורה: WHERE CAST(SUBSTR(policy_id, 4) AS INTEGER) % 5 = 0'
+solution: |
+  SELECT policy_id
+  FROM policies
+  WHERE CAST(SUBSTR(policy_id, 4) AS INTEGER) % 5 = 0
+  ORDER BY policy_id;
+expected:
+  columns:
+  - policy_id
+  rows:
+  - - POL0005
+  - - POL0010
+  - - POL0015
+  - - POL0020
+  - - POL0025
+  - - POL0030
+  - - POL0035
+  - - POL0040
+  - - POL0045
+  - - POL0050
+  - - POL0055
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'מדגם שנגזר מהמפתח הוא דטרמיניסטי: אותו מדגם בכל ריצה, ואפשר להשוות תוצאות. ORDER BY RANDOM() LIMIT
+  n ממיין את כל הטבלה ונותן תוצאה אחרת בכל פעם. בנתונים גדולים משתמשים בגיבוב של המפתח.'
+interviewer_checks: 'בודקים: למה אסור RANDOM בבדיקות? איך מבטיחים שהמדגם מייצג? איך זה נראה עם hash ב-Spark?'
+spark_note: 'ב-Spark: WHERE pmod(hash(policy_id), 100) < 20. אפשר גם TABLESAMPLE, אך הוא לא דטרמיניסטי כברירת מחדל
+  בין ריצות.'
+lessons:
+- m24-l6
+verified: '2026-12-15'
+status: ready

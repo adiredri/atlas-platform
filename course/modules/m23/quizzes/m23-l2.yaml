@@ -1,0 +1,38 @@
+lesson: m23-l2
+questions:
+- id: q1
+  q: מה ערך effective_end_date בשורה הנוכחית של ממד SCD2?
+  options:
+  - text: NULL, כלומר הגרסה עדיין בתוקף.
+    correct: true
+    explain: נכון. NULL מסמן "עד היום ואילך", ולכן בצירוף משתמשים ב-COALESCE לתאריך רחוק.
+  - text: תאריך היום.
+    correct: false
+    explain: תאריך היום משתנה כל יום ומחייב עדכון קבוע.
+  - text: תאריך ההתחלה.
+    correct: false
+    explain: זה היה הופך את הגרסה לבת יום אחד.
+- id: q2
+  q: למה `BETWEEN start AND end` מפספס את הגרסה הנוכחית?
+  options:
+  - text: כי end הוא NULL, וההשוואה עם NULL לא נכונה אף פעם.
+    correct: true
+    explain: נכון. הגרסה הנוכחית פשוט נעלמת מהתוצאה. לכן מחליפים NULL בתאריך רחוק.
+  - text: כי BETWEEN לא עובד על תאריכים.
+    correct: false
+    explain: הוא עובד, הבעיה היא ב-NULL.
+  - text: כי BETWEEN מחזיר רק את הערך הראשון.
+    correct: false
+    explain: הוא לא מגביל את מספר השורות.
+- id: q3
+  q: מה היתרון של צירוף לפי נקודת זמן על פני צירוף לגרסה הנוכחית?
+  options:
+  - text: כל עסקה מקבלת את הדרגה שהייתה בתוקף ביום שבו היא נעשתה, גם אם הדרגה השתנתה מאז.
+    correct: true
+    explain: נכון. זה מה שהופך חישוב היסטורי לנכון ולא תלוי במועד ההרצה.
+  - text: הצירוף יותר מהיר.
+    correct: false
+    explain: הצירוף בדרך כלל יקר יותר, והיתרון הוא נכונות.
+  - text: אין צורך בתאריך בעסקה.
+    correct: false
+    explain: התאריך נדרש לצירוף.

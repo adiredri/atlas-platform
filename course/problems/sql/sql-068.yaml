@@ -1,0 +1,141 @@
+id: sql-068
+lang: sql
+title_he: שתי העמלות הגבוהות של כל סוכן
+difficulty: medium
+topics:
+- window-function
+- ranking
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'לכל סוכן החזירו את שתי העסקאות עם commission_amount הגבוה ביותר: agent_id, transaction_id, commission_amount.
+  בשוויון, transaction_id קטן קודם. ממוינות לפי agent_id ואז commission_amount יורד ואז transaction_id.'
+starter: |
+  WITH ranked AS (
+    SELECT agent_id, transaction_id, commission_amount,
+           -- הוסיפו דירוג
+    FROM commission_transactions
+  )
+  SELECT agent_id, transaction_id, commission_amount
+  FROM ranked
+  WHERE rn <= 2
+  ORDER BY agent_id, commission_amount DESC, transaction_id;
+hints:
+- Top-N לכל קבוצה.
+- ROW_NUMBER עם PARTITION BY agent_id.
+- ORDER BY commission_amount DESC, transaction_id בתוך OVER.
+solution: |
+  WITH ranked AS (
+    SELECT agent_id, transaction_id, commission_amount,
+           ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY commission_amount DESC, transaction_id) AS rn
+    FROM commission_transactions
+  )
+  SELECT agent_id, transaction_id, commission_amount
+  FROM ranked
+  WHERE rn <= 2
+  ORDER BY agent_id, commission_amount DESC, transaction_id;
+expected:
+  columns:
+  - agent_id
+  - transaction_id
+  - commission_amount
+  rows:
+  - - AGT001
+    - T0089
+    - 1966.25
+  - - AGT001
+    - T0003
+    - 686.4
+  - - AGT002
+    - T0033
+    - 430.1
+  - - AGT002
+    - T0055
+    - 411.7
+  - - AGT003
+    - T0092
+    - 4057.2
+  - - AGT003
+    - T0060
+    - 782.55
+  - - AGT004
+    - T0018
+    - 856.68
+  - - AGT004
+    - T0065
+    - 602.0
+  - - AGT005
+    - T0020
+    - 400.0
+  - - AGT005
+    - T0004
+    - 397.65
+  - - AGT006
+    - T0044
+    - 68.4
+  - - AGT006
+    - T0023
+    - 67.4
+  - - AGT007
+    - T0043
+    - 684.0
+  - - AGT007
+    - T0022
+    - 674.0
+  - - AGT008
+    - T0012
+    - 670.0
+  - - AGT008
+    - T0001
+    - 468.0
+  - - AGT009
+    - T0086
+    - 589.88
+  - - AGT009
+    - T0081
+    - 534.0
+  - - AGT010
+    - T0079
+    - 1142.24
+  - - AGT010
+    - T0061
+    - 232.32
+  - - AGT011
+    - T0047
+    - 1118.04
+  - - AGT011
+    - T0058
+    - 252.8
+  - - AGT012
+    - T0045
+    - 634.04
+  - - AGT012
+    - T0083
+    - 189.02
+  - - AGT013
+    - T0006
+    - 357.72
+  - - AGT013
+    - T0049
+    - 265.32
+  - - AGT014
+    - T0026
+    - 2699.2
+  - - AGT014
+    - T0028
+    - 334.4
+compare:
+  mode: ordered
+diagnostics: []
+explanation: Top-N לכל קבוצה הוא שימוש קלאסי בדירוג. חשוב לבחור בין ROW_NUMBER (בדיוק N שורות) ל-RANK (שוויון עלול
+  להחזיר יותר). בנפח גדול, הסינון rn <= N אחרי הדירוג מצמצם מהר.
+interviewer_checks: 'בודקים: מתי RANK ומתי ROW_NUMBER? איך מקטינים את העבודה אם N קטן? מה עושים כשיש מיליון סוכנים?'
+spark_note: Spark ו-Databricks מבצעים אופטימיזציה לדפוס rank <= N ומסננים מוקדם בתוך המחיצה.
+lessons:
+- m24-l5
+verified: '2026-12-15'
+status: ready

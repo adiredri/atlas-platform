@@ -1,0 +1,76 @@
+id: sql-065
+lang: sql
+title_he: חודשים שבהם סוכן אחד שולט
+difficulty: hard
+topics:
+- data-skew
+- cte
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'בכל חודש (SUBSTR של transaction_date ל-7 תווים, בשם month) מצאו את הסוכן עם הכי הרבה עסקאות. החזירו את
+  החודשים שבהם חלקו גדול מ-15% מהעסקאות באותו חודש: month, agent_id, share_pct (מעוגל ל-1 ספרות). בשוויון בחרו את
+  agent_id הקטן. ממוינים לפי month.'
+starter: |
+  WITH per AS (
+    SELECT SUBSTR(transaction_date, 1, 7) AS month, agent_id, COUNT(*) AS n
+    FROM commission_transactions
+    GROUP BY 1, 2
+  )
+  SELECT month, agent_id
+  -- השלימו
+  ORDER BY month;
+hints:
+- חשבו גם את סך העסקאות בחודש.
+- ROW_NUMBER לפי n יורד ואז agent_id, ו-SUM(n) OVER (PARTITION BY month).
+- סננו rn = 1 וגם 100.0 * n / total > 15.
+solution: |
+  WITH per AS (
+    SELECT SUBSTR(transaction_date, 1, 7) AS month, agent_id, COUNT(*) AS n
+    FROM commission_transactions
+    GROUP BY 1, 2
+  ),
+  ranked AS (
+    SELECT month, agent_id, n,
+           SUM(n) OVER (PARTITION BY month) AS total,
+           ROW_NUMBER() OVER (PARTITION BY month ORDER BY n DESC, agent_id) AS rn
+    FROM per
+  )
+  SELECT month, agent_id, ROUND(100.0 * n / total, 1) AS share_pct
+  FROM ranked
+  WHERE rn = 1 AND 100.0 * n / total > 15
+  ORDER BY month;
+expected:
+  columns:
+  - month
+  - agent_id
+  - share_pct
+  rows:
+  - - 2026-08
+    - AGT002
+    - 17.6
+  - - 2026-10
+    - AGT002
+    - 18.2
+  - - 2026-11
+    - AGT003
+    - 36.4
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: column_count
+    ne: 3
+  message_he: 'החזירו בדיוק שלוש עמודות: month, agent_id, share_pct.'
+explanation: 'סכום חלון והדירוג רצים על הנתונים שכבר סוכמו, ולכן הם קטנים. עיוות לפי זמן הוא סיגנל חשוב: חלוקה לפי
+  חודש עם סוכן דומיננטי נותנת מחיצות לא מאוזנות.'
+interviewer_checks: 'בודקים: למה מסכמים לפני החלון? איך עיוות לפי זמן משפיע על חלוקת מחיצות? איך תקבע סף להתראה?'
+spark_note: ב-Spark, ROW_NUMBER על מפתח עם מחיצה עצומה אחת יעבוד על executor אחד. סיכום מראש מקטין את הקלט לחלון.
+lessons:
+- m24-l5
+verified: '2026-12-15'
+status: ready

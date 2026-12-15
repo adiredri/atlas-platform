@@ -1,0 +1,70 @@
+id: sql-042
+lang: sql
+title_he: הרצף הארוך ביותר של כל סוכן
+difficulty: hard
+topics:
+- gaps-and-islands
+- cte
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: לכל סוכן החזירו את אורך הרצף הארוך ביותר של ימים רצופים בעמודה longest_streak. מיינו לפי agent_id.
+starter: |
+  SELECT agent_id, COUNT(*) AS longest_streak
+  FROM agent_activity_days
+  GROUP BY agent_id
+  ORDER BY agent_id;
+hints:
+- קודם מוצאים רצפים, אחר כך לוקחים את המקסימום מכל סוכן.
+- 'שני CTE: האחד נותן מפתח רצף, השני סופר ימים לכל רצף.'
+- MAX(days) ... GROUP BY agent_id בשלב האחרון.
+solution: |
+  WITH numbered AS (
+    SELECT agent_id, activity_date,
+           CAST(julianday(activity_date) AS INTEGER)
+             - ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY activity_date) AS grp
+    FROM agent_activity_days
+  ),
+  islands AS (
+    SELECT agent_id, grp, COUNT(*) AS days
+    FROM numbered
+    GROUP BY agent_id, grp
+  )
+  SELECT agent_id, MAX(days) AS longest_streak
+  FROM islands
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - longest_streak
+  rows:
+  - - AGT001
+    - 5
+  - - AGT002
+    - 4
+  - - AGT003
+    - 7
+  - - AGT007
+    - 5
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: AGT001
+    col: longest_streak
+    equals: 12
+  message_he: ספרתם את כל הימים של הסוכן. צריך את אורך הרצף הארוך ביותר בלבד.
+explanation: 'שלוש שכבות: מפתח רצף, אורך כל רצף, ומקסימום לכל סוכן. כל שלב נבדק לבד.'
+interviewer_checks: מחפשים פירוק לשלבים וידיעה למה אי אפשר לעשות MAX(COUNT(*)) ישירות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l1
+verified: '2026-12-15'
+status: ready

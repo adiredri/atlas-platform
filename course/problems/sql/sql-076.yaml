@@ -1,0 +1,66 @@
+id: sql-076
+lang: sql
+title_he: כמה סוכנים בהיררכיה של כל מנהל עליון
+difficulty: hard
+topics:
+- recursive-cte
+- self-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'לכל סוכן שאין לו upline_agent_id (מנהל עליון) חשבו כמה סוכנים נמצאים מתחתיו בכל העומק (לא כולל אותו עצמו).
+  עמודות: top_agent ו-downline. ממוינים לפי top_agent. השתמשו ב-WITH RECURSIVE.'
+starter: |
+  WITH RECURSIVE tree(root, agent_id) AS (
+    -- בסיס: כל מנהל עליון
+    -- רקורסיה: הסוכנים שמתחתיו
+  )
+  SELECT root AS top_agent, COUNT(*) - 1 AS downline
+  FROM tree
+  GROUP BY root
+  ORDER BY top_agent;
+hints:
+- הבסיס הוא מנהל עליון שמקושר לעצמו.
+- הצעד הרקורסיבי מצרף סוכן אל מי שהוא כפוף לו.
+- 'הצורה: SELECT agent_id, agent_id FROM agents WHERE upline_agent_id IS NULL UNION ALL SELECT t.root, a.agent_id
+  FROM tree t JOIN agents a ON a.upline_agent_id = t.agent_id'
+solution: |
+  WITH RECURSIVE tree(root, agent_id) AS (
+    SELECT agent_id, agent_id FROM agents WHERE upline_agent_id IS NULL
+    UNION ALL
+    SELECT t.root, a.agent_id
+    FROM tree t
+    JOIN agents a ON a.upline_agent_id = t.agent_id
+  )
+  SELECT root AS top_agent, COUNT(*) - 1 AS downline
+  FROM tree
+  GROUP BY root
+  ORDER BY top_agent;
+expected:
+  columns:
+  - top_agent
+  - downline
+  rows:
+  - - AGT001
+    - 5
+  - - AGT003
+    - 4
+  - - AGT006
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'CTE רקורסיבי הולך ברמות: הבסיס מחזיר את השורשים, וכל צעד מוסיף את הרמה הבאה עד שאין חדשים. אותו root
+  נשמר לאורך כל השרשרת, כך שאפשר לספור לפיו. מעגל בנתונים (סוכן שהוא מנהל של עצמו בעקיפין) יגרום ללולאה אינסופית,
+  ולכן שומרים מגבלת עומק.'
+interviewer_checks: 'בודקים: איך מונעים לולאה אינסופית? מה עושים כשההיררכיה עמוקה מאוד? איך מחשבים עומק?'
+spark_note: ב-Spark SQL OSS אין CTE רקורסיבי בכל הגרסאות. בודקים את הגרסה, ואחרת משתמשים בלולאת חישוב ב-PySpark
+  או ב-GraphFrames.
+lessons:
+- m25-l5
+verified: '2026-12-15'
+status: ready

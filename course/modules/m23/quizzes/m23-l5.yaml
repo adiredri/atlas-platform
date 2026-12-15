@@ -1,0 +1,38 @@
+lesson: m23-l5
+questions:
+- id: q1
+  q: איך הופכים ערכים של עמודה לעמודות בנפרד, בלי PIVOT?
+  options:
+  - text: '`SUM(CASE WHEN type = ''X'' THEN amount ELSE 0 END)` לכל ערך, עם GROUP BY.'
+    correct: true
+    explain: נכון. כל עמודה מסכמת רק את השורות מהסוג שלה.
+  - text: כמה שאילתות עם WHERE שונה.
+    correct: false
+    explain: זה יוצר כמה טבלאות ולא עמודות באותה שורה.
+  - text: '`ORDER BY type`.'
+    correct: false
+    explain: מיון לא משנה את צורת הטבלה.
+- id: q2
+  q: למה כדאי ELSE 0 בתוך SUM(CASE ...)?
+  options:
+  - text: כדי שסוכן בלי עסקאות מהסוג הזה יקבל 0 ולא NULL.
+    correct: true
+    explain: נכון. בלי ELSE מקבלים NULL לשורות לא תואמות, ו-SUM של הכול ריק הוא NULL.
+  - text: כי בלי זה השאילתה נכשלת.
+    correct: false
+    explain: היא לא נכשלת, אך התוצאה מכילה NULL.
+  - text: כדי שהשאילתה תהיה מהירה יותר.
+    correct: false
+    explain: אין השפעה על מהירות.
+- id: q3
+  q: איך הופכים עמודות לשורות (unpivot) ב-SQL הבסיסי?
+  options:
+  - text: '`UNION ALL` של שאילתה לכל עמודה, עם עמודת שם מדד.'
+    correct: true
+    explain: נכון. כל שאילתה מוציאה עמודה אחת כשורות, ו-UNION ALL מאחד.
+  - text: '`GROUP BY` על כל העמודות.'
+    correct: false
+    explain: זה מסכם ואינו הופך צורה.
+  - text: '`DISTINCT`.'
+    correct: false
+    explain: זה מסיר כפילויות בלבד.

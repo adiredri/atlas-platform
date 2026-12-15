@@ -1,0 +1,117 @@
+id: sql-041
+lang: sql
+title_he: רצפי ימי פעילות
+difficulty: hard
+topics:
+- gaps-and-islands
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'בטבלה agent_activity_days יש שורה לכל יום שבו סוכן היה פעיל. מצאו רצפים של ימים רצופים בלוח השנה: לכל רצף
+  החזירו agent_id, start_date, end_date ובעמודה days את מספר הימים ברצף. מיינו לפי agent_id ואז start_date.'
+starter: |
+  SELECT agent_id, activity_date
+  FROM agent_activity_days
+  ORDER BY agent_id, activity_date;
+hints:
+- 'הטריק: הפרש בין התאריך למספר השורה נשאר קבוע בתוך רצף ומשתנה כשיש פער.'
+- CAST(julianday(activity_date) AS INTEGER) - ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY activity_date) נותן
+  מפתח לרצף.
+- מקבצים לפי agent_id ומפתח הרצף ומחשבים MIN, MAX ו-COUNT.
+solution: |
+  WITH numbered AS (
+    SELECT agent_id, activity_date,
+           CAST(julianday(activity_date) AS INTEGER)
+             - ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY activity_date) AS grp
+    FROM agent_activity_days
+  )
+  SELECT agent_id,
+         MIN(activity_date) AS start_date,
+         MAX(activity_date) AS end_date,
+         COUNT(*)           AS days
+  FROM numbered
+  GROUP BY agent_id, grp
+  ORDER BY agent_id, start_date;
+expected:
+  columns:
+  - agent_id
+  - start_date
+  - end_date
+  - days
+  rows:
+  - - AGT001
+    - '2026-11-02'
+    - '2026-11-04'
+    - 3
+  - - AGT001
+    - '2026-11-09'
+    - '2026-11-10'
+    - 2
+  - - AGT001
+    - '2026-11-12'
+    - '2026-11-16'
+    - 5
+  - - AGT001
+    - '2026-11-24'
+    - '2026-11-25'
+    - 2
+  - - AGT002
+    - '2026-11-02'
+    - '2026-11-02'
+    - 1
+  - - AGT002
+    - '2026-11-04'
+    - '2026-11-06'
+    - 3
+  - - AGT002
+    - '2026-11-09'
+    - '2026-11-12'
+    - 4
+  - - AGT002
+    - '2026-11-18'
+    - '2026-11-19'
+    - 2
+  - - AGT003
+    - '2026-11-03'
+    - '2026-11-09'
+    - 7
+  - - AGT003
+    - '2026-11-17'
+    - '2026-11-18'
+    - 2
+  - - AGT003
+    - '2026-11-26'
+    - '2026-11-26'
+    - 1
+  - - AGT007
+    - '2026-11-02'
+    - '2026-11-03'
+    - 2
+  - - AGT007
+    - '2026-11-10'
+    - '2026-11-13'
+    - 4
+  - - AGT007
+    - '2026-11-23'
+    - '2026-11-27'
+    - 5
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 4
+  message_he: קיבלתם שורה אחת לכל סוכן. צריך לשבור רצפים לפי פערים, ולא לקבץ לפי סוכן בלבד.
+explanation: 'Gaps and islands: בתוך רצף, ההפרש בין התאריך למספר השורה קבוע. הוא משמש כמפתח קיבוץ.'
+interviewer_checks: מחפשים את הטריק של הפרש קבוע, או חלופה עם LAG וסכום מצטבר של 'התחלת רצף חדש'.
+spark_note: 'ב-Spark: datediff(activity_date, ''1970-01-01'') - row_number() over (...). ב-DuckDB אפשר להחסיר תאריכים
+  ישירות.'
+lessons:
+- m23-l1
+verified: '2026-12-15'
+status: ready

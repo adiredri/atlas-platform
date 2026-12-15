@@ -1,0 +1,38 @@
+lesson: m25-l3
+questions:
+- id: q1
+  q: מה יתרון שלד תאריכים?
+  options:
+  - text: ימים בלי נתונים מופיעים בתוצאה עם 0 במקום להיעלם.
+    correct: true
+    explain: נכון. בלי שלד, GROUP BY מוציא רק ימים שיש בהם שורות.
+  - text: השאילתה רצה מהר יותר תמיד.
+    correct: false
+    explain: היא לא בהכרח מהירה יותר.
+  - text: הנתונים נשמרים בדחיסה.
+    correct: false
+    explain: אין קשר לדחיסה.
+- id: q2
+  q: למה COUNT(e.event_id) ולא COUNT(*) אחרי LEFT JOIN מהשלד?
+  options:
+  - text: COUNT(*) סופר את שורת השלד גם בלי התאמה, ולכן נותן 1 במקום 0.
+    correct: true
+    explain: נכון. COUNT על עמודה מהצד הימני מתעלם מ-NULL.
+  - text: COUNT(*) איטי יותר.
+    correct: false
+    explain: הבעיה היא בתוצאה.
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל בימים ריקים.
+- id: q3
+  q: מה החיסרון של PIVOT שמגלה ערכים בעצמו?
+  options:
+  - text: מספר העמודות תלוי בנתונים, ולכן הסכמה עלולה להשתנות בין ריצות.
+    correct: true
+    explain: נכון. בצינורות מפרטים את הערכים במפורש.
+  - text: הוא לא עובד על מספרים.
+    correct: false
+    explain: הוא עובד גם על מספרים וגם על טקסט.
+  - text: הוא מוחק עמודות.
+    correct: false
+    explain: הוא לא מוחק, אלא יוצר.

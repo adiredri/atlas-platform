@@ -1,0 +1,22 @@
+id: date-spine
+en: Date spine
+he: שלד תאריכים
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- calendar table
+- date dimension
+- generate_series
+short: טבלה או סדרה של כל התאריכים בטווח, שמצרפים אליה נתונים כדי שימים בלי אירועים יופיעו עם אפס.
+long: null
+lessons: []
+see:
+- left-join
+- fact-table
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

@@ -1,0 +1,63 @@
+id: sql-064
+lang: sql
+title_he: מי מחזיק את רוב העסקאות
+difficulty: medium
+topics:
+- data-skew
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: לכל סוכן חשבו כמה עסקאות יש לו (txns) ואחוז העסקאות שלו מכלל העסקאות (share_pct, מעוגל ל-1 ספרות אחרי הנקודה).
+  החזירו את שלושת הסוכנים עם החלק הגדול ביותר, ממוינים לפי txns יורד ואז agent_id.
+starter: |
+  SELECT agent_id,
+         COUNT(*) AS txns
+         -- הוסיפו share_pct
+  FROM commission_transactions
+  GROUP BY agent_id
+  ORDER BY txns DESC, agent_id
+  LIMIT 3;
+hints:
+- אחוז = ספירה של הסוכן חלקי הספירה הכוללת.
+- אפשר SUM(COUNT(*)) OVER () או תת-שאילתה.
+- 'הצורה: ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share_pct'
+solution: |
+  SELECT agent_id,
+         COUNT(*) AS txns,
+         ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share_pct
+  FROM commission_transactions
+  GROUP BY agent_id
+  ORDER BY txns DESC, agent_id
+  LIMIT 3;
+expected:
+  columns:
+  - agent_id
+  - txns
+  - share_pct
+  rows:
+  - - AGT002
+    - 13
+    - 13.5
+  - - AGT003
+    - 13
+    - 13.5
+  - - AGT009
+    - 10
+    - 10.4
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'זו בדיקת עיוות (skew): אם מפתח אחד מחזיק חלק גדול מהשורות, כל חלוקה לפי המפתח הזה תיתקע על מחיצה אחת.
+  כך בודקים לפני שבונים צירוף או חלון על המפתח.'
+interviewer_checks: 'בודקים: מה קורה בצירוף לפי agent_id כשסוכן אחד מחזיק 15% מהשורות? איך מטפלים בעיוות? איך מגלים
+  אותו ב-Spark UI?'
+spark_note: ב-Spark, עיוות מופיע כ-task אחד ארוך בהרבה משאר ה-tasks באותו stage. AQE יכול לפצל מחיצות מעוותות בצירוף.
+lessons:
+- m24-l4
+verified: '2026-12-15'
+status: ready
