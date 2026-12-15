@@ -1,0 +1,22 @@
+id: immutable-infrastructure
+en: Immutable infrastructure
+he: תשתית בלתי משתנה
+kind: term
+domains:
+- devops
+- cloud
+tier: 3
+icon: null
+aliases:
+- immutable
+- cattle not pets
+short: לא משנים שרת קיים אלא מחליפים אותו בחדש מתמונה מוכנה. מונע סטייה בין סביבות ומקל על שחזור.
+long: null
+lessons: []
+see:
+- infrastructure-as-code
+- docker
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

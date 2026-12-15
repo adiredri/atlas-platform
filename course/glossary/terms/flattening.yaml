@@ -1,0 +1,22 @@
+id: flattening
+en: Flattening nested data
+he: שיטוח נתונים מקוננים
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- explode
+- flatten
+- lateral view
+short: הפיכת מבנה מקונן, כמו מערך בתוך JSON, לשורות ועמודות רגילות. ב-Spark משתמשים ב-explode.
+long: null
+lessons: []
+see:
+- json
+- semi-structured-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -14,7 +14,8 @@ aliases:
 short: 'מוביל את כל אסטרטגיית הנתונים: צוותים, תקציב, ארכיטקטורה, ערך עסקי וקשר להנהלה. דורש שילוב של
   עומק טכני ויכולת ניהול.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - data-architect
 - data-governance

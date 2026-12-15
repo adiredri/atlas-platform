@@ -1,0 +1,23 @@
+id: master-data-management
+en: Master data management
+he: ניהול נתוני אב
+kind: term
+domains:
+- governance
+- modeling
+tier: 2
+icon: null
+aliases:
+- mdm
+- master data
+- נתוני אב
+short: שמירה על גרסה אחת מהימנה של ישויות מרכזיות כמו לקוח, סוכן ומוצר, גם כשהן מופיעות בכמה מערכות.
+long: null
+lessons: []
+see:
+- golden-record
+- entity-resolution
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

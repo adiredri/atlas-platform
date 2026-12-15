@@ -1,0 +1,21 @@
+id: commission
+en: Commission
+he: עמלה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- agent commission
+- עמלות
+short: תשלום לסוכן או למתווך כאחוז ממכירה או מפרמיה. הנושא המרכזי של הפרויקט הזה.
+long: null
+lessons: []
+see:
+- insurance-premium
+- chargeback
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

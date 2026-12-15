@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: ערך שמערכת ההפעלה מעבירה לתהליך מבחוץ. כך אותו קוד רץ על מחשב נייד, ב-CI ובענן עם הגדרות שונות.
-lessons: []
+lessons:
+- m32-l8
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

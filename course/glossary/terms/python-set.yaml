@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: אוסף ערכים ללא כפילויות וללא סדר מובטח. בדיקת חברות מהירה, ותומך בחיתוך, איחוד וחיסור.
 long: null
-lessons: []
+lessons:
+- m30-l3
 see:
 - python-list
 - deduplication
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

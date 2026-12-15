@@ -11,7 +11,10 @@ aliases:
 - אידמפוטנטי
 short: הרצה חוזרת נותנת אותה תוצאה, בלי כפילויות. דרישת יסוד בכל pipeline שאפשר להריץ שוב אחרי כשל.
 long: library/idempotency.md
-lessons: []
+lessons:
+- m01-l2
+- m06-l1
+- m23-l7
 see:
 - merge
 - backfill

@@ -1,0 +1,22 @@
+id: push-vs-pull
+en: Push vs pull ingestion
+he: קליטה בדחיפה או במשיכה
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- push
+- pull
+- webhook
+short: במשיכה המערכת שלנו פונה למקור ומבקשת נתונים. בדחיפה המקור שולח אליה כשיש חדש. לכל גישה מחיר בעומס ובאמינות.
+long: null
+lessons: []
+see:
+- api
+- webhook
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

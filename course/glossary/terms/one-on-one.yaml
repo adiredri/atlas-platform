@@ -1,0 +1,21 @@
+id: one-on-one
+en: One-on-one meeting
+he: שיחת אחד על אחד
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- '1:1'
+- 1on1
+short: פגישה קבועה בין עובד למנהלו, שבה מדברים על התקדמות, חסמים וצמיחה, ולא רק על סטטוס משימות.
+long: null
+lessons: []
+see:
+- engineering-manager
+- performance-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

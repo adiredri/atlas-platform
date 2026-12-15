@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: עצם שאפשר לבקש ממנו את הערך הבא עד שנגמר. לולאת for עובדת על כל iterable דרך iterator.
 long: null
-lessons: []
+lessons:
+- m31-l1
 see:
 - generator
 - python-loop
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: pub-sub
+en: Publish-subscribe
+he: פרסום והרשמה
+kind: term
+domains:
+- streaming
+tier: 1
+icon: null
+aliases:
+- pubsub
+- publish subscribe
+short: מפיקים מפרסמים הודעות לנושא, וכל מי שנרשם אליו מקבל אותן. המפיק לא יודע מי הצרכנים.
+long: null
+lessons: []
+see:
+- message-broker
+- topic
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

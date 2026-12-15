@@ -1,0 +1,20 @@
+id: okr-cascade
+en: OKR cascade
+he: שיפוע יעדים
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- goal alignment
+short: קישור של יעדי הצוות ליעדי החברה, כך שכל עבודה מכוונת לתוצאה עסקית.
+long: null
+lessons: []
+see:
+- okr
+- roadmap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

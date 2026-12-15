@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import anatomy, bidi, code_refs, coverage, interview, problems, quizzes, schema_check, terms
+from . import anatomy, bidi, code_refs, coverage, interview, link_lessons, problems, quizzes, schema_check, terms
 from .common import ERROR, REPO_ROOT, Content
 
 CHECKS = {
@@ -61,7 +61,22 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument(
         "--sha", default=None, help="commit SHA to pin GitHub links to (default: git HEAD)"
     )
+    k = sub.add_parser("link-lessons", help="fill each term's `lessons:` from the lessons that introduce it")
+    k.add_argument("--root", default=str(REPO_ROOT / "course"))
+    k.add_argument("--check", action="store_true", help="only report; exit 1 when a block is out of date")
     args = ap.parse_args(argv)
+
+    if args.cmd == "link-lessons":
+        c = load_content(Path(args.root))
+        if args.check:
+            old = link_lessons.stale(c)
+            for tid in sorted(old):
+                print(f"glossary/terms/{tid}.yaml: lessons is out of date (want {', '.join(old[tid]) or 'none'})")
+            print(f"{len(old)} out-of-date entr{'y' if len(old) == 1 else 'ies'}")
+            return 1 if old else 0
+        changed = link_lessons.apply(c)
+        print(f"updated {len(changed)} term file(s)")
+        return 0
 
     if args.cmd == "validate":
         c, cov = validate(Path(args.root), args.only, args.enforce_coverage)

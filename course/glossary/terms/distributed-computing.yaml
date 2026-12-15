@@ -13,7 +13,8 @@ aliases:
 - distributed_computing
 short: חלוקת עבודה בין הרבה מחשבים שפועלים ביחד כמערכת אחת. הבסיס של Spark, Kafka ושל כל מחסן נתונים גדול.
 long: null
-lessons: []
+lessons:
+- m04-l1
 see:
 - apache-spark
 - scalability

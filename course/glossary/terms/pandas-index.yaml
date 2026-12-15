@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: התוויות של השורות ב-Series או ב-DataFrame. פעולות כמו חיבור ויישור נעשות לפי האינדקס ולא לפי המיקום.
-lessons: []
+lessons:
+- m33-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

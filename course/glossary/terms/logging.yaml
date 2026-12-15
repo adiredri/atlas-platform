@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: תיעוד של מה שקרה בזמן ריצה בשורות עם רמה וזמן, כך שאפשר לחקור תקלה אחרי המעשה.
-lessons: []
+lessons:
+- m32-l7
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

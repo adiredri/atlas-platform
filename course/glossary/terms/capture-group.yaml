@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: חלק בסוגריים בביטוי רגולרי שהתוצאה שלו נשמרת בנפרד, כך שאפשר לשלוף ממנו חלק מהטקסט שנמצא.
-lessons: []
+lessons:
+- m32-l5
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

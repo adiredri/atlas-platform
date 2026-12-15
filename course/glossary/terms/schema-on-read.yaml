@@ -1,0 +1,22 @@
+id: schema-on-read
+en: Schema on read vs schema on write
+he: סכמה בקריאה מול סכמה בכתיבה
+kind: term
+domains:
+- foundations
+- storage
+tier: 2
+icon: null
+aliases:
+- schema on write
+- schema-on-write
+short: בסכמה בכתיבה בודקים מבנה כשנכנסים נתונים, כמו במסד יחסי. בסכמה בקריאה שומרים הכול כפי שהוא ומפרשים בזמן השאילתה, כמו באגם נתונים.
+long: null
+lessons: []
+see:
+- data-lake
+- data-warehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

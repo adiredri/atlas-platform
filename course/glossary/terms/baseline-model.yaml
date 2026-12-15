@@ -1,0 +1,14 @@
+id: baseline-model
+en: baseline
+he: קו בסיס
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases: []
+short: הפתרון הפשוט, לרוב כלל עסקי קיים, שמודל חייב לנצח כדי להצדיק את הסיבוך.
+lessons: []
+see:
+- precision-recall
+status: stub

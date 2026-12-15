@@ -1,0 +1,19 @@
+id: debezium-server
+en: Debezium Server
+he: Debezium Server
+kind: tool
+domains:
+- ingestion
+tier: 3
+icon: null
+aliases: []
+short: הרצת Debezium בלי Kafka Connect, ששולחת שינויים ישירות ליעדים כמו Pub/Sub או Kinesis.
+long: null
+lessons: []
+see:
+- debezium
+- cdc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

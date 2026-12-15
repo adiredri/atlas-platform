@@ -12,7 +12,8 @@ aliases:
 - hcl
 short: 'מגדירים משאבי ענן בקבצי קוד, ו-Terraform יוצר ומעדכן אותם. בפרויקט: תשתית Azure שעוד לא הופעלה.'
 long: library/terraform.md
-lessons: []
+lessons:
+- m11-l5
 see:
 - infrastructure-as-code
 - microsoft-azure

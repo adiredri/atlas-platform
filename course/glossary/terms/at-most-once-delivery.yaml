@@ -1,0 +1,16 @@
+id: at-most-once-delivery
+en: at-most-once delivery
+he: מסירה לכל היותר פעם אחת
+kind: term
+domains:
+- streaming
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: שולחים בלי לחכות לאישור. כשל גורם לאיבוד אירוע, אבל אף פעם לא לכפילות.
+lessons: []
+see:
+- at-least-once-delivery
+- exactly-once
+status: stub

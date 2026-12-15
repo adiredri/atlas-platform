@@ -1,0 +1,21 @@
+id: out-of-memory
+en: Out of memory (OOM)
+he: חריגת זיכרון
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- oom
+- java heap space
+short: 'תהליך שביקש יותר זיכרון ממה שיש ונהרג. סיבות נפוצות ב-Spark: skew, collect על הרבה נתונים, או מחיצות גדולות מדי.'
+long: null
+lessons: []
+see:
+- data-skew
+- driver-executor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

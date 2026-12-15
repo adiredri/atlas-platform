@@ -1,0 +1,38 @@
+lesson: m15-l5
+questions:
+- id: q1
+  q: מה הצעד הראשון בראיון System Design?
+  options:
+  - text: לבחור טכנולוגיות.
+    correct: false
+    explain: בחירה לפני דרישות היא הטעות הנפוצה.
+  - text: לצייר רכיבים.
+    correct: false
+    explain: ציור לפני דרישות ומספרים חסר בסיס.
+  - text: להבהיר דרישות ומגבלות, ואחר כך להעריך קיבולת.
+    correct: true
+    explain: נכון. כך רואים מה באמת צריך.
+- id: q2
+  q: מה תפקיד הערכת הקיבולת?
+  options:
+  - text: להרשים את המראיין.
+    correct: false
+    explain: היא כלי החלטה, לא קישוט.
+  - text: להראות אם הנפח מצדיק רכיב כבד כמו Kafka.
+    correct: true
+    explain: נכון. לפעמים המספרים אומרים שלא.
+  - text: לחשב עלות מדויקת.
+    correct: false
+    explain: היא גסה בכוונה, לסדר גודל בלבד.
+- id: q3
+  q: מה החלק החשוב ב-ADR?
+  options:
+  - text: הכותרת.
+    correct: false
+    explain: הכותרת רק מזהה.
+  - text: החלופות שנשקלו והמחיר של הבחירה.
+    correct: true
+    explain: נכון. בלעדיהם זו הודעה, לא החלטה.
+  - text: שם הכותב.
+    correct: false
+    explain: זה לא מה שמשנה.

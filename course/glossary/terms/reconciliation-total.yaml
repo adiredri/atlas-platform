@@ -1,0 +1,21 @@
+id: reconciliation-total
+en: Control totals
+he: סכומי בקרה
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- checksum totals
+- row count check
+short: ספירה וסכום שמגיעים עם הקובץ מהמקור ומושווים למה שנקלט. הדרך הזולה ביותר לגלות שורות שאבדו.
+long: null
+lessons: []
+see:
+- reconciliation
+- file-manifest
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

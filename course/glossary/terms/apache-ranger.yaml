@@ -1,0 +1,20 @@
+id: apache-ranger
+en: Apache Ranger
+he: Apache Ranger
+kind: tool
+domains:
+- governance
+- security
+tier: 3
+icon: null
+aliases: []
+short: מסגרת לניהול מדיניות גישה במערכות Hadoop ובכלים סביבו.
+long: null
+lessons: []
+see:
+- hadoop
+- authorization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

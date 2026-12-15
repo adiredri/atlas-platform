@@ -1,0 +1,60 @@
+id: sql-106
+lang: sql
+title_he: עסקאות לפי חודש, כולל חודשים ריקים
+difficulty: hard
+topics:
+- date-spine
+- left-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: duckdb
+dataset: commissions
+prompt: לכל חודש מ-2026-07 עד 2026-11 (כולל) החזירו month (בפורמט YYYY-MM) ומספר העסקאות txns, כולל חודשים בלי עסקאות
+  (0). ממוינים לפי month. השתמשו ב-generate_series של DuckDB ו-LEFT JOIN.
+starter: |
+  SELECT strftime(g.m, '%Y-%m') AS month, COUNT(t.transaction_id) AS txns
+  FROM generate_series(DATE '2026-07-01', DATE '2026-11-01', INTERVAL 1 MONTH) AS g(m)
+  -- השלימו
+  GROUP BY 1
+  ORDER BY month;
+hints:
+- שלד חודשים בצד שמאל.
+- הצירוף לפי חודש של תאריך העסקה.
+- 'הצורה: LEFT JOIN commission_transactions t ON strftime(CAST(t.transaction_date AS DATE), ''%Y-%m'') = strftime(g.m,
+  ''%Y-%m'')'
+solution: |
+  SELECT strftime(g.m, '%Y-%m') AS month, COUNT(t.transaction_id) AS txns
+  FROM generate_series(DATE '2026-07-01', DATE '2026-11-01', INTERVAL 1 MONTH) AS g(m)
+  LEFT JOIN commission_transactions t
+    ON strftime(CAST(t.transaction_date AS DATE), '%Y-%m') = strftime(g.m, '%Y-%m')
+  GROUP BY 1
+  ORDER BY month;
+expected:
+  columns:
+  - month
+  - txns
+  rows:
+  - - 2026-07
+    - 0
+  - - 2026-08
+    - 17
+  - - 2026-09
+    - 35
+  - - 2026-10
+    - 33
+  - - 2026-11
+    - 11
+compare:
+  mode: ordered
+diagnostics: []
+explanation: שלד חודשים מבטיח שורה לכל חודש. יולי אין בו עסקאות, ובלי שלד הוא היה נעלם. ספירה על עמודת הצד הימני
+  נותנת 0.
+interviewer_checks: בודקים COUNT(col) מול COUNT(*).
+spark_note: 'ב-Spark: sequence עם explode, ו-date_format.'
+lessons:
+- m25-l3
+verified: '2026-12-15'
+status: ready

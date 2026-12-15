@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: חיבור שהתנאי בו הוא אי-שוויון, כמו תאריך קטן או שווה לתאריך אחר. קשה יותר לייעול מחיבור שוויון, ולכן חשוב לשמור את הצד השני קטן.
-lessons: []
+lessons:
+- m34-l4
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

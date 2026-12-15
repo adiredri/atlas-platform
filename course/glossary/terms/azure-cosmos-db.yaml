@@ -1,0 +1,20 @@
+id: azure-cosmos-db
+en: Azure Cosmos DB
+he: Azure Cosmos DB
+kind: tool
+domains:
+- storage
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: מסד נתונים מבוזר גלובלית של Azure עם כמה מודלים, בהם מסמכים ומפתח-ערך, בהשהיה נמוכה.
+long: null
+lessons: []
+see:
+- nosql
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

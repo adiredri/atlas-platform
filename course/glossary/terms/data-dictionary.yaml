@@ -1,0 +1,22 @@
+id: data-dictionary
+en: Data dictionary
+he: מילון נתונים
+kind: term
+domains:
+- governance
+- modeling
+tier: 1
+icon: null
+aliases:
+- data catalog entry
+- מילון מונחים עסקי
+short: 'תיעוד של כל טבלה ועמודה: שם, משמעות, סוג, בעלים ומקור. בלעדיו כל אחד מנחש.'
+long: null
+lessons: []
+see:
+- metadata-management
+- catalog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

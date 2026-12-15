@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: כשל שעשוי להיעלם בניסיון נוסף, כמו חיבור שנפל או שרת עמוס. שגיאה קבועה, כמו בקשה שגויה, לא תיעלם ולכן לא מנסים שוב.
-lessons: []
+lessons:
+- m32-l6
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

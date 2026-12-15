@@ -1,0 +1,21 @@
+id: data-product-canvas
+en: Data product canvas
+he: קנבס מוצר נתונים
+kind: term
+domains:
+- product-management
+- architecture
+tier: 3
+icon: null
+aliases:
+- canvas
+short: 'תבנית עמוד אחד שמגדירה מוצר נתונים: למי הוא, איזה צורך הוא פותר, מקורות, מדדי הצלחה ובעלים.'
+long: null
+lessons: []
+see:
+- data-product
+- product-manager
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -9,8 +9,9 @@ icon: null
 aliases:
 - skills
 - SKILL.md
-short: חבילת הוראות לנוהל או לידע של הצוות, בקובץ SKILL.md. נטענת רק כשצריך אותה, ולכן קלה להקשר יותר
-  מ-CLAUDE.md.
+- Agent Skills
+- claude skills
+short: חבילת הוראות לנוהל או לידע של הצוות, בקובץ SKILL.md. נטענת רק כשצריך אותה, ולכן קלה להקשר יותר מ-CLAUDE.md.
 long: null
 lessons:
 - m45-l3

@@ -14,7 +14,9 @@ aliases:
 short: 'מצב שבו מפתח אחד מכיל הרבה יותר שורות משאר ולכן מחשב אחד עובד שעות בזמן שהאחרים סיימו. פתרונות:
   salting, AQE.'
 long: null
-lessons: []
+lessons:
+- m04-l4
+- m24-l4
 see:
 - shuffle
 - aqe

@@ -1,0 +1,22 @@
+id: regulation
+en: Regulation
+he: רגולציה
+kind: term
+domains:
+- business
+- governance
+tier: 2
+icon: null
+aliases:
+- regulator
+- תקנות
+short: חוקים ותקנות שהחברה חייבת לעמוד בהם, ורגולטור שבודק אותה. בישראל למשל רשות שוק ההון בביטוח.
+long: null
+lessons: []
+see:
+- compliance
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -11,10 +11,13 @@ aliases:
 - set operation
 short: איחוד שורות משתי שאילתות עם אותן עמודות. UNION מסיר כפילויות, UNION ALL משאיר הכול.
 long: null
-lessons: []
+lessons:
+- m22-l3
 see:
 - distinct
+- join
+- select
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

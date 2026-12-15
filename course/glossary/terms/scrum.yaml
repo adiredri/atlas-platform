@@ -1,0 +1,20 @@
+id: scrum
+en: Scrum
+he: סקראם
+kind: term
+domains:
+- product-management
+tier: 1
+icon: null
+aliases:
+- scrum framework
+short: מסגרת עבודה זריזה עם ספרינטים, תפקידים (בעל מוצר, Scrum Master, צוות) וטקסים קבועים.
+long: null
+lessons: []
+see:
+- sprint
+- kanban
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

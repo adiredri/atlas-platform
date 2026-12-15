@@ -17,7 +17,8 @@ aliases:
 short: מגדירים את הטבלאות ואת הבדיקות, והמנוע בונה את הסדר, מנהל תלויות וטיפול באיחורים. התחיל כ-Delta
   Live Tables ושמו התעדכן כמה פעמים. ADR 0009.
 long: library/declarative-pipelines.md
-lessons: []
+lessons:
+- m09-l1
 see:
 - databricks
 - lakeflow-jobs

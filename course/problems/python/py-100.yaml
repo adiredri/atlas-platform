@@ -1,0 +1,68 @@
+id: py-100
+lang: python
+title_he: זיהוי schema drift מול חוזה הנתונים
+difficulty: medium
+topics:
+- schema-drift
+- data-contract
+- python-dict
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  contract = {"payment_id": "string", "amount": "double", "pay_date": "date", "agent_id": "string"}
+  actual = {"payment_id": "string", "amount": "string", "pay_date": "date", "channel": "string"}
+starter: |
+  # contract (החוזה) ו-actual (מה שהגיע בפועל) הם מילונים של עמודה לסוג
+  result = []
+prompt: |-
+  השוו את `actual` לחוזה והחזירו שורה לכל שינוי: `column`, `change`, `expected`, `actual`.
+
+  `change` הוא אחד מ: `removed` (בחוזה ולא בפועל, `actual` ריק), `added` (בפועל ולא בחוזה, `expected` ריק), `type_changed` (בשניהם עם סוג שונה). ממיינים לפי שם העמודה.
+hints:
+- עברו על איחוד שמות העמודות של שני המילונים.
+- לכל עמודה הסתכלו אם היא ב-`contract`, ב-`actual` או בשניהם.
+- עמודה בשניהם עם אותו סוג לא מייצרת שורה.
+solution: |
+  result = []
+  for col in sorted(set(contract) | set(actual)):
+      e, a = contract.get(col), actual.get(col)
+      if a is None:
+          result.append({"column": col, "change": "removed", "expected": e, "actual": None})
+      elif e is None:
+          result.append({"column": col, "change": "added", "expected": None, "actual": a})
+      elif e != a:
+          result.append({"column": col, "change": "type_changed", "expected": e, "actual": a})
+expected:
+  columns:
+  - column
+  - change
+  - expected
+  - actual
+  rows:
+  - - agent_id
+    - removed
+    - string
+    - null
+  - - amount
+    - type_changed
+    - double
+    - string
+  - - channel
+    - added
+    - null
+    - string
+compare:
+  mode: ordered
+explanation: בדיקת חוזה לפני הכתיבה עוצרת שינוי שקט במקור לפני שהוא מזהם את שכבת Silver. ההבדל בין עמודה
+  שנוספה (בדרך כלל לא מסוכן, אפשר לאשר) לעמודה שנעלמה או שינתה סוג (שובר את הצרכנים) קובע מה אוטומטי ומה
+  דורש אדם. כאן `amount` הפך מ-double ל-string, בדיוק סוג השינוי שמחזיר סכומים כטקסט.
+interviewer_checks: 'בודקים שהמועמד מבדיל בין שינויים תואמים ושוברים, ומציע מדיניות (alert, quarantine,
+  evolve). בונוס: `schema evolution` ב-Delta ו-`rescued data column` ב-Auto Loader.'
+spark_note: Auto Loader עם `cloudFiles.schemaEvolutionMode` ו-`_rescued_data` תופס עמודות חדשות וסוגים
+  לא תואמים בלי להפיל את הזרם.
+lessons:
+- m32-l4
+verified: '2026-12-15'
+status: ready

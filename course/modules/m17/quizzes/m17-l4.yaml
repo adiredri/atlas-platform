@@ -1,0 +1,38 @@
+lesson: m17-l4
+questions:
+- id: q1
+  q: מה קונים ומה בונים?
+  options:
+  - text: קונים את מה שאינו יתרון תחרותי, ובונים את הליבה העסקית.
+    correct: true
+    explain: נכון. למשל קליטה מ-SaaS קונים, חישוב עמלות בונים.
+  - text: בונים הכול כדי לשלוט.
+    correct: false
+    explain: זה יקר ולא מבדל.
+  - text: קונים הכול כדי לחסוך זמן.
+    correct: false
+    explain: הליבה העסקית היא היתרון, ולכן לא קונים אותה.
+- id: q2
+  q: מה השלב הראשון בתוכנית 90 יום?
+  options:
+  - text: הכרזה על ארכיטקטורה חדשה.
+    correct: false
+    explain: זה מוקדם מדי, לפני שהבנתם למה הקיים כך.
+  - text: הקשבה לעסק ולצוות, ותמונת מצב.
+    correct: true
+    explain: נכון. אמון קודם לשינוי גדול.
+  - text: החלפת הכלים.
+    correct: false
+    explain: זה שינוי גדול שמחכה להבנה.
+- id: q3
+  q: איזה מדד מתאים לצוות נתונים?
+  options:
+  - text: מספר הצנרות שנבנו.
+    correct: false
+    explain: מדד פעילות שמעודד כמות.
+  - text: אחוז הריצות בתוך SLA.
+    correct: true
+    explain: נכון. זה מדד אמינות שהעסק מבין.
+  - text: מספר שורות הקוד.
+    correct: false
+    explain: מדד פעילות שאינו אומר דבר על ערך.

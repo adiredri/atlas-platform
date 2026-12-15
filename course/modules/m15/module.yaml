@@ -1,0 +1,20 @@
+id: m15
+order: 16
+stage: storage
+coverage: part
+title_he: ארכיטקטורה וענן
+title_en: Architecture and Azure
+summary: איך בוחרים בין data lake, warehouse ו-lakehouse, מתי data mesh מועיל ומתי הוא תיאטרון, מה Azure נותן ל-Databricks (ADLS, Key Vault, זהות מנוהלת, Terraform), מה מניע עלות ענן, ואיך כותבים ADR ועוברים ראיון System Design. כולל מעבדה שמוסיפה שלב Event Hubs ל-Terraform.
+lessons:
+- m15-l1
+- m15-l2
+- m15-l3
+- m15-l4
+- m15-l5
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 3
+  architect: 3
+  head: 3

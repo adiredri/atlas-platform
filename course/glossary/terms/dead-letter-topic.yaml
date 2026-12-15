@@ -1,0 +1,22 @@
+id: dead-letter-topic
+en: Dead letter topic
+he: נושא מכתבים מתים
+kind: term
+domains:
+- streaming
+- quality
+tier: 2
+icon: null
+aliases:
+- dlq
+- dead letter queue topic
+short: נושא שאליו נשלחות הודעות שלא עברו עיבוד אחרי כמה ניסיונות, כדי לבדוק אותן אחר כך ולא לחסום את הזרם.
+long: null
+lessons: []
+see:
+- dead-letter-queue
+- quarantine
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

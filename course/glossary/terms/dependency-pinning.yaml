@@ -1,0 +1,22 @@
+id: dependency-pinning
+en: Dependency pinning
+he: נעילת גרסאות
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- lock file
+- requirements txt
+- pip freeze
+short: קביעת גרסה מדויקת לכל תלות, כדי שהבנייה תהיה זהה בכל מחשב ובכל זמן, גם כשיוצאת גרסה חדשה.
+long: null
+lessons: []
+see:
+- dependency-conflict
+- python-wheel
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

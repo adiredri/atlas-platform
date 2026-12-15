@@ -1,14 +1,23 @@
 id: at-least-once-delivery
-en: "at-least-once delivery"
-he: "מסירה לפחות פעם אחת"
+en: at-least-once delivery
+he: מסירה לפחות פעם אחת
 kind: term
 domains:
 - streaming
 - ingestion
 tier: 2
 icon: null
-aliases: []
-short: "הבטחה של מערכת מסירה שכל הודעה תגיע לפחות פעם אחת, ואולי יותר. המחיר: כפילויות שהצרכן חייב לדעת לספוג."
-lessons: []
-see: []
-status: stub
+aliases:
+- at least once
+- מסירה לפחות פעם אחת
+short: 'הבטחה של מערכת מסירה שכל הודעה תגיע לפחות פעם אחת, ואולי יותר. המחיר: כפילויות שהצרכן חייב לדעת לספוג.'
+lessons:
+- m01-l3
+see:
+- deduplication
+- exactly-once-semantics
+- idempotency
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: תבנית ליצירת עצמים שמחברת נתונים (שדות) והתנהגות (מתודות). self הוא העצם הנוכחי.
 long: null
-lessons: []
+lessons:
+- m31-l2
 see:
 - dataclass
 - python-function
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

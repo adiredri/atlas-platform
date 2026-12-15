@@ -1,0 +1,21 @@
+id: retrospective
+en: Retrospective
+he: רטרוספקטיבה
+kind: term
+domains:
+- product-management
+tier: 1
+icon: null
+aliases:
+- retro
+- סיכום ספרינט
+short: פגישה בסוף ספרינט שבה הצוות בוחן מה עבד, מה לא, ומה משנים בפעם הבאה.
+long: null
+lessons: []
+see:
+- sprint
+- standup
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

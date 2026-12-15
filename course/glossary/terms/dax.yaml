@@ -1,0 +1,21 @@
+id: dax
+en: DAX
+he: DAX
+kind: language
+domains:
+- serving-bi
+- languages
+tier: 2
+icon: null
+aliases:
+- data analysis expressions
+short: שפת הנוסחאות של Power BI, ל-measures ולחישובים בטבלאות. חשיבה בהקשר סינון, לא בשורות.
+long: null
+lessons: []
+see:
+- power-bi
+- semantic-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

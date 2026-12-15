@@ -1,0 +1,20 @@
+id: merge-on-read
+en: Merge-on-read
+he: מיזוג בקריאה
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- mor
+short: עדכונים נכתבים לקבצי שינוי נפרדים וממוזגים עם הנתונים רק בזמן הקריאה. הכתיבה זולה, והקריאה כבדה יותר עד הדחיסה הבאה.
+long: null
+lessons: []
+see:
+- copy-on-write
+- deletion-vectors
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

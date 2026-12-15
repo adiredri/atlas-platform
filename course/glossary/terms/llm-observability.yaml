@@ -1,0 +1,22 @@
+id: llm-observability
+en: LLM observability
+he: ניטור יישומי מודלים
+kind: term
+domains:
+- ai-architecture
+- quality
+tier: 3
+icon: null
+aliases:
+- tracing llm
+- llmops
+short: 'תיעוד כל קריאה למודל: פרומפט, תשובה, כלים, עלות והשהיה, כדי לחקור תקלות ולהעריך איכות לאורך זמן.'
+long: null
+lessons: []
+see:
+- observability-logs
+- evals
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

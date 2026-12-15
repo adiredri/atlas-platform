@@ -1,0 +1,23 @@
+id: type-checking
+en: Static type checking
+he: בדיקת טיפוסים
+kind: term
+domains:
+- devops
+- languages
+tier: 2
+icon: null
+aliases:
+- mypy
+- type hints
+- pyright
+short: כלי שבודק לפני ההרצה שהטיפוסים בקוד מתאימים, על סמך הערות טיפוס. תופס באגים שבדיקות לא מגיעות אליהם.
+long: null
+lessons: []
+see:
+- linting
+- python
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

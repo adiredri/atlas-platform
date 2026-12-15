@@ -13,7 +13,8 @@ aliases:
 short: המזהה העסקי שמגיע מהמקור, כמו agent_id או מספר פוליסה. יכול להשתנות או להיות לא ייחודי בין מקורות,
   ולכן משתמשים גם ב-surrogate.
 long: null
-lessons: []
+lessons:
+- m05-l2
 see:
 - surrogate-key
 - primary-key

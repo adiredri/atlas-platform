@@ -1,0 +1,22 @@
+id: data-leakage
+en: Data leakage
+he: דליפת נתונים בלמידה
+kind: term
+domains:
+- ml-ai
+- quality
+tier: 2
+icon: null
+aliases:
+- target leakage
+- label leakage
+short: כשמידע מהעתיד או מהתשובה עצמה חדר לנתוני האימון, והמודל נראה מצוין באימון וגרוע בייצור.
+long: null
+lessons: []
+see:
+- train-test-split
+- point-in-time
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -9,13 +9,17 @@ icon: null
 aliases:
 - select
 - SELECT
+- select statement
 short: הסעיף ב-SQL שקובע אילו עמודות וחישובים יופיעו בתוצאה. כל שאילתה שמחזירה נתונים מתחילה בו.
 long: null
-lessons: []
+lessons:
+- m20-l1
 see:
-- sql
+- alias
 - column
+- sql
+- where-clause
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

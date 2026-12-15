@@ -13,7 +13,8 @@ aliases:
 - data_contract
 short: 'הסכם כתוב בין מייצר הנתונים לצרכן: עמודות, טיפוסים, בעלים, SLA ו-PII. בפרויקט החוזים הם קבצי YAML.'
 long: library/data-contract.md
-lessons: []
+lessons:
+- m07-l3
 see:
 - schema
 - schema-drift

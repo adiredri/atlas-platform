@@ -1,0 +1,20 @@
+id: google-dataproc
+en: Google Cloud Dataproc
+he: Google Cloud Dataproc
+kind: tool
+domains:
+- processing
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: שירות מנוהל להרצת Spark ו-Hadoop ב-GCP.
+long: null
+lessons: []
+see:
+- apache-spark
+- hadoop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

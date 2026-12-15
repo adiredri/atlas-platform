@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: מספר שתוכנית מחזירה בסיומה. 0 אומר הצלחה, וכל ערך אחר אומר כשל. כך מערכת תזמון יודעת אם משימה נכשלה.
-lessons: []
+lessons:
+- m35-l8
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: high-water-mark
+en: High-water mark
+he: סימן מים גבוה
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- hwm
+- last loaded timestamp
+short: הערך האחרון שנקלט, למשל חותמת זמן או מזהה, ששומרים כדי שהטעינה הבאה תתחיל ממנו.
+long: null
+lessons: []
+see:
+- incremental-load
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

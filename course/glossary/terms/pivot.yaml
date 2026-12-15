@@ -13,11 +13,13 @@ aliases:
 - wide to long
 short: הפיכת ערכים של עמודה אחת לעמודות נפרדות, כמו סוג עסקה שהופך לעמודה. מבצעים עם SUM(CASE ...) או עם PIVOT.
 long: null
-lessons: []
+lessons:
+- m23-l5
+- m25-l3
 see:
 - case-expression
 - group-by
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

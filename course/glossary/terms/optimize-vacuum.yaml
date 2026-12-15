@@ -14,7 +14,8 @@ aliases:
 short: OPTIMIZE מאחד קבצים קטנים לגדולים. VACUUM מוחק קבצים ישנים שאינם בשימוש, ומגביל את ה-time travel
   לפי תקופת השמירה.
 long: null
-lessons: []
+lessons:
+- m03-l3
 see:
 - delta-lake
 - small-files-problem

@@ -11,8 +11,9 @@ aliases:
 - sk
 - מפתח טכני
 short: מזהה טכני לשורה, שאינו מגיע מהמקור. ב-SCD2 הוא מזהה גרסה ולא ישות.
-long: null
-lessons: []
+long: library/surrogate-key.md
+lessons:
+- m05-l3
 see:
 - natural-key
 - scd2

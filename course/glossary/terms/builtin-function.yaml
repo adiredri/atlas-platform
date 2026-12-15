@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: פונקציה ש-Spark מכיר מבפנים, כמו `regexp_extract` או `from_json`. היא רצה בתוך המנוע, ו-Spark יכול לייעל אותה.
-lessons: []
+lessons:
+- m34-l5
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

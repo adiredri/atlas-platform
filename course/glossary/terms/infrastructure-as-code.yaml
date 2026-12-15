@@ -12,7 +12,7 @@ aliases:
 - infrastructure_as_code
 short: 'הגדרת תשתית ענן בקבצים שנשמרים ב-Git, ולא בלחיצות בפורטל. כך אפשר לשחזר, לבדוק ולהשוות. בפרויקט:
   Terraform ו-Asset Bundles.'
-long: null
+long: library/infrastructure-as-code.md
 lessons: []
 see:
 - terraform

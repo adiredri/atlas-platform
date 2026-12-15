@@ -1,0 +1,72 @@
+id: py-095
+lang: python
+title_he: 'החלת אירועי CDC: סדר, כפילויות ו-tombstone'
+difficulty: hard
+topics:
+- cdc
+- idempotency
+- tombstone
+- upsert
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  events = [
+      {"key": "K1", "op": "I", "lsn": 1, "value": 10},
+      {"key": "K1", "op": "U", "lsn": 3, "value": 30},
+      {"key": "K1", "op": "U", "lsn": 2, "value": 20},
+      {"key": "K2", "op": "I", "lsn": 4, "value": 5},
+      {"key": "K2", "op": "D", "lsn": 6, "value": None},
+      {"key": "K2", "op": "U", "lsn": 5, "value": 7},
+      {"key": "K3", "op": "I", "lsn": 7, "value": 1},
+      {"key": "K3", "op": "I", "lsn": 7, "value": 1},
+  ]
+starter: |
+  # events מוגדר כבר: I=הוספה, U=עדכון, D=מחיקה. lsn הוא מספר הרצף במקור
+  result = []
+prompt: |-
+  `events` הם אירועי CDC (שינויים בטבלת מקור) שהגיעו **לא לפי סדר**, חלקם **פעמיים** (replay). בנו את המצב הסופי של הטבלה: שורה לכל מפתח שלא נמחק, עם `key` ו-`value`.
+
+  הכלל: לכל מפתח, האירוע עם ה-`lsn` הגבוה ביותר קובע. אירוע עם `lsn` נמוך או שווה למה שכבר הוחל על המפתח מתעלמים ממנו. מחיקה שומרים כ-tombstone, כדי שעדכון ישן שמגיע אחריה לא "יחיה" את השורה מחדש.
+
+  ממיינים לפי `key`.
+hints:
+- 'מחזיקים לכל מפתח את האירוע האחרון שהוחל: `state[key] = (lsn, op, value)`.'
+- מחילים אירוע רק אם `lsn` שלו גדול ממה ששמור. כך גם כפילויות וגם אירועים ישנים נפסלים.
+- בסוף מסננים החוצה מפתחות שה-`op` האחרון שלהם הוא `D`.
+solution: |
+  state = {}
+  for e in events:
+      cur = state.get(e["key"])
+      if cur is None or e["lsn"] > cur["lsn"]:
+          state[e["key"]] = e
+  result = [
+      {"key": k, "value": e["value"]}
+      for k, e in sorted(state.items())
+      if e["op"] != "D"
+  ]
+expected:
+  columns:
+  - key
+  - value
+  rows:
+  - - K1
+    - 30
+  - - K3
+    - 1
+compare:
+  mode: ordered
+explanation: 'ההחלה היא idempotent: להריץ אותה פעמיים, או לבלבל את הסדר, נותן אותה תוצאה, כי רק `lsn`
+  גבוה יותר מנצח. בלי tombstone, אירוע `U` מאוחר בהגעה (lsn נמוך מהמחיקה) היה מחייה את K2. זה הרעיון מאחורי
+  `APPLY CHANGES` / `MERGE` עם `sequence by`.'
+interviewer_checks: 'בודקים שהמועמד חושב על out-of-order ועל replay, מבין למה tombstone, ושהמיון הוא לפי
+  LSN ולא לפי זמן ההגעה. בונוס: delivery של at-least-once וההשלכות.'
+spark_note: 'ב-Lakeflow: `dp.create_auto_cdc_flow(..., keys=["key"], sequence_by="lsn", apply_as_deletes=expr("op
+  = ''D''"))`. ב-`MERGE` רגיל מסננים קודם לשורה אחרונה לכל מפתח עם `row_number`.'
+lessons:
+- m30-l4
+- m35-l7
+verified: '2026-12-15'
+status: ready

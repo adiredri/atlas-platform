@@ -1,0 +1,22 @@
+id: statistics
+en: Table statistics
+he: סטטיסטיקות טבלה
+kind: term
+domains:
+- processing
+- storage
+tier: 2
+icon: null
+aliases:
+- table stats
+- analyze table
+short: מידע על הנתונים, כמו מספר שורות וערכים ייחודיים, שהאופטימייזר משתמש בו כדי לבחור תוכנית טובה.
+long: null
+lessons: []
+see:
+- cost-based-optimizer
+- data-skipping
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

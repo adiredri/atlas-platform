@@ -13,8 +13,9 @@ aliases:
 - lakeflow_jobs
 short: 'מתזמן המשימות המובנה של Databricks: משימות, תלויות, תזמון, retries והתראות. בפרויקט: resources/commissions_job.yml
   (ADR 0013).'
-long: null
-lessons: []
+long: library/lakeflow-jobs.md
+lessons:
+- m08-l1
 see:
 - databricks
 - orchestration

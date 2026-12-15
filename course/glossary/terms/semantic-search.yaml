@@ -1,0 +1,21 @@
+id: semantic-search
+en: Semantic search
+he: חיפוש סמנטי
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- vector search
+- similarity search
+short: חיפוש לפי משמעות ולא לפי מילים זהות. משווים וקטורי embedding וממיינים לפי דמיון.
+long: null
+lessons: []
+see:
+- embedding
+- vector-database
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

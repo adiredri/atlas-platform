@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: פונקציה שקוראת YAML לנתונים פשוטים בלבד (מילונים, רשימות, טקסט), בלי להריץ קוד. הדרך היחידה לקרוא YAML שלא אתם כתבתם.
-lessons: []
+lessons:
+- m32-l4
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

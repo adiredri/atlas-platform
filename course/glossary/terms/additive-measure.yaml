@@ -1,0 +1,22 @@
+id: additive-measure
+en: Additive and semi-additive measures
+he: מדד חיבורי וחצי-חיבורי
+kind: term
+domains:
+- modeling
+tier: 2
+icon: null
+aliases:
+- additive
+- semi additive
+- non additive
+short: מדד חיבורי אפשר לסכם על כל הממדים, כמו סכום תשלום. מדד חצי-חיבורי, כמו יתרה, אי אפשר לסכם לאורך זמן.
+long: null
+lessons: []
+see:
+- fact-table
+- aggregate-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

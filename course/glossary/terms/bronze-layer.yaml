@@ -14,7 +14,9 @@ aliases:
 short: 'השכבה הראשונה: הנתונים כפי שהגיעו, בלי תיקון, עם עמודות טכניות כמו מקור וזמן קליטה. בפרויקט כל
   העמודות שם מחרוזות (ADR 0007).'
 long: null
-lessons: []
+lessons:
+- m00-l1
+- m02-l1
 see:
 - medallion-architecture
 - silver-layer

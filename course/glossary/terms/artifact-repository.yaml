@@ -1,0 +1,22 @@
+id: artifact-repository
+en: Artifact repository
+he: מאגר תוצרים
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- artifact registry
+- container registry
+- nexus
+short: מקום לשמירת תוצרי בנייה, כמו קבצי wheel ותמונות Docker, כדי לפרוס בדיוק את מה שנבדק.
+long: null
+lessons: []
+see:
+- python-wheel
+- docker
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

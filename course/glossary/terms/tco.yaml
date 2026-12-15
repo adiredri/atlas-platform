@@ -9,6 +9,7 @@ icon: null
 aliases:
 - TCO
 - total cost of ownership
+- עלות כוללת
 short: 'כל העלות לאורך זמן: ממשק המודל, תשתית, אנשים, הערכה, תחזוקה ואבטחה. לא רק חשבון ה-API.'
 long: null
 lessons:

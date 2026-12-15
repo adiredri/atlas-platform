@@ -1,0 +1,87 @@
+id: py-114
+lang: python
+title_he: 'Salting: פיזור מפתח חם על כמה partitions'
+difficulty: hard
+topics:
+- data-skew
+- shuffle
+- python-function
+- broadcast-join
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  keys = ["A1"] * 8 + ["A2", "B7", "C3", "D4"]
+  hot = {"A1"}
+  k = 3
+  num_partitions = 4
+
+  def partition_of(key):
+      return sum(ord(c) for c in key) % num_partitions
+starter: |
+  def salt(keys, hot, k):
+      # החזירו רשימה באותו אורך. מפתח חם מקבל סיומת "#0".."#{k-1}" לפי סבב (הופעה ראשונה #0, שנייה #1...)
+      # מפתח שאינו חם נשאר כמו שהוא.
+      ...
+python_epilogue: |
+  salted = salt(keys, hot, k)
+  before = [0] * num_partitions
+  after = [0] * num_partitions
+  for a in keys:
+      before[partition_of(a)] += 1
+  for b in salted:
+      after[partition_of(b)] += 1
+  result = [{"partition": i, "rows_before": before[i], "rows_after": after[i]} for i in range(num_partitions)]
+prompt: |-
+  מפתח חם (`A1`, 8 שורות מתוך 12) יוצר skew. כתבו `salt(keys, hot, k)` שמוסיפה "מלח": לכל הופעה של מפתח חם מוסיפים סיומת `#0` עד `#{k-1}` **לפי סבב** (ההופעה הראשונה של המפתח מקבלת `#0`, השנייה `#1`, ואחרי `k-1` חוזרים ל-`#0`). מפתחות שאינם חמים לא משתנים.
+
+  הבדיקה מחשבת כמה שורות מגיעות לכל partition לפני ואחרי ה-salting (ה-hash הוא סכום קודי תווים מודולו `num_partitions`).
+hints:
+- 'שמרו מונה לכל מפתח חם: `counter[key]` שעולה בכל הופעה.'
+- הסיומת היא `f"{key}#{counter[key] % k}"`.
+- מפתחות לא חמים מוחזרים בלי שינוי, וסדר הרשימה נשמר.
+solution: |
+  def salt(keys, hot, k):
+      seen = {}
+      out = []
+      for key in keys:
+          if key in hot:
+              n = seen.get(key, 0)
+              seen[key] = n + 1
+              out.append(f"{key}#{n % k}")
+          else:
+              out.append(key)
+      return out
+expected:
+  columns:
+  - partition
+  - rows_before
+  - rows_after
+  rows:
+  - - 0
+    - 1
+    - 1
+  - - 1
+    - 1
+    - 4
+  - - 2
+    - 9
+    - 4
+  - - 3
+    - 1
+    - 3
+compare:
+  mode: ordered
+explanation: 'salting מפזר מפתח חם על k מפתחות חדשים, ולכן על כמה partitions. המחיר: הצד השני של ה-join
+  צריך להיות משוכפל k פעמים (עם כל סיומת) כדי שההתאמה תמשיך לעבוד, ובאגרגציה צריך שלב שני שמאחד חזרה (קודם
+  חלקי עם salt, אחר כך סיכום סופי בלי salt). לכן קודם בודקים אם AQE או broadcast פותרים את הבעיה.'
+interviewer_checks: 'בודקים שהמועמד מסביר למה skew קורה, ומציע salting עם המחיר שלו, בצד האגרגציה וה-join.
+  בונוס: AQE skew join ו-broadcast של הצד הקטן.'
+spark_note: 'ב-Spark: `F.concat(key, F.lit("#"), (F.rand() * k).cast("int"))` (או `monotonically_increasing_id()
+  % k` לתוצאה דטרמיניסטית). AQE (`spark.sql.adaptive.skewJoin.enabled`) מפצל partitions מוטים בלי קוד.'
+lessons:
+- m34-l4
+verified: '2026-12-15'
+status: ready

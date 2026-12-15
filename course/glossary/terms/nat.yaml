@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: הערך הריק של תאריכים ב-pandas, המקביל ל-NaN. נוצר, למשל, כשהמרת תאריך נכשלת עם `errors='coerce'`.
-lessons: []
+lessons:
+- m33-l5
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: code-review
+en: Code review
+he: סקירת קוד
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- review
+- קוד ריוויו
+short: בדיקה של שינוי קוד בידי אדם נוסף לפני מיזוג. תופסת באגים ומפיצה ידע, ולכן היא חלק מהתרבות ההנדסית.
+long: null
+lessons: []
+see:
+- pull-request
+- git-branch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

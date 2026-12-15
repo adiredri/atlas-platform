@@ -14,7 +14,8 @@ aliases:
 - command_line
 short: ממשק טקסטואלי להפעלת תוכנות בהקלדה. כלים כמו git, docker ו-databricks נשלטים בעיקר ממנה.
 long: null
-lessons: []
+lessons:
+- m-1-l7
 see:
 - git
 in_project: false

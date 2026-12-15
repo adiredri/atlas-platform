@@ -1,13 +1,23 @@
 id: code-coverage
-en: "code coverage"
-he: "כיסוי קוד"
+en: code coverage
+he: כיסוי קוד
 kind: term
 domains:
 - devops
 tier: 2
 icon: null
-aliases: []
-short: "אחוז השורות בקוד שהבדיקות מריצות. בפרויקט ה-CI נכשל מתחת ל-80 אחוז. מדד שימושי, אבל לא מוכיח שהבדיקות טובות."
-lessons: []
-see: []
-status: stub
+aliases:
+- coverage
+- pytest-cov
+- fail-under
+short: אחוז השורות בקוד שהבדיקות מריצות. בפרויקט ה-CI נכשל מתחת ל-80 אחוז. מדד שימושי, אבל לא מוכיח שהבדיקות טובות.
+lessons:
+- m11-l1
+see:
+- ci-cd
+- pytest
+- test-pyramid
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

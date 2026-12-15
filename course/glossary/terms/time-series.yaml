@@ -1,0 +1,22 @@
+id: time-series
+en: Time series data
+he: נתוני סדרות זמן
+kind: term
+domains:
+- storage
+- foundations
+tier: 2
+icon: null
+aliases:
+- timeseries
+- סדרת זמן
+short: ערכים שנמדדו לאורך זמן, כמו חיישנים וצפיות, שבהם הזמן הוא ציר מרכזי וההשוואה בין נקודות רציפות חשובה.
+long: null
+lessons: []
+see:
+- timescaledb
+- window-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

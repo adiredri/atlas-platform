@@ -1,0 +1,20 @@
+id: cqrs
+en: CQRS
+he: הפרדת כתיבה וקריאה
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- command query responsibility segregation
+short: מודל אחד לכתיבה ומודל נפרד לקריאה, כל אחד מותאם לשימוש שלו. נפוץ יחד עם event sourcing.
+long: null
+lessons: []
+see:
+- event-sourcing
+- olap-cube
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

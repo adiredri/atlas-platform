@@ -1,14 +1,24 @@
 id: three-valued-logic
-en: "three-valued logic"
-he: "לוגיקה תלת-ערכית"
+en: three-valued logic
+he: לוגיקה תלת-ערכית
 kind: term
 domains:
 - languages
 - quality
 tier: 2
 icon: null
-aliases: []
-short: "ב-SQL תנאי יכול להיות אמת, שקר או לא ידוע (NULL). שורה שהתנאי עליה לא ידוע לא עוברת סינון, וגם לא נתפסת בסינון ההפוך."
-lessons: []
-see: []
-status: stub
+aliases:
+- unknown
+- 3vl
+short: ב-SQL תנאי יכול להיות אמת, שקר או לא ידוע (NULL). שורה שהתנאי עליה לא ידוע לא עוברת סינון, וגם לא נתפסת בסינון ההפוך.
+lessons:
+- m09-l2
+- m20-l4
+see:
+- 'null'
+- null-safe-equality
+- where-clause
+status: ready
+in_project: false
+verified: '2026-12-15'
+used_by_site: false

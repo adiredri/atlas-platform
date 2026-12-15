@@ -1,0 +1,21 @@
+id: reporting-line
+en: Reporting line
+he: קו דיווח
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- line manager
+- direct report
+short: מי מנהל מי. קו ישיר מגדיר מי מעריך ביצועים ומאשר חופשות, ואילו קו מקצועי עשוי להיות במקום אחר.
+long: null
+lessons: []
+see:
+- org-chart
+- matrix-organization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

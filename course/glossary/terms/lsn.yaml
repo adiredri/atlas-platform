@@ -1,14 +1,23 @@
 id: lsn
-en: "LSN (log sequence number)"
-he: "מספר רצף ביומן"
+en: LSN (log sequence number)
+he: מספר רצף ביומן
 kind: term
 domains:
 - ingestion
 - sources
 tier: 2
 icon: null
-aliases: []
-short: "מספר שהמסד מצמיד לכל שינוי ביומן הטרנזקציות. הוא קובע את סדר האמת של השינויים, ולא סדר ההגעה של הקבצים."
-lessons: []
-see: []
-status: stub
+aliases:
+- log sequence number
+short: מספר שהמסד מצמיד לכל שינוי ביומן הטרנזקציות. הוא קובע את סדר האמת של השינויים, ולא סדר ההגעה של הקבצים.
+lessons:
+- m01-l4
+see:
+- auto-cdc
+- cdc
+- change-data-capture-log
+- write-ahead-log
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

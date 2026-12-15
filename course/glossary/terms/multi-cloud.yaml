@@ -1,0 +1,22 @@
+id: multi-cloud
+en: Multi-cloud
+he: רב-ענן
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases:
+- multicloud
+- hybrid cloud
+short: שימוש בכמה ספקי ענן. נותן גמישות ומפחית נעילה, אך מוסיף מורכבות תפעולית ועלויות ידע.
+long: null
+lessons: []
+see:
+- vendor-lock-in
+- cloud-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

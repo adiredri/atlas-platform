@@ -1,0 +1,21 @@
+id: data-platform-team
+en: Data platform team
+he: צוות פלטפורמת נתונים
+kind: term
+domains:
+- roles
+- architecture
+tier: 2
+icon: null
+aliases:
+- platform team
+short: צוות שבונה את התשתית והכלים שבהם שאר הצוותים מפיקים נתונים, ומטפל בביצועים, עלות ואבטחה.
+long: null
+lessons: []
+see:
+- platform-engineer
+- data-mesh
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: מזהה שמאפשר לזהות שפעולה כבר בוצעה, כמו מפתח ראשי או מזהה אירוע, כך שביצוע חוזר לא יוצר תוצאה כפולה.
-lessons: []
+lessons:
+- m35-l7
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

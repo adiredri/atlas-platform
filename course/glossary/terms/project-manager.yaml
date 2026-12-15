@@ -1,0 +1,23 @@
+id: project-manager
+en: Project manager
+he: מנהל פרויקט
+kind: role
+domains:
+- business
+- product-management
+- roles
+tier: 2
+icon: null
+aliases:
+- pm
+- program manager
+short: אחראי על לוח זמנים, תקציב, משאבים וסיכונים של פרויקט. מוגדר בזמן, בניגוד למנהל מוצר שמלווה מוצר לאורך חייו.
+long: null
+lessons: []
+see:
+- product-manager
+- risk-register
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

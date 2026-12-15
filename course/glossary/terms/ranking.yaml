@@ -1,14 +1,25 @@
 id: ranking
-en: "ranking (rank vs row_number)"
-he: "דירוג (rank מול row_number)"
+en: ranking (rank vs row_number)
+he: דירוג (rank מול row_number)
 kind: term
 domains:
 - processing
 - serving-bi
 tier: 2
 icon: null
-aliases: []
-short: "rank נותן אותו מקום לשוויון ומדלג על המספר הבא, row_number נותן מקום שונה לכל שורה. הבחירה קובעת מה קורה כששני סוכנים שווים."
-lessons: []
-see: []
-status: stub
+aliases:
+- rank
+- row_number
+- dense_rank
+short: rank נותן אותו מקום לשוויון ומדלג על המספר הבא, row_number נותן מקום שונה לכל שורה. הבחירה קובעת מה קורה כששני סוכנים שווים.
+lessons:
+- m13-l4
+- m22-l5
+see:
+- deduplication
+- qualify
+- window-function
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

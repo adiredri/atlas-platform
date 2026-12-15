@@ -1,0 +1,22 @@
+id: iaas-paas
+en: IaaS, PaaS and SaaS
+he: מודלי שירות בענן
+kind: term
+domains:
+- cloud
+tier: 1
+icon: null
+aliases:
+- iaas
+- paas
+- shared responsibility
+short: IaaS מספק מכונות ורשתות, PaaS מוסיף פלטפורמה, ו-SaaS מוכר תוכנה מוכנה. ככל שעולים, פחות ניהול שלנו.
+long: null
+lessons: []
+see:
+- saas
+- cloud-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

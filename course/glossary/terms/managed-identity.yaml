@@ -1,0 +1,16 @@
+id: managed-identity
+en: managed identity
+he: זהות מנוהלת
+kind: term
+domains:
+- cloud
+- security
+tier: 2
+icon: null
+aliases: []
+short: זהות של משאב בענן שהפלטפורמה מנהלת, בלי סיסמה ובלי מפתח להעתיק. מקצים לה תפקיד על משאבים אחרים.
+lessons: []
+see:
+- least-privilege
+- azure-key-vault
+status: stub

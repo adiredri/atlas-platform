@@ -1,0 +1,38 @@
+lesson: m15-l2
+questions:
+- id: q1
+  q: איזו בעיה data mesh מנסה לפתור?
+  options:
+  - text: מהירות של שאילתות SQL.
+    correct: false
+    explain: זו בעיית ביצועים, לא ארגונית.
+  - text: צוות מרכזי שהפך לצוואר בקבוק, ונתונים בלי בעלים בדומיינים.
+    correct: true
+    explain: נכון. זו בעיה ארגונית.
+  - text: חוסר בפורמט טבלה פתוח.
+    correct: false
+    explain: זה נפתר בפורמט כמו Delta, לא ב-mesh.
+- id: q2
+  q: מי נחשב "מוצר נתונים" לפי העקרונות?
+  options:
+  - text: כל טבלה ב-lake.
+    correct: false
+    explain: טבלה בלי בעלים וחוזה אינה מוצר.
+  - text: נתון עם בעלים, חוזה ו-SLA שניתן לגילוי.
+    correct: true
+    explain: נכון. אלה המאפיינים המינימליים.
+  - text: דוח ב-BI.
+    correct: false
+    explain: דוח הוא צרכן של מוצר, לא בהכרח מוצר בעצמו.
+- id: q3
+  q: מתי mesh הוא כנראה טעות?
+  options:
+  - text: בארגון גדול עם הרבה דומיינים בוגרים.
+    correct: false
+    explain: זה המקרה שבו הוא מתאים.
+  - text: בחברה קטנה בלי דומיינים שיכולים לתפעל נתונים בעצמם.
+    correct: true
+    explain: נכון. מחלקים את הבעיה בלי כלים.
+  - text: כשיש פלטפורמה חזקה.
+    correct: false
+    explain: פלטפורמה חזקה היא תנאי להצלחה, לא סיבה לטעות.

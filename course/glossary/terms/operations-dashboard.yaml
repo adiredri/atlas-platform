@@ -1,14 +1,24 @@
 id: operations-dashboard
-en: "operations dashboard"
-he: "דף תפעול"
+en: operations dashboard
+he: דף תפעול
 kind: term
 domains:
 - serving-bi
 - quality
 tier: 2
 icon: null
-aliases: []
-short: "דף שמראה מה מצב הצינור עצמו, לא מה מצב העסק: האם המקורות נמסרו, האם הנתונים טריים, ומה נכשל. מיועד לתורן ולאנליסטים."
-lessons: []
-see: []
-status: stub
+aliases:
+- ops dashboard
+- pipeline health
+short: 'דף שמראה מה מצב הצינור עצמו, לא מה מצב העסק: האם המקורות נמסרו, האם הנתונים טריים, ומה נכשל. מיועד לתורן ולאנליסטים.'
+lessons:
+- m12-l3
+see:
+- alerting
+- data-freshness
+- observability-logs
+- sla
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

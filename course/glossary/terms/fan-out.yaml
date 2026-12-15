@@ -14,7 +14,8 @@ aliases:
 short: 'משימה שמפצלת עבודה לכמה משימות מקבילות, למשל אחת לכל מקור או לכל תאריך, ואז מחכה לכולן. בפרויקט:
   for_each בתהליך ה-backfill.'
 long: null
-lessons: []
+lessons:
+- m08-l3
 see:
 - orchestration
 - backfill

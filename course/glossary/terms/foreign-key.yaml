@@ -13,7 +13,9 @@ aliases:
 short: עמודה שמצביעה על המפתח הראשי של טבלה אחרת, וכך מקשרת ביניהן. למשל agent_id בטבלת התשלומים מצביע
   על טבלת הסוכנים.
 long: null
-lessons: []
+lessons:
+- m-1-l4
+- m05-l2
 see:
 - primary-key
 - join

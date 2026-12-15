@@ -12,11 +12,12 @@ aliases:
 - hyperloglog
 short: ספירה של ערכים שונים בלבד. יקרה כי המנוע חייב לזכור כל ערך שנראה. קיימת גם הערכה מהירה (approx).
 long: null
-lessons: []
+lessons:
+- m24-l6
 see:
 - distinct
 - aggregate-function
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

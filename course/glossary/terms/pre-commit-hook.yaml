@@ -1,0 +1,21 @@
+id: pre-commit-hook
+en: Pre-commit hook
+he: הוק לפני commit
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- pre commit
+- git hooks
+short: סקריפט שרץ אוטומטית לפני commit ובודק פורמט, בדיקות או סודות שדלפו, כדי לתפוס בעיות לפני שהקוד נשלח.
+long: null
+lessons: []
+see:
+- ruff
+- git
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

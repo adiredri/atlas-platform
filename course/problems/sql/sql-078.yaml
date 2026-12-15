@@ -1,0 +1,52 @@
+id: sql-078
+lang: sql
+title_he: סוכנים ברישיון של ניו יורק
+difficulty: easy
+topics:
+- where-clause
+- order-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו agent_id ואת first_name של סוכנים עם license_state = 'NY', ממוינים לפי agent_id.
+starter: |
+  SELECT agent_id, first_name
+  FROM agents
+  -- השלימו
+  ORDER BY agent_id;
+hints:
+- סינון שורות נעשה ב-WHERE.
+- השוו את license_state לערך טקסט בגרשיים.
+- 'הצורה: WHERE license_state = ''NY'''
+solution: |
+  SELECT agent_id, first_name
+  FROM agents
+  WHERE license_state = 'NY'
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - first_name
+  rows:
+  - - AGT001
+    - Noa
+  - - AGT002
+    - Daniel
+  - - AGT009
+    - Amir
+  - - AGT014
+    - Roni
+compare:
+  mode: ordered
+diagnostics: []
+explanation: WHERE מסנן שורות לפני שהן מגיעות לתוצאה. ערכי טקסט נכתבים בגרשיים בודדים.
+interviewer_checks: בודקים שהמועמד מבדיל בין WHERE לבין ORDER BY.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l2
+verified: '2026-12-15'
+status: ready

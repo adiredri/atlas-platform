@@ -1,0 +1,20 @@
+id: azure-monitor
+en: Azure Monitor
+he: Azure Monitor
+kind: tool
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases: []
+short: 'שירות הניטור של Azure: מדדים, לוגים והתראות על משאבים ושירותים.'
+long: null
+lessons: []
+see:
+- observability-logs
+- alerting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

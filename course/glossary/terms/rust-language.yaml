@@ -1,0 +1,19 @@
+id: rust-language
+en: Rust
+he: Rust
+kind: language
+domains:
+- languages
+tier: 2
+icon: rust
+aliases: []
+short: שפה בטוחה בזיכרון ומהירה כמו C. נפוצה בכלי נתונים חדשים, כמו Polars, DataFusion ו-ruff.
+long: null
+lessons: []
+see:
+- polars
+- ruff
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

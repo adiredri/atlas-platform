@@ -13,7 +13,8 @@ aliases:
 - data_mart
 short: 'תת-קבוצה של המחסן שמיועדת לנושא או לצוות אחד, כמו עמלות או מכירות. בפרויקט: טבלאות ה-Gold הן marts.'
 long: null
-lessons: []
+lessons:
+- m13-l1
 see:
 - gold-layer
 - star-schema

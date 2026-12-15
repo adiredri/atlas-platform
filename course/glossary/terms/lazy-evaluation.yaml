@@ -14,7 +14,8 @@ aliases:
 short: ב-Spark פעולות כמו filter ו-select רק נרשמות, ושום דבר לא רץ עד שמבקשים תוצאה (write, count, show).
   כך האופטימייזר רואה את התמונה כולה.
 long: null
-lessons: []
+lessons:
+- m04-l2
 see:
 - apache-spark
 - dag

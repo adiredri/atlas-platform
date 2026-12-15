@@ -1,0 +1,21 @@
+id: multimodal
+en: Multimodal model
+he: מודל רב-מודלי
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- vision language
+- multi modal
+short: מודל שמבין כמה סוגי קלט, כמו טקסט, תמונה ואודיו. מאפשר למשל לקרוא טבלה מצילום מסך.
+long: null
+lessons: []
+see:
+- llm
+- unstructured-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

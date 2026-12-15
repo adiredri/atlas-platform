@@ -1,0 +1,22 @@
+id: data-drift
+en: Data drift
+he: סחיפת נתונים
+kind: term
+domains:
+- quality
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- distribution shift
+- concept drift
+short: שינוי בהתפלגות הנתונים לאורך זמן. מקלקל מודלים שאומנו על העבר, וגם חוקי איכות שהוגדרו על מצב ישן.
+long: null
+lessons: []
+see:
+- schema-drift
+- mlops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

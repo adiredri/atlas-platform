@@ -1,0 +1,23 @@
+id: chain-of-thought
+en: Chain of thought
+he: שרשרת מחשבה
+kind: term
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- cot
+- reasoning
+- extended thinking
+short: מבקשים מהמודל להסביר שלבי חשיבה לפני התשובה, או נותנים לו מרחב חשיבה, מה שמשפר תוצאות במשימות מורכבות.
+long: null
+lessons: []
+see:
+- prompt-engineering
+- llm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: azure-machine-learning
+en: Azure Machine Learning
+he: Azure Machine Learning
+kind: tool
+domains:
+- ml-ai
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: פלטפורמת ML מנוהלת ב-Azure לאימון, מעקב ופריסה של מודלים.
+long: null
+lessons: []
+see:
+- mlops
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

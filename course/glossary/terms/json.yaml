@@ -14,7 +14,8 @@ aliases:
 short: 'פורמט טקסט היררכי של מפתחות וערכים, נפוץ ב-API ובאירועים. גמיש, אבל כבד ולא עמודתי. בפרויקט: אירועי
   תשלום מהשער.'
 long: null
-lessons: []
+lessons:
+- m-1-l3
 see:
 - csv
 - apache-avro

@@ -1,0 +1,68 @@
+id: py-115
+lang: python
+title_he: ימים מאז התשלום הקודם של הפוליסה
+difficulty: easy
+topics:
+- pandas
+- window-function
+- datetime-module
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  p = pd.DataFrame({
+      "policy_id": ["P2", "P1", "P1", "P2", "P1"],
+      "pay_date": ["2026-03-10", "2026-01-31", "2026-01-01", "2026-03-01", "2026-02-15"],
+  })
+starter: |
+  import pandas as pd
+  # p מוגדר כבר (לא ממוין)
+  result = p
+prompt: |-
+  לכל תשלום חשבו `days_since_prev`: כמה ימים עברו מהתשלום הקודם של **אותה פוליסה**. התשלום הראשון של פוליסה נשאר ריק (`NaN`).
+
+  החזירו `policy_id`, `pay_date`, `days_since_prev`, ממוינים לפי `policy_id` ואז `pay_date`.
+hints:
+- המירו ל-datetime ומיינו לפי פוליסה ותאריך.
+- '`groupby("policy_id")["pay_date"].diff()` מחזיר Timedelta מהשורה הקודמת בקבוצה.'
+- '`.dt.days` הופך ל-מספר ימים. החזירו את התאריך כטקסט `YYYY-MM-DD`.'
+solution: |
+  x = p.assign(pay_date=pd.to_datetime(p["pay_date"])).sort_values(["policy_id", "pay_date"]).reset_index(drop=True)
+  x["days_since_prev"] = x.groupby("policy_id")["pay_date"].diff().dt.days
+  x["pay_date"] = x["pay_date"].dt.strftime("%Y-%m-%d")
+  result = x
+expected:
+  columns:
+  - policy_id
+  - pay_date
+  - days_since_prev
+  rows:
+  - - P1
+    - '2026-01-01'
+    - null
+  - - P1
+    - '2026-01-31'
+    - 30.0
+  - - P1
+    - '2026-02-15'
+    - 15.0
+  - - P2
+    - '2026-03-01'
+    - null
+  - - P2
+    - '2026-03-10'
+    - 9.0
+compare:
+  mode: ordered
+explanation: '`diff` (או `shift`) בתוך `groupby` הוא `LAG` ב-SQL. אם לא ממיינים קודם, ה"שורה הקודמת" היא
+  הקודמת בקלט ולא בזמן. השורה הראשונה של כל קבוצה היא `NaN`, וזה נכון: אין לה קודמת. אל תחליפו ב-0, כי
+  0 ימים היא טענה אחרת.'
+interviewer_checks: 'בודקים מיון קודם ושימוש ב-groupby עם diff או shift. בונוס: אותו דבר עם `LAG` ו-`DATEDIFF`.'
+spark_note: 'ב-Spark: `F.datediff("pay_date", F.lag("pay_date").over(Window.partitionBy("policy_id").orderBy("pay_date")))`.'
+lessons:
+- m33-l5
+- m33-l7
+verified: '2026-12-15'
+status: ready

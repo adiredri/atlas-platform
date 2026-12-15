@@ -1,0 +1,21 @@
+id: budget
+en: Budget
+he: תקציב
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- budgeting
+- תקציב שנתי
+short: תוכנית הוצאות והכנסות לתקופה. ראש נתונים צריך לדעת לתכנן ולהצדיק תקציב עלויות ענן ושכר.
+long: null
+lessons: []
+see:
+- capex-opex
+- forecast
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

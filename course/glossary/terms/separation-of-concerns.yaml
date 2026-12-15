@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: עיקרון תכנון שבו כל חלק בקוד אחראי על דבר אחד (קליטה, המרה, בדיקה, כתיבה), כך ששינוי באחד לא שובר את האחרים.
-lessons: []
+lessons:
+- m35-l6
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

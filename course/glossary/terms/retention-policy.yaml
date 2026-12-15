@@ -1,0 +1,22 @@
+id: retention-policy
+en: Retention policy
+he: מדיניות שמירה
+kind: term
+domains:
+- governance
+- storage
+tier: 2
+icon: null
+aliases:
+- data retention
+- שמירת נתונים
+short: כלל שקובע כמה זמן שומרים נתונים ומתי מוחקים או מעבירים לארכיון, לפי צורך עסקי וחובה חוקית.
+long: null
+lessons: []
+see:
+- data-lifecycle
+- gdpr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

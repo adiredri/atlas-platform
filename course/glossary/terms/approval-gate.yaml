@@ -1,13 +1,22 @@
 id: approval-gate
-en: "approval gate"
-he: "שער אישור"
+en: approval gate
+he: שער אישור
 kind: term
 domains:
 - devops
 tier: 2
 icon: null
-aliases: []
-short: "שלב בפריסה שממתין לאישור אדם לפני שממשיך. ב-GitHub: Environment עם reviewers נדרשים."
-lessons: []
-see: []
-status: stub
+aliases:
+- manual approval
+- environment reviewers
+short: 'שלב בפריסה שממתין לאישור אדם לפני שממשיך. ב-GitHub: Environment עם reviewers נדרשים.'
+lessons:
+- m11-l4
+see:
+- ci-cd
+- environments
+- github-actions
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

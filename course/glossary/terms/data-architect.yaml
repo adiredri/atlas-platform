@@ -14,7 +14,8 @@ aliases:
 short: 'מתכנן את הארכיטקטורה הכוללת של נתונים בארגון: מודלים, כלים, זרימות, אבטחה ועלויות, ומחליט בין
   חלופות. היעד שלך.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - data-engineer
 - head-of-data

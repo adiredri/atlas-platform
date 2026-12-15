@@ -1,0 +1,20 @@
+id: apache-nifi
+en: Apache NiFi
+he: Apache NiFi
+kind: tool
+domains:
+- ingestion
+tier: 3
+icon: apachenifi
+aliases:
+- nifi
+short: כלי העברת נתונים עם ממשק גרפי לבניית זרימות בין מערכות, עם ניטור ושמירה על מקור הנתונים.
+long: null
+lessons: []
+see:
+- ingestion
+- apache-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

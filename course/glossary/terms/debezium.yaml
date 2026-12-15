@@ -12,7 +12,8 @@ aliases:
 short: 'כלי קוד פתוח ל-CDC: קורא את יומן הטרנזקציות של מסד (PostgreSQL, MySQL, SQL Server) ושולח כל שינוי
   כאירוע ל-Kafka.'
 long: null
-lessons: []
+lessons:
+- m01-l4
 see:
 - cdc
 - apache-kafka

@@ -1,0 +1,22 @@
+id: oauth
+en: OAuth 2.0
+he: OAuth 2.0
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- oauth2
+- oidc
+- openid connect
+short: תקן להרשאה שמאפשר לאפליקציה לקבל גישה מוגבלת לחשבון בלי לקבל את הסיסמה. OIDC מוסיף עליו זיהוי משתמש.
+long: null
+lessons: []
+see:
+- authentication
+- jwt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

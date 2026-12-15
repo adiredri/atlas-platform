@@ -1,0 +1,16 @@
+id: domain-ownership
+en: domain ownership
+he: בעלות הדומיין על הנתונים
+kind: term
+domains:
+- architecture
+- governance
+tier: 2
+icon: null
+aliases: []
+short: עיקרון ב-data mesh. האחריות על נתונים אנליטיים עוברת לצוותים העסקיים שמכירים אותם, ולא לצוות מרכזי.
+lessons: []
+see:
+- data-mesh
+- data-product
+status: stub

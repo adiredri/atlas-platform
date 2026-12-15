@@ -1,0 +1,72 @@
+id: py-102
+lang: python
+title_he: נרמול תאריכים בכמה פורמטים
+difficulty: easy
+topics:
+- datetime-module
+- data-quality
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import datetime
+  raw = ["2026-12-01", "01/12/2026", "1.12.2026", "20261201", "", "31/02/2026", "Dec 1 2026"]
+starter: |
+  # raw מוגדר כבר. הפורמטים הנתמכים: YYYY-MM-DD, DD/MM/YYYY, D.M.YYYY, YYYYMMDD
+  result = []
+prompt: |-
+  לכל טקסט ב-`raw` החזירו תאריך בפורמט `YYYY-MM-DD`. הפורמטים הנתמכים: `YYYY-MM-DD`, `DD/MM/YYYY` (יום לפני חודש, כמקובל בישראל), `D.M.YYYY` ו-`YYYYMMDD`.
+
+  טקסט ריק מחזיר `None`. טקסט שלא תואם אף פורמט, או תאריך שלא קיים (כמו 31 בפברואר), מחזיר את המחרוזת `"INVALID"`. החזירו שורה לכל קלט עם `raw` ו-`iso`, לפי סדר הקלט.
+hints:
+- רשימת פורמטים ו-`datetime.datetime.strptime` שנזרק ממנה `ValueError` כשלא מתאים.
+- נסו כל פורמט בלולאה, והחזירו על ההצלחה הראשונה.
+- '`strptime("31/02/2026", "%d/%m/%Y")` נכשל בעצמו, ולכן אין צורך בבדיקת תקינות נוספת.'
+solution: |
+  FORMATS = ["%Y-%m-%d", "%d/%m/%Y", "%d.%m.%Y", "%Y%m%d"]
+
+  def norm(s):
+      s = s.strip()
+      if not s:
+          return None
+      for f in FORMATS:
+          try:
+              return datetime.datetime.strptime(s, f).date().isoformat()
+          except ValueError:
+              pass
+      return "INVALID"
+
+  result = [{"raw": s, "iso": norm(s)} for s in raw]
+expected:
+  columns:
+  - raw
+  - iso
+  rows:
+  - - '2026-12-01'
+    - '2026-12-01'
+  - - 01/12/2026
+    - '2026-12-01'
+  - - 1.12.2026
+    - '2026-12-01'
+  - - '20261201'
+    - '2026-12-01'
+  - - ''
+    - null
+  - - 31/02/2026
+    - INVALID
+  - - Dec 1 2026
+    - INVALID
+compare:
+  mode: ordered
+explanation: 'הבעיה האמיתית היא הדו-משמעות: "01/12/2026" הוא 1 בדצמבר בישראל ו-12 בינואר בארה"ב, ולכן
+  הפורמט חייב להיות ידוע מהמקור ולא מנוחש. `strptime` מפיל גם תאריכים בלתי אפשריים. ערך לא תקין לא נזרק
+  ולא מוחלף בשקט, אלא מסומן כדי שיגיע ל-quarantine.'
+interviewer_checks: 'בודקים שהמועמד מזהה דו-משמעות של DD/MM מול MM/DD, ולא מבצע ניחוש שקט. בונוס: `dateutil`
+  ולמה לא להשתמש בו בצינור פרודקשן.'
+lessons:
+- m31-l8
+- m33-l5
+verified: '2026-12-15'
+status: ready

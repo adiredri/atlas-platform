@@ -1,0 +1,21 @@
+id: inference
+en: Inference
+he: הסקה
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- model inference
+- serving
+short: שימוש במודל מאומן כדי לקבל תוצאה על קלט חדש, בניגוד לאימון. עלות והשהיית ההסקה קובעות את התמחור והחוויה.
+long: null
+lessons: []
+see:
+- latency
+- model-serving
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

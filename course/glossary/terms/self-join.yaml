@@ -10,10 +10,13 @@ aliases:
 - self join
 short: צירוף של טבלה לעצמה, בעזרת שני כינויים, כדי להשוות שורה לשורה אחרת באותה טבלה, למשל עובד ומנהל.
 long: null
-lessons: []
+lessons:
+- m21-l5
 see:
+- alias
+- inner-join
 - join
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

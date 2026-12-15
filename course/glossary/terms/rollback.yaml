@@ -1,0 +1,21 @@
+id: rollback
+en: Rollback
+he: חזרה לגרסה קודמת
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- revert
+- roll back
+short: ביטול שינוי שפרץ בייצור והחזרת המערכת לגרסה שעבדה. בנתונים עוזר time travel, כי אפשר לחזור לגרסת טבלה קודמת.
+long: null
+lessons: []
+see:
+- time-travel
+- blue-green-deployment
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: מודול בספרייה הסטנדרטית של פייתון שמגדיר אילו פרמטרים תוכנית מקבלת משורת הפקודה, ומפענח אותם.
-lessons: []
+lessons:
+- m35-l8
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

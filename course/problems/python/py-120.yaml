@@ -1,0 +1,81 @@
+id: py-120
+lang: python
+title_he: מיני-צינור Bronze, Silver, Gold ב-pandas
+difficulty: hard
+topics:
+- pandas
+- medallion-architecture
+- deduplication
+- quarantine
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import pandas as pd
+  bronze = pd.DataFrame({
+      "payment_id": ["P1", "P2", "P2", "P3", "P4", "P5", "P6"],
+      "agent_id":   ["A1", "A1", "A1", "A2", "A2", "A2", "A3"],
+      "amount":     ["100.00", "50", "abc", "75.5", "-20", "30", "12"],
+      "pay_date":   ["2026-01-10", "2026-01-12", "2026-01-12", "2026-02-03", "2026-02-04", "2026-13-01", "2026-02-20"],
+      "updated_at": ["2026-02-01", "2026-02-01", "2026-02-02", "2026-02-01", "2026-02-01", "2026-02-01", "2026-02-01"],
+  })
+starter: |
+  import pandas as pd
+  # bronze מוגדר כבר: הכול טקסט, כולל כפילויות ושורות פסולות
+  result = bronze
+prompt: |-
+  בנו את טבלת ה-Gold מנתוני ה-Bronze בשלושה שלבים.
+
+  1. **Dedupe:** לכל `payment_id` נשארת הגרסה עם `updated_at` הגדול ביותר (הגרסה האחרונה היא האמת, גם אם היא פסולה).
+  2. **Silver:** המירו `amount` למספר ו-`pay_date` לתאריך. שורה שהסכום או התאריך שלה לא תקינים, או שהסכום קטן או שווה ל-0, נחסמת (quarantine) ולא נכנסת.
+  3. **Gold:** לכל `agent_id` ו-`month` (טקסט `YYYY-MM`) חשבו `total` (סכום) ו-`payments` (מספר תשלומים).
+
+  החזירו `agent_id`, `month`, `total`, `payments`. ממוינים לפי `agent_id`, `month`.
+hints:
+- קודם `sort_values("updated_at")` ו-`drop_duplicates("payment_id", keep="last")`.
+- '`pd.to_numeric(errors="coerce")` ו-`pd.to_datetime(errors="coerce")` הופכים פסול ל-`NaN`/`NaT`. סננו
+  אותם ואת הסכומים הלא חיוביים.'
+- 'חודש: `pay_date.dt.strftime("%Y-%m")`, ואז `groupby` עם `agg` בשמות מפורשים.'
+solution: |
+  b = bronze.sort_values("updated_at").drop_duplicates("payment_id", keep="last").copy()
+  b["amount"] = pd.to_numeric(b["amount"], errors="coerce")
+  b["pay_date"] = pd.to_datetime(b["pay_date"], errors="coerce")
+  silver = b[b["amount"].notna() & b["pay_date"].notna() & (b["amount"] > 0)].copy()
+  silver["month"] = silver["pay_date"].dt.strftime("%Y-%m")
+  gold = silver.groupby(["agent_id", "month"]).agg(total=("amount", "sum"), payments=("payment_id", "size")).reset_index()
+  result = gold.sort_values(["agent_id", "month"]).reset_index(drop=True)
+expected:
+  columns:
+  - agent_id
+  - month
+  - total
+  - payments
+  rows:
+  - - A1
+    - 2026-01
+    - 100.0
+    - 1
+  - - A2
+    - 2026-02
+    - 75.5
+    - 1
+  - - A3
+    - 2026-02
+    - 12.0
+    - 1
+compare:
+  mode: ordered
+explanation: 'סדר השלבים הוא ההחלטה החשובה: **dedupe לפני ולידציה**. כך הגרסה האחרונה של P2 (`abc`) היא
+  האמת, והגרסה הישנה התקינה לא "מחייה" נתון שהמקור כבר תיקן או ביטל. אם היינו מסננים קודם, P2 הישן היה
+  נכנס לסכום. בפרויקט אמיתי השורות החסומות נשמרות בטבלת quarantine עם הסיבה, ולא מושלכות.'
+interviewer_checks: 'בודקים את סדר ה-dedupe והוולידציה ואת הנימוק, ושמירת quarantine. בונוס: איך כל שכבה
+  נשמרת (Delta), ואיך הצינור idempotent בהרצה חוזרת.'
+spark_note: 'ב-Databricks: Bronze כטבלת streaming מ-Auto Loader, Silver עם `expect_or_drop` ו-`AUTO CDC`
+  ל-dedupe, ו-Gold כ-materialized view.'
+lessons:
+- m33-l3
+- m33-l6
+verified: '2026-12-15'
+status: ready

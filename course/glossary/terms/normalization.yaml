@@ -13,7 +13,8 @@ aliases:
 short: פירוק נתונים לטבלאות קטנות כדי למנוע כפילות מידע. מתאים למערכות תפעוליות (OLTP). באנליטיקה לרוב
   עושים denormalization בכוונה.
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - oltp-olap
 - star-schema

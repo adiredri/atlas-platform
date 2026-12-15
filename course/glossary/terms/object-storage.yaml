@@ -15,7 +15,8 @@ aliases:
 short: 'אחסון ענן של קבצים כ"אובייקטים" במפתח שטוח, זול וכמעט בלי הגבלת גודל. דוגמאות: ADLS, S3, GCS.
   הבסיס של כל data lake.'
 long: null
-lessons: []
+lessons:
+- m03-l5
 see:
 - adls
 - amazon-s3

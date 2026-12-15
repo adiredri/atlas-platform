@@ -1,0 +1,22 @@
+id: adoption
+en: Adoption
+he: אימוץ
+kind: term
+domains:
+- business
+- product-management
+tier: 2
+icon: null
+aliases:
+- user adoption
+- usage
+short: מידה שבה המשתמשים אכן משתמשים במוצר. מדד חשוב למוצרי נתונים, שנבנים לשמש ולא לשבת.
+long: null
+lessons: []
+see:
+- data-product
+- change-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

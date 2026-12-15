@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: מחרוזת בפייתון שמתחילה ב-r. הלוכסן ההפוך בה נשאר כמו שהוא, ולכן היא הדרך הרגילה לכתוב ביטויים רגולריים.
-lessons: []
+lessons:
+- m32-l5
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

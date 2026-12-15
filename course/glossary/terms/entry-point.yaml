@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: שם שמצביע על פונקציה בחבילה (`מודול:פונקציה`). כשהחבילה מותקנת, אפשר להפעיל את הפונקציה בשם הזה משורת הפקודה או מ-job.
-lessons: []
+lessons:
+- m35-l3
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

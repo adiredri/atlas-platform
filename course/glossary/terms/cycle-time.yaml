@@ -1,0 +1,20 @@
+id: cycle-time
+en: Cycle time
+he: זמן מחזור
+kind: term
+domains:
+- product-management
+tier: 3
+icon: null
+aliases:
+- lead time
+short: הזמן מרגע שמתחילים משימה ועד שהיא מסתיימת. מדד לקצב הצוות ולמקומות שבהם עבודה תקועה.
+long: null
+lessons: []
+see:
+- kanban
+- wip-limit
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

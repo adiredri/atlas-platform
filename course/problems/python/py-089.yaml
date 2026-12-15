@@ -1,0 +1,84 @@
+id: py-089
+lang: python
+title_he: שיעור העמלה שחל ביום התשלום (merge_asof)
+difficulty: hard
+topics:
+- pandas
+- as-of-join
+- merge
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import pandas as pd
+  pay = pd.DataFrame({
+      "payment_id": ["P1", "P2", "P3", "P4", "P5"],
+      "policy_type": ["life", "life", "life", "auto", "auto"],
+      "pay_date": ["2026-01-15", "2026-03-01", "2025-12-01", "2026-02-10", "2026-02-20"],
+      "amount": [1000.0, 2000.0, 500.0, 300.0, 100.0],
+  })
+  rates = pd.DataFrame({
+      "policy_type": ["life", "life", "auto"],
+      "effective_from": ["2026-01-01", "2026-03-01", "2026-02-15"],
+      "rate": [0.05, 0.07, 0.10],
+  })
+starter: |
+  import pandas as pd
+  # pay ו-rates מוגדרים כבר
+  result = pay
+prompt: |-
+  לכל תשלום מצאו את שיעור העמלה שהיה בתוקף **ביום התשלום**: השורה האחרונה ב-`rates` מאותו `policy_type` שבה `effective_from` קטן או שווה ל-`pay_date`. חשבו `commission = amount * rate` מעוגל לשתי ספרות. תשלום שלפני כל השיעורים מקבל `rate` ו-`commission` ריקים (`None`).
+
+  החזירו `payment_id`, `policy_type`, `rate`, `commission`, ממוין לפי `payment_id`.
+hints:
+- 'זה join "הערך האחרון עד התאריך": `pd.merge_asof`.'
+- שני הצדדים חייבים להיות ממוינים לפי עמודת הזמן, והעמודות חייבות להיות datetime. מקבצים עם `by="policy_type"`.
+- תשלום בלי התאמה מקבל `NaN` ב-`rate`, וכפל בו נותן `NaN` גם בעמלה.
+solution: |
+  a = pay.assign(pay_date=pd.to_datetime(pay["pay_date"])).sort_values("pay_date")
+  b = rates.assign(effective_from=pd.to_datetime(rates["effective_from"])).sort_values("effective_from")
+  j = pd.merge_asof(a, b, left_on="pay_date", right_on="effective_from", by="policy_type")
+  j["commission"] = (j["amount"] * j["rate"]).round(2)
+  result = j[["payment_id", "policy_type", "rate", "commission"]].sort_values("payment_id").reset_index(drop=True)
+expected:
+  columns:
+  - payment_id
+  - policy_type
+  - rate
+  - commission
+  rows:
+  - - P1
+    - life
+    - 0.05
+    - 50.0
+  - - P2
+    - life
+    - 0.07
+    - 140.0
+  - - P3
+    - life
+    - null
+    - null
+  - - P4
+    - auto
+    - null
+    - null
+  - - P5
+    - auto
+    - 0.1
+    - 10.0
+compare:
+  mode: ordered
+explanation: 'join רגיל על שוויון לא עובד כשהשיעור משתנה בנקודות זמן. `merge_asof` לוקח את הערך האחרון
+  שלא אחרי התאריך, וכך מתקבלת נכונות "בזמן האירוע" (point-in-time), בדיוק מה שנדרש בחישובי עמלות והיסטוריה.
+  מלכודות: חוסר מיון (השגיאה ברורה), וסוג לא-datetime, ושכחה של `by`, שמערבב סוגי פוליסות.'
+interviewer_checks: 'בודקים שהמועמד מכיר point-in-time join, ושהוא מבין למה join על שוויון שגוי כאן. בונוס:
+  `ASOF JOIN` ב-DuckDB ו-Databricks, ו-SCD2 כחלופה.'
+spark_note: ב-Spark אין `merge_asof` מובנה. עושים join על `effective_from <= pay_date` ואז `row_number()`
+  לפי `effective_from` יורד ובוחרים 1, או משתמשים ב-`ASOF JOIN` ב-SQL של Databricks.
+lessons:
+- m33-l4
+verified: '2026-12-15'
+status: ready

@@ -1,14 +1,23 @@
 id: tombstone
-en: "tombstone"
-he: "מצבה (סימון מחיקה)"
+en: tombstone
+he: מצבה (סימון מחיקה)
 kind: term
 domains:
 - storage
 - modeling
 tier: 2
 icon: null
-aliases: []
-short: "רשומה אחרונה שמסמנת שמפתח נמחק, במקום למחוק פיזית את ההיסטוריה. מאפשרת לשחזר מה היה אמת בכל נקודת זמן."
-lessons: []
-see: []
-status: stub
+aliases:
+- delete marker
+- soft delete
+short: רשומה אחרונה שמסמנת שמפתח נמחק, במקום למחוק פיזית את ההיסטוריה. מאפשרת לשחזר מה היה אמת בכל נקודת זמן.
+lessons:
+- m10-l4
+see:
+- auto-cdc
+- log-compaction
+- scd2
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

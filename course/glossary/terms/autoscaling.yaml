@@ -1,0 +1,22 @@
+id: autoscaling
+en: Autoscaling
+he: סקיילינג אוטומטי
+kind: term
+domains:
+- cloud
+- processing
+tier: 2
+icon: null
+aliases:
+- auto scaling
+- elastic
+short: הוספה והסרה של משאבי חישוב אוטומטית לפי עומס. חוסך עלות, אך דורש הגדרת גבולות כדי למנוע הפתעות.
+long: null
+lessons: []
+see:
+- scalability
+- cost-optimization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

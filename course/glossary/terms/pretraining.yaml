@@ -1,0 +1,21 @@
+id: pretraining
+en: Pretraining
+he: אימון מקדים
+kind: term
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- foundation model
+- base model
+short: שלב האימון הראשוני על כמויות עצומות של טקסט, שיוצר מודל בסיס כללי לפני כיוונון ויישור.
+long: null
+lessons: []
+see:
+- fine-tuning
+- llm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

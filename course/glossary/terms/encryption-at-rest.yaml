@@ -1,0 +1,22 @@
+id: encryption-at-rest
+en: Encryption at rest and in transit
+he: הצפנה במנוחה ובמעבר
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- encryption in transit
+- tls
+- at rest
+short: 'במנוחה: נתונים שמורים בדיסק מוצפנים. במעבר: נתונים בין מערכות מוצפנים, בדרך כלל עם TLS.'
+long: null
+lessons: []
+see:
+- encryption
+- key-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

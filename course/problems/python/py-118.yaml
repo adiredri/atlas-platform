@@ -1,0 +1,75 @@
+id: py-118
+lang: python
+title_he: context manager שמבטל שינויים בשגיאה
+difficulty: medium
+topics:
+- context-manager
+- python-exception
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import contextlib
+  store = {"a": 1}
+starter: |
+  @contextlib.contextmanager
+  def transaction(d):
+      # כל שינוי ב-d בתוך ה-with נשמר רק אם לא הייתה שגיאה. בשגיאה: מחזירים את d למצבו הקודם וזורקים את השגיאה הלאה
+      ...
+python_epilogue: |
+  result = []
+  with transaction(store):
+      store["a"] = 2
+      store["b"] = 3
+  result.append({"step": "commit", "state": str(sorted(store.items())), "error": None})
+  try:
+      with transaction(store):
+          store["a"] = 99
+          del store["b"]
+          raise RuntimeError("fail midway")
+  except RuntimeError as e:
+      result.append({"step": "rollback", "state": str(sorted(store.items())), "error": str(e)})
+prompt: |-
+  כתבו `transaction(d)` כ-context manager (בעזרת `@contextlib.contextmanager`) שמגן על מילון `d`. אם הקוד שבתוך ה-`with` מסתיים בהצלחה, השינויים נשארים. אם נזרקת שגיאה, המילון חוזר **בדיוק** למצבו לפני ה-`with` (כולל מפתחות שנמחקו ושנוספו), והשגיאה ממשיכה החוצה.
+
+  הבדיקה מריצה commit מוצלח ואז rollback אחרי שגיאה, ומציגה את המצב לאחר כל אחד.
+hints:
+- שמרו `snapshot = dict(d)` לפני ה-`yield`.
+- 'עטפו את ה-`yield` ב-`try`/`except`. בשגיאה: `d.clear()` ואז `d.update(snapshot)`, ו-`raise`.'
+- חשוב לעדכן את אותו אובייקט (`clear`/`update`) ולא ליצור מילון חדש, כי הקוד החיצוני מחזיק הפניה למקורי.
+solution: |
+  @contextlib.contextmanager
+  def transaction(d):
+      snapshot = dict(d)
+      try:
+          yield d
+      except BaseException:
+          d.clear()
+          d.update(snapshot)
+          raise
+expected:
+  columns:
+  - step
+  - state
+  - error
+  rows:
+  - - commit
+    - '[(''a'', 2), (''b'', 3)]'
+    - null
+  - - rollback
+    - '[(''a'', 2), (''b'', 3)]'
+    - fail midway
+compare:
+  mode: ordered
+explanation: 'context manager מבטיח שהניקוי קורה גם בשגיאה, וזה בדיוק הרעיון של טרנזקציה: הכול או כלום.
+  שלוש נקודות: מחזירים את האובייקט המקורי במקום להחליף אותו, זורקים מחדש (`raise`) כדי שהשגיאה לא תיבלע,
+  ו-`BaseException` מכסה גם `KeyboardInterrupt`. בפרויקט אמיתי זה מקביל ל-`with connection:` של מסד נתונים
+  או ל-`atomic` של Delta.'
+interviewer_checks: 'בודקים מנגנון rollback, השימוש ב-`raise` מחדש, ושמירה על זהות האובייקט. בונוס: ההבדל
+  בין copy רדוד ל-deepcopy כשהערכים עצמם משתנים.'
+lessons:
+- m31-l4
+verified: '2026-12-15'
+status: ready

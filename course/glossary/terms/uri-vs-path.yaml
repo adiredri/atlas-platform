@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: נתיב כמו abfss:// או dbfs:/ הוא כתובת באחסון ענן ולא נתיב בדיסק, ולכן כלי נתיבים של מערכת קבצים עלולים לשבור אותו.
-lessons: []
+lessons:
+- m32-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

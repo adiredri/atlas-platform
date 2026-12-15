@@ -1,0 +1,21 @@
+id: decision-rights
+en: Decision rights
+he: זכויות החלטה
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- decision making
+- דרייבר
+short: הגדרה ברורה מי מחליט בכל סוג החלטה. כשאין כזו, החלטות נתקעות או מתקבלות בכמה מקומות.
+long: null
+lessons: []
+see:
+- raci
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

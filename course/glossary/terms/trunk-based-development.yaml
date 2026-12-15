@@ -1,0 +1,20 @@
+id: trunk-based-development
+en: Trunk-based development
+he: פיתוח על ענף ראשי
+kind: term
+domains:
+- devops
+tier: 3
+icon: null
+aliases:
+- trunk based
+short: כולם מעבדים ענפים קצרים וממזגים לענף הראשי לפחות פעם ביום. נשען על בדיקות אוטומטיות ו-feature flags.
+long: null
+lessons: []
+see:
+- git-branch
+- feature-flag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

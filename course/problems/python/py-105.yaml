@@ -1,0 +1,87 @@
+id: py-105
+lang: python
+title_he: שליפת כל העמודים מ-API עם cursor
+difficulty: medium
+topics:
+- pagination
+- rest-api
+- python-function
+interview: true
+roles:
+- engineer
+- platform
+python_prelude: |
+  PAGES = {
+      None: {"items": ["p1", "p2"], "next": "c2"},
+      "c2": {"items": [], "next": "c3"},
+      "c3": {"items": ["p3"], "next": None},
+  }
+  LOOP = {
+      None: {"items": ["x1"], "next": "c1"},
+      "c1": {"items": ["x2"], "next": "c1"},
+  }
+
+  def api_ok(cursor):
+      return PAGES[cursor]
+
+  def api_loop(cursor):
+      return LOOP[cursor]
+starter: |
+  def fetch_all(fetch, max_pages=10):
+      # fetch(cursor) מחזיר {"items": [...], "next": cursor או None}
+      # החזירו tuple: (רשימת כל הפריטים, מספר העמודים שנשלפו, "done" או "cursor_loop")
+      ...
+python_epilogue: |
+  result = []
+  for name, f in [("normal", api_ok), ("loop", api_loop)]:
+      items, pages, status = fetch_all(f)
+      result.append({"scenario": name, "items": ",".join(items), "pages": pages, "status": status})
+prompt: |-
+  כתבו `fetch_all(fetch, max_pages=10)` ששולפת את כל העמודים מ-API עם cursor ומחזירה tuple: `(כל הפריטים, מספר העמודים, סטטוס)`.
+
+  שלושה כללים: ממשיכים עד ש-`next` הוא `None` (לא עד שעמוד ריק: ייתכן עמוד ריק באמצע); אם השרת מחזיר cursor שכבר ראינו (לולאה אינסופית) עוצרים עם סטטוס `"cursor_loop"` ושומרים את מה שנאסף; אחרת הסטטוס `"done"`. הגבלת `max_pages` היא רשת ביטחון.
+hints:
+- התחילו מ-`cursor = None` ושמרו קבוצה של cursors שנראו.
+- עמוד ריק עם `next` לא ריק הוא תקין, והלולאה ממשיכה.
+- אחרי כל עמוד, אם `next` כבר נראה, צאו עם `"cursor_loop"`.
+solution: |
+  def fetch_all(fetch, max_pages=10):
+      items, pages, cursor, seen = [], 0, None, set()
+      while pages < max_pages:
+          page = fetch(cursor)
+          pages += 1
+          items.extend(page["items"])
+          nxt = page["next"]
+          if nxt is None:
+              return items, pages, "done"
+          if nxt in seen or nxt == cursor:
+              return items, pages, "cursor_loop"
+          seen.add(nxt)
+          cursor = nxt
+      return items, pages, "cursor_loop"
+expected:
+  columns:
+  - scenario
+  - items
+  - pages
+  - status
+  rows:
+  - - normal
+    - p1,p2,p3
+    - 3
+    - done
+  - - loop
+    - x1,x2
+    - 2
+    - cursor_loop
+compare:
+  mode: ordered
+explanation: 'תנאי העצירה הנכון הוא סימן הסיום של השרת (`next=None`), לא עמוד ריק. מגנים גם מפני שרת שגוי
+  שמחזיר את אותו cursor: בלי זה צינור נתקע לנצח ויוצר חשבון. ב-API אמיתי מוסיפים גם retry ו-backoff לכל
+  עמוד, ושומרים את ה-cursor האחרון כדי להמשיך אחרי כשל.'
+interviewer_checks: 'בודקים תנאי עצירה נכון, הגנה מלולאה אינסופית, והעלאה של checkpoint של cursor לחידוש.
+  בונוס: offset מול cursor pagination.'
+lessons:
+- m32-l6
+verified: '2026-12-15'
+status: ready

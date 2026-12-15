@@ -1,14 +1,25 @@
 id: secure-view
-en: "secure view (dynamic view)"
-he: "תצוגה מאובטחת"
+en: secure view (dynamic view)
+he: תצוגה מאובטחת
 kind: term
 domains:
 - security
 - governance
 tier: 2
 icon: null
-aliases: []
-short: "תצוגה שמסננת שורות ומסתירה עמודות לפי מי שקורא, למשל עם is_account_group_member. ההגנה תקפה רק אם אין למשתמשים גישה ישירה לטבלה שמתחת."
-lessons: []
-see: []
-status: stub
+aliases:
+- dynamic view
+- is_account_group_member
+short: תצוגה שמסננת שורות ומסתירה עמודות לפי מי שקורא, למשל עם is_account_group_member. ההגנה תקפה רק אם אין למשתמשים גישה ישירה לטבלה שמתחת.
+long: library/secure-view.md
+lessons:
+- m10-l2
+see:
+- data-masking
+- least-privilege
+- row-level-security
+- unity-catalog
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

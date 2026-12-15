@@ -1,0 +1,54 @@
+id: py-109
+lang: python
+title_he: ניקוי מחרוזות מטבע והמרה למספר
+difficulty: medium
+topics:
+- pandas
+- casting
+- data-quality
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  s = pd.Series(["₪1,234.50", "$99", "(₪45)", " 10 ", "n/a", "", None, "12abc"])
+starter: |
+  import pandas as pd
+  # s מוגדר כבר: Series של טקסטים
+  result = {}
+prompt: |-
+  המירו את `s` לסכומים. הכללים: מסירים `₪`, `$`, פסיקי אלפים ורווחים; סוגריים סביב הסכום פירושם שלילי. טקסט ריק, `None`, `"n/a"` או כל דבר שאינו מספר נחשבים "לא תקינים".
+
+  החזירו מילון עם `valid_count` (כמה ערכים תקינים), `invalid_count` (כמה לא תקינים) ו-`total` (סכום התקינים).
+hints:
+- 'נקו קודם את התווים: `s.str.replace(r"[₪$,\s]", "", regex=True)`.'
+- הפכו `(45)` ל-`-45` עם `str.replace(r"^\((.*)\)$", r"-\1", regex=True)`.
+- '`pd.to_numeric(..., errors="coerce")` מחזיר `NaN` לכל מה שלא מספר, ואז סופרים.'
+solution: |
+  clean = s.str.replace(r"[₪$,\s]", "", regex=True)
+  clean = clean.str.replace(r"^\((.*)\)$", r"-\1", regex=True)
+  num = pd.to_numeric(clean, errors="coerce")
+  result = {"valid_count": int(num.notna().sum()), "invalid_count": int(num.isna().sum()), "total": float(num.sum())}
+expected:
+  columns:
+  - valid_count
+  - invalid_count
+  - total
+  rows:
+  - - 4
+    - 4
+    - 1298.5
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: '`errors="coerce"` הופך כל פסול ל-`NaN` בלי להפיל את הצינור, אבל חשוב לספור אותם במקום לבלוע
+  בשקט: יחס פסולים עולה הוא אזעקה על שינוי במקור. סדר הניקוי חשוב (קודם מסירים סמלים, אחר כך מזהים סוגריים).
+  מחרוזת ריקה היא לא 0, והמרה שקטה ל-0 מזהמת סכומים.'
+interviewer_checks: 'בודקים שימוש ב-coerce יחד עם ספירת פסולים, ולא מחליפים חסר ב-0 בלי החלטה. בונוס:
+  `Decimal` לכסף.'
+lessons:
+- m33-l6
+verified: '2026-12-15'
+status: ready
