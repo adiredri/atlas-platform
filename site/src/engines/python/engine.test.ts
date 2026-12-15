@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { WorkerLike } from '../rpc';
 import { PYODIDE_CDN, PYODIDE_VERSION, PythonEngine } from './engine';
 
 describe('PythonEngine', () => {
   it('pins the Pyodide version that the build installs', () => {
-    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { devDependencies: Record<string, string> };
+    const pkg = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../package.json'), 'utf8')) as { devDependencies: Record<string, string> };
     expect(pkg.devDependencies.pyodide).toBe(PYODIDE_VERSION);
     expect(PYODIDE_CDN).toBe(`https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`);
   });
