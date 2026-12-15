@@ -1,0 +1,47 @@
+id: design-014
+lang: design
+title_he: הזכות להישכח ב-lakehouse
+difficulty: hard
+topics:
+- right-to-be-forgotten
+- crypto-shredding
+- gdpr
+- time-travel
+- optimize-vacuum
+interview: true
+roles:
+- architect
+- engineer
+- head
+- platform
+prompt: |-
+  לקוחה מבקשת למחוק את כל המידע עליה. המידע נמצא ב-Bronze, ב-Silver, ב-Gold, בתצוגות, בגיבויים, בלוגים ובמחברות של אנליסטים. הטבלאות תומכות בנסיעה בזמן. תכננו תהליך מחיקה שאפשר להוכיח.
+
+  אילוצים (להמחשה):
+  - המחיקה חייבת להסתיים בתוך חודש מהבקשה
+  - יש חובה חוקית לשמור תיעוד של תשלומים כמה שנים
+  - Bronze בלתי משתנה בכוונה
+  - טבלאות Delta שומרות גרסאות ישנות ל-time travel
+  - עשרות בקשות מחיקה בחודש
+hints:
+- איפה באמת נמצא המידע?
+- מה time travel עושה למחיקה?
+- איך מוכיחים שנמחק?
+solution: מיפוי מידע אישי בקטלוג, הפרדה בין תיעוד חובה למזהה. DELETE ב-Silver ו-Gold ואז VACUUM אחרי תקופת השמירה. ב-Bronze מחיקה מתועדת או crypto-shredding. גיבויים עם שמירה מוגבלת ורשימת מחיקות לשחזור. יומן הוכחה ובדיקה אוטומטית שמזהה לא נשאר באף טבלה.
+explanation: ראו course/design_cases/governance/14-gdpr-erasure-lakehouse.md. המחוון מציג מה תשובה טובה מכסה.
+interviewer_checks: האם הבנתם את הקשר בין DELETE, VACUUM ו-time travel, והאם הצעתם הוכחה ולא רק פעולה.
+lessons:
+- m10-l4
+- m03-l2
+- m06-l4
+- m10-l1
+verified: '2026-12-15'
+status: ready
+rubric:
+- התחלתי במיפוי מידע אישי כולל נגזר
+- הפרדתי מה חייבים לשמור ממה שמוחקים
+- הסברתי מחיקה פיזית ו-VACUUM בהקשר של time travel
+- התייחסתי ל-Bronze בלתי משתנה עם crypto-shredding או מחיקה מתועדת
+- כיסיתי גיבויים ושחזור
+- תיארתי הוכחה ובדיקה אוטומטית
+- התייחסתי למועד חוקי
