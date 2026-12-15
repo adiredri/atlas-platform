@@ -1,0 +1,65 @@
+id: sql-075
+lang: sql
+title_he: שער כפי שהיה ידוע בכל יום
+difficulty: hard
+topics:
+- as-of-join
+- date-spine
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: duckdb
+dataset: fx
+prompt: 'הציגו לכל יום בין 2026-11-05 ל-2026-11-11 את שער USD→ILS של ECB (מעוגל ל-4 ספרות) כפי שהיה ידוע באותו יום:
+  השער האחרון בתאריך הזה או לפניו. סופי שבוע יקבלו את שער יום שישי. עמודות: day ו-usd_ils. ממוינים לפי day. השתמשו
+  ב-ASOF JOIN של DuckDB.'
+starter: |
+  SELECT CAST(g.d AS DATE) AS day, ROUND(r.rate, 4) AS usd_ils
+  FROM generate_series(DATE '2026-11-05', DATE '2026-11-11', INTERVAL 1 DAY) AS g(d)
+  -- השלימו עם ASOF LEFT JOIN
+  ORDER BY day;
+hints:
+- הצד הימני הוא השערים של ECB עבור ILS בלבד.
+- ASOF מתאים לכל יום את השורה האחרונה בתאריך קטן או שווה.
+- 'הצורה: ASOF LEFT JOIN (SELECT rate_date, rate FROM fx_rates WHERE provider = ''ecb'' AND quote_currency = ''ILS'')
+  r ON CAST(g.d AS DATE) >= r.rate_date'
+solution: |
+  SELECT CAST(g.d AS DATE) AS day, ROUND(r.rate, 4) AS usd_ils
+  FROM generate_series(DATE '2026-11-05', DATE '2026-11-11', INTERVAL 1 DAY) AS g(d)
+  ASOF LEFT JOIN (
+    SELECT rate_date, rate FROM fx_rates WHERE provider = 'ecb' AND quote_currency = 'ILS'
+  ) r ON CAST(g.d AS DATE) >= r.rate_date
+  ORDER BY day;
+expected:
+  columns:
+  - day
+  - usd_ils
+  rows:
+  - - '2026-11-05'
+    - 3.64490008354187
+  - - '2026-11-06'
+    - 3.6484999656677246
+  - - '2026-11-07'
+    - 3.6484999656677246
+  - - '2026-11-08'
+    - 3.6484999656677246
+  - - '2026-11-09'
+    - 3.668299913406372
+  - - '2026-11-10'
+    - 3.640399932861328
+  - - '2026-11-11'
+    - 3.6682000160217285
+compare:
+  mode: ordered
+diagnostics: []
+explanation: ASOF JOIN מצרף כל שורה לשורה הקרובה ביותר בזמן שקדמה לה. זה בדיוק השימוש בשערי חליפין שלא מתפרסמים
+  בסופי שבוע. בלי ASOF כותבים חלון או תת-שאילתה, והוא קצר ומהיר יותר.
+interviewer_checks: 'בודקים: איך היית כותב את זה בלי ASOF? מה קורה לפני השער הראשון? איך זה קשור לצירוף של SCD2?'
+spark_note: ב-Spark אין ASOF JOIN מובנה כצירוף. משתמשים בחלון עם last(..., ignoreNulls) או בצירוף עם סינון. ראו
+  את as_of_rates בפרויקט.
+lessons:
+- m25-l4
+verified: '2026-12-15'
+status: ready

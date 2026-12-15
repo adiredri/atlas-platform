@@ -1,0 +1,97 @@
+id: sql-043
+lang: sql
+title_he: ימים חסרים בין פעילויות
+difficulty: hard
+topics:
+- gaps-and-islands
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'לכל סוכן, מצאו פערים: זוגות ימים עוקבים בטבלה שביניהם חסר לפחות יום אחד. החזירו agent_id, last_active (התאריך
+  הקודם), next_active ובעמודה days_missed את מספר הימים החסרים בלוח השנה בין השניים. מיינו לפי agent_id ואז last_active.'
+starter: |
+  SELECT agent_id, activity_date
+  FROM agent_activity_days
+  ORDER BY agent_id, activity_date;
+hints:
+- צריך להשוות כל יום ליום הקודם של אותו סוכן.
+- LAG(activity_date) OVER (PARTITION BY agent_id ORDER BY activity_date) נותן את הקודם.
+- days_missed = julianday(next) - julianday(prev) - 1, ומסננים > 0 בשלב עוטף.
+solution: |
+  WITH x AS (
+    SELECT agent_id,
+           LAG(activity_date) OVER (PARTITION BY agent_id ORDER BY activity_date) AS last_active,
+           activity_date AS next_active
+    FROM agent_activity_days
+  )
+  SELECT agent_id, last_active, next_active,
+         CAST(julianday(next_active) - julianday(last_active) AS INTEGER) - 1 AS days_missed
+  FROM x
+  WHERE last_active IS NOT NULL
+    AND julianday(next_active) - julianday(last_active) > 1
+  ORDER BY agent_id, last_active;
+expected:
+  columns:
+  - agent_id
+  - last_active
+  - next_active
+  - days_missed
+  rows:
+  - - AGT001
+    - '2026-11-04'
+    - '2026-11-09'
+    - 4
+  - - AGT001
+    - '2026-11-10'
+    - '2026-11-12'
+    - 1
+  - - AGT001
+    - '2026-11-16'
+    - '2026-11-24'
+    - 7
+  - - AGT002
+    - '2026-11-02'
+    - '2026-11-04'
+    - 1
+  - - AGT002
+    - '2026-11-06'
+    - '2026-11-09'
+    - 2
+  - - AGT002
+    - '2026-11-12'
+    - '2026-11-18'
+    - 5
+  - - AGT003
+    - '2026-11-09'
+    - '2026-11-17'
+    - 7
+  - - AGT003
+    - '2026-11-18'
+    - '2026-11-26'
+    - 7
+  - - AGT007
+    - '2026-11-03'
+    - '2026-11-10'
+    - 6
+  - - AGT007
+    - '2026-11-13'
+    - '2026-11-23'
+    - 9
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: has_nulls
+  message_he: יש ערכים ריקים. השורה הראשונה של כל סוכן אין לה יום קודם, וצריך לסנן אותה.
+explanation: 'אותו רעיון בצד השני: במקום לקבץ ימים עוקבים, מחפשים היכן ההפרש גדול מיום. LAG הוא הכלי.'
+interviewer_checks: בודקים שהמועמד מסנן את השורה הראשונה (NULL) ושמחשב את הפער נכון.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l1
+verified: '2026-12-15'
+status: ready

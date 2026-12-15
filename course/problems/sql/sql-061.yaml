@@ -1,0 +1,65 @@
+id: sql-061
+lang: sql
+title_he: פוליסות שהונפקו ב-30 הימים שלפני דצמבר
+difficulty: medium
+topics:
+- sargable
+- date-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו policy_id ו-issue_date של פוליסות שהונפקו בין 30 יום לפני 2026-12-01 (כולל) ועד לפני 2026-12-01 (לא
+  כולל). חשבו את הגבול התחתון בביטוי תאריך על הקבוע ולא על העמודה. ממוינות לפי issue_date ואז policy_id.
+starter: |
+  SELECT policy_id, issue_date
+  FROM policies
+  WHERE -- השלימו
+  ORDER BY issue_date, policy_id;
+hints:
+- הגבול התחתון הוא ביטוי על קבוע.
+- date('2026-12-01', '-30 day') ב-SQLite.
+- 'הצורה: issue_date >= date(''2026-12-01'', ''-30 day'') AND issue_date < ''2026-12-01'''
+solution: |
+  SELECT policy_id, issue_date
+  FROM policies
+  WHERE issue_date >= date('2026-12-01', '-30 day')
+    AND issue_date < '2026-12-01'
+  ORDER BY issue_date, policy_id;
+expected:
+  columns:
+  - policy_id
+  - issue_date
+  rows:
+  - - POL0051
+    - '2026-11-13'
+  - - POL0052
+    - '2026-11-16'
+  - - POL0053
+    - '2026-11-16'
+  - - POL0054
+    - '2026-11-19'
+  - - POL0055
+    - '2026-11-23'
+  - - POL0056
+    - '2026-11-24'
+  - - POL0057
+    - '2026-11-25'
+  - - POL0058
+    - '2026-11-25'
+compare:
+  mode: ordered
+diagnostics: []
+explanation: החישוב נעשה על הקבוע, פעם אחת, והעמודה נשארת חשופה לאינדקס. הצורה ההפוכה, date(issue_date, '+30 day')
+  > '2026-12-01', מחשבת לכל שורה.
+interviewer_checks: 'בודקים: איפה מחשבים ביטויי תאריך? מה הבעיה בתנאי שעוטף את העמודה? איך מקבעים את תאריך הריצה
+  בצינור?'
+spark_note: 'ב-Spark: issue_date >= date_sub(DATE''2026-12-01'', 30). תאריך הריצה מגיע בדרך כלל כפרמטר, לא מ-current_date(),
+  כדי שהריצה תהיה ניתנת לשחזור.'
+lessons:
+- m24-l2
+verified: '2026-12-15'
+status: ready

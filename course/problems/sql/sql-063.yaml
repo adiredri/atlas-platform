@@ -1,0 +1,45 @@
+id: sql-063
+lang: sql
+title_he: ממוצע פרמיה של פוליסות עם עסקאות
+difficulty: medium
+topics:
+- semi-join
+- fan-out
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: חשבו את ממוצע annual_premium (מעוגל ל-2 ספרות) של פוליסות שיש להן לפחות עסקת עמלה אחת. פוליסה עם כמה עסקאות
+  נספרת פעם אחת. החזירו עמודה אחת בשם avg_premium.
+starter: |
+  SELECT ROUND(AVG(annual_premium), 2) AS avg_premium
+  FROM policies
+  WHERE -- השלימו;
+hints:
+- אל תצרפו, כי פוליסה עם כמה עסקאות תיספר כמה פעמים.
+- IN או EXISTS על טבלת ההחזרים.
+- 'הצורה: WHERE policy_id IN (SELECT policy_id FROM commission_transactions)'
+solution: |
+  SELECT ROUND(AVG(annual_premium), 2) AS avg_premium
+  FROM policies
+  WHERE policy_id IN (SELECT policy_id FROM commission_transactions);
+expected:
+  columns:
+  - avg_premium
+  rows:
+  - - 1914.11
+compare:
+  mode: ordered
+diagnostics: []
+explanation: חצי-צירוף (IN או EXISTS) לא מכפיל. צירוף רגיל היה נותן משקל כפול לפוליסה עם כמה עסקאות, ומטה את הממוצע
+  (בנתונים כאן 1876.77 במקום 1914.11).
+interviewer_checks: 'בודקים: איך הצירוף הרגיל משנה את הממוצע? מתי IN ומתי EXISTS? מה הקרדינליות של commission_transactions
+  לפי policy_id?'
+spark_note: ב-Spark זה LeftSemi join. הוא לא מכפיל ולכן אין צורך ב-DISTINCT אחרי.
+lessons:
+- m24-l3
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,22 @@
+id: semi-join
+en: Semi-join
+he: חצי-צירוף
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- left semi join
+- exists
+- left anti join
+short: צירוף שמחזיר שורות מהצד השמאלי שיש להן התאמה בימני, בלי להכפיל. כך מתורגמים EXISTS ו-IN.
+long: null
+lessons: []
+see:
+- anti-join
+- join
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

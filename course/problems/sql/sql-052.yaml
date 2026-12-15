@@ -1,0 +1,78 @@
+id: sql-052
+lang: sql
+title_he: 'מרוחב לאורך: מדדי סיכום'
+difficulty: medium
+topics:
+- pivot
+- union
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: recon
+prompt: 'הטבלה agent_commission_summary רחבה (gross_commission, chargeback_deductions, net_commission). הפכו אותה
+  לצורה ארוכה עבור הסוכן AGT003: עמודות pay_period, metric ו-amount, שורה לכל מדד בכל תקופה, עם הערכים המילוליים
+  gross, chargebacks, net. מיינו לפי pay_period ואז metric.'
+starter: |
+  SELECT pay_period, gross_commission, chargeback_deductions, net_commission
+  FROM agent_commission_summary
+  WHERE agent_id = 'AGT003';
+hints:
+- Unpivot הוא UNION ALL של SELECT לכל עמודה.
+- בכל SELECT כותבים את שם המדד כטקסט קבוע ואת העמודה כסכום.
+- סננו agent_id = 'AGT003' בכל אחד מהם, ומיינו בסוף.
+solution: |
+  SELECT pay_period, 'gross' AS metric, gross_commission AS amount
+  FROM agent_commission_summary WHERE agent_id = 'AGT003'
+  UNION ALL
+  SELECT pay_period, 'chargebacks', chargeback_deductions
+  FROM agent_commission_summary WHERE agent_id = 'AGT003'
+  UNION ALL
+  SELECT pay_period, 'net', net_commission
+  FROM agent_commission_summary WHERE agent_id = 'AGT003'
+  ORDER BY pay_period, metric;
+expected:
+  columns:
+  - pay_period
+  - metric
+  - amount
+  rows:
+  - - 2026-09
+    - chargebacks
+    - 0.0
+  - - 2026-09
+    - gross
+    - 75.4
+  - - 2026-09
+    - net
+    - 75.4
+  - - 2026-10
+    - chargebacks
+    - 0.0
+  - - 2026-10
+    - gross
+    - 1174.46
+  - - 2026-10
+    - net
+    - 1174.46
+  - - 2026-11
+    - chargebacks
+    - 0.0
+  - - 2026-11
+    - gross
+    - 4792.11
+  - - 2026-11
+    - net
+    - 4792.11
+compare:
+  mode: ordered
+diagnostics: []
+explanation: צורה ארוכה נוחה לגרפים ולסינון לפי מדד. Unpivot ב-SQL הוא UNION ALL, או UNPIVOT מובנה במנועים שתומכים.
+interviewer_checks: מחפשים הבנה של wide מול long וידיעת הכלים המובנים.
+spark_note: ב-Databricks יש UNPIVOT וגם stack().
+lessons:
+- m23-l5
+verified: '2026-12-15'
+status: ready

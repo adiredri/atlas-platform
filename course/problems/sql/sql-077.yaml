@@ -1,0 +1,97 @@
+id: sql-077
+lang: sql
+title_he: עומק ונתיב של כל סוכן בהיררכיה
+difficulty: hard
+topics:
+- recursive-cte
+- string-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'לכל סוכן חשבו את depth (0 למנהל עליון) ואת path, המסלול ממנהל העליון אליו מופרד ב-''>'' (למשל AGT003>AGT004>AGT012).
+  עמודות: agent_id, depth, path. ממוינים לפי agent_id.'
+starter: |
+  WITH RECURSIVE h(agent_id, depth, path) AS (
+    -- בסיס ורקורסיה
+  )
+  SELECT agent_id, depth, path
+  FROM h
+  ORDER BY agent_id;
+hints:
+- בכל צעד העומק עולה ב-1 והנתיב מורחב.
+- 'הצורה: path || ''>'' || a.agent_id'
+- 'בסיס: SELECT agent_id, 0, agent_id FROM agents WHERE upline_agent_id IS NULL'
+solution: |
+  WITH RECURSIVE h(agent_id, depth, path) AS (
+    SELECT agent_id, 0, agent_id FROM agents WHERE upline_agent_id IS NULL
+    UNION ALL
+    SELECT a.agent_id, h.depth + 1, h.path || '>' || a.agent_id
+    FROM h
+    JOIN agents a ON a.upline_agent_id = h.agent_id
+  )
+  SELECT agent_id, depth, path
+  FROM h
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - depth
+  - path
+  rows:
+  - - AGT001
+    - 0
+    - AGT001
+  - - AGT002
+    - 1
+    - AGT001>AGT002
+  - - AGT003
+    - 0
+    - AGT003
+  - - AGT004
+    - 1
+    - AGT003>AGT004
+  - - AGT005
+    - 1
+    - AGT003>AGT005
+  - - AGT006
+    - 0
+    - AGT006
+  - - AGT007
+    - 1
+    - AGT006>AGT007
+  - - AGT008
+    - 2
+    - AGT001>AGT002>AGT008
+  - - AGT009
+    - 2
+    - AGT001>AGT002>AGT009
+  - - AGT010
+    - 2
+    - AGT003>AGT005>AGT010
+  - - AGT011
+    - 2
+    - AGT006>AGT007>AGT011
+  - - AGT012
+    - 2
+    - AGT003>AGT004>AGT012
+  - - AGT013
+    - 3
+    - AGT001>AGT002>AGT008>AGT013
+  - - AGT014
+    - 3
+    - AGT001>AGT002>AGT009>AGT014
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'בכל צעד נושאים מידע מצטבר (עומק ונתיב). הנתיב מאפשר גם לזהות מעגלים: אם הסוכן כבר מופיע בנתיב, עוצרים.
+  בדוח עמלות שרשרת לפי היררכיה, הנתיב הוא בסיס לחלוקת עמלות עליונות (override).'
+interviewer_checks: 'בודקים: איך תזהה מעגל? איך תחשב עמלת Override לפי עומק? איפה היית שומר את הנתיב בטבלה?'
+spark_note: ב-Spark שומרים בדרך כלל נתיב כמערך (array) ולא כמחרוזת, והיררכיות גדולות נפתרות בתהליך מקדים ולא בשאילתה.
+lessons:
+- m25-l5
+verified: '2026-12-15'
+status: ready

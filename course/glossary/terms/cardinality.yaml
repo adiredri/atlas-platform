@@ -1,0 +1,23 @@
+id: cardinality
+en: Cardinality
+he: קרדינליות
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- fan-out ratio
+- one-to-many
+- קרדינאליות
+short: מספר הערכים השונים בעמודה, או מספר השורות שתוצאה מחזירה. היחס בין טבלאות (אחד לרבים) קובע אם צירוף מכפיל
+  שורות.
+long: null
+lessons: []
+see:
+- fan-out
+- join
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

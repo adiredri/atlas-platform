@@ -1,0 +1,105 @@
+id: sql-051
+lang: sql
+title_he: פרמיה, תשלומים וסכום לכל סוכן בשורה אחת
+difficulty: medium
+topics:
+- pivot
+- case-expression
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'הפכו את סוגי העסקאות לעמודות: לכל סוכן החזירו agent_id ובעמודות new_business, renewal ו-override את סכום
+  העמלות מכל סוג (מעוגל לשתי ספרות, ו-0 כשאין). מיינו לפי agent_id.'
+starter: |
+  SELECT agent_id, transaction_type, ROUND(SUM(commission_amount), 2) AS total
+  FROM commission_transactions
+  GROUP BY agent_id, transaction_type;
+hints:
+- Pivot ב-SQL רגיל נעשה עם SUM(CASE WHEN ... THEN ... ELSE 0 END).
+- כל עמודה חדשה היא SUM עם תנאי על transaction_type.
+- 'הצורה: ROUND(SUM(CASE WHEN transaction_type = ''Renewal'' THEN commission_amount ELSE 0 END), 2) AS renewal'
+solution: |
+  SELECT agent_id,
+         ROUND(SUM(CASE WHEN transaction_type = 'New Business' THEN commission_amount ELSE 0 END), 2) AS new_business,
+         ROUND(SUM(CASE WHEN transaction_type = 'Renewal'      THEN commission_amount ELSE 0 END), 2) AS renewal,
+         ROUND(SUM(CASE WHEN transaction_type = 'Override'     THEN commission_amount ELSE 0 END), 2) AS override
+  FROM commission_transactions
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - new_business
+  - renewal
+  - override
+  rows:
+  - - AGT001
+    - 3055.91
+    - 125.54
+    - 79.6
+  - - AGT002
+    - 878.6
+    - 190.51
+    - 250.0
+  - - AGT003
+    - 5037.82
+    - 782.55
+    - 345.4
+  - - AGT004
+    - 2502.68
+    - 132.0
+    - 82.0
+  - - AGT005
+    - 1186.65
+    - 145.86
+    - 100.2
+  - - AGT006
+    - 0.0
+    - 0.0
+    - 213.6
+  - - AGT007
+    - 1871.48
+    - 234.3
+    - 102.8
+  - - AGT008
+    - 1518.55
+    - 0.0
+    - 119.8
+  - - AGT009
+    - 1091.37
+    - 589.88
+    - 166.2
+  - - AGT010
+    - 1460.0
+    - 0.0
+    - 0.0
+  - - AGT011
+    - 1535.84
+    - 52.8
+    - 0.0
+  - - AGT012
+    - 955.06
+    - 0.0
+    - 0.0
+  - - AGT013
+    - 790.68
+    - 0.0
+    - 0.0
+  - - AGT014
+    - 3236.0
+    - 0.0
+    - 0.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: SUM(CASE) הוא ה-Pivot הנייד ביותר. הוא עובד בכל מנוע, ודורש לדעת מראש את הערכים.
+interviewer_checks: בודקים שהמועמד יודע ש-PIVOT הוא סוכר תחבירי, ושרשימת הערכים חייבת להיות ידועה.
+spark_note: ב-Databricks וב-DuckDB יש PIVOT מובנה, אבל הצורה הזו עובדת בכל מקום.
+lessons:
+- m23-l5
+verified: '2026-12-15'
+status: ready

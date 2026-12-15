@@ -1,0 +1,23 @@
+id: execution-plan
+en: Execution plan
+he: תוכנית הרצה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- query plan
+- explain
+- explain plan
+- תוכנית שאילתה
+short: 'התיאור שהמנוע בונה לפני שהוא מריץ שאילתה: באיזה סדר לסרוק, לסנן, לצרף ולצבור. מציגים אותה עם EXPLAIN.'
+long: null
+lessons: []
+see:
+- catalyst-optimizer
+- aqe
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'
