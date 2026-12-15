@@ -1,0 +1,72 @@
+id: py-097
+lang: python
+title_he: generator שמחלק קלט למנות (batches)
+difficulty: easy
+topics:
+- generator
+- chunking
+- iterator
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import itertools
+starter: |
+  def chunks(iterable, n):
+      # generator: מחזיר רשימות באורך n (האחרונה יכולה להיות קצרה)
+      ...
+python_epilogue: |
+  result = []
+  for label, src, n in [("seven", iter(range(7)), 3), ("exact", iter(range(4)), 2), ("empty", iter([]), 3)]:
+      for i, c in enumerate(chunks(src, n)):
+          result.append({"case": label, "chunk": i, "items": ",".join(str(x) for x in c)})
+prompt: |-
+  כתבו generator בשם `chunks(iterable, n)` שמפצל קלט כלשהו (גם iterator שאפשר לעבור עליו פעם אחת) לרשימות באורך `n`. האחרונה יכולה להיות קצרה יותר, וקלט ריק לא מפיק כלום.
+
+  מקרה שכדאי לחשוב עליו: לא לטעון את כל הקלט לזיכרון.
+hints:
+- קבלו `it = iter(iterable)` כדי שגם רשימה וגם iterator יעבדו.
+- '`itertools.islice(it, n)` לוקח עד n איברים מהמקום שבו עצרתם.'
+- 'לולאת `while`: אם הרשימה ריקה, `return`. אחרת `yield`.'
+solution: |
+  def chunks(iterable, n):
+      it = iter(iterable)
+      while True:
+          batch = list(itertools.islice(it, n))
+          if not batch:
+              return
+          yield batch
+expected:
+  columns:
+  - case
+  - chunk
+  - items
+  rows:
+  - - seven
+    - 0
+    - 0,1,2
+  - - seven
+    - 1
+    - 3,4,5
+  - - seven
+    - 2
+    - '6'
+  - - exact
+    - 0
+    - 0,1
+  - - exact
+    - 1
+    - 2,3
+compare:
+  mode: ordered
+explanation: '`islice` על אותו iterator ממשיך מהמקום שבו עצר, ולכן אפשר לעבד קובץ ענק במנות קבועות בלי
+  לטעון אותו. הבדיקה `if not batch` היא תנאי העצירה: ללא תנאי ה-generator היה מחזיר רשימות ריקות לנצח.
+  מנות קבועות הן הדרך לכתוב ל-API או למסד נתונים בלי לחרוג ממגבלות גודל.'
+interviewer_checks: 'בודקים שהמועמד מבין ש-iterator נצרך פעם אחת, לא משתמש ב-slicing על קלט כללי, ומטפל
+  בקלט ריק. בונוס: `itertools.batched` (Python 3.12 ומעלה).'
+lessons:
+- m31-l1
+- m31-l7
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,62 @@
+id: py-096
+lang: python
+title_he: טעינה אינקרמנטלית עם watermark וחלון חפיפה
+difficulty: medium
+topics:
+- incremental-load
+- watermark
+- late-arriving-data
+- datetime-module
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import datetime
+  rows = [
+      {"id": "R1", "updated_at": "2026-12-01T09:00:00"},
+      {"id": "R2", "updated_at": "2026-12-01T10:00:00"},
+      {"id": "R3", "updated_at": "2026-12-01T09:30:00"},
+      {"id": "R4", "updated_at": "2026-12-01T10:20:00"},
+      {"id": "R5", "updated_at": "2026-12-01T10:45:00"},
+  ]
+  watermark = "2026-12-01T10:00:00"
+  lookback_minutes = 45
+starter: |
+  # rows, watermark, lookback_minutes מוגדרים כבר
+  result = {}
+prompt: |-
+  הריצה הקודמת הסתיימה עם `watermark`. כדי לא לאבד נתונים שהגיעו באיחור, הריצה הבאה קוראת מ-`watermark` פחות `lookback_minutes`: שורות עם `updated_at` **גדול מהגבול הזה** נבחרות.
+
+  החזירו מילון עם `selected_ids` (המזהים הנבחרים, ממוינים, מחוברים בפסיק) ו-`new_watermark`: הערך הגדול ביותר של `updated_at` בין הנבחרות, ואם לא נבחרה אף שורה, ה-watermark הישן. אל תקדמו את ה-watermark אחורה לעולם.
+hints:
+- המירו את `updated_at` ו-`watermark` ל-`datetime` והפחיתו `timedelta(minutes=...)`.
+- 'השוואה חדה (`>`): שורה בדיוק על הגבול לא נבחרת.'
+- '`max` של הנבחרות מול ה-watermark הישן נותן watermark שלא יורד.'
+solution: |
+  cut = datetime.datetime.fromisoformat(watermark) - datetime.timedelta(minutes=lookback_minutes)
+  sel = [r for r in rows if datetime.datetime.fromisoformat(r["updated_at"]) > cut]
+  new_wm = max([watermark] + [r["updated_at"] for r in sel])
+  result = {"selected_ids": ",".join(sorted(r["id"] for r in sel)), "new_watermark": new_wm}
+expected:
+  columns:
+  - selected_ids
+  - new_watermark
+  rows:
+  - - R2,R3,R4,R5
+    - '2026-12-01T10:45:00'
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: watermark פשוט (`> last`) מאבד שורות שהגיעו באיחור אבל נושאות זמן ישן. חלון חפיפה (lookback)
+  קורא קצת אחורה, והמחיר הוא קריאה כפולה של חלק מהשורות, ולכן הטעינה חייבת להיות idempotent (MERGE על
+  מפתח). הבחירה בגודל החלון היא פשרה בין שלמות לעלות, ותלויה בעיכוב המקסימלי שהמקור מאפשר.
+interviewer_checks: 'בודקים שהמועמד מזהה late-arriving data, מחבר חפיפה ל-idempotency, ולא מקדם watermark
+  אחורה. בונוס: watermark לפי זמן אירוע מול זמן עיבוד.'
+spark_note: 'ב-Structured Streaming: `withWatermark("event_time", "45 minutes")` קובע כמה זמן מחזיקים
+  state ומתי מאחרים נזרקים.'
+lessons:
+- m31-l8
+- m35-l7
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,94 @@
+id: py-117
+lang: python
+title_he: 'MERGE: מחיקה, עדכון והוספה עם כפילויות במקור'
+difficulty: hard
+topics:
+- merge
+- upsert
+- deduplication
+- idempotency
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  target = [
+      {"id": "P1", "amount": 100.0, "updated_at": "2026-12-01"},
+      {"id": "P2", "amount": 50.0,  "updated_at": "2026-12-01"},
+      {"id": "P3", "amount": 70.0,  "updated_at": "2026-12-05"},
+      {"id": "P4", "amount": 20.0,  "updated_at": "2026-12-01"},
+  ]
+  source = [
+      {"id": "P1", "amount": 110.0, "updated_at": "2026-12-02", "deleted": False},
+      {"id": "P1", "amount": 120.0, "updated_at": "2026-12-03", "deleted": False},
+      {"id": "P2", "amount": 0.0,   "updated_at": "2026-12-02", "deleted": True},
+      {"id": "P3", "amount": 10.0,  "updated_at": "2026-12-02", "deleted": False},
+      {"id": "P5", "amount": 30.0,  "updated_at": "2026-12-02", "deleted": False},
+      {"id": "P6", "amount": 5.0,   "updated_at": "2026-12-02", "deleted": True},
+  ]
+starter: |
+  # target (הטבלה) ו-source (האצווה) מוגדרים כבר
+  result = []
+prompt: |-
+  בצעו `MERGE` של `source` לתוך `target` לפי `id`:
+  - קודם **הסירו כפילויות במקור**: לכל `id` נשארת השורה עם `updated_at` הגדול ביותר (ב-Delta, מקור עם כמה שורות לאותו מפתח גורם לשגיאה).
+  - `id` קיים ביעד ובמקור מסומן `deleted`: **מוחקים** מהיעד.
+  - `id` קיים בשניהם, לא נמחק, ו-`updated_at` במקור **גדול** מזה שביעד: **מעדכנים** (`amount` ו-`updated_at`). אם הוא שווה או קטן, **לא נוגעים**.
+  - `id` שלא קיים ביעד ולא מסומן `deleted`: **מוסיפים**. מחיקה של `id` שלא קיים ביעד לא עושה כלום.
+  - שורות ביעד שלא הופיעו במקור נשארות.
+
+  החזירו את היעד הסופי ממוין לפי `id`, עם `id`, `amount`, `updated_at`.
+hints:
+- 'קודם בנו `latest`: מילון id → שורת המקור האחרונה.'
+- עברו על `latest` ועדכנו מילון של היעד לפי ארבעת המקרים.
+- השוואת תאריכים כטקסט `YYYY-MM-DD` עובדת כי הפורמט ממוין לקסיקוגרפית.
+solution: |
+  latest = {}
+  for s in source:
+      cur = latest.get(s["id"])
+      if cur is None or s["updated_at"] > cur["updated_at"]:
+          latest[s["id"]] = s
+  tgt = {r["id"]: dict(r) for r in target}
+  for pid, s in latest.items():
+      if pid in tgt:
+          if s["deleted"]:
+              del tgt[pid]
+          elif s["updated_at"] > tgt[pid]["updated_at"]:
+              tgt[pid]["amount"] = s["amount"]
+              tgt[pid]["updated_at"] = s["updated_at"]
+      elif not s["deleted"]:
+          tgt[pid] = {"id": pid, "amount": s["amount"], "updated_at": s["updated_at"]}
+  result = sorted(tgt.values(), key=lambda r: r["id"])
+expected:
+  columns:
+  - id
+  - amount
+  - updated_at
+  rows:
+  - - P1
+    - 120.0
+    - '2026-12-03'
+  - - P3
+    - 70.0
+    - '2026-12-05'
+  - - P4
+    - 20.0
+    - '2026-12-01'
+  - - P5
+    - 30.0
+    - '2026-12-02'
+compare:
+  mode: ordered
+explanation: 'שלוש טעויות של MERGE: מקור עם כפילויות (השורה שנבחרת לא דטרמיניסטית, או שגיאה), עדכון שדורס
+  נתון חדש בנתון ישן כי אין תנאי על `updated_at` (P3), ומחיקה של מפתח שלא קיים שמתפרשת כהוספה (P6). התנאי
+  `updated_at >` הופך את ההחלה ל-idempotent: הרצה חוזרת של אותה אצווה לא משנה כלום.'
+interviewer_checks: 'בודקים dedupe של המקור, תנאי על חותמת זמן, ותשומת לב לכל ענפי ה-MERGE. בונוס: כתיבת
+  אותו ב-SQL של Delta.'
+spark_note: 'ב-Delta: `MERGE INTO t USING s ON t.id = s.id WHEN MATCHED AND s.deleted THEN DELETE WHEN
+  MATCHED AND s.updated_at > t.updated_at THEN UPDATE SET * WHEN NOT MATCHED AND NOT s.deleted THEN INSERT
+  *`, כשה-`s` כבר עבר dedupe.'
+lessons:
+- m35-l7
+verified: '2026-12-15'
+status: ready

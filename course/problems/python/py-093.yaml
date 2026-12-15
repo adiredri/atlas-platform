@@ -1,0 +1,101 @@
+id: py-093
+lang: python
+title_he: ולידציה ו-Quarantine לשורות נכנסות
+difficulty: medium
+topics:
+- data-quality
+- quarantine
+- pydantic
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import datetime
+  rows = [
+      {"payment_id": "P1", "amount": 100.0, "currency": "ILS", "pay_date": "2026-12-01"},
+      {"payment_id": "",   "amount": 50.0,  "currency": "ILS", "pay_date": "2026-12-01"},
+      {"payment_id": "P3", "amount": -5.0,  "currency": "ILS", "pay_date": "2026-12-02"},
+      {"payment_id": "P4", "amount": 20.0,  "currency": "EUR", "pay_date": "2026-12-02"},
+      {"payment_id": "P5", "amount": 30.0,  "currency": "USD", "pay_date": "2026-13-45"},
+      {"payment_id": "P6", "amount": "12", "currency": "USD", "pay_date": "2026-12-03"},
+      {"payment_id": "P7", "amount": 0.0,   "currency": "ILS", "pay_date": "2026-12-03"},
+  ]
+starter: |
+  # rows מוגדר כבר
+  def validate(row):
+      # החזירו None אם השורה תקינה, אחרת את שם הכלל הראשון שנכשל
+      ...
+
+  result = []
+prompt: |-
+  כתבו `validate(row)` שבודקת שורת תשלום לפי הכללים הבאים, **בסדר הזה**, ומחזירה את שם הכלל הראשון שנכשל (או `None` אם הכול תקין): `payment_id_empty` (ריק), `amount_not_number` (לא `int` או `float`), `amount_not_positive` (קטן או שווה ל-0), `currency_unknown` (לא ILS או USD), `date_invalid` (לא תאריך אמיתי בפורמט `YYYY-MM-DD`).
+
+  אחר כך בנו `result`: רשימה לפי סדר השורות עם `payment_id`, `status` (`"ok"` או `"quarantine"`) ו-`reason`.
+hints:
+- בדקו את סוג הסכום לפני שאתם משווים אותו ל-0, אחרת "12" יגרום לשגיאה.
+- 'לתאריך אמיתי: `datetime.date.fromisoformat(...)` זורק `ValueError` על "2026-13-45".'
+- שמרו את הכללים בסדר קבוע וחזרו מיד בכשל הראשון.
+solution: |
+  def validate(row):
+      if not row["payment_id"]:
+          return "payment_id_empty"
+      amt = row["amount"]
+      if isinstance(amt, bool) or not isinstance(amt, (int, float)):
+          return "amount_not_number"
+      if amt <= 0:
+          return "amount_not_positive"
+      if row["currency"] not in ("ILS", "USD"):
+          return "currency_unknown"
+      try:
+          datetime.date.fromisoformat(row["pay_date"])
+      except ValueError:
+          return "date_invalid"
+      return None
+
+  result = []
+  for r in rows:
+      reason = validate(r)
+      result.append({"payment_id": r["payment_id"], "status": "ok" if reason is None else "quarantine", "reason": reason})
+expected:
+  columns:
+  - payment_id
+  - status
+  - reason
+  rows:
+  - - P1
+    - ok
+    - null
+  - - ''
+    - quarantine
+    - payment_id_empty
+  - - P3
+    - quarantine
+    - amount_not_positive
+  - - P4
+    - quarantine
+    - currency_unknown
+  - - P5
+    - quarantine
+    - date_invalid
+  - - P6
+    - quarantine
+    - amount_not_number
+  - - P7
+    - quarantine
+    - amount_not_positive
+compare:
+  mode: ordered
+explanation: 'שורות פסולות לא נמחקות: הן עוברות ל-quarantine עם סיבה, כדי שאפשר יהיה לתקן ולהריץ מחדש.
+  סדר הכללים הוא חלק מהחוזה, כי אחרת שורה עם שתי בעיות תקבל סיבה לא יציבה. בדיקת הסוג מקדימה את ההשוואה,
+  וזה בדיוק מה ש-pydantic עושה בשלב הקואורדינציה לפני בדיקת הערכים.'
+interviewer_checks: 'בודקים שהמועמד שומר את השורות הפסולות במקום לזרוק אותן, מגדיר סדר כללים, ולא נופל
+  על סוג לא צפוי. בונוס: איך זה נראה עם pydantic ו-dead-letter queue.'
+spark_note: ב-Spark מחשבים עמודת `reason` עם `when/otherwise` ושומרים את הפסולות בטבלת quarantine נפרדת
+  (או משתמשים ב-expectations של Lakeflow עם `expect_or_drop`).
+lessons:
+- m30-l8
+- m35-l2
+verified: '2026-12-15'
+status: ready

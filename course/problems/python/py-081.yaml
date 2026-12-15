@@ -1,0 +1,108 @@
+id: py-081
+lang: python
+title_he: 'SCD2: סגירת גרסה והוספת גרסה חדשה'
+difficulty: medium
+topics:
+- scd2
+- python-dict
+- python-list
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  dim = [
+      {"customer_id": "C1", "city": "Haifa",    "valid_from": "2026-01-01", "valid_to": None, "is_current": True},
+      {"customer_id": "C2", "city": "Tel Aviv", "valid_from": "2026-02-01", "valid_to": None, "is_current": True},
+      {"customer_id": "C3", "city": "Eilat",    "valid_from": "2025-01-01", "valid_to": "2025-12-31", "is_current": False},
+      {"customer_id": "C3", "city": "Haifa",    "valid_from": "2026-01-01", "valid_to": None, "is_current": True},
+  ]
+  changes = [
+      {"customer_id": "C1", "city": "Jerusalem", "effective": "2026-06-01"},
+      {"customer_id": "C2", "city": "Tel Aviv",  "effective": "2026-06-01"},
+      {"customer_id": "C4", "city": "Beer Sheva", "effective": "2026-06-01"},
+  ]
+starter: |
+  # dim (טבלת SCD2 קיימת) ו-changes (שינויים נכנסים) מוגדרים כבר
+  result = []
+prompt: |-
+  טבלת הלקוחות `dim` נשמרת כ-SCD2: לכל לקוח יש שורה אחת `is_current=True` עם `valid_to=None`. מגיעה אצווה של שינויים `changes`.
+
+  עבדו כך: אם העיר החדשה שונה מהעיר הנוכחית, סגרו את השורה הנוכחית (`valid_to` = היום שלפני `effective`, `is_current=False`) והוסיפו שורה חדשה (`valid_from` = `effective`, `valid_to=None`, `is_current=True`). אם העיר זהה, לא עושים כלום. לקוח שלא קיים בטבלה נכנס כשורה חדשה.
+
+  החזירו את הטבלה המלאה אחרי העדכון (גם שורות שלא השתנו), ממוינת לפי `customer_id` ואז `valid_from`.
+  זה אותו רעיון של `dim_agent` בפרויקט, בקטן.
+hints:
+- בונים מילון של השורה הנוכחית לכל לקוח, ועוברים על השינויים אחד אחד.
+- את "היום שלפני" מחשבים עם `datetime.date.fromisoformat(d) - datetime.timedelta(days=1)`.
+- בסוף ממיינים רשימה אחת עם מפתח `(customer_id, valid_from)`. שורות שלא נגעתם בהן נשארות כמות שהן.
+solution: |
+  import datetime
+  rows = [dict(r) for r in dim]
+  current = {r["customer_id"]: r for r in rows if r["is_current"]}
+  for ch in changes:
+      cur = current.get(ch["customer_id"])
+      if cur is not None and cur["city"] == ch["city"]:
+          continue
+      if cur is not None:
+          day = datetime.date.fromisoformat(ch["effective"]) - datetime.timedelta(days=1)
+          cur["valid_to"] = day.isoformat()
+          cur["is_current"] = False
+      new = {"customer_id": ch["customer_id"], "city": ch["city"],
+             "valid_from": ch["effective"], "valid_to": None, "is_current": True}
+      rows.append(new)
+      current[ch["customer_id"]] = new
+  result = sorted(rows, key=lambda r: (r["customer_id"], r["valid_from"]))
+expected:
+  columns:
+  - customer_id
+  - city
+  - valid_from
+  - valid_to
+  - is_current
+  rows:
+  - - C1
+    - Haifa
+    - '2026-01-01'
+    - '2026-05-31'
+    - false
+  - - C1
+    - Jerusalem
+    - '2026-06-01'
+    - null
+    - true
+  - - C2
+    - Tel Aviv
+    - '2026-02-01'
+    - null
+    - true
+  - - C3
+    - Eilat
+    - '2025-01-01'
+    - '2025-12-31'
+    - false
+  - - C3
+    - Haifa
+    - '2026-01-01'
+    - null
+    - true
+  - - C4
+    - Beer Sheva
+    - '2026-06-01'
+    - null
+    - true
+compare:
+  mode: ordered
+explanation: 'SCD2 שומר היסטוריה: במקום לדרוס שורה סוגרים אותה ומוסיפים חדשה. שתי מלכודות: שינוי "ללא
+  שינוי" לא צריך ליצור גרסה (אחרת ההיסטוריה מתנפחת בשורות זהות), ו-`valid_to` של הישנה חייב להיות לפני
+  `valid_from` של החדשה, כדי ששאילתת "מה היה נכון ביום X" תחזיר שורה אחת בדיוק. אחזקת dict של השורות הנוכחיות
+  הופכת את החיפוש ל-O(1) לכל שינוי.'
+interviewer_checks: 'בודקים שהמועמד מזהה שינוי אמיתי לעומת שינוי ריק, לא דורס את ההיסטוריה, ושומר טווחים
+  שלא חופפים. בונוס: לדבר על `MERGE` ועל עמודת hash של התכונות.'
+spark_note: 'ב-Databricks עושים זאת עם `MERGE INTO` (או `APPLY CHANGES ... STORED AS SCD TYPE 2` ב-Lakeflow):
+  תנאי `WHEN MATCHED AND hash <> hash` סוגר, ו-`WHEN NOT MATCHED` מוסיף.'
+lessons:
+- m30-l4
+- m30-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,73 @@
+id: py-116
+lang: python
+title_he: Hash join מול טבלה קטנה (broadcast)
+difficulty: medium
+topics:
+- broadcast-join
+- join
+- python-dict
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P1", "policy_id": "L1", "amount": 100.0},
+      {"payment_id": "P2", "policy_id": "L2", "amount": 40.0},
+      {"payment_id": "P3", "policy_id": "L1", "amount": 60.0},
+      {"payment_id": "P4", "policy_id": "L9", "amount": 25.0},
+      {"payment_id": "P5", "policy_id": "L2", "amount": None},
+  ]
+  policies = [  # הטבלה הקטנה
+      {"policy_id": "L1", "type": "life"},
+      {"policy_id": "L2", "type": "auto"},
+      {"policy_id": "L3", "type": "home"},
+  ]
+starter: |
+  # payments (גדולה) ו-policies (קטנה) מוגדרים כבר
+  result = []
+prompt: |-
+  בצעו LEFT JOIN של התשלומים לפוליסות לפי `policy_id`, **בלי לולאה כפולה**: טענו את הטבלה הקטנה למילון פעם אחת (כמו broadcast) ועברו על התשלומים פעם אחת.
+
+  תשלום בלי פוליסה תואמת מקבל `type = "UNKNOWN"`. אחר כך סכמו לכל `type`: `payments` (מספר התשלומים) ו-`total` (סכום הסכומים, `None` נחשב 0). ממוינים לפי `type`. פוליסה בלי תשלומים לא מופיעה.
+hints:
+- 'טוענים למילון: `lookup = {p["policy_id"]: p["type"] for p in policies}`.'
+- '`lookup.get(pid, "UNKNOWN")` נותן LEFT JOIN. לא משתמשים ב-`[]` שזורק `KeyError`.'
+- סכמו עם `defaultdict` או עם dict רגיל. `amount or 0` מטפל ב-`None`.
+solution: |
+  lookup = {p["policy_id"]: p["type"] for p in policies}
+  agg = {}
+  for pay in payments:
+      t = lookup.get(pay["policy_id"], "UNKNOWN")
+      a = agg.setdefault(t, {"type": t, "payments": 0, "total": 0.0})
+      a["payments"] += 1
+      a["total"] += pay["amount"] or 0
+  result = sorted(agg.values(), key=lambda r: r["type"])
+expected:
+  columns:
+  - type
+  - payments
+  - total
+  rows:
+  - - UNKNOWN
+    - 1
+    - 25.0
+  - - auto
+    - 2
+    - 40.0
+  - - life
+    - 2
+    - 160.0
+compare:
+  mode: ordered
+explanation: 'זה בדיוק מה ש-broadcast hash join עושה: הטבלה הקטנה נטענת לזיכרון של כל executor כמילון,
+  והגדולה נסרקת פעם אחת, בלי shuffle. לולאה כפולה היא O(n·m). הדרך הבטוחה ללחוץ על התאמה חסרה היא `.get`
+  עם ערך ברירת מחדל מפורש (`UNKNOWN`), כדי שהשורה לא תיעלם בשקט.'
+interviewer_checks: 'בודקים שהמועמד מסביר למה broadcast מונע shuffle, מזהה את תנאי הגודל, ומטפל בשורה
+  בלי התאמה. בונוס: מה קורה כשהטבלה "הקטנה" גדלה.'
+spark_note: 'ב-Spark: `payments.join(F.broadcast(policies), "policy_id", "left")`. ברירת המחדל לסף אוטומטי
+  היא `spark.sql.autoBroadcastJoinThreshold` (בערך 10MB).'
+lessons:
+- m34-l4
+verified: '2026-12-15'
+status: ready

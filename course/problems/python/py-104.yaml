@@ -1,0 +1,82 @@
+id: py-104
+lang: python
+title_he: החלטה על קבצים נכנסים לפי manifest
+difficulty: medium
+topics:
+- file-manifest
+- idempotency
+- ingestion
+- python-dict
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  manifest = [
+      {"name": "payments_01.csv", "checksum": "aaa"},
+      {"name": "payments_02.csv", "checksum": "bbb"},
+  ]
+  incoming = [
+      {"name": "payments_01.csv", "checksum": "aaa"},
+      {"name": "payments_02.csv", "checksum": "bbb2"},
+      {"name": "payments_03.csv", "checksum": "ccc"},
+      {"name": "payments_03_copy.csv", "checksum": "ccc"},
+      {"name": "payments_04.csv", "checksum": "bbb"},
+  ]
+starter: |
+  # manifest = קבצים שכבר עובדו, incoming = קבצים שהגיעו עכשיו
+  result = []
+prompt: |-
+  לכל קובץ ב-`incoming` (לפי סדר השם) החליטו מה לעשות:
+  - `skip`: אותו שם ואותו checksum כבר עובדו.
+  - `reprocess`: אותו שם אבל checksum שונה (הקובץ הוחלף במקור).
+  - `duplicate_content`: שם חדש, אבל ה-checksum כבר קיים (במניפסט או בקובץ קודם באותה אצווה).
+  - `process`: שם חדש ותוכן חדש.
+
+  עוברים על הקבצים לפי סדר השם, וקובץ שהוחלט `process` נחשב "נראה" לקבצים שאחריו. החזירו `name` ו-`action`.
+hints:
+- בנו מילון מ-שם ל-checksum מהמניפסט, וקבוצה של checksums שנראו.
+- בדקו קודם התאמה לפי שם (`skip` או `reprocess`), ורק אחר כך לפי תוכן.
+- כשמחליטים `process`, הוסיפו את ה-checksum לקבוצת הנראים.
+solution: |
+  by_name = {m["name"]: m["checksum"] for m in manifest}
+  seen = {m["checksum"] for m in manifest}
+  result = []
+  for f in sorted(incoming, key=lambda f: f["name"]):
+      if f["name"] in by_name:
+          action = "skip" if by_name[f["name"]] == f["checksum"] else "reprocess"
+      elif f["checksum"] in seen:
+          action = "duplicate_content"
+      else:
+          action = "process"
+          seen.add(f["checksum"])
+      result.append({"name": f["name"], "action": action})
+expected:
+  columns:
+  - name
+  - action
+  rows:
+  - - payments_01.csv
+    - skip
+  - - payments_02.csv
+    - reprocess
+  - - payments_03.csv
+    - process
+  - - payments_03_copy.csv
+    - duplicate_content
+  - - payments_04.csv
+    - duplicate_content
+compare:
+  mode: ordered
+explanation: 'מניפסט הוא זיכרון של הצינור: הוא הופך קליטה ל-idempotent כי הרצה חוזרת על אותם קבצים לא
+  מעבדת אותם שוב. checksum מזהה תוכן, שם מזהה "מי", ושניהם נדרשים: שם זהה עם תוכן אחר הוא עדכון (reprocess),
+  ותוכן זהה בשם אחר הוא שכפול (למשל קובץ שהועתק ידנית).'
+interviewer_checks: 'בודקים הבנה של idempotent ingestion, ההבדל בין שם לתוכן, ומה קורה בכשל באמצע. בונוס:
+  איפה שומרים את המניפסט ואיך מונעים race conditions.'
+spark_note: Auto Loader שומר state של קבצים שעובדו ב-checkpoint (RocksDB) ולכן לא קורא קובץ פעמיים; `COPY
+  INTO` עושה זאת לפי נתיב הקובץ.
+lessons:
+- m32-l1
+- m35-l7
+verified: '2026-12-15'
+status: ready

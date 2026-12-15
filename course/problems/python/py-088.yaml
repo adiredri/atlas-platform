@@ -1,0 +1,68 @@
+id: py-088
+lang: python
+title_he: 'טבלת Pivot: סכום לכל סוכן וחודש'
+difficulty: medium
+topics:
+- pandas
+- pivot
+- group-by
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  p = pd.DataFrame({
+      "agent_id": ["A1", "A1", "A1", "A2", "A2", "A3"],
+      "month":    ["2026-01", "2026-01", "2026-03", "2026-02", "2026-03", "2026-02"],
+      "amount":   [100.0, 50.0, 70.0, 30.0, 20.0, 90.0],
+  })
+starter: |
+  import pandas as pd
+  # p מוגדר כבר
+  result = p
+prompt: |-
+  בנו טבלה רחבה: שורה לכל סוכן, עמודה לכל אחד מהחודשים `2026-01`, `2026-02`, `2026-03` (גם חודש שבו אין לאף סוכן תשלום הוא עמודה), וסכום התשלומים בתא. תא בלי תשלומים הוא `0`.
+
+  החזירו DataFrame עם `agent_id` כעמודה רגילה ואחריה שלוש עמודות החודשים בסדר הזה. ממוין לפי `agent_id`.
+hints:
+- משתמשים ב-`pivot_table(index=..., columns=..., values=..., aggfunc="sum", fill_value=0)`.
+- חודש שלא מופיע בנתונים לא ייווצר לבד. `reindex(columns=[...], fill_value=0)` מבטיח את שלוש העמודות.
+- בסוף `reset_index()` והסרת שם העמודות עם `columns.name = None`.
+solution: |
+  months = ["2026-01", "2026-02", "2026-03"]
+  t = p.pivot_table(index="agent_id", columns="month", values="amount", aggfunc="sum", fill_value=0)
+  t = t.reindex(columns=months, fill_value=0)
+  t.columns.name = None
+  result = t.reset_index()
+expected:
+  columns:
+  - agent_id
+  - 2026-01
+  - 2026-02
+  - 2026-03
+  rows:
+  - - A1
+    - 150.0
+    - 0.0
+    - 70.0
+  - - A2
+    - 0.0
+    - 30.0
+    - 20.0
+  - - A3
+    - 0.0
+    - 90.0
+    - 0.0
+compare:
+  mode: ordered
+explanation: ה-pivot יוצר עמודות רק מערכים שקיימים בנתונים, ולכן דוח עם סט עמודות קבוע דורש `reindex`.
+  ב-SQL זה `SUM(CASE WHEN month = ... THEN amount END)` או `PIVOT`. תא ריק הוא `NaN` אלא אם מציינים `fill_value`.
+interviewer_checks: 'בודקים שהמועמד לא נשען על כך שכל החודשים קיימים בנתונים. בונוס: pivot מול crosstab
+  ומול `melt` (הפעולה ההפוכה).'
+spark_note: 'ב-Spark: `df.groupBy("agent_id").pivot("month", months).sum("amount").na.fill(0)`. מציינים
+  את רשימת הערכים כדי לחסוך מעבר נוסף על הנתונים.'
+lessons:
+- m33-l3
+verified: '2026-12-15'
+status: ready
