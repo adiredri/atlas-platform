@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 // picks the same files up when it runs from site/.
 export default defineConfig({
   test: {
-    include: ['**/*.test.ts', '../platform/tutor/**/*.test.ts'],
+    include: ['**/*.test.ts'],
     exclude: ['node_modules/**', 'e2e/.dist/**'],
     environment: 'node',
   },

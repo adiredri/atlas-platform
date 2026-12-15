@@ -1,8 +1,9 @@
+// Tests for the tutor function and client (src/platform/tutor). They live here so they run with this package's dev dependencies.
 import { describe, expect, it } from 'vitest';
-import { TutorError, askTutor, tutorEnabled } from './client';
-import { buildMessages, buildSystemPrompt, buildUserMessage, defang, parseRequest } from './prompt';
-import { handleAsk, handleStatus, memoryRateLimiter, verifyUser, type TutorEnv } from './server';
-import type { TutorRequest } from './types';
+import { TutorError, askTutor, tutorEnabled } from '../platform/tutor/client';
+import { buildMessages, buildSystemPrompt, buildUserMessage, defang, parseRequest } from '../platform/tutor/prompt';
+import { handleAsk, handleStatus, memoryRateLimiter, verifyUser, type TutorEnv } from '../platform/tutor/server';
+import type { TutorRequest } from '../platform/tutor/types';
 
 const env: TutorEnv = { ANTHROPIC_API_KEY: 'sk-test', SUPABASE_URL: 'https://x.supabase.co', SUPABASE_ANON_KEY: 'anon' };
 const goodBody: TutorRequest = {
