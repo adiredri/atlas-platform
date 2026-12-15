@@ -1,0 +1,14 @@
+# The fixed 10-part lesson anatomy (spec #anatomy). Every lesson body has exactly these H2
+# headings, in this order. `id` is the stable machine name; `heading` is the exact Hebrew text.
+# Sections 7, 8 and 9 are rendered from front matter data (quiz, bug_hunt, interview), so their
+# body may be empty or hold one short intro line. All other sections need real content.
+- {id: field, heading: "פתיחה מהשטח", data_driven: false}
+- {id: concept, heading: "המושג בשתי שכבות", data_driven: false}
+- {id: terms, heading: "מונחים", data_driven: false}
+- {id: code, heading: "בתוך הקוד", data_driven: false}
+- {id: play, heading: "שחק עם זה", data_driven: false}
+- {id: why, heading: "למה בחרנו כך", data_driven: false}
+- {id: quiz, heading: "בדיקת הבנה", data_driven: true}
+- {id: bug, heading: "מצא את הבאג", data_driven: true}
+- {id: architect, heading: "שאלת סניור או ארכיטקט", data_driven: true}
+- {id: exercise, heading: "תרגיל על הריפו ועדשת תפקידים", data_driven: false}

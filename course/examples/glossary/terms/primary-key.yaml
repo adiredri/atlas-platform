@@ -1,0 +1,23 @@
+id: primary-key
+en: primary key
+he: מפתח ראשי
+kind: term
+domains:
+- foundations
+- modeling
+tier: 1
+icon: null
+aliases:
+- pk
+- primary_key
+- מפתח
+short: עמודה או צירוף עמודות שמזהים שורה אחת בלבד בטבלה, כמו תעודת זהות.
+long: null
+lessons: []
+see:
+- surrogate-key
+- table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

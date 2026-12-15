@@ -1,0 +1,22 @@
+id: delta-lake
+en: Delta Lake
+he: Delta Lake (שכבת אחסון עם טרנזקציות)
+kind: tool
+domains:
+- storage
+tier: 1
+icon: null
+aliases:
+- delta
+- דלתא
+- delta table
+short: 'פורמט אחסון פתוח שמוסיף לקבצי Parquet יומן טרנזקציות: כתיבה אטומית, MERGE וחזרה לגרסה קודמת.'
+long: library/delta-lake.md
+lessons: []
+see:
+- merge
+- scd2
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

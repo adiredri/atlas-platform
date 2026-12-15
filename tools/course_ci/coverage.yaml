@@ -1,0 +1,18 @@
+# "Significant" repo files: each should be linked from at least one lesson (code_refs, or an
+# `adr` entry for docs/adr), from a hub table, or from a lab. The target is 100%.
+# The gate is report-only until WS-L switches it to enforcing (`validate --enforce-coverage`).
+include:
+  - src/commissions_pipeline/**/*.py
+  - src/commissions_pipeline/contracts/*.yaml
+  - jobs/*.py
+  - pipelines/*.py
+  - resources/*.yml
+  - databricks.yml
+  - sql/**/*.sql
+  - docs/adr/0*.md
+  - infra/terraform/**/*.tf
+  - .github/workflows/ci.yml
+  - .github/workflows/cd-*.yml
+  - scripts/*.py
+exclude:
+  - "**/__init__.py"

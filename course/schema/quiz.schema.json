@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quiz.schema.json",
+  "title": "Quiz (3-5 questions, exactly one correct option each, an explanation for every option)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lesson", "questions"],
+  "properties": {
+    "lesson": { "$ref": "common.schema.json#/$defs/lessonId" },
+    "questions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "q", "options"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^q[1-5]$" },
+          "q": { "$ref": "common.schema.json#/$defs/hebrewText" },
+          "code": { "description": "Optional LTR code block shown under the question.", "type": "string" },
+          "options": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "correct", "explain"],
+              "properties": {
+                "text": { "$ref": "common.schema.json#/$defs/nonEmptyString" },
+                "correct": { "type": "boolean" },
+                "explain": { "$ref": "common.schema.json#/$defs/hebrewText" }
+              }
+            },
+            "contains": { "type": "object", "properties": { "correct": { "const": true } }, "required": ["correct"] },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        }
+      }
+    }
+  }
+}

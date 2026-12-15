@@ -1,0 +1,22 @@
+id: as-of-join
+en: as-of join
+he: חיבור לפי תאריך
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- as_of_join
+- point in time join
+- חיבור נכון לתאריך
+short: חיבור שמצרף כל שורת עובדה לגרסה של הממד שהייתה בתוקף בתאריך של העובדה.
+long: null
+lessons: []
+see:
+- scd2
+- join
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

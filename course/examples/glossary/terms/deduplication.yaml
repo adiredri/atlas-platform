@@ -1,0 +1,22 @@
+id: deduplication
+en: deduplication
+he: הסרת כפילויות
+kind: term
+domains:
+- processing
+- quality
+tier: 1
+icon: null
+aliases:
+- dedup
+- dedupe
+- כפילויות
+short: בחירת שורה אחת לכל מפתח כשיש כמה גרסאות או עותקים, בדרך כלל האחרונה לפי זמן עדכון.
+long: null
+lessons: []
+see:
+- window-function
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

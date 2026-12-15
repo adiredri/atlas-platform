@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "problem.schema.json",
+  "title": "Arena problem (course/problems/<lang>/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "lang",
+    "title_he",
+    "difficulty",
+    "topics",
+    "interview",
+    "prompt",
+    "hints",
+    "solution",
+    "explanation",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/problemId"
+    },
+    "lang": {
+      "enum": [
+        "sql",
+        "python",
+        "design"
+      ]
+    },
+    "title_he": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/termId"
+      }
+    },
+    "interview": {
+      "description": "True when it is a common interview question.",
+      "type": "boolean"
+    },
+    "roles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "analyst",
+          "analytics_engineer",
+          "engineer",
+          "platform",
+          "architect",
+          "head"
+        ]
+      }
+    },
+    "prompt": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "starter": {
+      "description": "Starting code in the editor.",
+      "type": "string"
+    },
+    "hints": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      }
+    },
+    "solution": {
+      "description": "sql: a query. python: code that sets a variable named `result`.",
+      "type": "string",
+      "minLength": 1
+    },
+    "explanation": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "interviewer_checks": {
+      "description": "What the interviewer looks for.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "spark_note": {
+      "description": "How it differs on Spark / Databricks.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "lessons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/lessonId"
+      }
+    },
+    "verified": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "ready"
+      ]
+    },
+    "rubric": {
+      "description": "design cases only: what a good answer covers (self-check).",
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      }
+    },
+    "engine": {
+      "description": "sql problems only: the engine the solution is validated on, and the one the site runs it on. sqlite is the default and the light one; duckdb is needed for QUALIFY / MERGE / PIVOT / ASOF JOIN / list types (ADR 0015).",
+      "enum": [
+        "sqlite",
+        "duckdb"
+      ]
+    },
+    "dataset": {
+      "description": "sql: the name of a shared dataset in course/datasets/<name>.yaml.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "inline_dataset": {
+      "description": "sql: a dataset used by this problem only (tables, optional setup_sql). The build publishes it as datasets/<problem-id>.json.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tables"
+      ],
+      "properties": {
+        "tables": {
+          "$ref": "dataset.schema.json#/$defs/tables"
+        },
+        "setup_sql": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "python_prelude": {
+      "description": "python: code run before the learner's code (defines the input data).",
+      "type": "string"
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "dataset.schema.json#/$defs/cell"
+            }
+          }
+        }
+      }
+    },
+    "compare": {
+      "description": "Mirrors the site checker's CompareOptions (site/src/engines/check). ordered: rows in order. unordered: rows as a multiset. tolerance: unordered with numeric tolerance (default 0.01). Numbers otherwise compare within 1e-6.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "ordered",
+            "unordered",
+            "tolerance"
+          ]
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ignore_column_names": {
+          "type": "boolean"
+        },
+        "ignore_column_order": {
+          "type": "boolean"
+        }
+      }
+    },
+    "diagnostics": {
+      "description": "Known wrong answers -> Hebrew hint. First match wins. `when` is the site checker's DiagnosticWhen.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "when",
+          "message_he"
+        ],
+        "properties": {
+          "when": {
+            "$ref": "#/$defs/when"
+          },
+          "message_he": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "sql and python problems are runnable: they need a starter, an expected result and compare options.",
+      "if": {
+        "properties": {
+          "lang": {
+            "enum": [
+              "sql",
+              "python"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "expected",
+          "compare",
+          "starter"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "sql"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "engine"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "dataset"
+            ],
+            "not": {
+              "required": [
+                "inline_dataset"
+              ]
+            }
+          },
+          {
+            "required": [
+              "inline_dataset"
+            ],
+            "not": {
+              "required": [
+                "dataset"
+              ]
+            }
+          }
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "engine"
+              ]
+            },
+            {
+              "required": [
+                "dataset"
+              ]
+            },
+            {
+              "required": [
+                "inline_dataset"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "design"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rubric"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ready"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verified"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "when": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "column_count"
+            },
+            "eq": {
+              "type": "integer"
+            },
+            "ne": {
+              "type": "integer"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "eq"
+              ]
+            },
+            {
+              "required": [
+                "ne"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "names"
+          ],
+          "properties": {
+            "type": {
+              "const": "columns_missing"
+            },
+            "names": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "row_count"
+            },
+            "eq": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ne": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gt": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lt": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "eq"
+              ]
+            },
+            {
+              "required": [
+                "ne"
+              ]
+            },
+            {
+              "required": [
+                "gt"
+              ]
+            },
+            {
+              "required": [
+                "lt"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "key_col",
+            "key",
+            "col",
+            "equals"
+          ],
+          "properties": {
+            "type": {
+              "const": "cell"
+            },
+            "key_col": {
+              "type": "string"
+            },
+            "key": {
+              "$ref": "dataset.schema.json#/$defs/cell"
+            },
+            "col": {
+              "type": "string"
+            },
+            "equals": {
+              "$ref": "dataset.schema.json#/$defs/cell"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "row"
+          ],
+          "properties": {
+            "type": {
+              "const": "contains_row"
+            },
+            "row": {
+              "type": "array",
+              "items": {
+                "$ref": "dataset.schema.json#/$defs/cell"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "row"
+          ],
+          "properties": {
+            "type": {
+              "const": "missing_row"
+            },
+            "row": {
+              "type": "array",
+              "items": {
+                "$ref": "dataset.schema.json#/$defs/cell"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "order_only"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "has_nulls"
+            },
+            "col": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "duplicate_rows"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "of"
+          ],
+          "properties": {
+            "type": {
+              "const": "all"
+            },
+            "of": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/when"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "of"
+          ],
+          "properties": {
+            "type": {
+              "const": "any"
+            },
+            "of": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/when"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
