@@ -1,0 +1,23 @@
+id: data-mart
+en: data mart
+he: דאטה מארט
+kind: term
+domains:
+- storage
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- mart
+- מארט
+- data_mart
+short: 'תת-קבוצה של המחסן שמיועדת לנושא או לצוות אחד, כמו עמלות או מכירות. בפרויקט: טבלאות ה-Gold הן marts.'
+long: null
+lessons: []
+see:
+- gold-layer
+- star-schema
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

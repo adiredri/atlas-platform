@@ -1,0 +1,24 @@
+id: unity-catalog
+en: Unity Catalog
+he: קטלוג נתונים וממשל
+kind: tool
+domains:
+- governance
+tier: 2
+icon: null
+aliases:
+- UC
+- יוניטי קטלוג
+- unity_catalog
+short: 'המקום שבו Databricks מנהל טבלאות, הרשאות, מיסוך ו-lineage. בפרויקט: governance/policies.py.'
+long: library/unity-catalog.md
+lessons: []
+see:
+- catalog
+- data-lineage
+- rbac
+- databricks
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: data-mesh
+en: Data Mesh
+he: רשת נתונים
+kind: term
+domains:
+- architecture
+- governance
+tier: 3
+icon: null
+aliases:
+- data mesh
+- mesh
+- data_mesh
+short: גישה ארגונית שבה כל תחום עסקי אחראי על מוצרי הנתונים שלו, על גבי פלטפורמה משותפת. מתאים לארגונים
+  גדולים.
+long: library/data-mesh.md
+lessons: []
+see:
+- data-product
+- data-fabric
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

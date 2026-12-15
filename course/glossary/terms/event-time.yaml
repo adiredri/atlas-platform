@@ -1,0 +1,24 @@
+id: event-time
+en: event time vs processing time
+he: זמן האירוע מול זמן העיבוד
+kind: term
+domains:
+- streaming
+- processing
+tier: 2
+icon: null
+aliases:
+- processing time
+- ingestion time
+- event_time
+short: event time הוא מתי האירוע קרה בעולם. processing time הוא מתי המערכת ראתה אותו. הפער ביניהם הוא
+  מקור לרוב הבאגים בעיבוד זרמים.
+long: null
+lessons: []
+see:
+- watermark
+- late-arriving-data
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

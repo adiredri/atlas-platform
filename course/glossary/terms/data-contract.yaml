@@ -1,0 +1,24 @@
+id: data-contract
+en: data contract
+he: חוזה נתונים
+kind: term
+domains:
+- quality
+- governance
+tier: 2
+icon: null
+aliases:
+- contract
+- חוזה
+- data_contract
+short: 'הסכם כתוב בין מייצר הנתונים לצרכן: עמודות, טיפוסים, בעלים, SLA ו-PII. בפרויקט החוזים הם קבצי YAML.'
+long: library/data-contract.md
+lessons: []
+see:
+- schema
+- schema-drift
+- data-product
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: late-arriving-data
+en: late-arriving data
+he: נתונים שמגיעים באיחור
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- late data
+- איחור
+- late_arriving_data
+short: אירוע שקרה בתאריך מסוים אבל מגיע למערכת הרבה אחרי. מחייב MERGE ולא append, ושאלה מה לעשות עם תקופות
+  שכבר נסגרו. ADR 0008.
+long: null
+lessons: []
+see:
+- watermark
+- merge
+- event-time
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: data-lifecycle
+en: data lifecycle
+he: מחזור החיים של הנתונים
+kind: term
+domains:
+- foundations
+- architecture
+tier: 1
+icon: null
+aliases:
+- data lifecycle
+- lifecycle
+- data_lifecycle
+short: 'השלבים שהנתון עובר: יצירה, קליטה, אחסון, עיבוד והגשה, ומתחתם ממשל, אבטחה ותזמור. מבנה האתר כולו
+  מבוסס עליו.'
+long: null
+lessons: []
+see:
+- pipeline
+- medallion-architecture
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

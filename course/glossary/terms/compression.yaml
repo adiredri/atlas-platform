@@ -1,0 +1,23 @@
+id: compression
+en: compression
+he: דחיסה
+kind: term
+domains:
+- foundations
+- storage
+tier: 2
+icon: null
+aliases:
+- snappy
+- zstd
+- gzip
+short: 'הקטנת גודל הקבצים. פורמט עמודתי כמו Parquet דוחס היטב כי ערכים באותה עמודה דומים. קודקים נפוצים:
+  Snappy, ZSTD.'
+long: null
+lessons: []
+see:
+- apache-parquet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,26 @@
+id: object-storage
+en: object storage
+he: אחסון אובייקטים
+kind: term
+domains:
+- storage
+- cloud
+tier: 1
+icon: null
+aliases:
+- blob storage
+- S3 bucket
+- container
+- object_storage
+short: 'אחסון ענן של קבצים כ"אובייקטים" במפתח שטוח, זול וכמעט בלי הגבלת גודל. דוגמאות: ADLS, S3, GCS.
+  הבסיס של כל data lake.'
+long: null
+lessons: []
+see:
+- adls
+- amazon-s3
+- data-lake
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

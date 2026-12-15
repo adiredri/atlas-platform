@@ -1,0 +1,22 @@
+id: 'null'
+en: 'NULL'
+he: ערך חסר
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- נאל
+- 'null'
+short: סימון ל"אין ערך" או "לא ידוע". זה לא אפס ולא מחרוזת ריקה, והשוואה רגילה אליו מחזירה NULL ולא true
+  או false.
+long: null
+lessons: []
+see:
+- null-safe-equality
+- coalesce
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

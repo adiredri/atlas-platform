@@ -1,0 +1,25 @@
+id: rbac
+en: RBAC and least privilege
+he: בקרת גישה לפי תפקיד
+kind: term
+domains:
+- security
+- governance
+tier: 1
+icon: null
+aliases:
+- access control
+- least privilege
+- GRANT
+- הרשאות
+short: 'הרשאות ניתנות לקבוצות ותפקידים ולא לאנשים, ולפי עיקרון המינימום הנדרש (least privilege). בפרויקט:
+  GRANT לקבוצת analysts בלבד על schema ה-serving.'
+long: null
+lessons: []
+see:
+- unity-catalog
+- data-governance
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: apache-airflow
+en: Apache Airflow
+he: מתזמן תהליכי עבודה
+kind: tool
+domains:
+- orchestration
+tier: 1
+icon: apacheairflow
+aliases:
+- airflow
+- אירפלואו
+- apache_airflow
+short: 'כלי התזמור הנפוץ בעולם: מגדירים DAG בקוד Python, והוא מריץ, מנסה שוב ומתריע.'
+long: library/apache-airflow.md
+lessons: []
+see:
+- orchestration
+- dag
+- backfill
+- dagster
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

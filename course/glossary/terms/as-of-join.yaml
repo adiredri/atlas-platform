@@ -1,0 +1,24 @@
+id: as-of-join
+en: as-of join
+he: צירוף לפי נקודת זמן
+kind: term
+domains:
+- modeling
+- processing
+tier: 2
+icon: null
+aliases:
+- as_of_join
+- asof
+- point in time join
+short: צירוף עובדה לגרסת הממד שהייתה בתוקף בתאריך העובדה.
+long: null
+lessons: []
+see:
+- scd2
+- fact-table
+- join
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

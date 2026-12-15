@@ -1,0 +1,26 @@
+id: observability-logs
+en: logs, metrics and traces
+he: לוגים, מדדים ו-traces
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases:
+- logging
+- metrics
+- traces
+- observability
+- observability_logs
+short: 'שלושת עמודי התצפית: לוגים (מה קרה), מדדים (כמה ומתי) ו-traces (מסלול בקשה). בדאטה מוסיפים נפח,
+  עדכניות ואיכות.'
+long: null
+lessons: []
+see:
+- data-observability
+- alerting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: data-transformation
+en: transformation
+he: טרנספורמציה
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- transform
+- המרה
+- data_transformation
+short: 'שינוי נתונים ממצב אחד לאחר: ניקוי, המרת טיפוסים, צירוף, חישוב מדדים. מה שקורה בין Bronze ל-Silver
+  ובין Silver ל-Gold.'
+long: null
+lessons: []
+see:
+- elt
+- medallion-architecture
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

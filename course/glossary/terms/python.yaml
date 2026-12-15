@@ -1,0 +1,22 @@
+id: python
+en: Python
+he: שפת תכנות
+kind: language
+domains:
+- languages
+tier: 1
+icon: python
+aliases:
+- פייתון
+- py
+short: 'השפה המרכזית של עולם הדאטה: Spark, pandas, Airflow ו-ML. רוב הקוד בפרויקט כתוב בה.'
+long: library/python.md
+lessons: []
+see:
+- pandas
+- apache-spark
+- sql
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

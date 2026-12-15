@@ -1,0 +1,24 @@
+id: alerting
+en: alerting
+he: התראות
+kind: term
+domains:
+- quality
+- orchestration
+tier: 2
+icon: null
+aliases:
+- alerts
+- alert fatigue
+- התראה
+short: 'הודעה אוטומטית כשמשהו חורג: כישלון משימה, איחור, ירידה בנפח. התראה טובה ניתנת לפעולה, ולא מציפה
+  את הצוות.'
+long: null
+lessons: []
+see:
+- data-observability
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

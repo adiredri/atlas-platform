@@ -1,0 +1,23 @@
+id: mlops
+en: MLOps
+he: MLOps
+kind: term
+domains:
+- ml-ai
+- devops
+tier: 2
+icon: null
+aliases:
+- mlops
+- model deployment
+short: 'DevOps למודלים: אימון, גרסאות, פריסה, ניטור ו-retraining מבוקרים. כלים: MLflow, Kubeflow, SageMaker.'
+long: null
+lessons: []
+see:
+- mlflow
+- machine-learning
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

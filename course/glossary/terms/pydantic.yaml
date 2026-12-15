@@ -1,0 +1,21 @@
+id: pydantic
+en: Pydantic
+he: Pydantic
+kind: tool
+domains:
+- languages
+tier: 3
+icon: pydantic
+aliases:
+- validation
+short: ספריית Python שמאמתת נתונים לפי הגדרת טיפוסים, ומשמשת הרבה לאימות הגדרות וקלט API. מקבילה בעולם
+  הקוד לחוזה נתונים.
+long: null
+lessons: []
+see:
+- python
+- data-contract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

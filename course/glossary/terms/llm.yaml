@@ -1,0 +1,25 @@
+id: llm
+en: LLM (large language model)
+he: מודל שפה גדול
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- LLM
+- GenAI
+- generative AI
+- בינה מלאכותית
+short: מודל שהוכשר על כמויות טקסט עצומות ומסוגל להבין ולייצר שפה, קוד ותשובות. Claude, GPT ו-Gemini הם
+  דוגמאות.
+long: null
+lessons: []
+see:
+- rag
+- vector-database
+- embedding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

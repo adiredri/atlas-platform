@@ -1,0 +1,28 @@
+id: realtime
+en: realtime and WebSocket
+he: זמן אמת ו-WebSocket
+kind: term
+domains:
+- streaming
+- foundations
+tier: 1
+icon: null
+aliases:
+- websocket
+- websockets
+- ws
+- push
+- realtime
+- polling
+- זמן אמת
+short: 'WebSocket הוא חיבור פתוח בין דפדפן לשרת שמאפשר לשרת לדחוף עדכונים מיד, בלי שהדפדפן ישאל כל הזמן.
+  באתר: הודעות שיחה והתראות מגיעות כך דרך Supabase Realtime.'
+long: null
+lessons: []
+see:
+- stream-processing
+- supabase
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

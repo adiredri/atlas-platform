@@ -1,0 +1,21 @@
+id: file-system
+en: file system
+he: מערכת קבצים
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- קבצים
+- file_system
+short: השיטה שבה מחשב מארגן קבצים בתיקיות. בענן, אחסון אובייקטים (object storage) מחליף אותה בקבצים שטוחים
+  עם מפתח.
+long: null
+lessons: []
+see:
+- object-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

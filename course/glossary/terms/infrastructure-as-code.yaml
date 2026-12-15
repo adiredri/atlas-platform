@@ -1,0 +1,23 @@
+id: infrastructure-as-code
+en: infrastructure as code (IaC)
+he: תשתית כקוד
+kind: term
+domains:
+- devops
+- cloud
+tier: 2
+icon: null
+aliases:
+- IaC
+- infrastructure_as_code
+short: 'הגדרת תשתית ענן בקבצים שנשמרים ב-Git, ולא בלחיצות בפורטל. כך אפשר לשחזר, לבדוק ולהשוות. בפרויקט:
+  Terraform ו-Asset Bundles.'
+long: null
+lessons: []
+see:
+- terraform
+- workflow-as-code
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

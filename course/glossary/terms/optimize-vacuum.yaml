@@ -1,0 +1,25 @@
+id: optimize-vacuum
+en: OPTIMIZE and VACUUM
+he: OPTIMIZE ו-VACUUM
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- optimize
+- vacuum
+- compaction
+- optimize_vacuum
+short: OPTIMIZE מאחד קבצים קטנים לגדולים. VACUUM מוחק קבצים ישנים שאינם בשימוש, ומגביל את ה-time travel
+  לפי תקופת השמירה.
+long: null
+lessons: []
+see:
+- delta-lake
+- small-files-problem
+- time-travel
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

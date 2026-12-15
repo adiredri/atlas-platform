@@ -1,0 +1,23 @@
+id: nosql
+en: NoSQL
+he: מסדי נתונים לא יחסיים
+kind: term
+domains:
+- foundations
+- storage
+tier: 2
+icon: null
+aliases:
+- נו-אסקיואל
+short: 'משפחה של מסדים שאינם בנויים על טבלאות קשיחות: מסמכים (MongoDB), מפתח-ערך (Redis), עמודות רחבות
+  (Cassandra) וגרפים.'
+long: null
+lessons: []
+see:
+- mongodb
+- redis
+- cassandra
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

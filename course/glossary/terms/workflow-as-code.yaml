@@ -1,0 +1,25 @@
+id: workflow-as-code
+en: workflow as code
+he: תהליכים כקוד
+kind: term
+domains:
+- orchestration
+- devops
+tier: 2
+icon: null
+aliases:
+- asset bundles
+- DAB
+- jobs as code
+- workflow_as_code
+short: 'הגדרת ה-pipeline בקבצים (Python או YAML) שנמצאים ב-Git, ולא בלחיצות בממשק. מאפשר בדיקות, review
+  ושחזור. בפרויקט: Databricks Asset Bundles.'
+long: null
+lessons: []
+see:
+- infrastructure-as-code
+- git
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

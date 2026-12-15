@@ -1,0 +1,24 @@
+id: regex
+en: regular expressions
+he: ביטויים רגולריים
+kind: language
+domains:
+- languages
+- foundations
+tier: 2
+icon: null
+aliases:
+- regex
+- regexp
+- ביטוי רגולרי
+short: 'תחביר קצר לתיאור תבניות טקסט: חיפוש, חילוץ והחלפה. שימושי בניקוי נתונים, אך קשה לקריאה, ולכן כדאי
+  לתעד.'
+long: null
+lessons: []
+see:
+- python
+- sql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

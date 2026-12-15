@@ -1,0 +1,24 @@
+id: data-skipping
+en: data skipping
+he: דילוג על נתונים
+kind: term
+domains:
+- storage
+- processing
+tier: 3
+icon: null
+aliases:
+- file skipping
+- statistics
+- data_skipping
+short: המנוע שומר סטטיסטיקות (מינימום ומקסימום) לכל קובץ, ומדלג על קבצים שבוודאות לא מכילים את הערכים
+  המבוקשים בשאילתה.
+long: null
+lessons: []
+see:
+- partitioning
+- clustering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

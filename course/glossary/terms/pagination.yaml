@@ -1,0 +1,23 @@
+id: pagination
+en: pagination
+he: עימוד תוצאות
+kind: term
+domains:
+- foundations
+- ingestion
+tier: 2
+icon: null
+aliases:
+- דפדוף
+- paging
+short: כש-API מחזיר הרבה נתונים, הוא מחלק אותם לעמודים. בקליטה צריך ללכת על כל העמודים ולשים לב לכפילויות
+  ולשינויים בזמן הקריאה.
+long: null
+lessons: []
+see:
+- api
+- rest-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

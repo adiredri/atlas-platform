@@ -1,0 +1,22 @@
+id: pandas
+en: pandas
+he: ספריית ניתוח נתונים
+kind: tool
+domains:
+- processing
+- languages
+tier: 1
+icon: pandas
+aliases:
+- פנדס
+short: טבלאות בזיכרון של Python. מעולה לנתונים קטנים ובינוניים, ונתקע כשהנתונים לא נכנסים לזיכרון.
+long: library/pandas.md
+lessons: []
+see:
+- apache-spark
+- polars
+- duckdb
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

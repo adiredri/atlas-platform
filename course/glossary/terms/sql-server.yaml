@@ -1,0 +1,24 @@
+id: sql-server
+en: Microsoft SQL Server
+he: SQL Server
+kind: tool
+domains:
+- storage
+tier: 1
+icon: null
+aliases:
+- mssql
+- T-SQL
+- sql server
+- sql_server
+short: מסד הנתונים היחסי של Microsoft. נפוץ מאוד בארגונים בישראל, ושפת השאילתות שלו היא T-SQL. מקור נפוץ
+  לדאטה ב-BI.
+long: null
+lessons: []
+see:
+- relational-database
+- power-bi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

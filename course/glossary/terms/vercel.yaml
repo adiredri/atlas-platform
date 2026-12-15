@@ -1,0 +1,23 @@
+id: vercel
+en: Vercel
+he: Vercel
+kind: tool
+domains:
+- cloud
+- devops
+tier: 1
+icon: vercel
+aliases:
+- vercel
+- ורסל
+short: 'פלטפורמת אירוח לאתרים וליישומי Frontend: כל Pull Request מקבל כתובת תצוגה מקדימה, וכל מיזוג ל-main
+  נפרס לייצור. באתר: האירוח הציבורי של הקורס.'
+long: null
+lessons: []
+see:
+- serverless-function
+- ci-cd
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: fan-out
+en: fan-out
+he: פיזור (fan-out)
+kind: term
+domains:
+- orchestration
+tier: 3
+icon: null
+aliases:
+- fan out
+- for each
+- dynamic tasks
+- fan_out
+short: 'משימה שמפצלת עבודה לכמה משימות מקבילות, למשל אחת לכל מקור או לכל תאריך, ואז מחכה לכולן. בפרויקט:
+  for_each בתהליך ה-backfill.'
+long: null
+lessons: []
+see:
+- orchestration
+- backfill
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: state-management
+en: state in streaming
+he: מצב בעיבוד זרמים
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- state
+- checkpoint
+- stateful
+- state_management
+short: מידע שהעיבוד זוכר בין אירועים, כמו ספירות, חלונות וצירופים. מנועים כמו Flink ו-Spark שומרים אותו
+  בנקודות ביקורת (checkpoints).
+long: null
+lessons: []
+see:
+- apache-flink
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

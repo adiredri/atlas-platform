@@ -1,0 +1,22 @@
+id: kafka-connect
+en: Kafka Connect
+he: Kafka Connect
+kind: tool
+domains:
+- ingestion
+- streaming
+tier: 3
+icon: apachekafka
+aliases:
+- connect
+- kafka_connect
+short: רכיב שמעביר נתונים בין Kafka למערכות אחרות בלי קוד, כולל CDC ממסדי נתונים (Debezium).
+long: null
+lessons: []
+see:
+- apache-kafka
+- debezium
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

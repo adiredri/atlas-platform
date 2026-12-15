@@ -1,0 +1,24 @@
+id: data-scientist
+en: Data Scientist
+he: מדען/ית נתונים
+kind: role
+domains:
+- roles
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- DS
+- מדען נתונים
+- data_scientist
+short: בונה מודלים סטטיסטיים ולמידת מכונה כדי לחזות ולהסביר. תלוי בנתונים נקיים ובפיצ׳רים אמינים שמהנדס
+  הנתונים מספק.
+long: null
+lessons: []
+see:
+- machine-learning
+- ml-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

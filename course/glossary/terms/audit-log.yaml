@@ -1,0 +1,22 @@
+id: audit-log
+en: audit log
+he: יומן ביקורת
+kind: term
+domains:
+- security
+- governance
+tier: 3
+icon: null
+aliases:
+- audit
+- system tables
+- audit_log
+short: תיעוד מי ניגש למה ומתי ומה שינה. נדרש לרגולציה, ומאפשר לחקור אירוע אבטחה.
+long: null
+lessons: []
+see:
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

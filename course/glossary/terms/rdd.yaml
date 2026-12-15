@@ -1,0 +1,21 @@
+id: rdd
+en: RDD
+he: RDD
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- resilient distributed dataset
+short: 'Resilient Distributed Dataset: אוסף מבוזר ברמה נמוכה, הבסיס ההיסטורי של Spark. היום כמעט תמיד
+  עובדים עם DataFrame.'
+long: null
+lessons: []
+see:
+- dataframe
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

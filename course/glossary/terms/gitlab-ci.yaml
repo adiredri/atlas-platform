@@ -1,0 +1,21 @@
+id: gitlab-ci
+en: GitLab CI
+he: GitLab CI
+kind: tool
+domains:
+- devops
+tier: 3
+icon: gitlab
+aliases:
+- gitlab
+- gitlab_ci
+short: מנגנון ה-CI/CD המובנה של GitLab. הרעיון זהה ל-GitHub Actions, וההגדרות נכתבות בקובץ .gitlab-ci.yml.
+long: null
+lessons: []
+see:
+- ci-cd
+- github-actions
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

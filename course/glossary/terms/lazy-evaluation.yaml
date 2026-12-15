@@ -1,0 +1,25 @@
+id: lazy-evaluation
+en: lazy evaluation
+he: הערכה עצלה
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- lazy
+- transformation vs action
+- action
+- lazy_evaluation
+short: ב-Spark פעולות כמו filter ו-select רק נרשמות, ושום דבר לא רץ עד שמבקשים תוצאה (write, count, show).
+  כך האופטימייזר רואה את התמונה כולה.
+long: null
+lessons: []
+see:
+- apache-spark
+- dag
+- catalyst-optimizer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

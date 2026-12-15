@@ -1,0 +1,20 @@
+id: airbyte
+en: Airbyte
+he: כלי קליטה מוכן
+kind: tool
+domains:
+- ingestion
+tier: 3
+icon: airbyte
+aliases:
+- airbyte
+short: מאות מחברים מוכנים שמעתיקים נתונים ממערכות SaaS ומסדי נתונים ליעד, בלי לכתוב קוד.
+long: null
+lessons: []
+see:
+- fivetran
+- elt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: ruff
+en: Ruff
+he: Ruff
+kind: tool
+domains:
+- devops
+- languages
+tier: 3
+icon: ruff
+aliases:
+- linter
+- black
+- lint
+short: בודק סגנון קוד (linter) ומעצב מהיר מאוד ל-Python. בפרויקט הוא רץ ב-CI ובכלי pre-commit.
+long: null
+lessons: []
+see:
+- python
+- ci-cd
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,28 @@
+id: database-migration
+en: database migration
+he: מיגרציה של מסד נתונים
+kind: term
+domains:
+- devops
+- storage
+tier: 1
+icon: null
+aliases:
+- migration
+- schema migration
+- migrations
+- מיגרציה
+- שינוי סכמה
+- database_migration
+short: 'קובץ SQL מסודר וממוספר שמשנה את מבנה המסד (טבלה, עמודה, מדיניות) בצורה שניתנת לשחזור ולבדיקה ב-Git.
+  כך כל סביבה מגיעה לאותו מבנה. באתר: backend/supabase/migrations.'
+long: null
+lessons: []
+see:
+- infrastructure-as-code
+- environments
+- postgresql
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: microsoft-purview
+en: Microsoft Purview
+he: Microsoft Purview
+kind: tool
+domains:
+- governance
+- cloud
+tier: 3
+icon: null
+aliases:
+- purview
+- microsoft_purview
+short: 'פתרון הממשל של Microsoft: קטלוג, lineage, סיווג ומדיניות נתונים לאורך Azure, Fabric ומקורות אחרים.'
+long: null
+lessons: []
+see:
+- data-governance
+- catalog
+- microsoft-fabric
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: xml
+en: XML
+he: XML
+kind: format
+domains:
+- foundations
+tier: 3
+icon: null
+aliases:
+- xml
+short: פורמט טקסט היררכי ותיק שנפוץ במערכות ארגוניות. מילולי יותר מ-JSON, ולכן מוחלף בהדרגה, אך עדיין
+  נקלט ממקורות ישנים.
+long: null
+lessons: []
+see:
+- json
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

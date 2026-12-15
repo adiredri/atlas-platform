@@ -1,0 +1,21 @@
+id: feature-store
+en: feature store
+he: מאגר פיצ'רים
+kind: term
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- feature store
+- feature_store
+short: טבלאות של משתנים מוכנים למודלים, עם היסטוריה, כדי שהאימון וההרצה ישתמשו באותם ערכים.
+long: null
+lessons: []
+see:
+- feature
+- mlflow
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: dbt
+en: dbt
+he: כלי טרנספורמציות ב-SQL
+kind: tool
+domains:
+- processing
+- modeling
+tier: 1
+icon: null
+aliases:
+- dbt core
+- דיבי טי
+short: כותבים מודלים כ-SELECT ב-SQL, ו-dbt בונה מהם טבלאות לפי הסדר הנכון, עם בדיקות ותיעוד.
+long: library/dbt.md
+lessons: []
+see:
+- analytics-engineer
+- sqlmesh
+- data-modeling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: multi-tenancy
+en: multi-tenancy
+he: ריבוי דיירים
+kind: term
+domains:
+- architecture
+- security
+tier: 3
+icon: null
+aliases:
+- tenants
+- multi_tenancy
+short: מערכת אחת ששרתת כמה לקוחות או סוכנויות כשכל אחד רואה רק את הנתונים שלו. נפתר בהפרדה לוגית (שורות)
+  או פיזית (סכמות).
+long: null
+lessons: []
+see:
+- row-level-security
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

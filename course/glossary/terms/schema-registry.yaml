@@ -1,0 +1,23 @@
+id: schema-registry
+en: schema registry
+he: רישום סכמות
+kind: term
+domains:
+- streaming
+- governance
+tier: 3
+icon: null
+aliases:
+- registry
+- schema_registry
+short: שירות מרכזי ששומר גרסאות של סכמות להודעות, כך שיצרנים וצרכנים מסכימים על המבנה ובודקים תאימות.
+long: null
+lessons: []
+see:
+- apache-avro
+- apache-kafka
+- data-contract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: deletion-vectors
+en: deletion vectors
+he: וקטורי מחיקה
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- DV
+- deletion_vectors
+short: במקום לשכתב קובץ שלם כשמוחקים או מעדכנים שורה, מסמנים ליד הקובץ אילו שורות מחוקות. מקצר מאוד MERGE
+  ו-DELETE.
+long: null
+lessons: []
+see:
+- delta-lake
+- merge
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

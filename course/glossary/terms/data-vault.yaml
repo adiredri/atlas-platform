@@ -1,0 +1,23 @@
+id: data-vault
+en: Data Vault
+he: Data Vault
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- data vault
+- hub link satellite
+- data_vault
+short: 'שיטת מידול למחסנים גדולים: hubs (ישויות), links (קשרים) ו-satellites (תכונות והיסטוריה). נועדה
+  לשינוי קל ולמעקב מלא, במחיר של יותר טבלאות.'
+long: null
+lessons: []
+see:
+- star-schema
+- data-modeling
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

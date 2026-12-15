@@ -1,0 +1,25 @@
+id: environments
+en: dev, staging and prod environments
+he: סביבות פיתוח, בדיקות וייצור
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- dev
+- prod
+- staging
+- environment
+- סביבה
+short: 'הפרדה בין מקום שבו מפתחים (dev), בודקים (staging) ורצים באמת (prod), כדי שטעות לא תפגע בנתוני
+  אמת. בפרויקט: מטרות dev ו-prod ב-databricks.yml.'
+long: null
+lessons: []
+see:
+- ci-cd
+- infrastructure-as-code
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

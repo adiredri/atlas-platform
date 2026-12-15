@@ -1,0 +1,24 @@
+id: cron
+en: cron expression
+he: ביטוי cron
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- cron
+- quartz
+- schedule
+- תזמון
+short: תחביר קצר להגדרת תזמון, כמו "0 0 20 * * ?" לכל יום ב-20:00. בפרויקט מוגדר ב-Quartz ועם אזור זמן
+  Asia/Jerusalem.
+long: null
+lessons: []
+see:
+- orchestration
+- timezone
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

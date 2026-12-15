@@ -1,0 +1,22 @@
+id: data-profiling
+en: data profiling
+he: פרופיילינג נתונים
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- profiling
+- פרופיל
+- data_profiling
+short: 'סקירה סטטיסטית של טבלה: שיעור NULL, ערכים ייחודיים, מינימום ומקסימום. הצעד הראשון לפני שכותבים
+  בדיקות.'
+long: null
+lessons: []
+see:
+- data-quality
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

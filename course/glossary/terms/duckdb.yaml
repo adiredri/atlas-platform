@@ -1,0 +1,21 @@
+id: duckdb
+en: DuckDB
+he: מסד אנליטי מקומי
+kind: tool
+domains:
+- processing
+tier: 2
+icon: duckdb
+aliases:
+- דאק
+short: מסד SQL אנליטי שרץ בתוך התהליך, בלי שרת. קורא Parquet ו-CSV ישירות ומהיר מאוד על מחשב אחד.
+long: library/duckdb.md
+lessons: []
+see:
+- apache-spark
+- pandas
+- apache-parquet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

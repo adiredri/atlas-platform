@@ -1,0 +1,19 @@
+id: redis
+en: Redis
+he: Redis
+kind: tool
+domains:
+- storage
+tier: 3
+icon: redis
+aliases:
+- redis
+short: מאגר מפתח-ערך בזיכרון, מהיר מאוד, משמש למטמון ולתורים. כמעט אף פעם לא מקור אנליטי עיקרי.
+long: null
+lessons: []
+see:
+- nosql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

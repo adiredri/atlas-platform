@@ -1,0 +1,20 @@
+id: apache-orc
+en: Apache ORC
+he: ORC
+kind: format
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- orc
+- apache_orc
+short: פורמט עמודתי נוסף, שנולד בעולם Hive. מוצלח מאוד אבל פחות נפוץ מ-Parquet מחוץ לסביבות Hive ותיקות.
+long: null
+lessons: []
+see:
+- apache-parquet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

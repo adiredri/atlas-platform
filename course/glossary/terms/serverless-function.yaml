@@ -1,0 +1,28 @@
+id: serverless-function
+en: serverless function / Edge Function
+he: פונקציית serverless
+kind: term
+domains:
+- cloud
+- devops
+tier: 1
+icon: null
+aliases:
+- edge function
+- lambda
+- azure functions
+- cloud function
+- פונקציה
+- serverless_function
+short: 'קוד קצר שרץ לפי בקשה בלי שרת שמנהלים. הספק מקצה משאבים לכל הפעלה, ומחייב לפי שימוש. דוגמאות: Vercel
+  Functions, Supabase Edge Functions, AWS Lambda. באתר: הרשמה והמורה.'
+long: null
+lessons: []
+see:
+- serverless
+- vercel
+- supabase
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: amazon-redshift
+en: Amazon Redshift
+he: Amazon Redshift
+kind: tool
+domains:
+- storage
+- cloud
+tier: 2
+icon: null
+aliases:
+- redshift
+- amazon_redshift
+short: מחסן הנתונים המנוהל של AWS, מבוסס על PostgreSQL ועמודות. יש גרסת serverless, ויכולת לשאול נתונים
+  באגם ב-S3.
+long: null
+lessons: []
+see:
+- amazon-web-services
+- data-warehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,25 @@
+id: lakeflow-jobs
+en: Lakeflow Jobs
+he: Lakeflow Jobs
+kind: tool
+domains:
+- orchestration
+tier: 1
+icon: null
+aliases:
+- jobs
+- workflows
+- databricks jobs
+- lakeflow_jobs
+short: 'מתזמן המשימות המובנה של Databricks: משימות, תלויות, תזמון, retries והתראות. בפרויקט: resources/commissions_job.yml
+  (ADR 0013).'
+long: null
+lessons: []
+see:
+- databricks
+- orchestration
+- apache-airflow
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

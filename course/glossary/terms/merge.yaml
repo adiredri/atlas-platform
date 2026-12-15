@@ -1,0 +1,24 @@
+id: merge
+en: MERGE (upsert)
+he: מיזוג
+kind: term
+domains:
+- processing
+- storage
+tier: 1
+icon: null
+aliases:
+- MERGE INTO
+- upsert
+- upserts
+short: פקודה אחת שמעדכנת, מוחקת ומוסיפה שורות לפי התאמה למפתח, בטרנזקציה אחת.
+long: library/merge.md
+lessons: []
+see:
+- idempotency
+- delta-lake
+- scd2
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

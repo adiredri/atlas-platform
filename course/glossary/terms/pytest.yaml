@@ -1,0 +1,23 @@
+id: pytest
+en: pytest
+he: pytest
+kind: tool
+domains:
+- devops
+- languages
+tier: 1
+icon: pytest
+aliases:
+- unit test
+- בדיקות
+short: 'מסגרת הבדיקות הנפוצה ב-Python. כותבים פונקציות test_ שמשתמשות ב-assert, ויש fixtures לשיתוף הכנה.
+  בפרויקט: tests/unit.'
+long: null
+lessons: []
+see:
+- test-pyramid
+- python
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

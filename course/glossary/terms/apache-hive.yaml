@@ -1,0 +1,23 @@
+id: apache-hive
+en: Apache Hive
+he: Apache Hive
+kind: tool
+domains:
+- processing
+- storage
+tier: 3
+icon: apachehive
+aliases:
+- hive
+- apache_hive
+short: שכבת SQL מעל Hadoop, וממנה מגיע ה-Hive Metastore ופורמט החלוקה לתיקיות שכל הכלים מכירים. היום נשאר
+  בעיקר בתשתיות ותיקות.
+long: null
+lessons: []
+see:
+- hive-metastore
+- hadoop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

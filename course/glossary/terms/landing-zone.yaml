@@ -1,0 +1,23 @@
+id: landing-zone
+en: landing zone
+he: אזור נחיתה
+kind: term
+domains:
+- ingestion
+- storage
+tier: 2
+icon: null
+aliases:
+- landing
+- raw zone
+- landing_zone
+short: תיקייה באחסון שאליה מערכות המקור מניחות קבצים כמו שהם, לפני כל עיבוד. נשמרת כארכיון ומקור לשחזור.
+long: null
+lessons: []
+see:
+- ingestion
+- bronze-layer
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

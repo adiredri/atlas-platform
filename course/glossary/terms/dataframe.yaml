@@ -1,0 +1,23 @@
+id: dataframe
+en: DataFrame
+he: דאטה פריים
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- df
+- דאטהפריים
+short: טבלה בזיכרון (או מבוזרת) עם עמודות בעלות שם וטיפוס. ב-pandas ובכל ממשקי Spark זו היחידה המרכזית
+  לעבודה.
+long: null
+lessons: []
+see:
+- pandas
+- apache-spark
+- rdd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

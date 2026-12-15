@@ -1,0 +1,24 @@
+id: medallion-architecture
+en: medallion architecture
+he: ארכיטקטורת מדליון
+kind: term
+domains:
+- architecture
+- storage
+tier: 1
+icon: null
+aliases:
+- medallion
+- מדליון
+- medallion_architecture
+short: 'חלוקה לשלוש שכבות: Bronze גולמי, Silver נקי ומאומת, Gold מוכן לעסק. ADR 0001 בפרויקט.'
+long: library/medallion-architecture.md
+lessons: []
+see:
+- bronze-layer
+- silver-layer
+- gold-layer
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

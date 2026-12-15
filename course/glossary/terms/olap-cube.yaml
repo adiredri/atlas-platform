@@ -1,0 +1,23 @@
+id: olap-cube
+en: OLAP cube
+he: קוביית OLAP
+kind: term
+domains:
+- serving-bi
+tier: 3
+icon: null
+aliases:
+- cube
+- SSAS
+- olap_cube
+short: מבנה מוכן מראש של מדדים לפי ממדים, שמאפשר חיתוך ופירוט מהיר. הרעיון חי היום במודל סמנטי של Power
+  BI.
+long: null
+lessons: []
+see:
+- star-schema
+- semantic-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

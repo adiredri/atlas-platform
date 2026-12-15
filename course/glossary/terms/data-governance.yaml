@@ -1,0 +1,24 @@
+id: data-governance
+en: data governance
+he: ממשל נתונים
+kind: term
+domains:
+- governance
+tier: 1
+icon: null
+aliases:
+- governance
+- ממשל
+- data_governance
+short: מי הבעלים של כל נתון, מי רשאי לראות אותו, איך מגדירים אותו ואיך מבטיחים עמידה בחוק. כולל קטלוג,
+  הרשאות ו-lineage.
+long: null
+lessons: []
+see:
+- unity-catalog
+- data-lineage
+- pii
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

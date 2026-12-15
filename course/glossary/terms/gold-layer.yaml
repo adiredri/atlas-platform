@@ -1,0 +1,24 @@
+id: gold-layer
+en: Gold layer
+he: שכבת Gold
+kind: term
+domains:
+- architecture
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- gold
+- גולד
+- gold_layer
+short: 'שכבה מוכנה לעסק: אגרגציות ומדדים לפי שאלות כמו עמלות לסוכן או התאמת גבייה. משרתת דוחות ודשבורדים.'
+long: null
+lessons: []
+see:
+- silver-layer
+- data-mart
+- semantic-layer
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

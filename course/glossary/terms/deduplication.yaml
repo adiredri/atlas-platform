@@ -1,0 +1,23 @@
+id: deduplication
+en: deduplication
+he: הסרת כפילויות
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- dedup
+- dedupe
+- כפילויות
+short: השארת שורה אחת לכל מפתח, בדרך כלל האחרונה, בעזרת ROW_NUMBER. הכרחי כי מקורות מוסרים אירועים יותר
+  מפעם אחת.
+long: null
+lessons: []
+see:
+- window-function
+- idempotency
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

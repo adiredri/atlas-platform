@@ -1,0 +1,21 @@
+id: rag
+en: RAG
+he: אחזור משלים יצירה (Retrieval-Augmented Generation)
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- retrieval augmented generation
+short: מודל שפה שמקבל לפני התשובה מסמכים רלוונטיים מתוך מאגר, כדי לענות לפי הנתונים של הארגון.
+long: null
+lessons: []
+see:
+- llm
+- vector-database
+- embedding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

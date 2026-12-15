@@ -1,0 +1,22 @@
+id: confluent
+en: Confluent
+he: Confluent
+kind: tool
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- confluent cloud
+- ksqlDB
+short: 'החברה שמאחורי Kafka המסחרי: שירות Confluent Cloud מנוהל, Schema Registry ו-ksqlDB. הדרך הנפוצה
+  להפעיל Kafka בלי לתפעל אשכול.'
+long: null
+lessons: []
+see:
+- apache-kafka
+- schema-registry
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

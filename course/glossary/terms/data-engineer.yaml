@@ -1,0 +1,22 @@
+id: data-engineer
+en: Data Engineer
+he: מהנדס/ת נתונים
+kind: role
+domains:
+- roles
+tier: 1
+icon: null
+aliases:
+- DE
+- מהנדס נתונים
+- data_engineer
+short: בונה ומתחזק את הצנרת והתשתית שמביאות נתונים אמינים, בזמן ובעלות סבירה, למי שצריך אותם.
+long: null
+lessons: []
+see:
+- analytics-engineer
+- data-architect
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

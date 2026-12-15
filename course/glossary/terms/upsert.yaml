@@ -1,0 +1,20 @@
+id: upsert
+en: upsert
+he: upsert (עדכן או הוסף)
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- insert or update
+short: 'פעולה שמעדכנת שורה אם המפתח קיים, ומוסיפה אותה אם לא. במנועים שונים: MERGE, INSERT ON CONFLICT.'
+long: null
+lessons: []
+see:
+- merge
+- idempotency
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

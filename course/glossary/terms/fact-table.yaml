@@ -1,0 +1,25 @@
+id: fact-table
+en: fact table
+he: טבלת עובדות
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- fact
+- עובדות
+- facts
+- fact_table
+short: טבלה שמתעדת אירועים או מדידות (תשלום, עמלה, מכירה), עם מפתחות לממדים ומדדים מספריים. גדולה ומתעדכנת
+  הרבה.
+long: null
+lessons: []
+see:
+- dimension
+- star-schema
+- grain
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

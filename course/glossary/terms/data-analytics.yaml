@@ -1,0 +1,24 @@
+id: data-analytics
+en: data analytics
+he: אנליטיקה של נתונים
+kind: term
+domains:
+- roles
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- analytics
+- ניתוח נתונים
+- data_analytics
+short: 'חקירת נתונים כדי לענות על שאלות עסקיות: מגמות, סיבות, חיזוי. בדרך כלל מעל נתונים שמהנדס הנתונים
+  הכין.'
+long: null
+lessons: []
+see:
+- business-intelligence
+- data-analyst
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

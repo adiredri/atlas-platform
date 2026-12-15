@@ -1,0 +1,23 @@
+id: cdc
+en: CDC (Change Data Capture)
+he: לכידת שינויים
+kind: term
+domains:
+- ingestion
+tier: 1
+icon: null
+aliases:
+- Change Data Capture
+- שינויים
+short: 'קליטה של השינויים בלבד (הוספה, עדכון, מחיקה) ממסד המקור, במקום להעתיק את כל הטבלה כל פעם. בפרויקט:
+  מקור ה-CRM.'
+long: library/cdc.md
+lessons: []
+see:
+- debezium
+- incremental-load
+- scd2
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

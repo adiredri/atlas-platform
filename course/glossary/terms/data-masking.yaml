@@ -1,0 +1,24 @@
+id: data-masking
+en: data masking
+he: מיסוך נתונים
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- column mask
+- masking
+- מיסוך
+- data_masking
+short: 'הצגת ערך חלקי או מוסתר במקום ערך אמיתי, כמו ****1234, למי שאין לו הרשאה. בפרויקט: פונקציות mask
+  בשכבת ה-serving.'
+long: null
+lessons: []
+see:
+- pii
+- row-level-security
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: apache-avro
+en: Apache Avro
+he: Avro
+kind: format
+domains:
+- storage
+- streaming
+tier: 2
+icon: apacheavro
+aliases:
+- avro
+- apache_avro
+short: פורמט בינארי מבוסס שורות עם סכמה מוטמעת. נפוץ ב-Kafka, כי הוא קומפקטי ותומך בהתפתחות סכמה.
+long: null
+lessons: []
+see:
+- apache-kafka
+- schema-registry
+- serialization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

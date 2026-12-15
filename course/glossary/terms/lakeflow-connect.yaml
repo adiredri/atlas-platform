@@ -1,0 +1,22 @@
+id: lakeflow-connect
+en: Lakeflow Connect
+he: Lakeflow Connect
+kind: tool
+domains:
+- ingestion
+tier: 3
+icon: null
+aliases:
+- lakeflow
+- lakeflow_connect
+short: מחברים מנוהלים של Databricks לקליטה ממערכות כמו Salesforce ומסדי נתונים, כחלק מחבילת Lakeflow.
+long: null
+lessons: []
+see:
+- databricks
+- fivetran
+- cdc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

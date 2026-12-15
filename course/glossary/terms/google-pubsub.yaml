@@ -1,0 +1,22 @@
+id: google-pubsub
+en: Google Pub/Sub
+he: Google Pub/Sub
+kind: tool
+domains:
+- streaming
+- cloud
+tier: 3
+icon: null
+aliases:
+- pubsub
+- google_pubsub
+short: שירות הודעות מנוהל של Google Cloud, בסגנון publish/subscribe, לקליטת אירועים ופיזורם בין מערכות.
+long: null
+lessons: []
+see:
+- apache-kafka
+- google-cloud-platform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

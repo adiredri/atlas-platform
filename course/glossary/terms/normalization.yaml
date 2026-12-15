@@ -1,0 +1,23 @@
+id: normalization
+en: normalization
+he: נורמליזציה
+kind: term
+domains:
+- modeling
+tier: 2
+icon: null
+aliases:
+- denormalization
+- 3NF
+- נרמול
+short: פירוק נתונים לטבלאות קטנות כדי למנוע כפילות מידע. מתאים למערכות תפעוליות (OLTP). באנליטיקה לרוב
+  עושים denormalization בכוונה.
+long: null
+lessons: []
+see:
+- oltp-olap
+- star-schema
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

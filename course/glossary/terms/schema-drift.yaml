@@ -1,0 +1,24 @@
+id: schema-drift
+en: schema drift
+he: שינוי מבנה מהמקור
+kind: term
+domains:
+- quality
+- ingestion
+tier: 1
+icon: null
+aliases:
+- drift
+- שינוי סכמה
+- schema_drift
+short: 'מצב שבו המקור משנה את המבנה בלי להודיע: עמודה נוספת, שם שונה או טיפוס אחר. בפרויקט drift_report
+  מזהה אותו מול החוזה.'
+long: null
+lessons: []
+see:
+- data-contract
+- schema-evolution
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

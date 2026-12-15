@@ -1,0 +1,23 @@
+id: table
+en: table
+he: טבלה
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- טבלאות
+short: נתונים מסודרים בשורות ובעמודות. כל שורה היא רשומה אחת, וכל עמודה היא תכונה אחת שלה, כמו payment_id
+  או amount.
+long: null
+lessons: []
+see:
+- row
+- column
+- schema
+- primary-key
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

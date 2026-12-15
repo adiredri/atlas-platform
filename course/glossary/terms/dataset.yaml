@@ -1,0 +1,21 @@
+id: dataset
+en: dataset
+he: מערך נתונים
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- דאטה סט
+- סט נתונים
+short: אוסף נתונים קשורים שמטפלים בו כיחידה אחת, למשל כל התשלומים של חודש או קובץ הסוכנים של ה-CRM.
+long: null
+lessons: []
+see:
+- data
+- table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
