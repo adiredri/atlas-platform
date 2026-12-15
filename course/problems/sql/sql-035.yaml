@@ -1,0 +1,111 @@
+id: sql-035
+lang: sql
+title_he: שתי הפוליסות הגדולות בכל מוצר
+difficulty: hard
+topics:
+- window-function
+- ranking
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: 'לכל מוצר החזירו את שתי הפוליסות הפעילות עם הפרמיה השנתית הגבוהה ביותר: product_id, policy_id, annual_premium,
+  ובעמודה rn המיקום (1 או 2). בשוויון בפרמיה, policy_id קטן קודם. מיינו לפי product_id ואז rn.'
+starter: |
+  SELECT product_id, policy_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active';
+hints:
+- צריך Top N בתוך כל מוצר, ולא Top N כללי.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY annual_premium DESC, policy_id).'
+- סננו rn <= 2 מעל CTE. הסינון לסטטוס Active נעשה בתוך ה-CTE.
+solution: |
+  WITH ranked AS (
+    SELECT product_id, policy_id, annual_premium,
+           ROW_NUMBER() OVER (
+             PARTITION BY product_id
+             ORDER BY annual_premium DESC, policy_id
+           ) AS rn
+    FROM policies
+    WHERE policy_status = 'Active'
+  )
+  SELECT product_id, policy_id, annual_premium, rn
+  FROM ranked
+  WHERE rn <= 2
+  ORDER BY product_id, rn;
+expected:
+  columns:
+  - product_id
+  - policy_id
+  - annual_premium
+  - rn
+  rows:
+  - - AUTO
+    - POL0053
+    - 2530.0
+    - 1
+  - - AUTO
+    - POL0002
+    - 2510.0
+    - 2
+  - - HLTH
+    - POL0030
+    - 3420.0
+    - 1
+  - - HLTH
+    - POL0015
+    - 3350.0
+    - 2
+  - - HOME
+    - POL0005
+    - 2840.0
+    - 1
+  - - HOME
+    - POL0012
+    - 2710.0
+    - 2
+  - - LTERM
+    - POL0052
+    - 2500.0
+    - 1
+  - - LTERM
+    - POL0048
+    - 2360.0
+    - 2
+  - - LWHOLE
+    - POL0054
+    - 5040.0
+    - 1
+  - - LWHOLE
+    - POL0022
+    - 4820.0
+    - 2
+  - - RENT
+    - POL0029
+    - 220.0
+    - 1
+  - - UMB
+    - POL0016
+    - 530.0
+    - 1
+  - - UMB
+    - POL0013
+    - 400.0
+    - 2
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 13
+  message_he: יותר משתי שורות למוצר. סננו rn <= 2.
+explanation: Top N לכל קבוצה הוא אחד הדפוסים הנפוצים ביותר בראיונות. החלון נותן מספר בתוך הקבוצה, והסינון בא אחריו.
+interviewer_checks: מחפשים PARTITION BY נכון ושובר שוויון, והבנה שהסינון על סטטוס מתבצע לפני מתן המספרים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks. ב-Databricks אפשר עם QUALIFY rn <= 2.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

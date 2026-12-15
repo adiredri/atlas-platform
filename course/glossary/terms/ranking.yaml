@@ -1,0 +1,22 @@
+id: ranking
+en: Ranking functions
+he: פונקציות דירוג
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- row_number
+- rank
+- dense_rank
+- top n
+short: 'פונקציות חלון שנותנות מקום בתוך קבוצה: ROW_NUMBER, RANK ו-DENSE_RANK. הן נבדלות בהתנהגות בשוויון.'
+long: null
+lessons: []
+see:
+- window-function
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

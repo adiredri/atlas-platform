@@ -1,0 +1,66 @@
+id: sql-038
+lang: sql
+title_he: שינוי חודשי בעמלות
+difficulty: hard
+topics:
+- window-function
+- cte
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'חשבו סכום עמלות לכל חודש (YYYY-MM), והחזירו month, total (מעוגל לשתי ספרות) ו-change: ההפרש מהחודש הקודם
+  (מעוגל לשתי ספרות). בחודש הראשון change יהיה NULL. מיינו לפי month.'
+starter: |
+  SELECT SUBSTR(transaction_date, 1, 7) AS month,
+         ROUND(SUM(commission_amount), 2) AS total
+  FROM commission_transactions
+  GROUP BY SUBSTR(transaction_date, 1, 7)
+  ORDER BY month;
+hints:
+- קודם סכום לחודש ב-CTE, ואז חלון על התוצאה.
+- LAG(total) OVER (ORDER BY month) מחזיר את הערך מהשורה הקודמת.
+- 'הצורה: total - LAG(total) OVER (ORDER BY month) AS change'
+solution: |
+  WITH monthly AS (
+    SELECT SUBSTR(transaction_date, 1, 7) AS month,
+           SUM(commission_amount)         AS total
+    FROM commission_transactions
+    GROUP BY SUBSTR(transaction_date, 1, 7)
+  )
+  SELECT month,
+         ROUND(total, 2) AS total,
+         ROUND(total - LAG(total) OVER (ORDER BY month), 2) AS change
+  FROM monthly
+  ORDER BY month;
+expected:
+  columns:
+  - month
+  - total
+  - change
+  rows:
+  - - 2026-08
+    - 3650.57
+    - null
+  - - 2026-09
+    - 10148.5
+    - 6497.93
+  - - 2026-10
+    - 6972.53
+    - -3175.97
+  - - 2026-11
+    - 8062.08
+    - 1089.55
+compare:
+  mode: ordered
+diagnostics: []
+explanation: LAG מביא ערך משורה קודמת. השורה הראשונה אין לה קודמת, ולכן קבלת NULL היא התנהגות נכונה.
+interviewer_checks: מחפשים הבנה של סדר שלבים (קודם צבירה, אחר כך חלון) ושל NULL בשורה הראשונה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l6
+verified: '2026-12-15'
+status: ready

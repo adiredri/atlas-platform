@@ -1,0 +1,48 @@
+id: sql-032
+lang: sql
+title_he: בחודשים שיש בהם פעילות
+difficulty: easy
+topics:
+- union
+- distinct
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו רשימה של חודשים (YYYY-MM) שבהם יש לפחות עמלה אחת או לפחות החזר אחד, בלי כפילויות, בעמודה month. מיינו.
+starter: |
+  SELECT SUBSTR(transaction_date, 1, 7) AS month
+  FROM commission_transactions;
+hints:
+- צריך לאחד חודשים משתי טבלאות.
+- UNION (בלי ALL) מסיר כפילויות בעצמו.
+- 'הצורה: SELECT SUBSTR(transaction_date,1,7) AS month FROM ... UNION SELECT SUBSTR(chargeback_date,1,7) FROM ...'
+solution: |
+  SELECT SUBSTR(transaction_date, 1, 7) AS month FROM commission_transactions
+  UNION
+  SELECT SUBSTR(chargeback_date, 1, 7) FROM chargebacks
+  ORDER BY month;
+expected:
+  columns:
+  - month
+  rows:
+  - - 2026-08
+  - - 2026-09
+  - - 2026-10
+  - - 2026-11
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: duplicate_rows
+  message_he: יש חודשים כפולים. UNION (בלי ALL) מסיר כפילויות.
+explanation: UNION מסיר כפילויות, ולכן הוא מתאים כשרוצים רשימת ערכים שונים משני מקורות.
+interviewer_checks: מחפשים בחירה מודעת בין UNION ל-UNION ALL.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l3
+verified: '2026-12-15'
+status: ready
