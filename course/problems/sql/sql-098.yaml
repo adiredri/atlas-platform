@@ -1,0 +1,54 @@
+id: sql-098
+lang: sql
+title_he: כמה סוכנים בכל דרגה היום
+difficulty: easy
+topics:
+- scd2
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: ספרו כמה סוכנים נמצאים כרגע בכל דרגה (is_current = 1). החזירו tier ו-agents, ממוינים לפי tier.
+starter: |
+  SELECT tier, COUNT(*) AS agents
+  FROM agent_tier_history
+  WHERE -- השלימו
+  GROUP BY tier
+  ORDER BY tier;
+hints:
+- בממד SCD2 יש שורה נוכחית אחת לכל סוכן.
+- הדגל is_current.
+- 'הצורה: is_current = 1'
+solution: |
+  SELECT tier, COUNT(*) AS agents
+  FROM agent_tier_history
+  WHERE is_current = 1
+  GROUP BY tier
+  ORDER BY tier;
+expected:
+  columns:
+  - tier
+  - agents
+  rows:
+  - - Bronze
+    - 5
+  - - Gold
+    - 3
+  - - Platinum
+    - 1
+  - - Silver
+    - 5
+compare:
+  mode: ordered
+diagnostics: []
+explanation: בלי הסינון, כל גרסה היסטורית נספרת. הדגל הנוכחי מאפשר לראות רק את המצב היום.
+interviewer_checks: בודקים הבנה של גרסה נוכחית מול היסטוריה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,91 @@
+id: py-107
+lang: python
+title_he: מריץ expectations על DataFrame
+difficulty: hard
+topics:
+- expectations
+- data-quality
+- pandas
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import pandas as pd
+  df = pd.DataFrame({
+      "payment_id": ["P1", "P2", "P2", "P4", None],
+      "amount":     [100.0, None, 50.0, 5000.0, 20.0],
+      "status":     ["OK", "OK", "BAD", "OK", "PENDING"],
+  })
+  rules = [
+      {"name": "payment_id_not_null", "kind": "not_null", "column": "payment_id"},
+      {"name": "payment_id_unique", "kind": "unique", "column": "payment_id"},
+      {"name": "amount_in_range", "kind": "between", "column": "amount", "low": 0, "high": 1000},
+      {"name": "status_allowed", "kind": "in_set", "column": "status", "values": ["OK", "PENDING"]},
+  ]
+starter: |
+  import pandas as pd
+  # df ו-rules מוגדרים כבר
+  result = []
+prompt: |-
+  הריצו כל כלל על `df` והחזירו שורה לכל כלל: `rule`, `failed_rows` (כמה שורות נכשלו) ו-`passed` (`True` אם 0 נכשלו).
+
+  הגדרות: `not_null`: שורה נכשלת אם הערך חסר. `unique`: שורה נכשלת אם הערך שלה מופיע יותר מפעם אחת (כל השורות הכפולות נספרות, ערכים חסרים **לא** נחשבים כפילות). `between`: שורה נכשלת אם הערך מחוץ ל-`[low, high]`, ערכים חסרים מדלגים (הם נתפסים בכלל `not_null`). `in_set`: שורה נכשלת אם הערך לא ברשימה, ערכים חסרים מדלגים.
+
+  הסדר לפי `rules`.
+hints:
+- '`df[col].isna()` לחסר, `df[col].duplicated(keep=False)` לכפילות (כשמסננים קודם את החסרים).'
+- 'בדיקת טווח: `~df[col].between(low, high)` מחזירה True גם על חסר, ולכן מסננים `notna()`.'
+- כל כלל מחזיר מסכה בוליאנית של שורות כושלות. סוכמים עם `.sum()`.
+solution: |
+  def failed_mask(r):
+      s = df[r["column"]]
+      present = s.notna()
+      if r["kind"] == "not_null":
+          return ~present
+      if r["kind"] == "unique":
+          return present & s.duplicated(keep=False)
+      if r["kind"] == "between":
+          return present & ~s.between(r["low"], r["high"])
+      if r["kind"] == "in_set":
+          return present & ~s.isin(r["values"])
+      raise ValueError(r["kind"])
+
+  result = []
+  for r in rules:
+      n = int(failed_mask(r).sum())
+      result.append({"rule": r["name"], "failed_rows": n, "passed": n == 0})
+expected:
+  columns:
+  - rule
+  - failed_rows
+  - passed
+  rows:
+  - - payment_id_not_null
+    - 1
+    - false
+  - - payment_id_unique
+    - 2
+    - false
+  - - amount_in_range
+    - 1
+    - false
+  - - status_allowed
+    - 1
+    - false
+compare:
+  mode: ordered
+explanation: 'אותו רעיון מעמד את Great Expectations, Soda ו-expectations של Lakeflow: כללים כנתונים (לא
+  כקוד מפוזר) ותוצאה כטבלה שאפשר לשמור ולהציג. ההחלטה איך כל כלל מתייחס ל-null היא החלק הקשה: `duplicated`
+  רואה שני `None` כשווים, ו-`between` על חסר נותן False. בלי מסכת `notna()` הכללים היו מדווחים אותה שורה
+  כשלוש פעמים.'
+interviewer_checks: 'בודקים שכללים מוגדרים כנתונים, שהמועמד חושב על null בכל כלל, ומה עושים בכשל (חסימה,
+  אזהרה, quarantine). בונוס: ספירה מול אחוז כשל וסף סובלנות.'
+spark_note: 'ב-Lakeflow: `@dp.expect("name", "amount BETWEEN 0 AND 1000")` מתעד, ו-`expect_or_drop` /
+  `expect_or_fail` קובעים מה קורה לשורה כושלת.'
+lessons:
+- m33-l6
+verified: '2026-12-15'
+status: ready

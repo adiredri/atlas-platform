@@ -1,0 +1,56 @@
+id: py-108
+lang: python
+title_he: פיצול ערכים מופרדים ב-explode
+difficulty: easy
+topics:
+- pandas
+- dataframe
+- group-by
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  a = pd.DataFrame({
+      "agent_id": ["A1", "A2", "A3", "A4"],
+      "regions":  ["north; south", "south", "north;north", None],
+  })
+starter: |
+  import pandas as pd
+  # a מוגדר כבר
+  result = a
+prompt: |-
+  בעמודה `regions` יש כמה אזורים מופרדים בנקודה-פסיק, לפעמים עם רווחים, לפעמים עם כפילות של אותו אזור באותו סוכן. סוכן בלי אזורים (`None`) לא נספר.
+
+  החזירו לכל אזור את מספר הסוכנים **השונים** שפועלים בו: `region`, `agents`. ממוין לפי `region`.
+hints:
+- '`a["regions"].str.split(";")` נותן רשימות, ו-`explode` הופך אותן לשורות.'
+- נקו רווחים עם `str.strip()` והסירו כפילויות של (סוכן, אזור).
+- '`groupby("region")["agent_id"].nunique()` סופר סוכנים שונים.'
+solution: |
+  e = a.assign(region=a["regions"].str.split(";")).explode("region")
+  e = e.dropna(subset=["region"])
+  e["region"] = e["region"].str.strip()
+  e = e[e["region"] != ""].drop_duplicates(["agent_id", "region"])
+  result = e.groupby("region")["agent_id"].nunique().reset_index(name="agents")
+expected:
+  columns:
+  - region
+  - agents
+  rows:
+  - - north
+    - 2
+  - - south
+    - 2
+compare:
+  mode: ordered
+explanation: 'עמודה שמחזיקה כמה ערכים היא הפרה של צורה ראשונה (1NF), ו-`explode` מחזיר אותה לטבלה נכונה.
+  אחרי הפיצול חשוב לנקות (רווחים, כפילויות) ולבחור מה סופרים: שורות או ישויות שונות. `nunique` ולא `size`,
+  אחרת סוכן שמופיע פעמיים באותו אזור היה נספר פעמיים.'
+interviewer_checks: בודקים שהמועמד מזהה denormalized column, מנקה לפני ספירה, ומבדיל בין count ל-nunique.
+spark_note: 'ב-Spark: `F.explode(F.split("regions", ";"))` ואז `trim`, `dropDuplicates` ו-`countDistinct`.'
+lessons:
+- m33-l6
+verified: '2026-12-15'
+status: ready

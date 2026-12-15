@@ -1,0 +1,72 @@
+id: py-084
+lang: python
+title_he: סיכום לסוכן עם named aggregation
+difficulty: easy
+topics:
+- pandas
+- group-by
+- dataframe
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  payments = pd.DataFrame({
+      "payment_id": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "agent_id":   ["A1", "A1", "A2", "A2", "A2", "A3"],
+      "amount":     [100.0, 250.0, 80.0, None, 120.0, None],
+  })
+starter: |
+  import pandas as pd
+  # payments מוגדר כבר
+  result = payments
+prompt: |-
+  לכל סוכן חשבו: `total_amount` (סכום, כשאין סכומים הוא 0), `payments_count` (מספר השורות, **כולל** שורות בלי סכום), `max_amount` (הגדול ביותר, `NaN` אם אין) ו-`commission` שהוא `total_amount * 0.08` מעוגל לשתי ספרות.
+
+  החזירו DataFrame עם `agent_id` כעמודה רגילה, ממוין לפי `agent_id`.
+hints:
+- '`groupby("agent_id").agg(...)` עם שמות עמודות חדשים: `total_amount=("amount", "sum")`.'
+- כדי לספור שורות כולל null משתמשים ב-`"size"`, לא ב-`"count"`.
+- את `commission` מחשבים אחרי ה-agg בעזרת `round(2)`, ואז `reset_index()`.
+solution: |
+  g = payments.groupby("agent_id").agg(
+      total_amount=("amount", "sum"),
+      payments_count=("payment_id", "size"),
+      max_amount=("amount", "max"),
+  )
+  g["commission"] = (g["total_amount"] * 0.08).round(2)
+  result = g.reset_index()
+expected:
+  columns:
+  - agent_id
+  - total_amount
+  - payments_count
+  - max_amount
+  - commission
+  rows:
+  - - A1
+    - 350.0
+    - 2
+    - 250.0
+    - 28.0
+  - - A2
+    - 200.0
+    - 3
+    - 120.0
+    - 16.0
+  - - A3
+    - 0.0
+    - 1
+    - null
+    - 0.0
+compare:
+  mode: unordered
+explanation: '`count` מדלג על null ו-`size` סופר שורות, והבחירה ביניהם היא החלטה עסקית, לא טכנית. `sum`
+  של עמודה שכולה null מחזיר 0 ב-pandas (ולא null כמו ב-SQL), וזה הבדל שמפתיע אנשי SQL. named aggregation
+  מפיק שמות עמודות קריאים בלי MultiIndex.'
+interviewer_checks: 'בודקים את ההבדל בין count ל-size ואת התנהגות sum על null. בונוס: min_count=1.'
+lessons:
+- m33-l3
+verified: '2026-12-15'
+status: ready

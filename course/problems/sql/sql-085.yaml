@@ -1,0 +1,69 @@
+id: sql-085
+lang: sql
+title_he: סוכנים עם יותר מ-1000 בעמלות
+difficulty: medium
+topics:
+- having
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו agent_id והסכום total (commission_amount, מעוגל ל-2 ספרות) של סוכנים שסכום העמלות שלהם גדול מ-1000.
+  ממוינים לפי total יורד.
+starter: |
+  SELECT agent_id, ROUND(SUM(commission_amount), 2) AS total
+  FROM commission_transactions
+  GROUP BY agent_id
+  -- השלימו
+  ORDER BY total DESC;
+hints:
+- סינון לפי תוצאת צבירה.
+- HAVING ולא WHERE.
+- 'הצורה: HAVING SUM(commission_amount) > 1000'
+solution: |
+  SELECT agent_id, ROUND(SUM(commission_amount), 2) AS total
+  FROM commission_transactions
+  GROUP BY agent_id
+  HAVING SUM(commission_amount) > 1000
+  ORDER BY total DESC;
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - AGT003
+    - 6165.77
+  - - AGT001
+    - 3261.05
+  - - AGT014
+    - 3236.0
+  - - AGT004
+    - 2716.68
+  - - AGT007
+    - 2208.58
+  - - AGT009
+    - 1847.45
+  - - AGT008
+    - 1638.35
+  - - AGT011
+    - 1588.64
+  - - AGT010
+    - 1460.0
+  - - AGT005
+    - 1432.71
+  - - AGT002
+    - 1319.11
+compare:
+  mode: ordered
+diagnostics: []
+explanation: WHERE רץ לפני הקיבוץ ולא רואה צבירות. HAVING רץ אחריו.
+interviewer_checks: בודקים מי מבחין בין WHERE ל-HAVING.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l2
+verified: '2026-12-15'
+status: ready

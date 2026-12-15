@@ -1,0 +1,56 @@
+id: sql-105
+lang: sql
+title_he: אירועים לפי סוג לכל תקופת חיוב
+difficulty: medium
+topics:
+- pivot
+- count-distinct
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: duckdb
+dataset: events
+prompt: הציגו לכל billing_period את מספר האירועים מכל event_type בעמודה נפרדת, בעזרת PIVOT של DuckDB עם COUNT(*).
+  ממוינים לפי billing_period.
+starter: |
+  SELECT *
+  FROM (
+    -- השלימו עם PIVOT
+  )
+  ORDER BY billing_period;
+hints:
+- PIVOT הופך ערכי עמודה לעמודות.
+- 'הצורה: ON event_type USING COUNT(*) GROUP BY billing_period'
+- 'הצורה: PIVOT payment_events ON event_type USING COUNT(*) GROUP BY billing_period'
+solution: |
+  SELECT *
+  FROM (
+    PIVOT payment_events
+    ON event_type
+    USING COUNT(*)
+    GROUP BY billing_period
+  )
+  ORDER BY billing_period;
+expected:
+  columns:
+  - billing_period
+  - CHARGED
+  - FAILED
+  - REFUNDED
+  rows:
+  - - 2026-11
+    - 16
+    - 4
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: PIVOT מגלה את סוגי האירועים מהנתונים, ולכן סכמה משתנה אם מופיע סוג חדש. בצינורות מפרטים את הערכים.
+interviewer_checks: בודקים סכמה יציבה.
+spark_note: 'ב-Spark: PIVOT (COUNT(*) FOR event_type IN (...)) עם ערכים מפורשים.'
+lessons:
+- m25-l3
+verified: '2026-12-15'
+status: ready

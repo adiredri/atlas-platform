@@ -1,0 +1,66 @@
+id: py-090
+lang: python
+title_he: השלמת null בחציון של הקבוצה
+difficulty: medium
+topics:
+- pandas
+- 'null'
+- coalesce
+- group-by
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  a = pd.DataFrame({
+      "agent_id": ["A1", "A2", "A3", "A4", "A5", "A6"],
+      "region":   ["north", "north", "north", "south", "south", "center"],
+      "bonus":    [100.0, None, 300.0, None, None, 50.0],
+  })
+starter: |
+  import pandas as pd
+  # a מוגדר כבר
+  result = a
+prompt: |-
+  בעמודה `bonus` חסרים ערכים. השלימו כל חסר בחציון (`median`) של האזור שלו (`region`). אם לאזור אין אף ערך ידוע, השלימו `0`. ערכים שקיימים כבר לא משתנים.
+
+  החזירו `agent_id` ו-`bonus` (אחרי ההשלמה), לפי סדר `agent_id`.
+hints:
+- 'חציון לכל שורה לפי האזור שלה: `groupby("region")["bonus"].transform("median")`.'
+- '`transform` מחזיר סדרה באותו אורך, ולכן אפשר `a["bonus"].fillna(...)` ישירות.'
+- אזור בלי ערכים נותן `NaN` בחציון, ולכן שרשרו עוד `fillna(0)`.
+solution: |
+  med = a.groupby("region")["bonus"].transform("median")
+  out = a.assign(bonus=a["bonus"].fillna(med).fillna(0))
+  result = out[["agent_id", "bonus"]]
+expected:
+  columns:
+  - agent_id
+  - bonus
+  rows:
+  - - A1
+    - 100.0
+  - - A2
+    - 200.0
+  - - A3
+    - 300.0
+  - - A4
+    - 0.0
+  - - A5
+    - 0.0
+  - - A6
+    - 50.0
+compare:
+  mode: ordered
+explanation: '`transform` שומר על צורת הטבלה ולכן מתאים להשלמה, בעוד `agg` היה מכווץ לשורה לאזור. הסדר
+  חשוב: קודם חציון הקבוצה, ורק בסוף ברירת מחדל גלובלית. בחירה של ערך מחליף היא החלטה עסקית שצריך לתעד:
+  חציון מעוות פחות מממוצע, אבל הוא מסתיר את העובדה שהערך הוחלף, ולכן לעיתים מוסיפים עמודת דגל `bonus_imputed`.'
+interviewer_checks: 'בודקים transform מול agg, ושהמועמד שואל איך מתעדים ערכים שהושלמו. בונוס: coalesce
+  מרובה שלבים.'
+spark_note: 'ב-Spark: `F.coalesce("bonus", F.percentile_approx("bonus", 0.5).over(Window.partitionBy("region")),
+  F.lit(0))`.'
+lessons:
+- m33-l6
+verified: '2026-12-15'
+status: ready

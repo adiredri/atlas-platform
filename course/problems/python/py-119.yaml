@@ -1,0 +1,90 @@
+id: py-119
+lang: python
+title_he: סדר הרצה של משימות (מיון טופולוגי)
+difficulty: hard
+topics:
+- dag
+- orchestration
+- python-dict
+- python-exception
+interview: true
+roles:
+- engineer
+- platform
+- architect
+python_prelude: |
+  ok = {"load_gold": ["build_silver", "build_dims"], "build_silver": ["ingest"], "build_dims": ["ingest"], "ingest": [], "notify": ["load_gold"]}
+  cyclic = {"a": ["b"], "b": ["c"], "c": ["a"], "d": []}
+  unknown = {"a": ["zzz"], "b": []}
+starter: |
+  def plan(deps):
+      # deps: {משימה: [משימות שהיא תלויה בהן]}
+      # החזירו רשימת משימות בסדר הרצה חוקי. בין כמה אפשרויות בוחרים את השם הקטן אלפביתית.
+      # תלות במשימה שאינה מוגדרת: ValueError שמתחיל במילה unknown. מעגל: ValueError שמתחיל במילה cycle.
+      ...
+python_epilogue: |
+  result = []
+  for name, g in [("ok", ok), ("cyclic", cyclic), ("unknown", unknown)]:
+      try:
+          out = ",".join(plan(g))
+      except ValueError as e:
+          out = "ERROR:" + str(e).split()[0]
+      result.append({"graph": name, "order": out})
+prompt: |-
+  כתבו `plan(deps)` שמחזירה סדר הרצה למשימות של DAG (כמו ב-Airflow או ב-Lakeflow Jobs). משימה רצה רק אחרי כל התלויות שלה. כשיש כמה משימות מוכנות באותו רגע, בוחרים את הקטנה אלפביתית (כדי שהתוצאה תהיה יציבה בין הרצות).
+
+  תלות במשימה שלא מוגדרת: `ValueError` שהודעתו מתחילה ב-`unknown`. אם יש מעגל: `ValueError` שהודעתו מתחילה ב-`cycle`.
+hints:
+- חשבו לכל משימה כמה תלויות לא הושלמו (in-degree), ובנו מיפוי הפוך "מי תלוי בי".
+- שמרו את המשימות המוכנות ב-`heapq` (או ברשימה ממוינת), והוציאו תמיד את הקטנה.
+- אם בסוף הוצאתם פחות משימות מהסך, נשארו משימות במעגל.
+solution: |
+  import heapq
+
+  def plan(deps):
+      for task, ds in deps.items():
+          for d in ds:
+              if d not in deps:
+                  raise ValueError(f"unknown dependency {d}")
+      waiting = {t: len(set(ds)) for t, ds in deps.items()}
+      children = {t: [] for t in deps}
+      for t, ds in deps.items():
+          for d in set(ds):
+              children[d].append(t)
+      ready = [t for t, n in waiting.items() if n == 0]
+      heapq.heapify(ready)
+      order = []
+      while ready:
+          t = heapq.heappop(ready)
+          order.append(t)
+          for c in children[t]:
+              waiting[c] -= 1
+              if waiting[c] == 0:
+                  heapq.heappush(ready, c)
+      if len(order) != len(deps):
+          raise ValueError("cycle detected")
+      return order
+expected:
+  columns:
+  - graph
+  - order
+  rows:
+  - - ok
+    - ingest,build_dims,build_silver,load_gold,notify
+  - - cyclic
+    - ERROR:cycle
+  - - unknown
+    - ERROR:unknown
+compare:
+  mode: ordered
+explanation: 'זה אלגוריתם Kahn: מוציאים משימות בלי תלויות פתוחות, ומפחיתים את המונה של מי שתלוי בהן. `heapq`
+  נותן סדר דטרמיניסטי (אחרת הסדר תלוי בסדר הכנסה), וזה חשוב ל-reproducibility של הרצות. אי-השוויון בין
+  מספר המשימות שיצאו לסך המשימות הוא הזיהוי של מעגל. שימו לב: בודקים תלות לא מוגדרת **לפני** האלגוריתם,
+  אחרת מקבלים `KeyError` מבלבל.'
+interviewer_checks: 'בודקים הכרת Kahn או DFS, זיהוי מעגלים, דטרמיניזם, ושגיאות ברורות. בונוס: איך מריצים
+  במקביל (שכבות/רמות) ומה קורה כשמשימה נכשלת.'
+spark_note: Airflow, Dagster ו-Lakeflow Jobs בונים בדיוק את הגרף הזה מ-`depends_on` ודוחים DAG עם מעגל
+  כבר בזמן ההגדרה.
+lessons: []
+verified: '2026-12-15'
+status: ready

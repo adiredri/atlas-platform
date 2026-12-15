@@ -1,0 +1,75 @@
+id: py-103
+lang: python
+title_he: חילוץ שדות משורות לוג עם regex
+difficulty: medium
+topics:
+- regex
+- data-quality
+- python-list
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import re
+  logs = [
+      "2026-12-01 10:15:03 INFO payment_id=P123 amount=1,250.50 status=OK",
+      "2026-12-01 10:15:09 WARN payment_id=P124 status=FAILED",
+      "2026-12-01 10:16:00 INFO heartbeat ok",
+      "2026-12-01 10:17:44 INFO payment_id=P125 amount=80 status=OK",
+      "2026-12-01 10:18:00 ERROR payment_id=P126 amount=abc status=OK",
+  ]
+starter: |
+  import re
+  # logs מוגדר כבר
+  result = []
+prompt: |-
+  מכל שורת לוג שמכילה `payment_id=...` חלצו: `payment_id`, `amount` (מספר; פסיקי אלפים מוסרים; אם אין שדה `amount` או שהערך אינו מספר, `None`) ו-`status`. שורות בלי `payment_id` מדלגים עליהן.
+
+  החזירו רשימת מילונים לפי סדר השורות.
+hints:
+- 'לכל שדה ביטוי נפרד: `re.search(r"payment_id=(\w+)", line)`. כך סדר השדות והיעדרם לא שוברים את הניתוח.'
+- 'לסכום: `amount=([\d,\.]+)`, ובדיקה אם התקבל התאמה. "abc" לא תתאים.'
+- הסירו פסיקים לפני `float`.
+solution: |
+  result = []
+  for line in logs:
+      pid = re.search(r"payment_id=(\w+)", line)
+      if not pid:
+          continue
+      amt = re.search(r"amount=([\d,]+(?:\.\d+)?)(?:\s|$)", line)
+      st = re.search(r"status=(\w+)", line)
+      result.append({
+          "payment_id": pid.group(1),
+          "amount": float(amt.group(1).replace(",", "")) if amt else None,
+          "status": st.group(1) if st else None,
+      })
+expected:
+  columns:
+  - payment_id
+  - amount
+  - status
+  rows:
+  - - P123
+    - 1250.5
+    - OK
+  - - P124
+    - null
+    - FAILED
+  - - P125
+    - 80.0
+    - OK
+  - - P126
+    - null
+    - OK
+compare:
+  mode: ordered
+explanation: 'ביטוי נפרד לכל שדה יציב יותר מביטוי אחד ענק שמניח סדר קבוע. מלכודת: `amount=([\d,\.]+)`
+  לבדו היה מתאים גם ל-`amount=,` או לערכים שבורים, לכן מגבילים את המבנה ומוודאים סיום. חילוץ מלוגים הוא
+  כלי חירום ולא חוזה: אם יש שליטה על המקור, מבקשים JSON.'
+interviewer_checks: בודקים שימוש בקבוצות לכידה, טיפול בהיעדר התאמה (`None`), והסתייגות על שבריריות של
+  regex.
+lessons:
+- m32-l5
+verified: '2026-12-15'
+status: ready

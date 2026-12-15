@@ -1,0 +1,93 @@
+id: py-099
+lang: python
+title_he: 'התאמת מקור ויעד: חסר, עודף, כפול וסכום שונה'
+difficulty: hard
+topics:
+- reconciliation
+- data-quality
+- python-dict
+- deduplication
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  source = [
+      {"payment_id": "P1", "amount": 100.00},
+      {"payment_id": "P2", "amount": 50.00},
+      {"payment_id": "P3", "amount": 75.50},
+      {"payment_id": "P4", "amount": 20.00},
+  ]
+  target = [
+      {"payment_id": "P1", "amount": 100.00},
+      {"payment_id": "P3", "amount": 75.00},
+      {"payment_id": "P4", "amount": 20.004},
+      {"payment_id": "P4", "amount": 20.004},
+      {"payment_id": "P9", "amount": 5.00},
+  ]
+starter: |
+  # source ו-target מוגדרים כבר
+  result = []
+prompt: |-
+  השוו את `source` ל-`target` והחזירו שורה לכל פער: `payment_id`, `issue`, `source_amount`, `target_amount`.
+
+  סוגי `issue`: `missing_in_target` (יש במקור ואין ביעד), `extra_in_target` (יש ביעד ואין במקור), `duplicate_in_target` (מפתח שמופיע ביעד יותר מפעם אחת; `target_amount` הוא הסכום של כל ההופעות), `amount_mismatch` (מפתח יחיד בשני הצדדים והפרש מוחלט **גדול מ-0.01**).
+
+  מפתח כפול ביעד מדווח רק כ-`duplicate_in_target`. ממיינים לפי `payment_id`.
+hints:
+- 'בנו שני מילונים: מקור לפי מפתח, ויעד כרשימה של סכומים לכל מפתח (`defaultdict(list)`).'
+- 'עברו על איחוד המפתחות, ובדקו את המקרים לפי הסדר: חסר, עודף, כפול, שונה.'
+- הפרש `abs(a - b) > 0.01`, כי השוואת float בשוויון תיכשל.
+solution: |
+  from collections import defaultdict
+  src = {r["payment_id"]: r["amount"] for r in source}
+  tgt = defaultdict(list)
+  for r in target:
+      tgt[r["payment_id"]].append(r["amount"])
+  result = []
+  for pid in sorted(set(src) | set(tgt)):
+      if pid not in tgt:
+          result.append({"payment_id": pid, "issue": "missing_in_target", "source_amount": src[pid], "target_amount": None})
+      elif pid not in src:
+          result.append({"payment_id": pid, "issue": "extra_in_target", "source_amount": None, "target_amount": sum(tgt[pid])})
+      elif len(tgt[pid]) > 1:
+          result.append({"payment_id": pid, "issue": "duplicate_in_target", "source_amount": src[pid], "target_amount": sum(tgt[pid])})
+      elif abs(src[pid] - tgt[pid][0]) > 0.01:
+          result.append({"payment_id": pid, "issue": "amount_mismatch", "source_amount": src[pid], "target_amount": tgt[pid][0]})
+expected:
+  columns:
+  - payment_id
+  - issue
+  - source_amount
+  - target_amount
+  rows:
+  - - P2
+    - missing_in_target
+    - 50.0
+    - null
+  - - P3
+    - amount_mismatch
+    - 75.5
+    - 75.0
+  - - P4
+    - duplicate_in_target
+    - 20.0
+    - 40.008
+  - - P9
+    - extra_in_target
+    - null
+    - 5.0
+compare:
+  mode: ordered
+explanation: 'ריקונסיליאציה היא מה שמוכיח שה-pipeline נכון. ארבעת הסוגים מכסים את מה שבאמת קורה: אובדן,
+  עודף, כפילות (הכי מסוכנת, כי הסכומים נראים "יותר") והבדלי סכום. סף סובלנות במקום שוויון מונע אזעקות
+  שווא מעיגול. שומרים את התוצאה כטבלה, לא רק כ-"נכשל".'
+interviewer_checks: 'בודקים סיווג מדויק של הפערים, התייחסות לכפילויות לפני השוואת סכומים, וסובלנות לנקודה
+  צפה. בונוס: ריקונסיליאציה לפי סכומי בקרה (count, sum) ולא רק לפי שורות.'
+spark_note: 'ב-Spark: `full outer join` על המפתח, ואחריו `when` שמסווג את הסוג, עם `count` לפני ה-join
+  כדי לזהות כפילויות.'
+lessons:
+- m31-l7
+verified: '2026-12-15'
+status: ready

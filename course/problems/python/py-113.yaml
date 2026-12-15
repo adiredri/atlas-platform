@@ -1,0 +1,59 @@
+id: py-113
+lang: python
+title_he: לאיזה partition מגיע כל מפתח (shuffle)
+difficulty: easy
+topics:
+- shuffle
+- data-skew
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  keys = ["A1", "A1", "A1", "A1", "A1", "A2", "B7", "C3", "D4"]
+  num_partitions = 5
+starter: |
+  # keys = המפתח של כל שורה. num_partitions = מספר ה-partitions אחרי shuffle
+  result = []
+prompt: |-
+  ב-shuffle כל שורה נשלחת ל-partition לפי hash של המפתח שלה. כאן ה-hash הוא פשוט: **סכום קודי התווים** של המפתח (`ord`) מודולו `num_partitions`.
+
+  החזירו שורה לכל partition מ-0 עד `num_partitions - 1` (גם partition ריק) עם `partition` ו-`rows`: כמה שורות הגיעו אליו.
+hints:
+- '`sum(ord(c) for c in key) % num_partitions` נותן את ה-partition של מפתח.'
+- התחילו מרשימת אפסים באורך `num_partitions`, כדי ש-partition ריק יופיע.
+- עברו על כל השורות והעלו את המונה של ה-partition שלהן.
+solution: |
+  counts = [0] * num_partitions
+  for k in keys:
+      counts[sum(ord(c) for c in k) % num_partitions] += 1
+  result = [{"partition": i, "rows": n} for i, n in enumerate(counts)]
+expected:
+  columns:
+  - partition
+  - rows
+  rows:
+  - - 0
+    - 2
+  - - 1
+    - 1
+  - - 2
+    - 0
+  - - 3
+    - 1
+  - - 4
+    - 5
+compare:
+  mode: ordered
+explanation: 'כל השורות של אותו מפתח נוחתות באותו partition, ולכן מפתח "חם" (A1 עם 5 שורות) יוצר partition
+  עמוס בעוד אחרים ריקים או קטנים: זה data skew. ה-stage מסתיים רק כשהמשימה האיטית ביותר מסתיימת, ולכן
+  skew מאריך את כל העבודה. כך מבינים למה "יש כוח עיבוד" לא מספיק כשהחלוקה לא מאוזנת.'
+interviewer_checks: 'בודקים שהמועמד מסביר איך shuffle ו-hash partitioning גורמים ל-skew. בונוס: salting,
+  AQE skew join, ו-repartition.'
+spark_note: ב-Spark ה-hash הוא `murmur3` על המפתח, ו-`spark.sql.shuffle.partitions` קובע את מספר ה-partitions.
+  AQE יכול לפצל partition מוטה אוטומטית.
+lessons:
+- m34-l4
+verified: '2026-12-15'
+status: ready

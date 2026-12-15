@@ -1,0 +1,101 @@
+id: py-082
+lang: python
+title_he: 'SCD2: בניית היסטוריה מזרם אירועים לא ממוין'
+difficulty: hard
+topics:
+- scd2
+- sorting-key
+- python-dict
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  events = [
+      {"agent_id": "A2", "tier": "gold",   "changed_at": "2026-03-10"},
+      {"agent_id": "A1", "tier": "silver", "changed_at": "2026-02-01"},
+      {"agent_id": "A1", "tier": "bronze", "changed_at": "2026-01-01"},
+      {"agent_id": "A1", "tier": "silver", "changed_at": "2026-02-15"},
+      {"agent_id": "A1", "tier": "gold",   "changed_at": "2026-05-01"},
+      {"agent_id": "A2", "tier": "silver", "changed_at": "2026-01-05"},
+  ]
+starter: |
+  # events מוגדר כבר (לא ממוין, וייתכנו אירועים שלא שינו כלום)
+  result = []
+prompt: |-
+  הגיע זרם אירועי דרגה (`tier`) לסוכנים, **בלי סדר**. בנו מהם טבלת היסטוריה בסגנון SCD2 עם העמודות `agent_id`, `tier`, `valid_from`, `valid_to`, `is_current`.
+
+  כללים: ממיינים לפי `changed_at`. אירוע שהדרגה בו זהה לדרגה שלפניו הוא רעש ומתעלמים ממנו (לא פותחים בשבילו שורה, ו-`valid_from` נשאר של האירוע הראשון). `valid_to` הוא היום שלפני תחילת הגרסה הבאה, ובגרסה האחרונה `None`. `is_current` נכון רק לאחרונה.
+
+  ממיינים את התוצאה לפי `agent_id` ואז `valid_from`.
+hints:
+- מיינו את כל האירועים לפי `(agent_id, changed_at)` ועברו עליהם לפי סוכן עם `itertools.groupby`.
+- בתוך סוכן, פתחו גרסה חדשה רק כשהדרגה שונה מהגרסה האחרונה שפתחתם.
+- אחרי שיש רשימת גרסאות לסוכן, `valid_to` של כל גרסה הוא (תחילת הבאה פחות יום), ולאחרונה `None`.
+solution: |
+  import datetime, itertools
+  ordered = sorted(events, key=lambda e: (e["agent_id"], e["changed_at"]))
+  result = []
+  for agent, grp in itertools.groupby(ordered, key=lambda e: e["agent_id"]):
+      versions = []
+      for e in grp:
+          if versions and versions[-1]["tier"] == e["tier"]:
+              continue
+          versions.append({"agent_id": agent, "tier": e["tier"], "valid_from": e["changed_at"]})
+      for i, v in enumerate(versions):
+          if i + 1 < len(versions):
+              nxt = datetime.date.fromisoformat(versions[i + 1]["valid_from"])
+              v["valid_to"] = (nxt - datetime.timedelta(days=1)).isoformat()
+              v["is_current"] = False
+          else:
+              v["valid_to"] = None
+              v["is_current"] = True
+          result.append(v)
+expected:
+  columns:
+  - agent_id
+  - tier
+  - valid_from
+  - valid_to
+  - is_current
+  rows:
+  - - A1
+    - bronze
+    - '2026-01-01'
+    - '2026-01-31'
+    - false
+  - - A1
+    - silver
+    - '2026-02-01'
+    - '2026-04-30'
+    - false
+  - - A1
+    - gold
+    - '2026-05-01'
+    - null
+    - true
+  - - A2
+    - silver
+    - '2026-01-05'
+    - '2026-03-09'
+    - false
+  - - A2
+    - gold
+    - '2026-03-10'
+    - null
+    - true
+compare:
+  mode: ordered
+explanation: 'שני דברים הופכים את זה לקשה מהתרגיל הקודם: הקלט לא ממוין (ממיינים לפי מפתח ותאריך לפני שמסתכלים
+  על "הקודם"), ויש אירועי רעש ("silver" אחרי "silver") שלא צריכים להפוך לגרסה. `itertools.groupby` עובד
+  רק על קלט שכבר ממוין לפי מפתח הקיבוץ, וזו שגיאה נפוצה. הפרשת הטווחים נעשית בשלב שני, אחרי שהרשימה סופית.'
+interviewer_checks: 'בודקים שהמועמד ממיין לפני groupby, מבדיל בין שינוי אמיתי לרעש, ומחשב valid_to מהגרסה
+  הבאה. בונוס: מה קורה כשאירוע מאוחר מגיע אחרי שההיסטוריה נבנתה (late-arriving data).'
+spark_note: 'ב-Spark: `lead(changed_at).over(Window.partitionBy("agent_id").orderBy("changed_at"))` נותן
+  את תחילת הגרסה הבאה, ו-`lag(tier)` מזהה רעש.'
+lessons:
+- m30-l9
+- m31-l7
+verified: '2026-12-15'
+status: ready

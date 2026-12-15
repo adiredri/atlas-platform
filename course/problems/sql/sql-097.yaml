@@ -1,0 +1,52 @@
+id: sql-097
+lang: sql
+title_he: כשלי גבייה לפי סיבה
+difficulty: medium
+topics:
+- data-quality
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: ספרו אירועי גבייה כושלים לפי failure_reason. החזירו failure_reason ו-events, רק לאירועים שיש להם סיבה, ממוינים
+  לפי events יורד ואז failure_reason.
+starter: |
+  SELECT failure_reason, COUNT(*) AS events
+  FROM payment_events
+  WHERE -- השלימו
+  GROUP BY failure_reason
+  ORDER BY events DESC, failure_reason;
+hints:
+- אירוע בלי כשל יש לו NULL.
+- סננו את מי שיש לו סיבה.
+- 'הצורה: failure_reason IS NOT NULL'
+solution: |
+  SELECT failure_reason, COUNT(*) AS events
+  FROM payment_events
+  WHERE failure_reason IS NOT NULL
+  GROUP BY failure_reason
+  ORDER BY events DESC, failure_reason;
+expected:
+  columns:
+  - failure_reason
+  - events
+  rows:
+  - - insufficient_funds
+    - 3
+  - - card_expired
+    - 1
+compare:
+  mode: ordered
+diagnostics: []
+explanation: התפלגות סיבות כשל היא בדיקת איכות בסיסית. אירועים כפולים (retry) עלולים לנפח אותה, ולכן כדאי להסיר
+  כפילויות קודם.
+interviewer_checks: בודקים אם המועמד חושב על כפילויות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l4
+verified: '2026-12-15'
+status: ready

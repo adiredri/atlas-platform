@@ -1,0 +1,74 @@
+id: py-098
+lang: python
+title_he: 'צינור generators עצל: כמה שורות נקראו באמת'
+difficulty: medium
+topics:
+- generator
+- lazy-evaluation
+- iterator
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import itertools
+  consumed = {"n": 0}
+  LINES = ["id,amount", "P1,100", "oops", "P2,abc", "P3,50", "P4,70", "P5,10", "P6,5"]
+
+  def read_lines():
+      for line in LINES:
+          consumed["n"] += 1
+          yield line
+starter: |
+  def first_valid(lines, k):
+      # lines: iterator של שורות טקסט (השורה הראשונה היא כותרת)
+      # החזירו רשימה של עד k מילונים {"id": ..., "amount": float} מהשורות התקינות
+      ...
+python_epilogue: |
+  out = first_valid(read_lines(), 2)
+  result = {"found": len(out), "ids": ",".join(r["id"] for r in out), "lines_read": consumed["n"]}
+prompt: |-
+  כתבו `first_valid(lines, k)`: מדלגת על שורת הכותרת, מנתחת כל שורה `id,amount`, מדלגת על שורות פגומות (אין בדיוק שני שדות, או שהסכום אינו מספר), ומחזירה את `k` השורות התקינות הראשונות.
+
+  האתגר: לקרוא **כמה שפחות שורות** מהמקור. הבדיקה מדווחת בעמודה `lines_read` כמה שורות הקורא באמת הפיק. פתרון שטוען הכול לרשימה קודם ייכשל.
+hints:
+- 'בנו שרשרת של generator expressions או פונקציות generator: ניתוח, סינון, ואז `islice`.'
+- '`next(lines)` אחד מדלג על הכותרת. `itertools.islice(gen, k)` עוצר אחרי k תוצאות.'
+- אל תעשו `list(lines)` ואל תעשו `len(...)` על ה-iterator לפני הסוף.
+solution: |
+  def parse(lines):
+      for line in lines:
+          parts = line.split(",")
+          if len(parts) != 2:
+              continue
+          try:
+              yield {"id": parts[0], "amount": float(parts[1])}
+          except ValueError:
+              continue
+
+  def first_valid(lines, k):
+      next(lines)
+      return list(itertools.islice(parse(lines), k))
+expected:
+  columns:
+  - found
+  - ids
+  - lines_read
+  rows:
+  - - 2
+    - P1,P3
+    - 5
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: 'generators הם "משיכה" ולא "דחיפה": כל שלב מבקש מהשלב שלפניו רק מה שהוא צריך, ולכן `islice`
+  עוצר את כל השרשרת אחרי k תוצאות. זה ההבדל בין לקרוא 5 שורות ל-8 (או 8 מיליון). אותו עיקרון עומד מאחורי
+  lazy evaluation ב-Spark, שם שום דבר לא רץ עד `action`.'
+interviewer_checks: 'בודקים שהמועמד מסביר את מודל המשיכה, לא הופך ל-list באמצע, וזוכר ש-generator הוא
+  חד-פעמי. בונוס: זיכרון קבוע מול O(n).'
+spark_note: ב-Spark `transformations` הם עצלים וה-`action` (כמו `take(k)`) מפעיל אותם. `limit` ו-`take`
+  מאפשרים לעצור מוקדם בדומה ל-`islice`.
+lessons:
+- m31-l1
+verified: '2026-12-15'
+status: ready

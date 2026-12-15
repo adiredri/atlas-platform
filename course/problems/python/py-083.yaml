@@ -1,0 +1,71 @@
+id: py-083
+lang: python
+title_he: הגרסה האחרונה של כל תשלום ב-pandas
+difficulty: easy
+topics:
+- pandas
+- dataframe
+- deduplication
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  df = pd.DataFrame({
+      "payment_id": ["P1", "P1", "P2", "P2", "P3"],
+      "amount": [100.0, 110.0, 50.0, 55.0, 70.0],
+      "updated_at": ["2026-12-01", "2026-12-02", "2026-12-01", "2026-12-01", "2026-12-03"],
+      "source_file": ["f1.csv", "f2.csv", "f1.csv", "f3.csv", "f2.csv"],
+  })
+starter: |
+  import pandas as pd
+  # df מוגדר כבר
+  result = df
+prompt: |-
+  בטבלה `df` יש כמה גרסאות לאותו `payment_id`. השאירו שורה אחת לכל תשלום: זו עם `updated_at` הגדול ביותר, ובתיקו זו עם `source_file` הגדול יותר.
+
+  החזירו DataFrame עם כל העמודות, ממוין לפי `payment_id`, עם אינדקס נקי (`reset_index(drop=True)`).
+hints:
+- מיינו את הטבלה כך שהגרסה הטובה ביותר של כל תשלום תהיה האחרונה בקבוצה שלו.
+- '`sort_values(["updated_at", "source_file"])` ואז `drop_duplicates("payment_id", keep="last")`.'
+- בסוף מיינו לפי `payment_id` והחזירו עם `reset_index(drop=True)`.
+solution: |
+  result = (
+      df.sort_values(["updated_at", "source_file"])
+        .drop_duplicates("payment_id", keep="last")
+        .sort_values("payment_id")
+        .reset_index(drop=True)
+  )
+expected:
+  columns:
+  - payment_id
+  - amount
+  - updated_at
+  - source_file
+  rows:
+  - - P1
+    - 110.0
+    - '2026-12-02'
+    - f2.csv
+  - - P2
+    - 55.0
+    - '2026-12-01'
+    - f3.csv
+  - - P3
+    - 70.0
+    - '2026-12-03'
+    - f2.csv
+compare:
+  mode: ordered
+explanation: '`drop_duplicates` בלי מיון קודם שומר את השורה הראשונה שהופיעה, כלומר תלוי בסדר הקלט. מיון
+  מפורש עם שובר שוויון והחלטה על `keep` הופכים את התוצאה לדטרמיניסטית. ב-SQL זה `ROW_NUMBER() OVER (PARTITION
+  BY ... ORDER BY ... DESC) = 1`.'
+interviewer_checks: 'בודקים שיש שובר שוויון מפורש ושהמועמד לא סומך על סדר הקלט. בונוס: מקביל ב-SQL ובחלון
+  של Spark.'
+spark_note: ב-Spark `dropDuplicates` לא מבטיח איזו שורה תישאר. משתמשים ב-`row_number()` מעל חלון ממוין.
+lessons:
+- m30-l9
+- m33-l6
+verified: '2026-12-15'
+status: ready
