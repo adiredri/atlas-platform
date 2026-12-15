@@ -10,6 +10,6 @@ aliases: []
 short: חלק מ-topic שהוא יומן עם סדר קבוע. הסדר מובטח רק בתוך מחיצה, והמקביליות מוגבלת על ידי מספרן.
 lessons: []
 see:
-- kafka-topic
-- kafka-offset
+- topic
+- offset
 status: stub
