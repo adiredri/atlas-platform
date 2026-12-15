@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import re
+
 from .common import Content, schema_errors
 
 
@@ -83,6 +85,26 @@ def check(c: Content) -> None:
         if isinstance(d.data, dict) and d.path.stem != d.data.get("id"):
             c.error("schema", d.path, f"file name must be <id>.yaml (id is {d.data.get('id')!r})")
 
+    for name, d in c.datasets.items():
+        for e in schema_errors("dataset", d.data):
+            c.error("schema", d.path, e)
+        if isinstance(d.data, dict):
+            if d.path.stem != d.data.get("name"):
+                c.error(
+                    "schema",
+                    d.path,
+                    f"file name must be <name>.yaml (name is {d.data.get('name')!r})",
+                )
+            _check_rows(c, d.path, d.data)
+            if isinstance(d.data.get("name"), str) and re.match(
+                r"^(sql|py|design)-[0-9]{3}$", d.data["name"]
+            ):
+                c.error(
+                    "schema",
+                    d.path,
+                    "a shared dataset cannot be named like a problem id (inline datasets use the problem id)",
+                )
+
     for pid, d in c.problems.items():
         for e in schema_errors("problem", d.data):
             c.error("schema", d.path, e)
@@ -100,6 +122,8 @@ def check(c: Content) -> None:
                     d.path,
                     f"lang {d.data.get('lang')} problems live in problems/{lang_dir}/",
                 )
+            if isinstance(d.data.get("inline_dataset"), dict):
+                _check_rows(c, d.path, d.data["inline_dataset"])
             prefix = {"sql": "sql-", "python": "py-", "design": "design-"}.get(d.data.get("lang"))
             if prefix and not str(d.data.get("id", "")).startswith(prefix):
                 c.error(
@@ -111,3 +135,23 @@ def check(c: Content) -> None:
     for tid, d in c.tables.items():
         for e in schema_errors("table", d.data):
             c.error("schema", d.path, e)
+
+
+def _check_rows(c: Content, path, dataset: dict) -> None:
+    """Every row has one cell per column (the schema cannot express that)."""
+    tables = dataset.get("tables")
+    if not isinstance(tables, dict):
+        return
+    for tname, t in tables.items():
+        if (
+            isinstance(t, dict)
+            and isinstance(t.get("columns"), list)
+            and isinstance(t.get("rows"), list)
+        ):
+            n = len(t["columns"])
+            for i, row in enumerate(t["rows"]):
+                if isinstance(row, list) and len(row) != n:
+                    c.error(
+                        "schema", path, f"table {tname}: row {i} has {len(row)} cells, expected {n}"
+                    )
+                    break

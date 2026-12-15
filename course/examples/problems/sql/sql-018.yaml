@@ -1,0 +1,57 @@
+id: sql-018
+lang: sql
+title_he: הגרסה האחרונה של כל תשלום עם QUALIFY
+difficulty: easy
+topics: [window-function, deduplication]
+interview: false
+roles: [analytics_engineer, engineer]
+engine: duckdb
+inline_dataset:
+  tables:
+    payment_versions:
+      columns:
+        - {name: payment_id, type: TEXT}
+        - {name: status, type: TEXT}
+        - {name: updated_at, type: TIMESTAMP}
+      rows:
+        - [P-1, PENDING, "2026-12-01 09:00:00"]
+        - [P-1, PAID, "2026-12-02 10:00:00"]
+        - [P-2, PAID, "2026-12-02 10:05:00"]
+        - [P-3, HELD, "2026-12-02 11:00:00"]
+        - [P-3, REVERSED, "2026-12-04 07:45:00"]
+prompt: >-
+  בטבלה payment_versions יש כמה גרסאות לחלק מהתשלומים. החזירו את הגרסה האחרונה של כל תשלום
+  (payment_id ו-status), ממוין לפי payment_id. השתמשו ב-QUALIFY, שקיים ב-DuckDB וב-Databricks
+  אבל לא ב-SQLite.
+starter: |
+  -- QUALIFY filters on a window function, without a CTE
+  SELECT payment_id, status
+  FROM payment_versions
+  ORDER BY payment_id;
+hints:
+  - איך מגדירים "הגרסה האחרונה" של תשלום? לפי איזו עמודה מסדרים?
+  - ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC) נותן 1 לגרסה האחרונה.
+  - ב-QUALIFY כותבים את התנאי על פונקציית החלון ישירות, אחרי ה-FROM וה-WHERE.
+solution: |
+  SELECT payment_id, status
+  FROM payment_versions
+  QUALIFY ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC) = 1
+  ORDER BY payment_id;
+expected:
+  columns: [payment_id, status]
+  rows:
+    - [P-1, PAID]
+    - [P-2, PAID]
+    - [P-3, REVERSED]
+compare:
+  mode: ordered
+diagnostics:
+  - when: {type: row_count, gt: 3}
+    message_he: יש יותר משלוש שורות, כלומר נשארו גרסאות ישנות. ודאו שהתנאי על ROW_NUMBER הוא = 1.
+  - when: {type: missing_row, row: [P-3, REVERSED]}
+    message_he: התשלום P-3 עבר לסטטוס REVERSED בגרסה האחרונה שלו. בדקו שאתם מסדרים לפי updated_at בסדר יורד.
+explanation: QUALIFY הוא לחלונות מה ש-HAVING הוא לקיבוץ, תנאי שמסנן אחרי חישוב הפונקציה. הוא מחליף את ה-CTE עם ROW_NUMBER מהשאלה הקודמת, בשורה אחת.
+spark_note: QUALIFY נתמך ב-Databricks SQL, ב-DuckDB וב-Snowflake. ב-SQLite ובחלק מהמנועים צריך CTE עם ROW_NUMBER.
+lessons: [m05-l3]
+verified: "2026-12-15"
+status: ready
