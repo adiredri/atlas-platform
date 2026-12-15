@@ -1,0 +1,72 @@
+id: py-101
+lang: python
+title_he: 'חלוקת קופה באגורות: שיטת השארית הגדולה'
+difficulty: hard
+topics:
+- python-function
+- sorting-key
+- decimal-type
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  pool_cents = 100
+  weights = {"A": 1, "B": 1, "C": 1, "D": 4}
+starter: |
+  def allocate(pool_cents, weights):
+      # החזירו מילון {מפתח: אגורות (int)} שסכומו pool_cents בדיוק
+      ...
+python_epilogue: |
+  alloc = allocate(pool_cents, weights)
+  result = [{"agent": k, "cents": alloc[k]} for k in sorted(alloc)] + [{"agent": "TOTAL", "cents": sum(alloc.values())}]
+prompt: |-
+  יש קופת בונוס של `pool_cents` אגורות שמחלקים בין סוכנים לפי `weights`. אסור לאבד או להמציא אגורה: סכום החלוקה חייב להיות בדיוק `pool_cents`, וכל חלק הוא מספר שלם.
+
+  השיטה: קודם נותנים לכל אחד את הערך השלם (רצפה) של חלקו המדויק, ואת האגורות שנותרו מחלקים אחת-אחת לבעלי **השארית העשרונית הגדולה ביותר**. בתיקו בשארית, מי שהמפתח שלו קטן יותר אלפביתית מקבל קודם.
+
+  הבדיקה מציגה את החלק של כל סוכן ושורת `TOTAL`.
+hints:
+- חישבו `exact = pool * w / total` לכל סוכן, וקחו `floor`. אפשר לעבוד במספרים שלמים עם `divmod`, כדי לא
+  להיפגע מ-float.
+- מספר האגורות שנשארו הוא `pool - sum(floors)`. מיינו את הסוכנים לפי (שארית יורדת, מפתח עולה).
+- הוסיפו אגורה אחת לכל אחד מה-r הראשונים ברשימה הממוינת.
+solution: |
+  def allocate(pool_cents, weights):
+      total = sum(weights.values())
+      base, rem = {}, {}
+      for k, w in weights.items():
+          base[k], rem[k] = divmod(pool_cents * w, total)
+      left = pool_cents - sum(base.values())
+      order = sorted(weights, key=lambda k: (-rem[k], k))
+      for k in order[:left]:
+          base[k] += 1
+      return base
+expected:
+  columns:
+  - agent
+  - cents
+  rows:
+  - - A
+    - 15
+  - - B
+    - 14
+  - - C
+    - 14
+  - - D
+    - 57
+  - - TOTAL
+    - 100
+compare:
+  mode: ordered
+explanation: 'חלוקה פשוטה עם `round` לכל חלק לא מבטיחה סכום נכון: ב-100 אגורות בין שלושה שווים מקבלים
+  33+33+33=99. שיטת השארית הגדולה (Hamilton) מבטיחה סכום מדויק ויוצרת תוצאה דטרמיניסטית עם שובר שוויון
+  מפורש. עבודה ב-`divmod` על מספרים שלמים נמנעת מבעיות float. זו אותה בעיה של חלוקת מע"מ, עמלות ו-allocation
+  ב-FinOps.'
+interviewer_checks: 'בודקים שהמועמד מבין למה round לא מספיק, משתמש בשלמים לכסף, ומגדיר שובר שוויון. בונוס:
+  `Decimal` ו-`ROUND_HALF_EVEN` (עיגול בנקאי).'
+lessons:
+- m31-l8
+verified: '2026-12-15'
+status: ready
