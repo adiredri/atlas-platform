@@ -1,0 +1,80 @@
+id: py-051
+lang: python
+title_he: הסתרת סודות לפני כתיבה ללוג
+difficulty: easy
+topics:
+- secrets-management
+- python-dict
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  config = {
+      "db_host": "warehouse.internal",
+      "db_password": "s3cr3t!",
+      "api_token": "tok_12345",
+      "batch_size": 500,
+      "Client_Secret": "abc",
+      "retries": 3,
+  }
+  SECRET_WORDS = ("password", "token", "secret", "key")
+starter: |
+  def mask(cfg):
+      ...
+python_epilogue: |
+  masked = mask(config)
+  result = [(k, masked[k]) for k in config]
+  result.append(("original_password_intact", config["db_password"] == "s3cr3t!"))
+prompt: לפני שמדפיסים תצורה ללוג צריך להסתיר סודות. כתבו `mask(cfg)` שמחזירה **עותק** של `cfg` שבו כל
+  ערך של מפתח שהשם שלו מכיל (בלי הבדל בין אותיות גדולות לקטנות) `password`, `token`, `secret` או `key`
+  מוחלף ב-`"***"`. שאר הערכים נשארים. המילון המקורי לא משתנה.
+hints:
+- 'בדקו כל מפתח באותיות קטנות: `k.lower()`.'
+- '`any(word in k.lower() for word in SECRET_WORDS)` עונה אם המפתח רגיש.'
+- בנו dict חדש עם comprehension. אל תכתבו לתוך `cfg`.
+solution: |
+  def mask(cfg):
+      return {
+          k: "***" if any(w in k.lower() for w in SECRET_WORDS) else v
+          for k, v in cfg.items()
+      }
+expected:
+  columns:
+  - key
+  - value
+  rows:
+  - - db_host
+    - warehouse.internal
+  - - db_password
+    - '***'
+  - - api_token
+    - '***'
+  - - batch_size
+    - 500
+  - - Client_Secret
+    - '***'
+  - - retries
+    - 3
+  - - original_password_intact
+    - true
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - db_password
+    - s3cr3t!
+  message_he: הסיסמה נשארה גלויה. בדקו את שם המפתח, והזכרו שצריך להתעלם מאותיות גדולות.
+explanation: 'סודות דולפים בעיקר דרך לוגים, הודעות שגיאה ו-traceback. החוק הוא ש"לא מדפיסים תצורה כמות
+  שהיא", וההסתרה היא לפי שם המפתח (allowlist של שמות רגישים), עם התעלמות מאותיות. עותק חדש חשוב: הפונקציה
+  שרק מדפיסה לא אמורה לשנות את התצורה שהקוד ממשיך להשתמש בה. כל זה רשת ביטחון, ולא תחליף לשמירת סודות
+  ב-Key Vault או במשתני סביבה של הסביבה.'
+interviewer_checks: בודקים שהמועמד לא מדפיס סודות, מבין שהסתרה היא רשת ביטחון, ויודע איפה סודות אמורים
+  לחיות (secret scope, Key Vault, ולא בקוד).
+lessons:
+- m32-l8
+verified: '2026-12-15'
+status: ready

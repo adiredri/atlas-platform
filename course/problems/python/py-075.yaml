@@ -1,0 +1,80 @@
+id: py-075
+lang: python
+title_he: קריאת תלויות מ-pyproject.toml
+difficulty: easy
+topics:
+- python-wheel
+- python-module
+interview: false
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  import tomllib
+
+  text = '''
+  [project]
+  name = "commissions-pipeline"
+  version = "0.3.1"
+  requires-python = ">=3.11"
+  dependencies = [
+      "pandas>=2.2",
+      "pyyaml==6.0.2",
+      "requests[socks]>=2.31,<3",
+  ]
+
+  [project.optional-dependencies]
+  dev = ["pytest>=8", "ruff"]
+  '''
+starter: |
+  # text מוגדר כבר
+  result = []
+prompt: '`text` הוא תוכן קובץ `pyproject.toml`. פרסו אותו עם `tomllib` והחזירו `(group, name)` לכל תלות:
+  `group` הוא `runtime` לתלויות של `[project] dependencies`, או שם הקבוצה מתוך `[project.optional-dependencies]`.
+  `name` הוא שם החבילה בלבד, בלי גרסה ובלי extras. מיינו את התוצאה.'
+hints:
+- '`tomllib.loads(text)` מחזיר dict. התלויות ב-`cfg["project"]["dependencies"]`.'
+- הקבוצות האופציונליות ב-`cfg["project"]["optional-dependencies"]`, מילון של קבוצה לרשימה.
+- 'שם החבילה הוא התחילית של המחרוזת: `re.match(r"[A-Za-z0-9_.-]+", spec).group(0)`.'
+solution: |
+  import re
+
+  project = tomllib.loads(text)["project"]
+
+
+  def name_of(spec):
+      return re.match(r"[A-Za-z0-9_.-]+", spec).group(0)
+
+
+  rows = [("runtime", name_of(d)) for d in project["dependencies"]]
+  for group, deps in project.get("optional-dependencies", {}).items():
+      rows += [(group, name_of(d)) for d in deps]
+  result = sorted(rows)
+expected:
+  columns:
+  - group
+  - name
+  rows:
+  - - dev
+    - pytest
+  - - dev
+    - ruff
+  - - runtime
+    - pandas
+  - - runtime
+    - pyyaml
+  - - runtime
+    - requests
+compare:
+  mode: ordered
+explanation: '`pyproject.toml` הוא המקום האחד שבו פרויקט Python מצהיר על שמו, גרסתו, גרסת Python הנתמכת
+  והתלויות שלו, ו-`tomllib` (מובנה מ-Python 3.11) קורא אותו בלי התקנה. מפרידים תלויות הרצה מתלויות פיתוח
+  (`dev`) כדי שסביבת פרודקשן לא תסחוב את pytest ו-ruff. מפרט תלות כולל תנאי גרסה ו-extras (`requests[socks]>=2.31`),
+  ולכן שם החבילה נשלף בתבנית ולא בפיצול תמים.'
+interviewer_checks: בודקים שהמועמד מכיר pyproject.toml כמקור אמת, מבדיל runtime מ-dev, ומודע שגרסאות צריכות
+  טווח ולא נעילה עיוורת.
+lessons:
+- m35-l3
+verified: '2026-12-15'
+status: ready

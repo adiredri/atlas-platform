@@ -1,0 +1,15 @@
+id: json-lines
+en: JSON Lines (JSONL)
+he: קובץ JSON שורה-שורה
+kind: format
+domains:
+- ingestion
+- languages
+tier: 2
+icon: null
+aliases: []
+short: פורמט שבו כל שורה בקובץ היא אובייקט JSON שלם. אפשר להוסיף שורות בסוף ולקרוא כל שורה בנפרד.
+lessons:
+- m32-l3
+see: []
+status: ready

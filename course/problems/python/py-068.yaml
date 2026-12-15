@@ -1,0 +1,86 @@
+id: py-068
+lang: python
+title_he: 'צנרת עצלה: שום דבר לא רץ עד שצורכים'
+difficulty: medium
+topics:
+- lazy-evaluation
+- generator
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  calls = []
+
+
+  def parse(line):
+      calls.append(line)
+      return float(line)
+
+
+  lines = ["10", "20", "30", "40", "50"]
+starter: |
+  def pipeline(lines):
+      ...
+python_epilogue: |
+  it = pipeline(lines)
+  before = len(calls)
+  first = next(it)
+  after_first = len(calls)
+  rest = list(it)
+  result = [
+      ("calls_before", before),
+      ("first", first),
+      ("calls_after_first", after_first),
+      ("total_calls", len(calls)),
+      ("rest", str(rest)),
+  ]
+prompt: 'כתבו `pipeline(lines)` שמחזירה **איטרטור עצל**: מפענחת כל שורה עם `parse` (שרושמת כל קריאה ל-`calls`),
+  שומרת רק ערכים גדולים מ-15, ומכפילה כל ערך ב-2. הקריאה ל-`pipeline` עצמה אינה מפענחת דבר. הקוד שבודק
+  אתכם מודד כמה קריאות ל-`parse` בוצעו לפני הצריכה, אחרי הערך הראשון, ובסוף.'
+hints:
+- רשימת comprehension `[...]` מחשבת הכול מיד. ביטוי generator עם סוגריים עגולים `(...)` לא.
+- 'שרשרו שלושה generators: פענוח, סינון, הכפלה. כל אחד קורא מהקודם לפי דרישה.'
+- החזירו את ה-generator האחרון, בלי `list(...)`.
+solution: |
+  def pipeline(lines):
+      parsed = (parse(x) for x in lines)
+      big = (v for v in parsed if v > 15)
+      return (v * 2 for v in big)
+expected:
+  columns:
+  - check
+  - value
+  rows:
+  - - calls_before
+    - 0
+  - - first
+    - 40.0
+  - - calls_after_first
+    - 2
+  - - total_calls
+    - 5
+  - - rest
+    - '[60.0, 80.0, 100.0]'
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: check
+    key: calls_before
+    col: value
+    equals: 5
+  message_he: הכול חושב כבר בקריאה ל-pipeline. השתמשו בביטויי generator (סוגריים עגולים) ולא ב-list comprehension.
+explanation: 'generator עצל מחשב ערך רק כשמבקשים אותו, ולכן "הגדרת" הצנרת כמעט חינמית וה"פעולה" (`next`
+  או `list`) היא זו שמריצה אותה. זה בדיוק מודל ה-transformation וה-action של Spark: `filter` ו-`select`
+  רק בונים תוכנית, ו-`count` או `write` מריצים אותה. היתרון הוא שהמנוע רואה את כל התוכנית ויכול למטב (לדחוף
+  סינון קרוב למקור). החיסרון הוא באגים שמתגלים רק בפעולה, ושחישוב חוזר אם צורכים את אותה צנרת פעמיים.'
+interviewer_checks: בודקים שהמועמד מסביר lazy מול eager, מזהה transformation לעומת action ב-Spark, ומודע
+  לסיכון של חישוב חוזר (cache).
+spark_note: 'ב-Spark: `df.filter(...).select(...)` לא מריצים דבר. רק `count()`, `collect()`, `write` או
+  `show()` מפעילים את התוכנית. `explain()` מראה אותה בלי להריץ. בלי `cache()`, כל action מחשב מחדש מהמקור.'
+lessons:
+- m34-l2
+verified: '2026-12-15'
+status: ready

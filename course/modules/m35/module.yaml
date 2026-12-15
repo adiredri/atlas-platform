@@ -1,0 +1,23 @@
+id: m35
+order: 115
+stage: processing
+coverage: part
+title_he: הנדסת תוכנה בפייתון
+title_en: Software engineering in Python
+summary: 'מה הופך קוד נתונים למוצר: בדיקות עם pytest, אימות עם pydantic, אריזה, טיפוסים, תצפיתיות, מבנה פרויקט, אידמפוטנטיות ונקודות כניסה.'
+lessons:
+- m35-l1
+- m35-l2
+- m35-l3
+- m35-l4
+- m35-l5
+- m35-l6
+- m35-l7
+- m35-l8
+roles:
+  analyst: 1
+  analytics_engineer: 3
+  engineer: 3
+  platform: 3
+  architect: 2
+  head: 2

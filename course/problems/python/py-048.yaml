@@ -1,0 +1,83 @@
+id: py-048
+lang: python
+title_he: שליפת כל הדפים מ-API עם cursor
+difficulty: medium
+topics:
+- rest-api
+- pagination
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  _PAGES = {
+      None: {"items": [{"id": "P001"}, {"id": "P002"}], "next": "c2"},
+      "c2": {"items": [{"id": "P003"}, {"id": "P002"}], "next": "c3"},
+      "c3": {"items": [], "next": "c4"},
+      "c4": {"items": [{"id": "P004"}], "next": None},
+  }
+  calls = []
+
+
+  def fetch_page(cursor=None):
+      calls.append(cursor)
+      return _PAGES[cursor]
+starter: |
+  def fetch_all():
+      ...
+python_epilogue: |
+  ids = fetch_all()
+  result = [("ids", ",".join(ids)), ("calls", len(calls))]
+prompt: |-
+  `fetch_page(cursor)` מדמה API עם עימוד: היא מחזירה `{"items": [...], "next": <cursor או None>}`. הקריאה הראשונה היא עם `cursor=None`. כתבו `fetch_all()` שעוברת על כל הדפים עד ש-`next` הוא `None` ומחזירה את מזהי (`id`) הפריטים בלי כפילויות, לפי סדר ההופעה הראשונה.
+
+  שימו לב: אחד הדפים יכול להגיע ריק ועדיין יש אחריו דפים נוספים, ופריט יכול להופיע בשני דפים. הקוד שבודק אתכם סופר גם כמה קריאות בוצעו.
+hints:
+- 'לולאת while: קראו דף, צרו ממנו את הפריטים, וקחו את `page["next"]` לקריאה הבאה.'
+- תנאי העצירה הוא `next is None`, לא דף ריק.
+- השתמשו בקבוצה `seen` כדי לדלג על מזהה שכבר נאסף, וברשימה לשמירת הסדר.
+solution: |
+  def fetch_all():
+      ids = []
+      seen = set()
+      cursor = None
+      while True:
+          page = fetch_page(cursor)
+          for item in page["items"]:
+              if item["id"] not in seen:
+                  seen.add(item["id"])
+                  ids.append(item["id"])
+          cursor = page["next"]
+          if cursor is None:
+              break
+      return ids
+expected:
+  columns:
+  - check
+  - value
+  rows:
+  - - ids
+    - P001,P002,P003,P004
+  - - calls
+    - 4
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: check
+    key: calls
+    col: value
+    equals: 3
+  message_he: עצרתם בדף הריק, ולכן פספסתם את הדף האחרון. תנאי העצירה הוא `next is None`, לא דף בלי פריטים.
+explanation: 'תנאי עצירה בעימוד נקבע לפי האות של ה-API (`next` ריק), לא לפי תוכן הדף: דף ריק באמצע הוא
+  תופעה אמיתית כשהנתונים נמחקים בזמן הקריאה. עימוד לפי cursor עדיף על offset, כי הוא יציב כשנוספות שורות
+  באמצע הסריקה. הכפילויות מגיעות מאותו מקור: נתונים שזזים בין דפים. לכן dedupe הוא חלק מהקורא ולא משהו
+  שמקווים שלא יקרה.'
+interviewer_checks: בודקים שהמועמד לא עוצר על דף ריק, מכיר את ההבדל בין cursor ל-offset, חושב על כפילויות
+  וגם על rate limit.
+lessons:
+- m32-l6
+verified: '2026-12-15'
+status: ready

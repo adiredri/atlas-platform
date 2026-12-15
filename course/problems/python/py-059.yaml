@@ -1,0 +1,74 @@
+id: py-059
+lang: python
+title_he: ה-join שמכפיל סכומים
+difficulty: hard
+topics:
+- join
+- deduplication
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P001", "P002", "P003"],
+      "agent_id": ["A01", "A02", "A01"],
+      "amount": [100.0, 200.0, 50.0],
+  })
+  agents = pd.DataFrame({
+      "agent_id": ["A01", "A01", "A02"],
+      "region": ["North", "North", "South"],
+      "loaded_at": ["2026-12-01", "2026-12-02", "2026-12-01"],
+  })
+starter: |
+  # payments ו-agents מוגדרים כבר
+  result = payments
+prompt: 'חשבו סך סכומים לכל אזור (`region`): החזירו `region` ו-`total`. בטבלת `agents` אותו סוכן נטען
+  פעמיים (יש לו שתי שורות עם `loaded_at` שונה), ואם תחברו כמו שהיא כל תשלום שלו יספר פעמיים. השאירו לכל
+  סוכן רק את הגרסה האחרונה (`loaded_at` הגדול), ורק אז חברו. הוסיפו ל-merge בדיקה שהחיבור הוא "רבים לאחד".'
+hints:
+- חברו קודם בלי טיפול, וראו את הסכום של North. הוא יוצא כפול.
+- '`agents.sort_values("loaded_at").drop_duplicates("agent_id", keep="last")` משאיר שורה אחת לסוכן.'
+- '`merge(..., validate="many_to_one")` זורק שגיאה אם הצד הימני לא ייחודי. אחר כך `groupby("region")`
+  וסכום.'
+solution: |
+  latest = agents.sort_values("loaded_at").drop_duplicates("agent_id", keep="last")
+  m = payments.merge(latest, on="agent_id", how="left", validate="many_to_one")
+  result = (
+      m.groupby("region", as_index=False)["amount"]
+      .sum()
+      .rename(columns={"amount": "total"})
+  )
+expected:
+  columns:
+  - region
+  - total
+  rows:
+  - - North
+    - 150.0
+  - - South
+    - 200.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - North
+    - 300.0
+  message_he: הסכום של North יצא כפול (300 במקום 150). בטבלת הסוכנים יש כפילויות, וה-join שכפל כל תשלום.
+explanation: 'join שבו אף אחד מהצדדים לא ייחודי על מפתח החיבור הוא "מוצר קרטזי חלקי": כל תשלום מוכפל במספר
+  השורות התואמות, וסכומים מתנפחים בלי שום שגיאה. זו אחת התקלות השקטות והנפוצות ביותר בניתוח נתונים. ההגנה:
+  למנוע כפילויות לפני החיבור, ולהצהיר על הציפייה עם `validate="many_to_one"` כדי שהקוד ייכשל חזק במקום
+  לייצר מספר שגוי. ב-SQL אותה בדיקה היא `COUNT(*) = COUNT(DISTINCT key)` על הצד הימני.'
+interviewer_checks: 'בודקים שהמועמד מכיר את הסימפטום (סכום מנופח אחרי join), בודק ייחודיות לפני חיבור,
+  ומשתמש ב-validate. בונוס: SCD2 והשאלה איזו גרסה נכונה לתאריך התשלום.'
+spark_note: ב-Spark אין `validate`, ולכן בודקים ייחודיות ידנית (`groupBy(key).count().filter("count >
+  1")`) לפני ה-join. שם הכפלה כזאת גם מנפחת את ה-shuffle.
+lessons:
+- m33-l4
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,79 @@
+- id: iq-dq-01
+  round: quality
+  level: 3
+  q: "מה זה data contract, ולמה זה חשוב?"
+  model_answer: "חוזה כתוב בין מי שמייצר את הנתונים למי שצורך אותם: עמודות, טיפוסים, מפתח, בעלים, SLA ו-PII. אצלנו החוזה הוא קוד. הוא מגדיר את ההמרה ל-Silver, את זיהוי ה-drift ואת המיסוך, ו-CI נכשל אם המקור לא עומד בו. כך שינוי במקור הופך לשיחה מסודרת ולא לתקלה בלילה."
+  rubric:
+    - "הגדרה: צדדים, שדות, SLA, PII"
+    - "אכיפה אוטומטית"
+    - "ערך: שינוי מנוהל"
+  skills: [data-quality]
+  terms: [data-contract, schema-drift, pii, sla]
+  adr: ["0007"]
+  verified: "2026-12-15"
+- id: iq-dq-02
+  round: quality
+  level: 3
+  q: "איך אתם מחליטים מתי בדיקת איכות צריכה לעצור את ה-pipeline ומתי רק להתריע?"
+  model_answer: "לפי ההשפעה העסקית ולפי היקף הפגם. שורות פגומות בודדות מעבירים להסגר ומתעדים, כי עצירה בגלל שורה אחת תחסום תשלום לכולם. ספייק, כלומר שיעור פגומות מעל סף, עוצר את הריצה לפני התשלום. הסף נגזר משיעור השגיאות הנצפה עם מרווח לרעש, ומוסכם עם בעל העניין העסקי. ההסגר צריך בעלים ודרך לעיבוד מחדש."
+  rubric:
+    - "הבחנה בין שורה בודדת לספייק"
+    - "סף מבוסס נתונים"
+    - "בעלים להסגר"
+  skills: [data-quality]
+  terms: [quarantine, dq-gate, expectations, data-quality]
+  adr: ["0003"]
+  verified: "2026-12-15"
+- id: iq-dq-03
+  round: quality
+  level: 3
+  q: "איך מגנים על PII בלי להאט את כולם?"
+  model_answer: "Governance as code. עמודות PII מסומנות בחוזה, ו-views מאובטחים נוצרים מהחוזה אוטומטית: מי שלא בקבוצה המורשית רואה ערכים מוסכים. גם PII נגזר מכוסה. Row-level security לפי סוכנות נשלט בטבלת מיפוי, כך שמתן גישה הוא INSERT ולא שינוי קוד. מה שאוטומטי נאכף, ומה שידני נשכח."
+  rubric:
+    - "סימון PII במקור אחד"
+    - "יצירה אוטומטית של views או masks"
+    - "הזכרתי PII נגזר ו-row-level security"
+  skills: [governance]
+  terms: [pii, data-masking, secure-view, row-level-security, derived-pii]
+  adr: ["0010"]
+  verified: "2026-12-15"
+- id: iq-dq-04
+  round: quality
+  level: 4
+  roles: [architect, head, platform]
+  q: "למה views מאובטחים ולא column masks ישירות על הטבלה?"
+  model_answer: "Masks ברמת הטבלה מגבילים פעולות שה-pipeline תלוי בהן, כמו MERGE ו-time travel. views נפרדים שומרים על טבלת הבסיס פתוחה ל-pipeline, וחושפים לצרכנים רק את התצוגה המסוכמת או המוסכת. המחיר הוא שצריך לנהל שכבת views נוספת, ולכן היא נוצרת אוטומטית מהחוזים. בגרסאות חדשות כדאי לבדוק מחדש אם המגבלות עדיין קיימות."
+  rubric:
+    - "הסברתי את המגבלה של masks"
+    - "הסברתי את ההפרדה בין שכבת pipeline לשכבת צריכה"
+    - "הזכרתי את המחיר והאוטומציה"
+  skills: [governance]
+  terms: [secure-view, data-masking, unity-catalog]
+  adr: ["0010"]
+  verified: "2026-12-15"
+- id: iq-dq-05
+  round: quality
+  level: 3
+  q: "מה ההבדל בין data quality ל-data observability?"
+  model_answer: "Data quality בודקת שהנתונים עומדים בכללים שהגדרנו מראש (לא NULL, ייחודיות, טווח), לרוב בתוך ה-pipeline. Observability מנטרת את בריאות המערכת לאורך זמן: freshness, volume, שינויי סכמה והתפלגות, כדי לגלות בעיות שלא חשבנו עליהן. הראשונה אוכפת, והשנייה מתריעה על חריגה. צריך את שתיהן, ואת ההתראות מחברים לבעלים עם SLA."
+  rubric:
+    - "הבחנה בין כללים מוגדרים לניטור מגמות"
+    - "הזכרתי freshness ו-volume"
+    - "קישרתי התראות לבעלים"
+  skills: [data-quality, observability]
+  terms: [data-quality, data-observability, data-freshness, alerting]
+  verified: "2026-12-15"
+- id: iq-dq-06
+  round: quality
+  level: 4
+  roles: [architect, head, engineer]
+  q: "איך מממשים בקשת מחיקה לפי GDPR בלייקהאוס שבו יש היסטוריה ו-time travel?"
+  model_answer: "מחיקה אמיתית צריכה להגיע גם לגרסאות ישנות. מוחקים את השורות בכל השכבות לפי מפתח הנושא, ואז מריצים VACUUM כדי להסיר קבצים ישנים (אחרי תקופת שמירה מוגדרת). גישה משלימה היא crypto-shredding: מצפינים PII במפתח לכל אדם, ובמחיקה משמידים את המפתח. חשוב לתעד את הבקשה (audit log), ולהבהיר ללקוח מה לא נמחק מסיבות חוקיות."
+  rubric:
+    - "הבנתי שגרסאות ישנות עדיין מחזיקות את הנתון"
+    - "מחיקה בכל השכבות ו-VACUUM"
+    - "הזכרתי crypto-shredding או חלופה"
+    - "תיעוד הבקשה"
+  skills: [governance]
+  terms: [gdpr, crypto-shredding, audit-log, optimize-vacuum, time-travel]
+  verified: "2026-12-15"

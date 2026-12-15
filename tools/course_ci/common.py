@@ -124,6 +124,11 @@ class Content:
     problems: dict[str, Doc] = field(default_factory=dict)
     datasets: dict[str, Doc] = field(default_factory=dict)
     tables: dict[str, Doc] = field(default_factory=dict)
+    roles_doc: Doc | None = None  # course/roles/roles.yaml
+    rounds_doc: Doc | None = None  # course/interview/rounds.yaml
+    stories_doc: Doc | None = None  # course/interview/stories.yaml
+    questions: dict[str, Doc] = field(default_factory=dict)  # interview question id -> item (path = its file)
+    question_files: dict[Path, Doc] = field(default_factory=dict)
 
     # ---- helpers -------------------------------------------------------------------------
     def rel(self, p: Path) -> str:
@@ -164,6 +169,7 @@ class Content:
         self._load_problems()
         self._load_datasets()
         self._load_tables()
+        self._load_interview_and_roles()
         return self
 
     def _read_yaml(self, path: Path, check: str) -> Any:
@@ -271,6 +277,34 @@ class Content:
                 continue
             tid = str(data.get("id", tf.stem)) if isinstance(data, dict) else tf.stem
             self.tables[tid] = Doc(tf, data)
+
+    def _load_interview_and_roles(self) -> None:
+        rf = self.root / "roles" / "roles.yaml"
+        if rf.is_file():
+            data = self._read_yaml(rf, "load")
+            if data is not None:
+                self.roles_doc = Doc(rf, data)
+        idir = self.root / "interview"
+        for name, attr in (("rounds.yaml", "rounds_doc"), ("stories.yaml", "stories_doc")):
+            f = idir / name
+            if f.is_file():
+                data = self._read_yaml(f, "load")
+                if data is not None:
+                    setattr(self, attr, Doc(f, data))
+        qdir = idir / "questions"
+        for qf in sorted(qdir.glob("*.y*ml")) if qdir.is_dir() else []:
+            data = self._read_yaml(qf, "load")
+            if data is None:
+                continue
+            self.question_files[qf] = Doc(qf, data)
+            for item in data if isinstance(data, list) else []:
+                qid = str(item.get("id")) if isinstance(item, dict) else None
+                if qid is None:
+                    continue
+                if qid in self.questions:
+                    self.error("load", qf, f"duplicate interview question id {qid}")
+                    continue
+                self.questions[qid] = Doc(qf, item)
 
 
 def iter_unique(items: Iterable[str]) -> list[str]:

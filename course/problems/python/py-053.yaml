@@ -1,0 +1,75 @@
+id: py-053
+lang: python
+title_he: עמודת עמלה חדשה ב-DataFrame
+difficulty: easy
+topics:
+- dataframe
+- pandas
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P001", "P002", "P003", "P004"],
+      "agent_id": ["A01", "A02", "A01", "A03"],
+      "premium": [1000.0, 2500.0, 800.0, 4000.0],
+      "rate": [0.05, 0.04, 0.05, 0.03],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: '`payments` הוא DataFrame עם פרמיה ושיעור עמלה. הוסיפו עמודה `commission` שהיא `premium * rate`
+  מעוגלת לשתי ספרות, והחזירו רק את העמודות `payment_id`, `agent_id` ו-`commission`. עבדו על כל העמודה
+  בבת אחת, בלי לולאה על שורות.'
+hints:
+- 'פעולה בין שתי עמודות פועלת על כל השורות: `payments["premium"] * payments["rate"]`.'
+- '`Series.round(2)` מעגל את כל העמודה.'
+- '`payments.assign(commission=...)` מחזיר DataFrame חדש. בחרו את שלוש העמודות עם `[[...]]`.'
+solution: |
+  result = payments.assign(
+      commission=(payments["premium"] * payments["rate"]).round(2)
+  )[["payment_id", "agent_id", "commission"]]
+expected:
+  columns:
+  - payment_id
+  - agent_id
+  - commission
+  rows:
+  - - P001
+    - A01
+    - 50.0
+  - - P002
+    - A02
+    - 100.0
+  - - P003
+    - A01
+    - 40.0
+  - - P004
+    - A03
+    - 120.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: columns_missing
+    names:
+    - commission
+  message_he: חסרה העמודה `commission`. צרו אותה והחזירו אותה.
+- when:
+    type: column_count
+    ne: 3
+  message_he: 'החזירו בדיוק שלוש עמודות: payment_id, agent_id, commission.'
+explanation: ב-pandas פעולה על עמודה שלמה (vectorized) מתבצעת בקוד מקומפל מעל מערך שלם, ולכן היא גם קצרה
+  יותר וגם מהירה בהרבה מלולאה על שורות. `assign` יוצר DataFrame חדש במקום לשנות את המקורי, וזה מונע באגים
+  של "מי שינה את הטבלה".
+interviewer_checks: בודקים שהמועמד חושב בעמודות ולא בשורות, ושהוא לא משנה את הקלט בשקט.
+spark_note: 'ב-PySpark: `df.withColumn("commission", F.round(F.col("premium") * F.col("rate"), 2))`. אותו
+  רעיון של ביטוי על עמודה שלמה, אבל הוא עצלן ומתבצע רק בפעולה סופית.'
+lessons:
+- m33-l1
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,38 @@
+lesson: m33-l2
+questions:
+- id: q1
+  q: איזו שורה נכונה לסינון פוליסות פעילות עם פרמיה?
+  options:
+  - text: '`pol[(pol.status == ''Active'') & pol.premium.notna()]`'
+    correct: true
+    explain: נכון. `&` עובד על עמודות, ותנאי השוואה צריך סוגריים.
+  - text: '`pol[pol.status == ''Active'' & pol.premium.notna()]`'
+    correct: false
+    explain: בגלל קדימות האופרטורים, `&` נקרא לפני `==`, והביטוי שגוי.
+  - text: '`pol[pol.status == ''Active'' and pol.premium.notna()]`'
+    correct: false
+    explain: '`and` לא עובד על עמודות שלמות ויגרום ל-ValueError.'
+- id: q2
+  q: מה `df.loc[mask, 'x']` עושה?
+  options:
+  - text: בוחר שורות לפי המסכה ועמודה אחת, ומאפשר גם לכתוב לתוכן.
+    correct: true
+    explain: נכון. זו הדרך הבטוחה לשנות ערכים בשורות נבחרות.
+  - text: בוחר רק לפי מיקום מספרי.
+    correct: false
+    explain: מיקום מספרי הוא `iloc`.
+  - text: מוחק את השורות שנבחרו.
+    correct: false
+    explain: הבחירה לא מוחקת כלום.
+- id: q3
+  q: מתי כדאי להוסיף `.copy()` אחרי סינון?
+  options:
+  - text: כשמתכוונים לשנות את התוצאה ולא להשפיע על הטבלה המקורית, וגם כדי להימנע מאזהרת העותק.
+    correct: true
+    explain: נכון. כך אין עמימות אם מדובר בתצוגה או בעותק.
+  - text: רק כשהטבלה גדולה מ-1,000 שורות.
+    correct: false
+    explain: אין קשר לגודל.
+  - text: אף פעם, זה מיותר.
+    correct: false
+    explain: כשממשיכים לשנות את התוצאה, הוא מבהיר שזה עותק.

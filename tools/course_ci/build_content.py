@@ -9,6 +9,10 @@ Output (site/public/content/), every file <= 100 KB so the site can fetch() it b
   problems-N.json          arena problems (inline datasets moved out, `dataset: <name>` instead)
   datasets/<name>.json     SQL datasets in the engines' DatasetSpec shape, one file each
   hub-N.json               project hub table cards
+  interview-N.json         interview question bank (course/interview/questions)
+  interview-meta-N.json    two items: {id: rounds} and {id: stories} (pitch, STAR stories, known limits)
+  progress-index-N.json    one item per module {id: idx-<module>, lessons}: per lesson module, terms, repo files, quiz size (for the progress meters)
+  roles-N.json             one item {id: roles, roles, skills}: role tracks, weights and the skill taxonomy
   search-N.json            search index (one small record per lesson / term / problem / table)
 
 Markdown goes through the safe renderer (render.py) and iso() bidi isolation. [[terms]] become
@@ -188,6 +192,49 @@ def build_glossary(c: Content, sha: str) -> tuple[list[dict], list[dict]]:
     return terms, library
 
 
+def build_interview(c: Content, sha: str = "main") -> tuple[list[dict], list[dict], list[dict]]:
+    """(questions, meta items, roles items). One question per item, sorted by round then id.
+    `meta` holds {id: rounds} and {id: stories}; `roles` holds one {id: roles} item with roles and skills."""
+    questions = []
+    for qid in sorted(c.questions, key=lambda i: (c.questions[i].data.get("round", ""), i)):
+        q = dict(c.questions[qid].data)
+        refs = []
+        for r in q.pop("code_refs", None) or []:
+            res = resolve(c.repo, r["path"], r["symbol"])
+            refs.append({**r, "line": res.line, "url": f"{REPO_URL}/blob/{sha}/{res.path}#L{res.line}"})
+        if refs:
+            q["code_refs"] = refs
+        questions.append(q)
+    meta = []
+    if c.rounds_doc:
+        meta.append({"id": "rounds", "rounds": c.rounds_doc.data})
+    if c.stories_doc:
+        meta.append({"id": "stories", **c.stories_doc.data})
+    roles = [{"id": "roles", **c.roles_doc.data}] if c.roles_doc else []
+    return questions, meta, roles
+
+
+def build_progress_index(lessons: list[dict]) -> list[dict]:
+    """One item per module {id: idx-<module>, lessons: [...]} so the progress meters never load full lessons (and the area
+    can grow past one 100 KB chunk): per lesson the module, title, minutes, terms, the distinct repo files it links (for
+    project readability), the number of quiz questions and the interview question (the text of the spaced-repetition card)."""
+    by_module: dict[str, list[dict]] = {}
+    for les in lessons:
+        by_module.setdefault(les["module"], []).append(
+            {
+                "id": les["id"],
+                "module": les["module"],
+                "title_he": les["title_he"],
+                "minutes": les["minutes"],
+                "terms": les["terms"],
+                "files": sorted({r["path"] for r in les.get("code_refs", [])}),
+                "questions": len(les["quiz"]),
+                "interview_q": les["interview"]["q"],
+            }
+        )
+    return [{"id": f"idx-{m}", "lessons": ls} for m, ls in by_module.items()]
+
+
 def build_search(c: Content, lessons: list[dict]) -> list[dict]:
     recs = []
     for les in lessons:
@@ -216,6 +263,17 @@ def build_search(c: Content, lessons: list[dict]) -> list[dict]:
                 "t": p["title_he"],
                 "e": "",
                 "n": normalize_search(" ".join([p["title_he"], p["id"], *p.get("topics", [])])),
+            }
+        )
+    for qid, d in c.questions.items():
+        q = d.data
+        recs.append(
+            {
+                "k": "question",
+                "id": qid,
+                "t": q["q"],
+                "e": q["round"],
+                "n": normalize_search(" ".join([q["q"], qid, *q.get("terms", [])])),
             }
         )
     for tid, d in c.tables.items():
@@ -275,6 +333,7 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
     datasets_entry, problems = write_datasets(c, out)
     lessons = build_lessons(c, sha)
     terms, library = build_glossary(c, sha)
+    iv_questions, iv_meta, iv_roles = build_interview(c, sha)
     areas = {
         "modules": write_area(out, "modules", build_modules(c)),
         "path": write_area(out, "path", lessons),
@@ -283,6 +342,10 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
         "problems": write_area(out, "problems", problems),
         "datasets": datasets_entry,
         "hub": write_area(out, "hub", [d.data for _, d in sorted(c.tables.items())]),
+        "interview": write_area(out, "interview", iv_questions),
+        "interview-meta": write_area(out, "interview-meta", iv_meta),
+        "roles": write_area(out, "roles", iv_roles),
+        "progress-index": write_area(out, "progress-index", build_progress_index(lessons)),
         "search": write_area(out, "search", build_search(c, lessons), key="id"),
     }
     manifest = {

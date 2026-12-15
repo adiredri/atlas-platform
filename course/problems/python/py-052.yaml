@@ -1,0 +1,98 @@
+id: py-052
+lang: python
+title_he: תצורה מקוננת ממשתני סביבה
+difficulty: medium
+topics:
+- python-dict
+- environments
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import copy
+
+  env = {
+      "PATH": "/usr/bin",
+      "PIPELINE__DB__HOST": "db.prod.internal",
+      "PIPELINE__DB__PORT": "5432",
+      "PIPELINE__BATCH__SIZE": "1000",
+      "PIPELINE__DRY_RUN": "true",
+      "OTHER__X": "1",
+  }
+  defaults = {"db": {"host": "localhost", "port": 1521}, "batch": {"size": 500}, "dry_run": False}
+starter: |
+  def load_config(env, defaults, prefix="PIPELINE__"):
+      ...
+python_epilogue: |
+  cfg = load_config(env, defaults)
+  rows = []
+  for k, v in cfg.items():
+      if isinstance(v, dict):
+          rows += [(f"{k}.{k2}", v2, type(v2).__name__) for k2, v2 in v.items()]
+      else:
+          rows.append((k, v, type(v).__name__))
+  rows.append(("defaults.db.host", defaults["db"]["host"], "str"))
+  result = sorted(rows)
+prompt: 'משתני סביבה בצורה `PIPELINE__DB__HOST=...` מבטלים ערכי תצורה: אחרי הקידומת `PIPELINE__` השם מפוצל
+  לפי `__` לנתיב מקונן באותיות קטנות (`db`, `host`). כתבו `load_config(env, defaults, prefix="PIPELINE__")`
+  שמחזירה תצורה חדשה: עותק עמוק של `defaults` עם הערכים מ-`env` שעליהם הקידומת, כשהערך מומר לטיפוס של
+  ברירת המחדל באותו מקום (`int`, `bool` עם `true`/`false`, או טקסט). משתנים בלי הקידומת מתעלמים מהם, ו-`defaults`
+  נשאר ללא שינוי.'
+hints:
+- '`copy.deepcopy(defaults)` ואז מעבר על `env.items()` עם `startswith(prefix)`.'
+- '`name[len(prefix):].lower().split("__")` נותן את הנתיב. רדו בו עד המילון האחרון ועדכנו את המפתח האחרון.'
+- בדקו `isinstance(current, bool)` לפני `int`, כי bool הוא תת-טיפוס של int.
+solution: |
+  def load_config(env, defaults, prefix="PIPELINE__"):
+      cfg = copy.deepcopy(defaults)
+      for name, raw in env.items():
+          if not name.startswith(prefix):
+              continue
+          path = name[len(prefix):].lower().split("__")
+          node = cfg
+          for key in path[:-1]:
+              node = node[key]
+          last = path[-1]
+          current = node.get(last)
+          if isinstance(current, bool):
+              value = raw.lower() in ("1", "true", "yes")
+          elif isinstance(current, int):
+              value = int(raw)
+          else:
+              value = raw
+          node[last] = value
+      return cfg
+expected:
+  columns:
+  - key
+  - value
+  - type
+  rows:
+  - - batch.size
+    - 1000
+    - int
+  - - db.host
+    - db.prod.internal
+    - str
+  - - db.port
+    - 5432
+    - int
+  - - defaults.db.host
+    - localhost
+    - str
+  - - dry_run
+    - true
+    - bool
+compare:
+  mode: unordered
+explanation: משתני סביבה הם תמיד טקסט, ולכן שכבת התצורה אחראית להמרה. שימוש בטיפוס של ברירת המחדל כסכמה
+  פשוט ועובד, בתנאי שבודקים `bool` לפני `int` (כי `isinstance(True, int)` נכון). `deepcopy` מונע מצב שבו
+  הרצה אחת משנה את ברירות המחדל של כולן. הדפוס של "ברירת מחדל בקובץ, דריסה ממשתנה סביבה" הוא הבסיס של
+  תצורה לפי סביבה (dev/prod) בלי לשנות קוד.
+interviewer_checks: 'בודקים שהמועמד זוכר שהכול טקסט, מטפל ב-bool לפני int, ולא משנה את ברירות המחדל. בונוס:
+  ספריית pydantic-settings.'
+lessons:
+- m32-l8
+verified: '2026-12-15'
+status: ready

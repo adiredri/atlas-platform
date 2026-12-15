@@ -1,0 +1,38 @@
+lesson: m32-l8
+questions:
+- id: q1
+  q: מה `os.environ.get("X", "d")` מחזיר אם `X` הוגדר כמחרוזת ריקה?
+  options:
+  - text: '`None`.'
+    correct: false
+    explain: ל-`None` מקבלים כשאין ערך ואין ברירת מחדל.
+  - text: את `"d"`, ברירת המחדל.
+    correct: false
+    explain: ברירת המחדל מוחזרת רק כשהמשתנה לא הוגדר כלל.
+  - text: את `""`, מחרוזת ריקה.
+    correct: true
+    explain: נכון. משתנה ריק נחשב מוגדר, ולכן צריך לבדוק ריק במפורש.
+- id: q2
+  q: למה לא שומרים טוקן של Databricks בקובץ בריפו?
+  options:
+  - text: כי Databricks לא מקבל טוקן מקובץ.
+    correct: false
+    explain: זה אפשרי טכנית, אבל לא בטוח.
+  - text: כי קבצים כבדים מדי.
+    correct: false
+    explain: הגודל אינו הסיבה.
+  - text: כי הוא נשאר בהיסטוריית Git ומתפשט לכל מי ששכפל את הריפו.
+    correct: true
+    explain: נכון. גם מחיקה לא מנקה את ההיסטוריה.
+- id: q3
+  q: מה האפשרות הטובה יותר מסוד קבוע לפריסה מ-GitHub Actions?
+  options:
+  - text: סיסמה ארוכה יותר.
+    correct: false
+    explain: גם סיסמה ארוכה היא סוד קבוע.
+  - text: 'OIDC: אסימון קצר שניתן לכל ריצה, בלי סוד שנשמר.'
+    correct: true
+    explain: נכון. זו הזדהות של עומס עבודה, והיא האפשרות ש-ADR 0005 ממליץ עליה לייצור.
+  - text: לשמור את הטוקן בשם משתנה לא ברור.
+    correct: false
+    explain: הסתרה בשם אינה אבטחה.

@@ -8,9 +8,11 @@ tier: 3
 icon: null
 aliases:
 - connect
+- חיבור לקוח-שרת ל-Spark
 short: 'ארכיטקטורת לקוח ושרת של Spark: האפליקציה מתחברת מרחוק בלי להריץ את ה-driver בתוך התהליך שלה.'
 long: null
-lessons: []
+lessons:
+- m34-l1
 see:
 - apache-spark
 - driver-executor

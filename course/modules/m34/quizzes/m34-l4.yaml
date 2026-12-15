@@ -1,0 +1,38 @@
+lesson: m34-l4
+questions:
+- id: q1
+  q: מה ההבדל בין broadcast join ל-shuffle join?
+  options:
+  - text: broadcast שולח את הטבלה הקטנה לכל executor, ו-shuffle מחלק מחדש את שתי הטבלאות ברשת.
+    correct: true
+    explain: נכון. broadcast חוסך את הערבוב של הטבלה הגדולה.
+  - text: shuffle שולח טבלה לכל executor.
+    correct: false
+    explain: זה broadcast. shuffle מחלק מחדש לפי מפתח.
+  - text: אין הבדל בביצועים.
+    correct: false
+    explain: ההבדל יכול להיות גדול מאוד.
+- id: q2
+  q: למה join שאינו שוויון (`<=`) יקר?
+  options:
+  - text: כי אין לו מפתח שוויון שאפשר לחלק לפיו את הנתונים.
+    correct: true
+    explain: נכון. לכן הוא נוטה להשוות הרבה זוגות, ושומרים אותו לטבלה קטנה.
+  - text: כי הוא לא נתמך ב-Spark.
+    correct: false
+    explain: join עם תנאי אי-שוויון נתמך, אבל הוא יקר יותר.
+  - text: כי הוא תמיד מחזיר שורות כפולות.
+    correct: false
+    explain: הכפילות תלויה בנתונים, לא בסוג התנאי.
+- id: q3
+  q: למה `agent_commission_summary` משתמש ב-`full_outer`?
+  options:
+  - text: כי הוא מהיר יותר מ-`left`.
+    correct: true
+    explain: מהירות אינה הסיבה.
+  - text: כי סוכן יכול לקבל החזר בחודש בלי עסקאות, ו-`left` היה מוחק אותו.
+    correct: false
+    explain: נכון. סוג ה-join נקבע לפי העסק.
+  - text: כי `left` אסור ב-Gold.
+    correct: false
+    explain: אין איסור כזה.

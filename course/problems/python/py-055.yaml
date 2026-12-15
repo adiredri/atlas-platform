@@ -1,0 +1,73 @@
+id: py-055
+lang: python
+title_he: סיכום לכל סוכן עם agg בשמות
+difficulty: medium
+topics:
+- group-by
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "agent_id": ["A01", "A02", "A01", "A03", "A02", "A01", "A03", "A04"],
+      "status": ["PAID", "PAID", "PENDING", "PAID", "PAID", "PAID", "REVERSED", "PENDING"],
+      "amount": [1200.0, 450.0, 980.0, 2300.0, 150.0, 600.0, 80.0, 500.0],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: לכל סוכן שיש לו לפחות תשלום אחד בסטטוס `PAID`, החזירו `agent_id`, `n_paid` (מספר התשלומים ששולמו),
+  `total_paid` (סכומם) ו-`biggest` (הסכום הגדול ביותר ביניהם). סוכן בלי תשלום ששולם לא מופיע. מיינו לפי
+  `agent_id`.
+hints:
+- סננו קודם ל-`PAID`, ורק אחר כך קבצו. כך סוכן בלי תשלומים כאלה פשוט לא יופיע.
+- '`groupby("agent_id", as_index=False)` שומר את `agent_id` כעמודה רגילה.'
+- 'הצורה: `.agg(n_paid=("amount", "count"), total_paid=("amount", "sum"), biggest=("amount", "max"))`.'
+solution: |
+  paid = payments[payments["status"] == "PAID"]
+  result = paid.groupby("agent_id", as_index=False).agg(
+      n_paid=("amount", "count"),
+      total_paid=("amount", "sum"),
+      biggest=("amount", "max"),
+  )
+expected:
+  columns:
+  - agent_id
+  - n_paid
+  - total_paid
+  - biggest
+  rows:
+  - - A01
+    - 2
+    - 1800.0
+    - 1200.0
+  - - A02
+    - 2
+    - 600.0
+    - 450.0
+  - - A03
+    - 1
+    - 2300.0
+    - 2300.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 4
+  message_he: סוכן A04 הופיע, למרות שאין לו תשלום ששולם. סננו ל-PAID לפני הקיבוץ.
+explanation: '`agg` עם "named aggregation" (`שם=(עמודה, פונקציה)`) נותן שמות עמודות ברורים בלי MultiIndex.
+  הסדר חשוב: סינון לפני קיבוץ משנה גם את הקבוצות שמופיעות, וסינון אחרי (למשל `HAVING`) משנה רק את התוצאה.
+  כאן בדקנו את שני המקרים: A04 קיים בטבלה אבל לא בתוצאה.'
+interviewer_checks: בודקים שהמועמד מבחין בין WHERE ל-HAVING ב-pandas, ומכיר as_index ו-named aggregation.
+spark_note: 'ב-PySpark: `df.filter(...).groupBy("agent_id").agg(F.count("amount").alias("n_paid"), F.sum(...),
+  F.max(...))`. שם הסדר של הפלט לא מובטח, ולכן ממיינים במפורש.'
+lessons:
+- m33-l3
+verified: '2026-12-15'
+status: ready

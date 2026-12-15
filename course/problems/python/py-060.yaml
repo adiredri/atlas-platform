@@ -1,0 +1,59 @@
+id: py-060
+lang: python
+title_he: סיכום חודשי מתאריכי טקסט
+difficulty: easy
+topics:
+- date-function
+- pandas
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P001", "P002", "P003", "P004", "P005"],
+      "paid_on": ["2026-11-28", "2026-11-30", "2026-12-01", "2026-12-15", "2027-01-02"],
+      "amount": [100.0, 250.0, 75.0, 300.0, 40.0],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: 'העמודה `paid_on` מכילה תאריכים כטקסט. החזירו לכל חודש (בצורת `YYYY-MM`) את סך הסכומים: `month`
+  ו-`total`, ממוינים לפי חודש.'
+hints:
+- '`pd.to_datetime(payments["paid_on"])` ממיר טקסט לתאריך.'
+- '`.dt.strftime("%Y-%m")` נותן את החודש כטקסט.'
+- קבצו לפי העמודה החדשה, סכמו, ושנו את שם העמודה ל-`total`.
+solution: |
+  df = payments.assign(month=pd.to_datetime(payments["paid_on"]).dt.strftime("%Y-%m"))
+  result = (
+      df.groupby("month", as_index=False)["amount"]
+      .sum()
+      .rename(columns={"amount": "total"})
+  )
+expected:
+  columns:
+  - month
+  - total
+  rows:
+  - - 2026-11
+    - 350.0
+  - - 2026-12
+    - 375.0
+  - - 2027-01
+    - 40.0
+compare:
+  mode: ordered
+explanation: 'תאריך שנשאר טקסט נראה תקין עד שממיינים או משווים: `"2026-9"` קטן מ-`"2026-10"` רק כמחרוזת
+  מפוצלת, ולכן ממירים ל-datetime כמה שיותר מוקדם. כשהפורמט ידוע כדאי לציין `format=` כדי לא לנחש ולא להסתכן
+  בחודש ויום שהתהפכו. אחרי ההמרה כל פעולות התאריך (`.dt`) זמינות.'
+interviewer_checks: בודקים שהמועמד ממיר לטיפוס תאריך לפני פעולות, ושהוא מודע לבעיית פורמט תאריך דו-משמעי.
+spark_note: 'ב-PySpark: `F.date_format(F.to_date("paid_on"), "yyyy-MM")` ואחר כך groupBy. שימו לב שהדפוס
+  של הפורמט שונה (`yyyy-MM`).'
+lessons:
+- m33-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,64 @@
+- id: iq-py-01
+  round: python
+  level: 2
+  q: "יש קובץ CSV של מיליון שורות, ואתם צריכים לחשב סכום עמלות לכל סוכן. מה ההבדל בין לולאה, pandas ו-Spark, ואיך בוחרים?"
+  model_answer: "לולאה על שורות היא איטית ומיותרת כמעט תמיד. pandas עובד מצוין כשהנתונים נכנסים בזיכרון של מכונה אחת: groupby וסכום הם פעולה אחת וקריאה. כשהנתונים גדולים מהזיכרון או שהם כבר שוכנים ב-Lakehouse משתמשים ב-Spark, שמפזר את העבודה. הבחירה נגזרת מהגודל, מהתדירות ומהיכן הנתונים כבר נמצאים, ולא מהעדפה אישית."
+  rubric:
+    - "לא הצעתי לולאה מפורשת על שורות"
+    - "ציינתי את מגבלת הזיכרון של pandas"
+    - "ציינתי מתי Spark מצדיק את המורכבות"
+  skills: [python]
+  terms: [pandas, dataframe, apache-spark, group-by]
+  verified: "2026-12-15"
+- id: iq-py-02
+  round: python
+  level: 3
+  q: "איך כותבים פונקציית טרנספורמציה כך שאפשר לבדוק אותה בלי להרים Spark או מסד נתונים?"
+  model_answer: "מפרידים לוגיקה מקלט ופלט. הפונקציה מקבלת DataFrame ומחזירה DataFrame, בלי לקרוא או לכתוב קבצים בתוכה, וכך הבדיקה בונה fixture קטן ביד ומשווה תוצאה. את ה-I/O עוטפים בשכבה דקה נפרדת. כל מקרה קצה (NULL, כפילות, ערך שלילי) הוא בדיקה אחת בשם שמתאר אותו. בפרויקט שלנו הבדיקות רצות מול Spark מקומי, ו-CI נכשל אם הכיסוי יורד מתחת ל-80%."
+  rubric:
+    - "הפרדה בין לוגיקה ל-I/O"
+    - "פונקציה טהורה שמקבלת ומחזירה DataFrame"
+    - "בדיקה לכל מקרה קצה, עם fixtures קטנים"
+    - "הזכרתי כיסוי או הרצה ב-CI"
+  skills: [python, devops]
+  terms: [pytest, test-pyramid, code-coverage, dataframe]
+  code_refs:
+    - {path: tests/unit/test_pipeline_end_to_end.py, symbol: test_rerunning_the_whole_pipeline_is_idempotent}
+  verified: "2026-12-15"
+- id: iq-py-03
+  round: python
+  level: 3
+  q: "מה ההבדל בין שימוש ב-UDF רגיל ל-pandas UDF או לפונקציה מובנית ב-Spark, ולמה זה משנה לביצועים?"
+  model_answer: "פונקציה מובנית רצה בתוך ה-JVM ומנוע האופטימיזציה מכיר אותה, ולכן היא הכי מהירה ומאפשרת אופטימיזציות כמו pushdown. UDF רגיל של Python מעביר כל שורה בין ה-JVM לתהליך Python, והאופטימייזר לא רואה מה קורה בתוכו. pandas UDF מעביר נתונים בבלוקים עם Arrow ולכן הרבה יותר מהיר, אבל עדיין יקר מפונקציה מובנית. הכלל: קודם בודקים אם יש פונקציה מובנית, ורק אחר כך כותבים UDF."
+  rubric:
+    - "העדפתי פונקציות מובנות"
+    - "הסברתי את מחיר ההעברה בין JVM ל-Python"
+    - "הזכרתי pandas UDF ו-Arrow כפשרה"
+  skills: [python, spark]
+  terms: [apache-spark, catalyst-optimizer, dataframe]
+  verified: "2026-12-15"
+- id: iq-py-04
+  round: python
+  level: 2
+  q: "איך מטפלים בשגיאות בקוד שקורא ממקור חיצוני (API או קובץ), כך שתקלה זמנית לא תפיל את כל הריצה?"
+  model_answer: "מבחינים בין שגיאה זמנית (timeout, 429, 503) לשגיאה קבועה (401, 404, נתונים פגומים). בזמנית עושים retry עם exponential backoff ו-jitter, ומגבילים מספר ניסיונות. בקבועה נכשלים מהר ובהודעה ברורה. כל פעולה צריכה להיות idempotent, כדי שניסיון חוזר לא ייצור כפילויות. שורות פגומות נשמרות להסגר או ל-dead letter queue ולא נזרקות בשקט."
+  rubric:
+    - "הבחנתי בין שגיאה זמנית לקבועה"
+    - "הזכרתי retry עם backoff ומגבלה"
+    - "קישרתי ל-idempotency"
+    - "דיברתי על מה קורה לשורות שנכשלו"
+  skills: [python, ingestion]
+  terms: [retry, exponential-backoff, idempotency, dead-letter-queue, quarantine]
+  verified: "2026-12-15"
+- id: iq-py-05
+  round: python
+  level: 2
+  q: "מה זה lazy evaluation ב-Spark, ומה הבעיה בקריאה ל-collect() על DataFrame גדול?"
+  model_answer: "ב-Spark טרנספורמציות לא רצות מיד. הן בונות תוכנית, והיא מתבצעת רק כשקוראים לפעולה (action) כמו count, write או collect. זה מאפשר למנוע לייעל את כל התוכנית יחד. collect() מושך את כל התוצאה אל ה-driver, שהוא מכונה אחת, ולכן על נתונים גדולים הוא קורס בזיכרון או הופך לצוואר בקבוק. מחזירים לדרייבר רק תוצאות קטנות, ואת השאר כותבים ישירות לאחסון."
+  rubric:
+    - "הסברתי הבדל בין טרנספורמציה ל-action"
+    - "הזכרתי שהדרייבר הוא מכונה אחת"
+    - "הצעתי חלופה ל-collect"
+  skills: [python, spark]
+  terms: [lazy-evaluation, driver-executor, apache-spark]
+  verified: "2026-12-15"

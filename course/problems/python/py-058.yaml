@@ -1,0 +1,78 @@
+id: py-058
+lang: python
+title_he: left join וזיהוי תשלומים יתומים
+difficulty: medium
+topics:
+- left-join
+- merge
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P001", "P002", "P003", "P004"],
+      "agent_id": ["A01", "A02", "A09", "A01"],
+      "amount": [100.0, 200.0, 300.0, 400.0],
+  })
+  agents = pd.DataFrame({
+      "agent_id": ["A01", "A02", "A03"],
+      "name": ["Cohen", "Levi", "Mizrahi"],
+  })
+starter: |
+  # payments ו-agents מוגדרים כבר
+  result = payments
+prompt: 'חברו כל תשלום עם שם הסוכן שלו (`how="left"`, כדי לא לאבד תשלומים). לכל תשלום החזירו `payment_id`,
+  `agent_id`, `name` ו-`orphan`: `True` כשאין סוכן כזה ב-`agents` (ואז `name` הוא `"UNKNOWN"`), אחרת `False`.'
+hints:
+- '`payments.merge(agents, on="agent_id", how="left", indicator=True)` מוסיף עמודה `_merge`.'
+- תשלום יתום הוא שורה שבה `_merge == "left_only"`.
+- מלאו שם חסר עם `fillna("UNKNOWN")` ובחרו את ארבע העמודות.
+solution: |
+  m = payments.merge(agents, on="agent_id", how="left", indicator=True)
+  m["orphan"] = m["_merge"] == "left_only"
+  m["name"] = m["name"].fillna("UNKNOWN")
+  result = m[["payment_id", "agent_id", "name", "orphan"]]
+expected:
+  columns:
+  - payment_id
+  - agent_id
+  - name
+  - orphan
+  rows:
+  - - P001
+    - A01
+    - Cohen
+    - false
+  - - P002
+    - A02
+    - Levi
+    - false
+  - - P003
+    - A09
+    - UNKNOWN
+    - true
+  - - P004
+    - A01
+    - Cohen
+    - false
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 3
+  message_he: איבדתם את התשלום היתום. `inner` מסנן שורות בלי התאמה, ו-`left` שומר אותן.
+explanation: '`indicator=True` הופך את ה-join לכלי בקרת איכות: אפשר לראות בדיוק אילו שורות לא נמצאה להן
+  התאמה (`left_only`), וזה הצעד הראשון בכל התאמת נתונים. ב-SQL זה anti-join (`LEFT JOIN ... WHERE b.id
+  IS NULL`). הבחירה בין `inner` ל-`left` היא החלטה עסקית: האם תשלום יתום נעלם מהדוח או מסומן.'
+interviewer_checks: בודקים שהמועמד מבין מתי inner מוחק שורות בשקט, ויודע למצוא שורות בלי התאמה.
+spark_note: 'ב-PySpark: `payments.join(agents, "agent_id", "left")` ואז `F.col("name").isNull()`, או `how="left_anti"`
+  כשרוצים רק את היתומים.'
+lessons:
+- m33-l4
+verified: '2026-12-15'
+status: ready

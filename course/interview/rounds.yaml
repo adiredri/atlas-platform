@@ -1,0 +1,109 @@
+# The rounds of the interview room (spec section #interview). `depth` is how deep each role must go: 0 not asked, 1 know it, 2 important, 3 core.
+# The first ten are the technical rounds from the spec table; the last three are the extra rounds that only some roles meet.
+- id: sql
+  he: SQL חי
+  en: Live SQL
+  asks: window functions, dedup, joins מורכבים, ביצועים
+  practice: אקדמיית SQL וזירת התרגול
+  link: /arena
+  skills: [sql]
+  depth: {bi_de: 3, analyst: 3, analytics_engineer: 3, engineer: 3, platform: 1, architect: 3, head: 1, ai_architect: 1}
+- id: python
+  he: Python
+  en: Python
+  asks: לוגיקה על נתונים, pandas, PySpark, קוד נקי ובדיקות
+  practice: אקדמיית Python וזירת התרגול
+  link: /arena
+  skills: [python]
+  depth: {bi_de: 3, analyst: 1, analytics_engineer: 2, engineer: 3, platform: 3, architect: 2, head: 1, ai_architect: 2}
+- id: modeling
+  he: מידול נתונים
+  en: Data modeling
+  asks: star schema, grain, SCD, Data Vault, מתי מה
+  practice: מודול 5 ושאלות מידול
+  link: /path/m05
+  skills: [modeling]
+  depth: {bi_de: 3, analyst: 2, analytics_engineer: 3, engineer: 3, platform: 1, architect: 3, head: 2, ai_architect: 1}
+- id: pipeline
+  he: תכנון pipeline
+  en: Pipeline design
+  asks: batch מול streaming, אידמפוטנטיות, late data, backfill
+  practice: מודולים 2, 6, 8 ו-14
+  link: /path/m06
+  skills: [ingestion, incremental, orchestration]
+  depth: {bi_de: 3, analyst: 0, analytics_engineer: 2, engineer: 3, platform: 2, architect: 3, head: 2, ai_architect: 2}
+- id: system-design
+  he: System design
+  en: System design
+  asks: ארכיטקטורה מקצה לקצה, scale, עלות, trade-offs
+  practice: מודול 15 ומקרי תכנון
+  link: /path/m15
+  skills: [architecture]
+  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 3, ai_architect: 3}
+- id: spark
+  he: Spark ו-Lakehouse
+  en: Spark and lakehouse
+  asks: shuffle, skew, partitions, Delta, OPTIMIZE
+  practice: מודולים 3 ו-4
+  link: /path/m04
+  skills: [spark, lakehouse]
+  depth: {bi_de: 2, analyst: 0, analytics_engineer: 1, engineer: 3, platform: 2, architect: 2, head: 1, ai_architect: 1}
+- id: quality
+  he: איכות וממשל
+  en: Quality and governance
+  asks: DQ, חוזים, PII, הרשאות, lineage
+  practice: מודולים 7 ו-10
+  link: /path/m07
+  skills: [data-quality, governance]
+  depth: {bi_de: 3, analyst: 1, analytics_engineer: 3, engineer: 2, platform: 2, architect: 3, head: 3, ai_architect: 2}
+- id: devops
+  he: תפעול ו-DevOps
+  en: Operations and DevOps
+  asks: CI/CD, ניטור, התראות, עלויות, on-call
+  practice: מודולים 11 ו-12
+  link: /path/m11
+  skills: [devops, observability]
+  depth: {bi_de: 2, analyst: 0, analytics_engineer: 2, engineer: 2, platform: 3, architect: 2, head: 2, ai_architect: 1}
+- id: cloud
+  he: ענן
+  en: Cloud
+  asks: "Azure: ADLS, ADF, Event Hubs, Fabric, רשת ואבטחה"
+  practice: מודול 15
+  link: /path/m15
+  skills: [architecture]
+  depth: {bi_de: 1, analyst: 0, analytics_engineer: 1, engineer: 2, platform: 3, architect: 3, head: 2, ai_architect: 2}
+- id: behavioral
+  he: התנהגותי
+  en: Behavioral
+  asks: הפרויקט כסיפור, STAR, קונפליקטים, הובלה
+  practice: סיפורי הפרויקט בחדר הראיונות ומודול 17
+  link: /interview/stories
+  skills: [career]
+  depth: {bi_de: 3, analyst: 3, analytics_engineer: 3, engineer: 3, platform: 3, architect: 3, head: 3, ai_architect: 3}
+- id: management
+  he: ראיון ניהולי
+  en: Management interview
+  asks: צוות, תקציב, תעדוף, קונפליקטים, גיוס ושימור
+  practice: מודולים 18 ו-19
+  link: /path/m19
+  skills: [tech-org, pm-docs]
+  extra: true
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 3, ai_architect: 1}
+- id: stakeholders
+  he: ראיון בעלי עניין
+  en: Stakeholder interview
+  asks: איך מסבירים טכנולוגיה למנכ"ל, מדדים עסקיים, business case
+  practice: מודולים 20 ו-21
+  link: /path/m20
+  skills: [product, finance]
+  extra: true
+  depth: {bi_de: 0, analyst: 1, analytics_engineer: 1, engineer: 1, platform: 1, architect: 2, head: 3, ai_architect: 2}
+- id: ai-design
+  he: מקרה תכנון ל-AI
+  en: AI design case
+  asks: RAG, סוכנים, הערכה, בטיחות, עלות ואיכות של פתרון AI על נתונים
+  practice: מודולים 16 ו-23
+  link: /path/m23
+  skills: [ml-ai, ai-architect]
+  extra: true
+  depth: {bi_de: 0, analyst: 0, analytics_engineer: 0, engineer: 1, platform: 1, architect: 2, head: 2, ai_architect: 3}

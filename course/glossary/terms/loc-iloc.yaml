@@ -1,0 +1,15 @@
+id: loc-iloc
+en: loc and iloc
+he: בחירה לפי תווית ולפי מיקום
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: ב-pandas, `loc` בוחר לפי שם השורה והעמודה, ו-`iloc` בוחר לפי מספר סידורי. חשוב להבחין ביניהם.
+lessons:
+- m33-l2
+see: []
+status: ready

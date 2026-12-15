@@ -1,0 +1,81 @@
+id: py-045
+lang: python
+title_he: סידור Decimal, תאריך וקבוצה ל-JSON
+difficulty: medium
+topics:
+- json
+- serialization
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import json
+  from datetime import date
+  from decimal import Decimal
+
+  event = {
+      "payment_id": "P001",
+      "amount": Decimal("1200.50"),
+      "paid_on": date(2026, 12, 1),
+      "tags": {"vip", "auto"},
+  }
+starter: |
+  def to_json(obj):
+      # json.dumps לא יודע לסדר Decimal, date ו-set
+      ...
+python_epilogue: |
+  text = to_json(event)
+  back = json.loads(text)
+  result = [("text", text), ("amount_type", type(back["amount"]).__name__)]
+prompt: |-
+  `json.dumps(event)` נכשל, כי JSON לא מכיר `Decimal`, `date` ו-`set`. כתבו פונקציה `to_json(obj)` שמחזירה טקסט JSON עם `sort_keys=True`, כשהיא ממירה: `Decimal` למחרוזת (כדי לא לאבד דיוק בכסף), `date` ל-ISO (`"2026-12-01"`), וקבוצה לרשימה ממוינת. טיפוס אחר ימשיך להיכשל עם TypeError.
+
+  הקוד שבודק אתכם מסדר את `event`, קורא אותו חזרה, ובודק מה טיפוס הסכום.
+hints:
+- הפרמטר `default=` של json.dumps מקבל פונקציה שנקראת על כל ערך שהוא לא מכיר.
+- בתוך הפונקציה בדקו isinstance לכל אחד משלושת הטיפוסים. בסוף `raise TypeError`.
+- Decimal ל-float מאבד דיוק ו-Decimal ל-str לא. המירו ל-`str(o)`.
+solution: |
+  def _default(o):
+      if isinstance(o, Decimal):
+          return str(o)
+      if isinstance(o, date):
+          return o.isoformat()
+      if isinstance(o, (set, frozenset)):
+          return sorted(o)
+      raise TypeError(f"not serializable: {type(o).__name__}")
+
+
+  def to_json(obj):
+      return json.dumps(obj, default=_default, sort_keys=True)
+expected:
+  columns:
+  - check
+  - value
+  rows:
+  - - text
+    - '{"amount": "1200.50", "paid_on": "2026-12-01", "payment_id": "P001", "tags": ["auto", "vip"]}'
+  - - amount_type
+    - str
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: check
+    key: amount_type
+    col: value
+    equals: float
+  message_he: הסכום יצא כ-float. בכסף מעדיפים מחרוזת (או מספר שלם באגורות) כדי שלא ייווצרו שגיאות עיגול.
+explanation: '`default=` היא נקודת ההרחבה של `json.dumps`: היא נקראת רק עבור ערכים שהמודול לא מכיר. את
+  `Decimal` כותבים כמחרוזת, כי JSON מכיר רק מספר בינארי (float), והמרה אליו מחזירה את אותן שגיאות עיגול
+  ש-Decimal נועד למנוע. `sort_keys=True` נותן פלט יציב שאפשר להשוות ו-hash עליו, וזה מועיל לבדיקות ולהוכחת
+  אידמפוטנטיות.'
+interviewer_checks: בודקים שהמועמד מכיר default=, מסביר למה Decimal הופך למחרוזת, ולא מסתפק ב-default=str
+  שמסתיר טיפוסים לא צפויים.
+lessons:
+- m32-l3
+verified: '2026-12-15'
+status: ready

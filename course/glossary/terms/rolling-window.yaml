@@ -1,0 +1,14 @@
+id: rolling-window
+en: rolling window
+he: חלון נע
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: חישוב על חלון בגודל קבוע שזז לאורך השורות, כמו ממוצע של 3 החודשים האחרונים.
+lessons:
+- m33-l7
+see: []
+status: ready

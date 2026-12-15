@@ -1,0 +1,87 @@
+id: py-065
+lang: python
+title_he: סכום מצטבר והתשלום הקודם לכל סוכן
+difficulty: medium
+topics:
+- running-total
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "agent_id": ["A01", "A02", "A01", "A02", "A01", "A02"],
+      "paid_on": ["2026-12-01", "2026-12-01", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"],
+      "amount": [100.0, 40.0, 150.0, 60.0, 50.0, 10.0],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: 'לכל סוכן, לפי סדר התאריכים (`paid_on`), חשבו לכל תשלום: `running_total` (הסכום המצטבר של הסוכן
+  עד התשלום הנוכחי, כולל) ו-`prev_amount` (סכום התשלום הקודם של אותו סוכן, או חסר בתשלום הראשון). החזירו
+  `agent_id`, `paid_on`, `running_total`, `prev_amount`.'
+hints:
+- מיינו קודם לפי `agent_id` ו-`paid_on`. פעולות חלון תלויות בסדר השורות.
+- '`df.groupby("agent_id")["amount"].cumsum()` נותן סכום מצטבר בתוך כל סוכן.'
+- '`.shift(1)` על אותה קבוצה מחזיר את הערך מהשורה הקודמת, ו-NaN בראשונה.'
+solution: |
+  df = payments.sort_values(["agent_id", "paid_on"]).copy()
+  g = df.groupby("agent_id")["amount"]
+  df["running_total"] = g.cumsum()
+  df["prev_amount"] = g.shift(1)
+  result = df[["agent_id", "paid_on", "running_total", "prev_amount"]]
+expected:
+  columns:
+  - agent_id
+  - paid_on
+  - running_total
+  - prev_amount
+  rows:
+  - - A01
+    - '2026-12-01'
+    - 100.0
+    - null
+  - - A01
+    - '2026-12-03'
+    - 250.0
+    - 100.0
+  - - A01
+    - '2026-12-05'
+    - 300.0
+    - 150.0
+  - - A02
+    - '2026-12-01'
+    - 40.0
+    - null
+  - - A02
+    - '2026-12-04'
+    - 100.0
+    - 40.0
+  - - A02
+    - '2026-12-06'
+    - 110.0
+    - 60.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: cell
+    key_col: paid_on
+    key: '2026-12-04'
+    col: prev_amount
+    equals: 150.0
+  message_he: ה-shift עבר בין סוכנים. הפעילו אותו בתוך groupby, כדי שהתשלום הראשון של כל סוכן יהיה בלי
+    קודם.
+explanation: '`cumsum` ו-`shift` על קבוצה הם המקבילות של `SUM() OVER (PARTITION BY ... ORDER BY ...)`
+  ושל `LAG()`. שני כללים: המיון לפני החישוב הוא חלק מההגדרה (בלי סדר אין "קודם"), וה-`shift` חייב לרוץ
+  בתוך ה-`groupby`, אחרת התשלום הראשון של סוכן יקבל את האחרון של הקודם.'
+interviewer_checks: בודקים שהמועמד ממיין לפני חלון, ומקשר cumsum ל-SUM OVER ו-shift ל-LAG.
+spark_note: 'ב-PySpark: `F.sum("amount").over(w)` ו-`F.lag("amount", 1).over(w)` עם `w = Window.partitionBy("agent_id").orderBy("paid_on")`.'
+lessons:
+- m33-l7
+verified: '2026-12-15'
+status: ready

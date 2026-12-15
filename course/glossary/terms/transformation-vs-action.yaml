@@ -1,0 +1,14 @@
+id: transformation-vs-action
+en: transformation vs. action
+he: טרנספורמציה מול פעולה
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: טרנספורמציה (select, filter, join) רק מתארת חישוב. פעולה (count, show, write) מפעילה אותו בפועל.
+lessons:
+- m34-l2
+see: []
+status: ready

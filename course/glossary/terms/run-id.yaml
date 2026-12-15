@@ -1,0 +1,15 @@
+id: run-id
+en: run ID
+he: מזהה ריצה
+kind: term
+domains:
+- quality
+- orchestration
+tier: 2
+icon: null
+aliases: []
+short: מזהה ייחודי שמוצמד לכל ההודעות והתוצאות של ריצה אחת של צינור, כך שאפשר לשלוף ולחקור ריצה בודדת.
+lessons:
+- m35-l5
+see: []
+status: ready

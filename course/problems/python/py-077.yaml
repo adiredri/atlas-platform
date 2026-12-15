@@ -1,0 +1,67 @@
+id: py-077
+lang: python
+title_he: סיכום ריצה לתצפיתיות
+difficulty: easy
+topics:
+- observability-logs
+- data-quality
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  from collections import Counter
+
+  outcomes = [
+      ("P1", "ok"),
+      ("P2", "rejected:bad_amount"),
+      ("P3", "ok"),
+      ("P4", "rejected:unknown_agent"),
+      ("P5", "rejected:bad_amount"),
+      ("P6", "ok"),
+  ]
+starter: |
+  # outcomes מוגדר כבר
+  result = []
+prompt: '`outcomes` הוא תוצאת עיבוד של כל שורה: `ok` או `rejected:<סיבה>`. הפיקו סיכום ריצה כרשימה של
+  `(metric, value)`: `rows_in`, `rows_ok`, `rows_rejected`, ואחריהם `reject:<סיבה>` לכל סיבת דחייה עם
+  מספר השורות, ממוינות לפי שם הסיבה. הסיכום הזה הוא מה שרושמים בסוף כל ריצה.'
+hints:
+- '`collections.Counter` סופר דחיות לפי סיבה. הסיבה היא החלק אחרי `rejected:`.'
+- '`rows_ok` הוא מספר הערכים השווים ל-`ok`, ו-`rows_rejected` הוא סכום הספירות.'
+- הוסיפו שורה `reject:<סיבה>` לכל סיבה, לפי `sorted(counter.items())`.
+solution: |
+  rejected = Counter(o.split(":", 1)[1] for _, o in outcomes if o.startswith("rejected:"))
+  rows = [
+      ("rows_in", len(outcomes)),
+      ("rows_ok", sum(1 for _, o in outcomes if o == "ok")),
+      ("rows_rejected", sum(rejected.values())),
+  ]
+  rows += [(f"reject:{reason}", n) for reason, n in sorted(rejected.items())]
+  result = rows
+expected:
+  columns:
+  - metric
+  - value
+  rows:
+  - - rows_in
+    - 6
+  - - rows_ok
+    - 3
+  - - rows_rejected
+    - 3
+  - - reject:bad_amount
+    - 2
+  - - reject:unknown_agent
+    - 1
+compare:
+  mode: ordered
+explanation: 'סיכום ריצה קטן הוא הבסיס לתצפיתיות של pipeline: אפשר להשוות בין ריצות, להתריע כשהדחיות קופצות,
+  ולבדוק שקלט שווה פלט ועוד דחיות (`rows_in = rows_ok + rows_rejected`). שורה שנעלמה בלי שנספרה היא הבעיה
+  האמיתית, ולכן סופרים הכול ולא רק הכישלונות. הסיבות נרשמות כמפתחות יציבים כדי שאפשר יהיה לגרף אותן לאורך
+  זמן.'
+interviewer_checks: בודקים שהמועמד מחבר סיכום ריצה למדדי איכות, ושהוא מאמת איזון בין קלט לפלט.
+lessons:
+- m35-l5
+verified: '2026-12-15'
+status: ready

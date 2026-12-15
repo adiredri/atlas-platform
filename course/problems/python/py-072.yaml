@@ -1,0 +1,90 @@
+id: py-072
+lang: python
+title_he: תרגום שאילתת SQL עם HAVING ל-pandas
+difficulty: hard
+topics:
+- group-by
+- case-expression
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "agent_id": ["A01", "A01", "A02", "A02", "A03", "A04", "A04", "A04", "A05", "A05"],
+      "status": [
+          "PAID", "PENDING", "PENDING", "PENDING", "PAID",
+          "PAID", "PAID", "REVERSED", "PAID", "PAID",
+      ],
+      "amount": [500.0, 300.0, 200.0, 100.0, 900.0, 250.0, 250.0, 80.0, 700.0, 100.0],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: |-
+  תרגמו את השאילתה הבאה ל-pandas. התוצאה: `agent_id`, `n`, `paid_total`.
+
+  ```sql
+  SELECT agent_id,
+         COUNT(*) AS n,
+         SUM(CASE WHEN status = 'PAID' THEN amount ELSE 0 END) AS paid_total
+  FROM payments
+  GROUP BY agent_id
+  HAVING COUNT(*) >= 2 AND SUM(CASE WHEN status = 'PAID' THEN amount ELSE 0 END) > 0
+  ORDER BY paid_total DESC, agent_id
+  ```
+
+  שימו לב ש-`COUNT(*)` סופר את כל התשלומים של הסוכן, לא רק ששולמו.
+hints:
+- 'בנו עמודת עזר `paid` שהיא `amount` כשהסטטוס `PAID` ו-0 אחרת: `amount.where(status == "PAID", 0.0)`.'
+- 'קבצו ואגדו: `groupby("agent_id", as_index=False).agg(n=("status", "size"), paid_total=("paid", "sum"))`.'
+- ה-HAVING הוא סינון של התוצאה המקובצת (`g[(g.n >= 2) & (g.paid_total > 0)]`), ואחריו `sort_values` עם
+  `ascending=[False, True]`.
+solution: |
+  df = payments.assign(paid=payments["amount"].where(payments["status"] == "PAID", 0.0))
+  g = df.groupby("agent_id", as_index=False).agg(
+      n=("status", "size"),
+      paid_total=("paid", "sum"),
+  )
+  g = g[(g["n"] >= 2) & (g["paid_total"] > 0)]
+  result = g.sort_values(["paid_total", "agent_id"], ascending=[False, True])
+expected:
+  columns:
+  - agent_id
+  - n
+  - paid_total
+  rows:
+  - - A05
+    - 2
+    - 800.0
+  - - A01
+    - 2
+    - 500.0
+  - - A04
+    - 3
+    - 500.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A02
+    - 2
+    - 0.0
+  message_he: A02 עברה את הסינון, אבל שום תשלום שלה לא שולם. התנאי השני ב-HAVING הוא `paid_total > 0`.
+explanation: 'תרגום SQL ל-pandas הוא מיפוי של שלבים: `CASE WHEN` הופך לעמודת עזר (`where` או `np.select`),
+  `GROUP BY` ל-`groupby().agg()`, `HAVING` לסינון **אחרי** הקיבוץ (בניגוד ל-`WHERE` שמסנן לפניו), ו-`ORDER
+  BY` ל-`sort_values` עם כיוון לכל עמודה. הקושי הוא שהספירה (`COUNT(*)`) והסכום המותנה נשענים על אותן
+  שורות. שובר שוויון בסדר (`agent_id`) הוא חלק מהחוזה, אחרת שתי הרצות יכולות להחזיר סדר שונה.'
+interviewer_checks: 'בודקים שהמועמד מבדיל בין WHERE ל-HAVING, מתרגם CASE בלי לאבד שורות מהספירה, וממיין
+  עם שובר שוויון. בונוס: לאילו מצבים עדיף להשאיר את הלוגיקה ב-SQL.'
+spark_note: ב-PySpark אפשר להריץ את ה-SQL כפי שהוא עם `spark.sql(...)`, או לבנות `groupBy().agg(F.count("*"),
+  F.sum(F.when(...)))` ואז `.filter(...)` על התוצאה. ה-DataFrame API וה-SQL מתקמפלים לאותה תוכנית.
+lessons:
+- m33-l9
+verified: '2026-12-15'
+status: ready
