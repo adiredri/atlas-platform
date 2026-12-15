@@ -1,0 +1,38 @@
+lesson: m04-l5
+questions:
+- id: q1
+  q: מה ההבדל בין row_number ל-rank בדה-דופליקציה?
+  options:
+  - text: row_number נותן מספר ייחודי לכל שורה, ו-rank נותן אותו מספר לשורות שוות, ולכן עלולות להישאר כמה שורות עם 1.
+    correct: true
+    explain: נכון. לכן ל-dedup משתמשים ב-row_number.
+  - text: rank תמיד ייחודי.
+    correct: false
+    explain: rank נותן אותו מספר לשורות שוות, ולכן לא ייחודי.
+  - text: row_number איטי יותר ולכן לא משתמשים בו.
+    correct: false
+    explain: ההבדל הוא נכונות, לא מהירות.
+- id: q2
+  q: למה חשוב שובר שוויון בסדר של החלון?
+  options:
+  - text: כי Spark דורש שני שדות בכל חלון.
+    correct: false
+    explain: אין דרישה כזו. הצורך הוא בשוויונות אפשריים.
+  - text: כדי שהתוצאה תהיה דטרמיניסטית ולא תלויה בסדר הגעת הנתונים.
+    correct: true
+    explain: נכון. בלי שובר שוויון, הרצה חוזרת עלולה לבחור שורה אחרת.
+  - text: כדי שהחלון ירוץ מהר יותר.
+    correct: false
+    explain: שובר שוויון לא משפיע על ביצועים. הוא על נכונות.
+- id: q3
+  q: איזו שאילתה מחזירה את הגרסה העדכנית של כל פוליסה (DuckDB או Databricks SQL)?
+  options:
+  - text: SELECT * FROM t QUALIFY ROW_NUMBER() OVER (PARTITION BY policy_id ORDER BY ingested_at DESC) = 1
+    correct: true
+    explain: נכון. QUALIFY מסנן אחרי חישוב פונקציית החלון, ושומר את הראשונה בכל קבוצה.
+  - text: SELECT * FROM t GROUP BY policy_id
+    correct: false
+    explain: GROUP BY בלי פונקציית צבירה לא מחזיר את השורה המלאה האחרונה, ובמנועים רבים נכשל.
+  - text: SELECT DISTINCT policy_id FROM t
+    correct: false
+    explain: מחזיר רק את המפתחות, בלי שאר העמודות ובלי בחירת הגרסה העדכנית.
