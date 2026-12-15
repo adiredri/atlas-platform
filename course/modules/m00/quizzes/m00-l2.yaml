@@ -1,0 +1,50 @@
+lesson: m00-l2
+questions:
+- id: q1
+  q: מי בונה את הצינורות שמביאים נתונים ממקורות ומעבדים אותם?
+  options:
+  - text: מהנדס נתונים.
+    correct: true
+    explain: נכון. הוא אחראי על האמינות של הצינור.
+  - text: אנליסט.
+    correct: false
+    explain: אנליסט עונה על שאלות מהנתונים הגמורים.
+  - text: מנהל הכספים.
+    correct: false
+    explain: הוא צרכן של הנתונים.
+- id: q2
+  q: מה בונה מהנדס אנליטיקה?
+  options:
+  - text: תשתית ענן.
+    correct: false
+    explain: זה קרוב יותר למהנדס פלטפורמה.
+  - text: מודלים עסקיים נקיים ובדוקים, שהעסק יכול לסמוך עליהם.
+    correct: true
+    explain: נכון. זה הגשר בין הנתונים הגולמיים לדוחות.
+  - text: דוחות בלבד.
+    correct: false
+    explain: זו עבודה של מפתח BI או אנליסט.
+- id: q3
+  q: מה הבעיה בשאילתה על Bronze שמסכמת עמלות לסוכן?
+  options:
+  - text: אין בעיה, Bronze הוא הכי מדויק.
+    correct: false
+    explain: הוא נאמן למקור, אבל לא נקי.
+  - text: אי אפשר לסכם ב-SQL.
+    correct: false
+    explain: אפשר, אבל לא על נתונים לא בדוקים.
+  - text: הנתונים ב-Bronze לא נוקו ולא נבדקו, ולכן הסכום עלול להיות שגוי.
+    correct: true
+    explain: נכון. צריך לקרוא מ-Gold.
+- id: q4
+  q: באיזה תפקיד מחליטים אילו שכבות וכלים צריך?
+  options:
+  - text: ארכיטקט נתונים.
+    correct: true
+    explain: נכון. הוא מתכנן את המבנה הכולל.
+  - text: אנליסט.
+    correct: false
+    explain: אנליסט משתמש במבנה, לא מתכנן אותו.
+  - text: מי שכותב את הדוח.
+    correct: false
+    explain: הוא צורך את התוצר.
