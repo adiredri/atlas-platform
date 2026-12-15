@@ -49,6 +49,7 @@ def user_strings(c: Content) -> Iterator[tuple[str, str, str]]:
                     for o in q.get("options") or []:
                         if isinstance(o, dict):
                             yield c.rel(doc.path), str(o.get("explain", "")), "plain"
+    yield from _interview_strings(c)
     for pid, d in c.problems.items():
         if isinstance(d.data, dict):
             for k in ("title_he", "prompt", "explanation", "interviewer_checks", "spark_note"):
@@ -59,6 +60,43 @@ def user_strings(c: Content) -> Iterator[tuple[str, str, str]]:
             for dg in d.data.get("diagnostics") or []:
                 if isinstance(dg, dict):
                     yield c.rel(d.path), str(dg.get("message_he", "")), "plain"
+
+
+def _interview_strings(c: Content) -> Iterator[tuple[str, str, str]]:
+    """Hebrew texts of the interview room and the role tracks."""
+    if c.roles_doc and isinstance(c.roles_doc.data, dict):
+        w = c.rel(c.roles_doc.path)
+        for s in c.roles_doc.data.get("skills", []):
+            if isinstance(s, dict):
+                yield w, str(s.get("he", "")), "plain"
+        for r in c.roles_doc.data.get("roles", []):
+            if isinstance(r, dict):
+                yield w, str(r.get("summary", "")), "plain"
+    if c.rounds_doc and isinstance(c.rounds_doc.data, list):
+        w = c.rel(c.rounds_doc.path)
+        for r in c.rounds_doc.data:
+            if isinstance(r, dict):
+                for k in ("he", "practice"):
+                    yield w, str(r.get(k, "")), "plain"
+    for qid, d in c.questions.items():
+        if isinstance(d.data, dict):
+            w = c.rel(d.path)
+            for k in ("q", "model_answer"):
+                yield w, str(d.data.get(k, "")), "plain"
+            for r in [*(d.data.get("rubric") or []), *(d.data.get("follow_ups") or [])]:
+                yield w, str(r), "plain"
+    if c.stories_doc and isinstance(c.stories_doc.data, dict):
+        w = c.rel(c.stories_doc.path)
+        sd = c.stories_doc.data
+        yield w, str((sd.get("pitch") or {}).get("he_notes", "")), "plain"
+        for r in (sd.get("pitch") or {}).get("rubric") or []:
+            yield w, str(r), "plain"
+        for s in sd.get("stories") or []:
+            if isinstance(s, dict):
+                for k in ("title_he", "situation", "task", "action", "result"):
+                    yield w, str(s.get(k, "")), "plain"
+        for r in sd.get("limits") or []:
+            yield w, str(r), "plain"
 
 
 def _source_rules(c: Content, where: str, text: str, check_glue: bool = True) -> None:

@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "interview.schema.json",
+  "title": "Interview room content: rounds, question bank files, stories (course/interview/)",
+  "$defs": {
+    "roleId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,30}$"
+    },
+    "questionId": {
+      "type": "string",
+      "pattern": "^iq-[a-z]{2,10}-[0-9]{2,3}$"
+    },
+    "roundId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,24}$"
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "he",
+          "en",
+          "asks",
+          "practice",
+          "depth"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/roundId"
+          },
+          "he": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "en": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "asks": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "practice": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          },
+          "link": {
+            "description": "Site path of the practice area.",
+            "type": "string",
+            "pattern": "^/"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depth": {
+            "description": "How deep each role must go in this round: 0 not asked, 1 know it, 2 important, 3 core.",
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/roleId"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "extra": {
+            "description": "A round that only some roles meet (management, stakeholders, AI design).",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "round",
+          "level",
+          "q",
+          "model_answer",
+          "rubric",
+          "skills"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/questionId"
+          },
+          "round": {
+            "$ref": "#/$defs/roundId"
+          },
+          "level": {
+            "description": "1 junior ... 5 head or architect.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "roles": {
+            "description": "Roles this question is typical for. Empty or missing means every role.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/roleId"
+            }
+          },
+          "q": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          },
+          "model_answer": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          },
+          "rubric": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 6,
+            "items": {
+              "$ref": "common.schema.json#/$defs/hebrewText"
+            }
+          },
+          "follow_ups": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/hebrewText"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/termId"
+            }
+          },
+          "lessons": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/lessonId"
+            }
+          },
+          "adr": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/adrId"
+            }
+          },
+          "code_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/codeRef"
+            }
+          },
+          "verified": {
+            "$ref": "common.schema.json#/$defs/date"
+          }
+        }
+      }
+    },
+    "stories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pitch",
+        "stories",
+        "limits"
+      ],
+      "properties": {
+        "pitch": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "he_notes",
+            "rubric"
+          ],
+          "properties": {
+            "en": {
+              "$ref": "common.schema.json#/$defs/nonEmptyString"
+            },
+            "he_notes": {
+              "$ref": "common.schema.json#/$defs/hebrewText"
+            },
+            "rubric": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": {
+                "$ref": "common.schema.json#/$defs/hebrewText"
+              }
+            }
+          }
+        },
+        "stories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title_he",
+              "situation",
+              "task",
+              "action",
+              "result",
+              "skills"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{2,30}$"
+              },
+              "title_he": {
+                "$ref": "common.schema.json#/$defs/hebrewText"
+              },
+              "situation": {
+                "$ref": "common.schema.json#/$defs/hebrewText"
+              },
+              "task": {
+                "$ref": "common.schema.json#/$defs/hebrewText"
+              },
+              "action": {
+                "$ref": "common.schema.json#/$defs/hebrewText"
+              },
+              "result": {
+                "$ref": "common.schema.json#/$defs/hebrewText"
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "adr": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/adrId"
+                }
+              },
+              "code_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/codeRef"
+                }
+              }
+            }
+          }
+        },
+        "limits": {
+          "description": "Known limitations of the project, to say before the interviewer asks.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          }
+        }
+      }
+    }
+  },
+  "description": "Holds the definitions; tools/course_ci/interview.py validates each file type against one of them."
+}

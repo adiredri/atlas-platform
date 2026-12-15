@@ -1,0 +1,62 @@
+- id: iq-spark-01
+  round: spark
+  level: 3
+  q: "מה זה shuffle, למה הוא יקר, ואיך מקטינים אותו?"
+  model_answer: "Shuffle הוא העברת נתונים בין executors כדי לקבץ שורות לפי מפתח, למשל ב-join או ב-groupBy. הוא יקר כי הוא כותב לדיסק, שולח ברשת וממתין לכל המשימות. מקטינים אותו בסינון ובהקטנת עמודות לפני, ב-broadcast join כשצד אחד קטן, באגרגציה חלקית לפני הערבוב, ובהימנעות מ-join מיותר. ה-AQE מכוונן את מספר ה-partitions בזמן ריצה."
+  rubric:
+    - "הגדרה נכונה של shuffle"
+    - "הסברתי למה הוא יקר (דיסק, רשת, סנכרון)"
+    - "שתי דרכים לצמצם לפחות"
+  skills: [spark]
+  terms: [shuffle, broadcast-join, aqe, apache-spark]
+  verified: "2026-12-15"
+- id: iq-spark-02
+  round: spark
+  level: 4
+  q: "ה-job תקוע על משימה אחת ב-stage האחרון, וכל השאר הסתיימו. מה קרה ומה עושים?"
+  model_answer: "זו תופעה קלאסית של data skew: מפתח אחד שיש לו הרבה יותר שורות מהאחרים, ולכן partition אחד גדול בהרבה. מאבחנים ב-Spark UI לפי פילוח זמן וגודל לפי משימה. פתרונות: AQE עם skew join, broadcast אם אפשר, salting של המפתח הכבד, או טיפול נפרד במפתח הבעייתי (NULL או ערך ברירת מחדל מקבלים הרבה שורות). בודקים קודם אם המפתח הכבד הוא באג בנתונים."
+  rubric:
+    - "זיהיתי skew"
+    - "הצעתי לאבחן ב-Spark UI"
+    - "נתתי שני פתרונות לפחות"
+    - "בדקתי אם הערך הכבד הוא NULL או בעיית נתונים"
+  skills: [spark]
+  terms: [data-skew, aqe, shuffle]
+  verified: "2026-12-15"
+- id: iq-spark-03
+  round: spark
+  level: 3
+  q: "Partitioning או Liquid Clustering: לפי מה מחלקים ולמה?"
+  model_answer: "ב-partitioning מחלקים לפי עמודה שרוב השאילתות מסננות לפיה ובעלת מספר ערכים סביר, כמו תקופת תשלום. עמודה עם יותר מדי ערכים יוצרת הרבה קבצים קטנים. Liquid Clustering מחליף את זה בטבלאות חדשות ב-Databricks: ארגון גמיש לפי כמה עמודות, שאפשר לשנות בלי לכתוב מחדש הכול. בכל מקרה מתחזקים את הטבלה עם OPTIMIZE."
+  rubric:
+    - "קריטריון בחירת עמודה"
+    - "הסכנה של קבצים קטנים"
+    - "הזכרתי את Liquid Clustering כחלופה"
+  skills: [lakehouse, spark]
+  terms: [partitioning, liquid-clustering, small-files-problem, optimize-vacuum]
+  adr: ["0001"]
+  verified: "2026-12-15"
+- id: iq-spark-04
+  round: spark
+  level: 3
+  q: "מה נותן Delta Lake מעבר ל-Parquet?"
+  model_answer: "Delta מוסיף שכבת transaction log מעל קובצי Parquet, ולכן יש ACID: כתיבה אטומית, בידוד בין קוראים וכותבים, ואפשרות למנוע טבלה פגומה. בנוסף: time travel, MERGE, אכיפת סכמה ושינוי סכמה מבוקר, ותחזוקה עם OPTIMIZE ו-VACUUM. המחיר הוא תלות בפורמט ובמנוע שתומך בו."
+  rubric:
+    - "transaction log ו-ACID"
+    - "time travel ו-MERGE"
+    - "סכמה ותחזוקה"
+  skills: [lakehouse]
+  terms: [delta-lake, apache-parquet, acid, transaction-log, time-travel]
+  verified: "2026-12-15"
+- id: iq-spark-05
+  round: spark
+  level: 4
+  q: "איך בודקים קוד Spark?"
+  model_answer: "עם pytest מול Spark מקומי ו-fixtures קטנים שנכתבים ביד. כל מקרה קצה הוא בדיקה, ויש בדיקה מקצה לקצה שמריצה את כל ה-pipeline על dataset סינתטי, כולל הרצה כפולה לבדיקת idempotency. ה-CI נכשל אם הכיסוי יורד מתחת ל-80%. Unity Catalog מדומה מקומית, כך שאין תלות בסביבת ענן."
+  rubric:
+    - "Spark מקומי עם fixtures קטנים"
+    - "בדיקה מקצה לקצה"
+    - "כיסוי ו-CI"
+  skills: [spark, devops]
+  terms: [pytest, test-pyramid, code-coverage, smoke-test]
+  verified: "2026-12-15"

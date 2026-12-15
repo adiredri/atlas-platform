@@ -1,0 +1,51 @@
+- id: iq-ops-01
+  round: devops
+  level: 3
+  q: "CI/CD לנתונים: מה שונה מקוד רגיל?"
+  model_answer: "מעבר לבדיקות קוד יש בדיקות על נתונים: smoke מקצה לקצה על dataset סינתטי ושער איכות. הפריסה מופרדת לסביבות, ובסביבת פיתוח כל מפתח מקבל סכמות משלו. prod נפרס רק מ-tag עם אישור ידני. הגדרות תשתית הן קוד (Asset Bundles, Terraform), ולכן הן עוברות review כמו כל שינוי."
+  rubric:
+    - "בדיקות נתונים מעבר לבדיקות יחידה"
+    - "הפרדת סביבות"
+    - "אישור לפרודקשן"
+    - "תשתית כקוד"
+  skills: [devops]
+  terms: [ci-cd, databricks-asset-bundles, infrastructure-as-code, environments, approval-gate]
+  adr: ["0005"]
+  verified: "2026-12-15"
+- id: iq-ops-02
+  round: devops
+  level: 3
+  q: "ה-CI נכשל בלי שינוי בקוד. איך ניגשים?"
+  model_answer: "לא מסתפקים ב'flaky'. מחפשים את סיבת השורש בלוג: האם יש תלות חיצונית שהייתה זמינה אתמול ולא היום? בפרויקט שלנו Spark הוריד jars של Delta מ-Maven בזמן ריצה, ו-Maven לא היה זמין. הפתרון הוא cache ל-jars או הצמדת תלויות. אחרי התיקון מוסיפים בדיקה או מדד שיגלה את הבעיה מוקדם."
+  rubric:
+    - "חיפוש סיבת שורש"
+    - "זיהוי תלות חיצונית"
+    - "פתרון שמסיר את התלות"
+  skills: [devops]
+  terms: [ci-cd, dependency-conflict, github-actions]
+  verified: "2026-12-15"
+- id: iq-ops-03
+  round: devops
+  level: 3
+  q: "מה אתם מנטרים ב-pipeline נתונים, ועל מה מתריעים?"
+  model_answer: "ארבעה סוגי מדדים: freshness (מתי התעדכנה הטבלה), volume (כמה שורות הגיעו מול הצפוי), איכות (שיעור הפגומות) ותפעול (משך ריצה, כשלונות ועלות). מתריעים על מה שדורש פעולה, ולא על כל סטייה, כדי למנוע עייפות מהתראות. לכל התראה יש בעלים ו-runbook. טבלת בריאות אחת נותנת תמונה לכל הצוות."
+  rubric:
+    - "freshness, volume, איכות ותפעול"
+    - "הבחנה בין מדד להתראה"
+    - "בעלים ו-runbook"
+  skills: [observability]
+  terms: [data-freshness, alerting, sla, operations-dashboard]
+  verified: "2026-12-15"
+- id: iq-ops-04
+  round: devops
+  level: 3
+  q: "איך מנהלים סודות וגישה ל-Databricks מ-CI בלי שמירת סיסמאות?"
+  model_answer: "מעדיפים זהות מנוהלת על פני סוד קבוע: workload identity federation מול GitHub Actions או service principal עם הרשאות מינימליות. כשחייבים סוד, שומרים אותו ב-secrets store ולא בקוד, מגבילים תוקף ומחליפים בקביעות. עיקרון ההרשאה המינימלית חל גם על ה-CI: הוא יכול לפרוס, לא לקרוא PII."
+  rubric:
+    - "העדפת זהות מנוהלת על סוד סטטי"
+    - "אחסון סודות מחוץ לקוד"
+    - "הרשאה מינימלית ל-CI"
+  skills: [devops, governance]
+  terms: [workload-identity-federation, service-principal, secrets-management, least-privilege]
+  adr: ["0005"]
+  verified: "2026-12-15"

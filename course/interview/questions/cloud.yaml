@@ -1,0 +1,39 @@
+- id: iq-cloud-01
+  round: cloud
+  level: 3
+  roles: [architect, platform, engineer, head]
+  q: "איך הייתם ממפים את הארכיטקטורה של הפרויקט ל-Azure?"
+  model_answer: "אחסון הקבצים ב-ADLS Gen2 עם מבנה לפי שכבות. קליטה בקבצים דרך Azure Data Factory או Auto Loader, ובזרם דרך Event Hubs. עיבוד ב-Databricks, והגשה ב-Databricks SQL או Fabric, בהתאם לצרכנים. אבטחה עם Entra ID, Key Vault לסודות ורשת פרטית. תשתית כ-Terraform, וניטור עלות עם תגיות. ההחלטה בין Databricks ל-Fabric נגזרת מכישורי הצוות ומהחוזים הקיימים."
+  rubric:
+    - "מיפוי של אחסון, קליטה, עיבוד והגשה לשירותים"
+    - "אבטחה ורשת"
+    - "תשתית כקוד ועלות"
+  skills: [architecture]
+  terms: [adls, azure-data-factory, azure-event-hubs, microsoft-fabric, azure-key-vault, terraform]
+  verified: "2026-12-15"
+- id: iq-cloud-02
+  round: cloud
+  level: 3
+  q: "Serverless או clusters קבועים: מה מתאים ל-pipeline יומי?"
+  model_answer: "ל-pipeline יומי שרץ כמה דקות serverless מתאים: אין תשלום על זמן סרק, אין ניהול clusters והתחלה מהירה. clusters קבועים מתאימים לעומס כבד ויציב או למי שצריך שליטה בגרסאות ובספריות. המחיר של serverless הוא פחות שליטה ותלות בספרייה מוגבלת, למשל בלי cache. מודדים עלות לריצה ומחליטים לפי נתונים."
+  rubric:
+    - "הבחנה לפי דפוס העומס"
+    - "מחיר של כל אפשרות"
+    - "הצעה למדוד"
+  skills: [architecture, observability]
+  terms: [serverless, cluster, finops]
+  adr: ["0004", "0011"]
+  verified: "2026-12-15"
+- id: iq-cloud-03
+  round: cloud
+  level: 4
+  roles: [architect, platform, head]
+  q: "איך מגדירים הפרדה בין סביבות dev ו-prod בענן?"
+  model_answer: "הפרדה של חשבון או workspace, או לפחות של catalogs, עם הרשאות שונות. ב-dev כל מפתח מקבל סכמות משלו כדי שלא ידרוך על אחרים. prod נפרס רק מ-CI, עם service principal, ואין גישת כתיבה ידנית. הנתונים ב-dev סינתטיים או מוסכים. התצורה כקוד, כך ששתי הסביבות מתוארות באותו אופן ושונות רק בפרמטרים."
+  rubric:
+    - "הפרדה ברמת workspace או catalog"
+    - "פריסה לפרודקשן רק מ-CI"
+    - "נתוני dev מוגנים"
+  skills: [architecture, devops]
+  terms: [environments, unity-catalog, infrastructure-as-code, least-privilege]
+  verified: "2026-12-15"

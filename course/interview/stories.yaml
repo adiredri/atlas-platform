@@ -1,0 +1,58 @@
+# The project as an interview story: a two-minute pitch, STAR stories and known limitations.
+# Based on docs/interview_prep_he.md sections 1, 5 and 6. Every claim points to code or an ADR in the repo.
+pitch:
+  en: >-
+    I built a lakehouse for insurance agent commissions: four source systems, a medallion pipeline on Spark and Delta,
+    deployed to Databricks serverless with Asset Bundles and Unity Catalog. The interesting part is the money:
+    commissions, chargebacks and late data have to reconcile with what finance actually paid. So I designed for
+    idempotent incremental loads, data contracts that drive both typing and PII masking, quality gates that stop
+    payroll on a spike, and a reconciliation mart that separates real breaks from explained late arrivals.
+    Every trade-off is an ADR, and every edge case has a test.
+  he_notes: >-
+    הפרויקט לא מסתפק ב"העברתי נתונים מ-A ל-B". הוא מראה חשיבה על נכונות כספית, על מקרי קצה ועל החלטות עם מחיר,
+    וזה ההבדל בין ג'וניור לסניור. אומרים אותו בשתי דקות, באנגלית, בלי לקרוא מהדף.
+  rubric:
+    - פתחתי במה הפרויקט עושה ולמי, במשפט אחד
+    - הזכרתי את האתגר הכספי (התאמה מול מה ששולם בפועל)
+    - נתתי שלושה מנגנונים קונקרטיים (למשל idempotency, חוזים ושער איכות)
+    - אמרתי שכל החלטה מתועדת כ-ADR ושלכל מקרה קצה יש בדיקה
+    - סיימתי תוך שתי דקות בערך
+stories:
+  - id: left-join-bug
+    title_he: הבאג הכספי, LEFT JOIN
+    situation: דוח ההתאמה הראה 32 פערים בין העמלות שחושבו למה שהתקבל.
+    task: להבין אם אלה פערים אמיתיים או בעיה בחישוב.
+    action: גיליתי ש-16 מהפערים נבעו מ-LEFT JOIN שהעלים חיובים חוזרים בחודשים שבהם לסוכן לא היו מכירות. המשמעות הייתה שהצגנו לסוכנים יותר כסף ממה שמגיע להם. החלפתי ל-FULL OUTER JOIN והוספתי בדיקת regression ייעודית.
+    result: מספר הפערים ירד ל-18, ואחר כך הטיפול בנתונים שמגיעים באיחור הסביר חלק נוסף מהם.
+    skills: [serving, modeling]
+    code_refs:
+      - {path: src/commissions_pipeline/aggregations/reconciliation_report.py, symbol: "@file"}
+  - id: dq-never-fails
+    title_he: בדיקת איכות שאף פעם לא נכשלה
+    situation: בדיקת האיכות רצה אחרי הסינון, ולכן תמיד עברה.
+    task: לוודא שמקור שמתקלקל באמת עוצר את התשלום ולא נבלע בשקט.
+    action: מקור שהיה מתקלקל ב-30% מהשורות היה נכנס להסגר בשקט, ו-payroll היה רץ על חלק מהנתונים. שיניתי את הבדיקה כך שתרוץ על כל השורות הנכנסות, כולל אלה שהוכנסו להסגר, והגדרתי סף סבילות של 2%. הסף נגזר משיעור השגיאות הנצפה, עם מרווח לרעש סטטיסטי.
+    result: ריצה עם מקור פגום נעצרת עם הודעה ברורה, והחלטת הסף מתועדת עם הנימוק שלה.
+    skills: [data-quality]
+    adr: ["0003"]
+  - id: flaky-ci
+    title_he: CI שנכשל "סתם"
+    situation: כל הבדיקות נכשלו פעם אחת, בלי שום שינוי בקוד.
+    task: למצוא את סיבת השורש ולא להסתפק ב"flaky".
+    action: מצאתי ש-Spark הוריד את ה-jars של Delta מ-Maven בזמן ריצה, ו-Maven לא היה זמין. הוספתי cache ל-jars, כדי שה-CI לא יהיה תלוי בשירות חיצוני.
+    result: ה-CI יציב, וכשל חיצוני כבר לא מפיל את הבדיקות.
+    skills: [devops]
+    adr: ["0005"]
+  - id: late-data
+    title_he: נתונים שמגיעים אחרי שהתקופה נסגרה
+    situation: שורות עמלה הגיעו אחרי שהתקופה שלהן כבר שולמה.
+    task: לשלם נכון בלי לשכתב את העבר ובלי לשייך את השורות לחודש הלא נכון.
+    action: שמרתי את התקופה האמיתית, תיעדתי landed_month, ויצרתי late_adjustments לתשלום בתקופה הבאה. בדוח ההתאמה הפער הזה מסומן LATE_ARRIVAL ולא BREAK.
+    result: פערים מוסברים נבדלים מפערים אמיתיים, והכספים לא משתנים רטרואקטיבית.
+    skills: [incremental, modeling]
+    adr: ["0008"]
+limits:
+  - הנתונים סינתטיים. המחולל מדמה בעיות אמיתיות, אבל הוא לא מקור אמיתי.
+  - הפריסה ל-Databricks נבדקה מבחינת config, ופריסה חיה תלויה בחשבון Free Edition.
+  - טבלאות Gold מחושבות מחדש במלואן בכל הרצה. בסקאלה של פי 1000 צריך לעבור לעדכון אינקרמנטלי.
+  - מהנדסים עדיין רואים PII גולמי ב-Bronze. הצעד הבא הוא tokenization כבר בכניסה ל-Bronze.
