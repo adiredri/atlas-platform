@@ -1,0 +1,62 @@
+lesson: m06-l2
+questions:
+- id: q1
+  q: למה מבצעים dedup על ה-batch לפני ה-MERGE?
+  options:
+  - text: כדי שהקובץ ייקרא מהר יותר.
+    correct: false
+    explain: dedup לא משפיע על קריאת הקובץ. הוא נעשה על הנתונים אחרי שנקראו.
+  - text: כי ב-MERGE כל שורת מקור צריכה להתאים לשורת יעד אחת לכל היותר, ושתי גרסאות של אותו מפתח הן בעיה.
+    correct: true
+    explain: נכון. בלי dedup אי אפשר לדעת איזו גרסה צריכה לנצח, ו-Delta לא מנחשת.
+  - text: כי Delta מוחקת את הכפילויות בעצמה.
+    correct: false
+    explain: Delta לא אוכפת ייחודיות. זו האחריות שלנו.
+- id: q2
+  q: מה התנאי source.newer_col >= target.newer_col עושה?
+  options:
+  - text: מעדכן שורה רק אם גרסת המקור חדשה לפחות כמו גרסת היעד.
+    correct: true
+    explain: נכון. batch ישן שמעובד באיחור לא יחזיר רשומה אחורה בזמן.
+  - text: מוחק שורות ישנות מהיעד.
+    correct: false
+    explain: התנאי חל רק על עדכון של שורה מתאימה. הוא לא מוחק.
+  - text: מסנן שורות null.
+    correct: false
+    explain: זו לא מטרת התנאי, והוא נבדק רק על שורות שכבר התאימו לפי המפתח.
+- id: q3
+  q: למה אירועי תשלום עושים insert-only merge?
+  options:
+  - text: כי אירוע לא משתנה אחרי שקרה. אירוע שנשלח שוב הוא הודעה כפולה, ולכן לא נוגעים במה שכבר נכתב.
+    correct: true
+    explain: נכון. כך גם משלוח חוזר של אותו אירוע לא משנה כלום, וגם הגרסה הראשונה אף פעם לא נדרסת.
+  - text: כי insert מהיר יותר מ-update בכל מקרה.
+    correct: false
+    explain: הסיבה אינה ביצועים אלא משמעות. אירוע הוא עובדה היסטורית.
+  - text: כי אין מפתח באירועים.
+    correct: false
+    explain: יש לאירועים event_id, והוא המפתח של ה-merge.
+- id: q4
+  q: קובץ מתוקן מגיע בשם חדש. מה קורה בפרויקט?
+  options:
+  - text: המניפסט מסרב לו כי הוא דומה לקובץ קודם.
+    correct: false
+    explain: המניפסט רושם שמות קבצים. קובץ בשם חדש נקלט.
+  - text: הוא נקלט ל-Bronze, וב-Silver הגרסה החדשה לפי זמן קליטה מנצחת, בלי כפילות.
+    correct: true
+    explain: נכון. זה הנושא של הבדיקה test_corrected_file_updates_silver_without_duplicates.
+  - text: Silver נכשל עם שגיאת מפתח כפול.
+    correct: false
+    explain: ה-dedup וה-merge מונעים את השגיאה הזו.
+- id: q5
+  q: באיזה מצב merge_into_silver פשוט דורס את הטבלה?
+  options:
+  - text: בכל ריצה.
+    correct: false
+    explain: בריצה רגילה הוא קורא ל-upsert עם תנאי.
+  - text: במצב full refresh, כשבונים מחדש את Silver מכל Bronze.
+    correct: true
+    explain: נכון. כשבונים הכול מחדש אין מה לשמר, ודריסה מבטיחה תוצאה נקייה.
+  - text: כשהטבלה ריקה בלבד.
+    correct: false
+    explain: טבלה ריקה מטופלת בתוך upsert_delta עצמו, ולא על ידי דגל.

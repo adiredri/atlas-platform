@@ -1,0 +1,50 @@
+lesson: m-1-l2
+questions:
+- id: q1
+  q: מה קורה כשמנסים לסכם סכומים שנשמרו כטקסט?
+  options:
+  - text: הסכום יוצא נכון.
+    correct: false
+    explain: טקסט לא נסכם כמו מספרים.
+  - text: זה נכשל או נותן תוצאה שגויה, צריך להמיר למספר קודם.
+    correct: true
+    explain: נכון. טקסט הוא לא מספר.
+  - text: המחשב ממיר לבד תמיד.
+    correct: false
+    explain: לא תמיד, ולפעמים זה מסוכן.
+- id: q2
+  q: מה ההבדל בין null לאפס?
+  options:
+  - text: null הוא מידע חסר, ואפס הוא ערך ידוע.
+    correct: true
+    explain: נכון. סכום חסר הוא תקלה, וסכום אפס לא.
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל משמעותי.
+  - text: אפס הוא ערך חסר.
+    correct: false
+    explain: 'הפוך: אפס הוא ערך ממשי.'
+- id: q3
+  q: מה עושה הפרויקט כשערך לא ניתן להמרה לסוג שבחוזה?
+  options:
+  - text: מוחק את השורה.
+    correct: false
+    explain: השורה לא נמחקת.
+  - text: מתקן אותו אוטומטית.
+    correct: false
+    explain: אין תיקון אוטומטי של נתוני מקור.
+  - text: הופך אותו ל-null, ובדיקה תופסת אותו.
+    correct: true
+    explain: נכון. כך השגיאה נראית ולא נבלעת.
+- id: q4
+  q: למה שדה תאריך לא נשמר כטקסט?
+  options:
+  - text: כי אז אי אפשר להשוות תאריכים או לחשב הפרשים בצורה נכונה.
+    correct: true
+    explain: נכון. סוג תאריך מאפשר פעולות של זמן.
+  - text: כי תאריכים הם מספרים.
+    correct: false
+    explain: תאריך הוא סוג משלו.
+  - text: כי טקסט איטי.
+    correct: false
+    explain: הסיבה היא משמעות, לא מהירות.

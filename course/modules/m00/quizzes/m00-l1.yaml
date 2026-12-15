@@ -1,0 +1,50 @@
+lesson: m00-l1
+questions:
+- id: q1
+  q: מה מותר לעשות בשכבת Bronze?
+  options:
+  - text: לשמור את מה שהמקור שלח כמו שהוא, ולהוסיף עמודות מקור כמו זמן קליטה.
+    correct: true
+    explain: נכון. כך אפשר תמיד לבנות מחדש.
+  - text: להסיר כפילויות ושורות שגויות.
+    correct: false
+    explain: זה שייך ל-Silver. ניקוי ב-Bronze אומר שאי אפשר לשחזר את מה שנשלח.
+  - text: לחשב סיכומים עסקיים.
+    correct: false
+    explain: זו עבודה של Gold.
+- id: q2
+  q: איזו שכבה קוראת רק מ-Silver?
+  options:
+  - text: Bronze.
+    correct: false
+    explain: Bronze קורא מהמקור, לא מ-Silver.
+  - text: Gold.
+    correct: true
+    explain: נכון. כך כל חישוב עסקי נשען על נתונים שעברו בדיקות.
+  - text: אף שכבה.
+    correct: false
+    explain: Gold קוראת מ-Silver.
+- id: q3
+  q: למה שומרים את Bronze ולא רק את Silver?
+  options:
+  - text: כי Silver לא יכול להכיל נתונים.
+    correct: false
+    explain: Silver מכיל נתונים, אבל מנוקים.
+  - text: כי זה חוק.
+    correct: false
+    explain: זו החלטה הנדסית ולא חוק.
+  - text: כי אם נגלה באג בניקוי, אפשר לבנות Silver מחדש בלי לבקש נתונים מהמקור.
+    correct: true
+    explain: נכון. זה היתרון המרכזי.
+- id: q4
+  q: שורה עם סכום שלילי בעסקת עמלה. לאן היא הולכת?
+  options:
+  - text: להסגר ב-Silver. המקור נשאר ב-Bronze.
+    correct: true
+    explain: נכון. היא לא נעלמת ולא מתוקנת.
+  - text: נמחקת בקליטה.
+    correct: false
+    explain: מחיקה בקליטה אומרת שאי אפשר לשחזר.
+  - text: נכנסת ל-Gold עם סימן הפוך.
+    correct: false
+    explain: שינוי נתון כספי בלי אישור הוא לא החלטה שלנו.

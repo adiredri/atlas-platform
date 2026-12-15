@@ -1,0 +1,50 @@
+lesson: m-1-l5
+questions:
+- id: q1
+  q: מה עושה WHERE?
+  options:
+  - text: מסנן שורות לפי תנאי.
+    correct: true
+    explain: נכון. רק מה שעומד בתנאי נשאר.
+  - text: מקבץ שורות.
+    correct: false
+    explain: זה GROUP BY, ולא WHERE.
+  - text: מחבר טבלאות.
+    correct: false
+    explain: זה JOIN, פעולה אחרת.
+- id: q2
+  q: מה עושה GROUP BY?
+  options:
+  - text: מחבר שתי טבלאות.
+    correct: false
+    explain: זה JOIN, פעולה אחרת.
+  - text: מקבץ שורות לקבוצות ומחשב ערך על כל קבוצה.
+    correct: true
+    explain: נכון. למשל סכום לכל סוכן.
+  - text: מוחק כפילויות מהטבלה.
+    correct: false
+    explain: זו פעולה אחרת.
+- id: q3
+  q: מה הסיכון בחיבור שמשאיר רק שורות עם התאמה בשני הצדדים?
+  options:
+  - text: הוא איטי תמיד.
+    correct: false
+    explain: הבעיה היא נכונות.
+  - text: הוא לא עובד על מספרים.
+    correct: false
+    explain: הוא עובד על מספרים ועל טקסט כאחד.
+  - text: שורות בלי התאמה נעלמות בשקט.
+    correct: true
+    explain: נכון. לכן בודקים מספר שורות לפני ואחרי.
+- id: q4
+  q: איזו עמודה חייבת להופיע ב-GROUP BY?
+  options:
+  - text: כל עמודה ב-SELECT שאינה מסוכמת.
+    correct: true
+    explain: נכון. אחרת לא ברור איזה ערך להציג.
+  - text: רק העמודה הראשונה.
+    correct: false
+    explain: כל עמודה לא מסוכמת נדרשת.
+  - text: אף עמודה.
+    correct: false
+    explain: בלי קיבוץ אין סיכום לקבוצות.
