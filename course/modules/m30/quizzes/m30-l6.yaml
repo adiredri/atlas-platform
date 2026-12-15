@@ -1,0 +1,50 @@
+lesson: m30-l6
+questions:
+- id: q1
+  q: מה מחזיר `[x * 2 for x in [1, 2, 3, 4] if x % 2 == 0]`?
+  options:
+  - text: '[4, 8]'
+    correct: true
+    explain: נכון. מסננים את הזוגיים (2 ו-4) ומכפילים כל אחד פי שניים.
+  - text: '[2, 4, 6, 8]'
+    correct: false
+    explain: זה היה בלי התנאי. כאן מסננים קודם.
+  - text: '[2, 4]'
+    correct: false
+    explain: אלה הזוגיים עצמם, בלי הכפלה.
+- id: q2
+  q: איך כותבים הבנה שמחזירה מילון?
+  options:
+  - text: '`[k: v for ...]`'
+    correct: false
+    explain: סוגריים מרובעים תמיד נותנים רשימה, וזה גם לא תחביר חוקי.
+  - text: '`{k: v for ...}`'
+    correct: true
+    explain: נכון. סוגריים מסולסלים עם זוג מפתח וערך נותנים מילון.
+  - text: '`(k: v for ...)`'
+    correct: false
+    explain: סוגריים עגולים נותנים generator, ואין שם זוגות.
+- id: q3
+  q: מתי עדיף ללולאה רגילה על פני הבנה?
+  options:
+  - text: כשיש כמה שלבים או תופעת לוואי
+    correct: true
+    explain: נכון. הבנה מיועדת לבניית אוסף חדש, ולא לכמה שלבים שיש להם השפעה.
+  - text: כשהרשימה קצרה
+    correct: false
+    explain: אורך הרשימה לא קובע.
+  - text: אף פעם, כי הבנה תמיד טובה יותר
+    correct: false
+    explain: הבנה שהפכה לקשה לקריאה היא עלות, לא רווח.
+- id: q4
+  q: מה עושה `[x for row in nested for x in row]`?
+  options:
+  - text: מחזיר את `nested` כמו שהוא
+    correct: false
+    explain: ההבנה עוברת על האיברים הפנימיים ולכן משנה את המבנה.
+  - text: משטח רשימה של רשימות לרשימה אחת
+    correct: true
+    explain: נכון. הלולאה החיצונית עוברת על השורות והפנימית על האיברים בכל שורה.
+  - text: מחזירה רק את השורה הראשונה
+    correct: false
+    explain: היא עוברת על כל השורות.
