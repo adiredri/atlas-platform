@@ -23,12 +23,15 @@ begin
 end $$;
 grant execute on all functions in schema tests to anon, authenticated;
 
+-- signup tickets (what svc_issue_signup_ticket hands the signup function) ------------------------------
+insert into private.signup_tickets (token, username) values ('tk-alice', 'alice'), ('tk-bob', 'bob'), ('tk-carol', 'carol'), ('tk-dave', 'dave');
+
 -- fixtures: alice(a1) bob(b2) carol(c3) dave(d4) --------------------------------------------------
 insert into auth.users (id, instance_id, aud, role, email, raw_app_meta_data, raw_user_meta_data) values
-  ('a1111111-1111-1111-1111-111111111111', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'alice@t.invalid', '{"atlas_signup":"ok"}', '{"username":"alice","display_name":"Alice"}'),
-  ('b2222222-2222-2222-2222-222222222222', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'bob@t.invalid', '{"atlas_signup":"ok"}', '{"username":"bob","display_name":"Bob"}'),
-  ('c3333333-3333-3333-3333-333333333333', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'carol@t.invalid', '{"atlas_signup":"ok"}', '{"username":"carol","display_name":"Carol"}'),
-  ('d4444444-4444-4444-4444-444444444444', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'dave@t.invalid', '{"atlas_signup":"ok"}', '{"username":"dave","display_name":"Dave"}');
+  ('a1111111-1111-1111-1111-111111111111', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'alice@t.invalid', null, '{"username":"alice","display_name":"Alice","atlas_ticket":"tk-alice"}'),
+  ('b2222222-2222-2222-2222-222222222222', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'bob@t.invalid', null, '{"username":"bob","display_name":"Bob","atlas_ticket":"tk-bob"}'),
+  ('c3333333-3333-3333-3333-333333333333', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'carol@t.invalid', null, '{"username":"carol","display_name":"Carol","atlas_ticket":"tk-carol"}'),
+  ('d4444444-4444-4444-4444-444444444444', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'dave@t.invalid', null, '{"username":"dave","display_name":"Dave","atlas_ticket":"tk-dave"}');
 
 -- alice and bob are friends, carol has only a pending request from alice, dave is a stranger
 insert into public.friendships (requester, addressee) values
@@ -48,6 +51,9 @@ select is((select count(*) from information_schema.role_table_grants g where g.t
           0::bigint, 'anon holds no table privileges');
 select throws_ok($$insert into auth.users (id, instance_id, aud, role, email) values (gen_random_uuid(), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'x@t.invalid')$$,
   'P0001', 'signup_disabled', 'auth users can only be created by the signup function (public GoTrue signup is blocked)');
+select throws_ok($$insert into auth.users (id, instance_id, aud, role, email, raw_user_meta_data) values (gen_random_uuid(), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'y@t.invalid', '{"username":"mallory","atlas_ticket":"tk-alice"}')$$,
+  'P0001', 'signup_disabled', 'a ticket is one-time and bound to its username');
+select is((select count(*) from private.signup_tickets), 0::bigint, 'tickets are consumed by the insert');
 select is((select count(*) from public.profiles), 4::bigint, 'handle_new_user created a profile per user');
 select is((select count(*) from public.profile_details), 4::bigint, 'handle_new_user created profile_details per user');
 

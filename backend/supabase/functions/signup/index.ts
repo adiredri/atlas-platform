@@ -32,19 +32,21 @@ serve(async (body, req) => {
   if (!claim.ok) throw new HttpError(403, 'invalid_invite');
 
   const alias = newAlias();
+  // GoTrue writes app_metadata in a second step, after the INSERT, so the guard trigger cannot see it. A one-time ticket
+  // in user_metadata (written with the INSERT) is what lets this one user through; public GoTrue /signup has none.
+  const ticket = await rpc<string>(admin, 'svc_issue_signup_ticket', { p_username: username });
   const created = await admin.auth.admin.createUser({
     email: alias,
     password: pw,
     email_confirm: true,
-    user_metadata: { username, display_name: validateDisplayName(body.display_name, username) },
-    // the database trigger refuses any auth user without this flag, so GoTrue's public /signup stays closed
-    app_metadata: { atlas_signup: 'ok' },
+    // the database trigger refuses any auth user without a valid ticket, so GoTrue's public /signup stays closed
+    user_metadata: { username, display_name: validateDisplayName(body.display_name, username), atlas_ticket: ticket },
   });
   if (created.error || !created.data.user) {
     await rpc(admin, 'svc_release_invite', { p_code: invite });
-    // a concurrent signup with the same username hits the unique index inside the trigger
-    if (/database error|duplicate|unique|already/i.test(created.error?.message ?? '')) throw new HttpError(409, 'username_taken');
     console.error('createUser failed', created.error?.message);
+    // a concurrent signup with the same username hits the unique index inside the trigger
+    if (/duplicate|unique|already/i.test(created.error?.message ?? '')) throw new HttpError(409, 'username_taken');
     throw new HttpError(500, 'server_error');
   }
   const userId = created.data.user.id;

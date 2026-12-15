@@ -231,7 +231,7 @@ create table private.rate_limits (
 revoke all on all tables in schema private from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------------------------
--- New auth users: the only way in is the signup Edge Function (it sets app_metadata.atlas_signup)
+-- New auth users: the only way in is the signup Edge Function (it passes a one-time ticket in user_metadata)
 -- ---------------------------------------------------------------------------------------------
 create or replace function private.handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$

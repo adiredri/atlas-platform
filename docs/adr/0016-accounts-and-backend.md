@@ -28,8 +28,10 @@ alias lets anyone call GoTrue directly and bypass the lockout, so the alias is r
 function, which owns the lockout (10 failures per username, then 15 minutes; 30 per address).
 - Signup needs an **invite code**; codes are single or multi use, can expire, can be reserved for a username (Adir's admin code is
   reserved for `adir` and grants admin). Signup is rate limited per address.
-- GoTrue's public `/signup` stays closed twice: a database trigger on `auth.users` rejects any user that lacks the server-set
-  `app_metadata.atlas_signup` flag.
+- GoTrue's public `/signup` stays closed: a database trigger on `auth.users` rejects any user that lacks a valid **one-time signup
+  ticket** (random, bound to the username, valid two minutes, minted only by `svc_issue_signup_ticket` for the service role and
+  carried in `user_metadata`). An `app_metadata` flag was the first idea, but GoTrue writes `app_metadata` in a separate UPDATE
+  after the INSERT, so the trigger never sees it; the end-to-end test in CI caught this.
 - A **one-time recovery code** (98 bits, shown once, stored as SHA-256) replaces email reset. `recover` sets a new password and
   issues a new code. The admin can reset a password through `admin-reset`.
 - Limits we accept: no email means no automatic reset for someone who loses both password and recovery code (the admin resets it);
