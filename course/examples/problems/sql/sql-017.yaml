@@ -1,0 +1,82 @@
+id: sql-017
+lang: sql
+title_he: תשלומים נטו אחרי הסרת כפילויות
+difficulty: medium
+topics:
+- window-function
+- deduplication
+interview: true
+roles:
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'מערכת הכספים שולחת שוב תשלום בכל פעם שהוא משתנה, ולכן לאותו payment_id יכולות להיות כמה גרסאות.
+  הגרסה הנכונה היא זו עם updated_at המאוחר ביותר. המשימה: לכל סוכן, חשב את סכום התשלום נטו לתקופה 2026-11,
+  רק עבור תשלומים שהגרסה האחרונה שלהם בסטטוס PAID. החזר agent_id ו-net_paid, ממוין מהגבוה לנמוך.'
+starter: |
+  -- write your query here
+  SELECT agent_id, SUM(net_payment_amount) AS net_paid
+  FROM fact_payments_raw
+  WHERE pay_period = '2026-11'
+  GROUP BY agent_id
+  ORDER BY net_paid DESC;
+hints:
+- כמה שורות יש ל-P-1? איזו מהן נכונה?
+- ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC) נותן 1 לגרסה האחרונה.
+- שימו לב לסדר. קודם בוחרים את הגרסה האחרונה, ורק אחר כך מסננים PAID. אם מסננים קודם, P-6 שבוטל נספר.
+solution: |
+  WITH latest AS (
+    SELECT *,
+           ROW_NUMBER() OVER (PARTITION BY payment_id
+                              ORDER BY updated_at DESC) AS rn
+    FROM fact_payments_raw
+  )
+  SELECT agent_id, SUM(net_payment_amount) AS net_paid
+  FROM latest
+  WHERE rn = 1 AND payment_status = 'PAID' AND pay_period = '2026-11'
+  GROUP BY agent_id
+  ORDER BY net_paid DESC;
+expected:
+  columns:
+  - agent_id
+  - net_paid
+  rows:
+  - - A-1042
+    - 1200
+  - - A-7
+    - 680
+  - - A-311
+    - 610
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: A-1042
+    col: net_paid
+    equals: 2400
+  message_he: A-1042 קיבל 2400 במקום 1200. התשלום P-1 נספר פעמיים, כי יש לו שתי גרסאות.
+- when:
+    type: cell
+    key_col: agent_id
+    key: A-7
+    col: net_paid
+    equals: 980
+  message_he: A-7 קיבל 980 במקום 680. התשלום P-6 בוטל בגרסה האחרונה שלו, אבל נספר כי הסינון על PAID קרה
+    לפני בחירת הגרסה.
+- when:
+    type: order_only
+  message_he: הערכים נכונים, אבל התוצאה צריכה להיות ממוינת מהסכום הגבוה לנמוך.
+explanation: ה-CTE בוחר גרסה אחת לכל תשלום, ורק אחריו מסננים. זה בדיוק מה שעושה _incremental.py בפרויקט,
+  כלומר הסרת כפילויות לפי מפתח וגרסה אחרונה לפני כל לוגיקה עסקית.
+interviewer_checks: שזיהית את הכפילויות לפני שכתבת קוד, שהסינון בא אחרי הסרת הכפילויות, ושאתה יודע להסביר
+  מה קורה כששתי גרסאות מגיעות עם אותו updated_at. התשובה הטובה מוסיפה שובר שוויון דטרמיניסטי, למשל זמן
+  הקליטה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark. ב-Databricks אפשר לקצר עם QUALIFY rn = 1. ב-SQLite אין QUALIFY,
+  ולכן כאן משתמשים ב-CTE.
+lessons:
+- m05-l3
+verified: '2026-12-15'
+status: ready

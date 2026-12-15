@@ -1,0 +1,9 @@
+# Tooling for the Data Atlas content pipeline (tools/course_ci). Not part of the Databricks wheel.
+pyyaml==6.0.2
+jsonschema==4.23.0
+referencing==0.37.0
+duckdb==2.0.1
+markdown-it-py==4.3.0
+mdit-py-plugins==0.7.0
+nh3==0.3.8
+pytest==9.2.0

@@ -10,6 +10,8 @@ on:
       - "site/**"
       - "tools/course_ci/**"
       - "backend/**"
+      - "requirements-course.txt"
+      - ".github/workflows/course.yml"
   push:
     branches: [main]
     paths-ignore:
@@ -17,6 +19,8 @@ on:
       - "site/**"
       - "tools/course_ci/**"
       - "backend/**"
+      - "requirements-course.txt"
+      - ".github/workflows/course.yml"
 
 jobs:
   lint:

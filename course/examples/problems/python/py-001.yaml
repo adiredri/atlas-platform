@@ -1,0 +1,87 @@
+id: py-001
+lang: python
+title_he: סגירת טווחי תוקף של דרגות
+difficulty: easy
+topics:
+- scd2
+interview: false
+roles:
+- engineer
+python_prelude: |
+  changes = [
+      {"agent_id": "A-1042", "tier": "Platinum", "start": "2026-07-01"},
+      {"agent_id": "A-7", "tier": "Silver", "start": "2024-03-01"},
+      {"agent_id": "A-1042", "tier": "Gold", "start": "2025-01-01"},
+  ]
+prompt: קיבלת רשימת שינויי דרגה של סוכנים (changes), כל אחד עם תאריך תחילה. בנו מהם היסטוריה בסגנון SCD2.
+  לכל שינוי קבעו effective_end כיום שלפני תחילת השינוי הבא של אותו סוכן, או None לשינוי האחרון, ו-is_current
+  כ-True רק לשינוי האחרון. שמרו את התוצאה במשתנה result כרשימת מילונים עם agent_id, tier, effective_start,
+  effective_end ו-is_current, לפי הסדר של agent_id ואז תאריך התחילה.
+starter: |
+  # changes: list of dicts with agent_id, tier, start (ISO date)
+  result = []
+hints:
+- מיינו קודם לפי agent_id ואז לפי start, כדי שהשינוי הבא של אותו סוכן יהיה השורה הבאה.
+- עברו על הרשימה הממוינת עם אינדקס. השורה הבאה היא שינוי של אותו סוכן רק אם יש לה אותו agent_id.
+- datetime.date.fromisoformat ו-timedelta(days=1) נותנים את היום שלפני תחילת הגרסה הבאה. החזירו את התאריכים
+  כמחרוזות ISO.
+solution: |
+  from datetime import date, timedelta
+
+  ordered = sorted(changes, key=lambda c: (c["agent_id"], c["start"]))
+  result = []
+  for i, c in enumerate(ordered):
+      nxt = ordered[i + 1] if i + 1 < len(ordered) else None
+      same_agent = nxt is not None and nxt["agent_id"] == c["agent_id"]
+      end = (date.fromisoformat(nxt["start"]) - timedelta(days=1)).isoformat() if same_agent else None
+      result.append(
+          {
+              "agent_id": c["agent_id"],
+              "tier": c["tier"],
+              "effective_start": c["start"],
+              "effective_end": end,
+              "is_current": not same_agent,
+          }
+      )
+expected:
+  columns:
+  - agent_id
+  - tier
+  - effective_start
+  - effective_end
+  - is_current
+  rows:
+  - - A-1042
+    - Gold
+    - '2025-01-01'
+    - '2026-06-30'
+    - false
+  - - A-1042
+    - Platinum
+    - '2026-07-01'
+    - null
+    - true
+  - - A-7
+    - Silver
+    - '2024-03-01'
+    - null
+    - true
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: A-1042
+    col: effective_end
+    equals: '2026-07-01'
+  message_he: effective_end של הגרסה הישנה הוא היום שלפני תחילת הגרסה הבאה (30.6), לא יום התחילה שלה.
+    אחרת יש יום אחד ששתי גרסאות בתוקף בו.
+explanation: מיון לפי סוכן ותאריך, ואז כל שורה נסגרת ביום שלפני התחילה של השורה הבאה של אותו סוכן. זה
+  אותו כלל ש-scd2_merge מיישם בפרויקט, בקטן.
+interviewer_checks: שהטווחים לא חופפים ולא משאירים חור, ושהשינוי האחרון נשאר פתוח עם is_current. התשובה
+  הטובה מזכירה גם שינויים באותו יום.
+lessons:
+- m05-l3
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,27 @@
+id: scd2
+en: SCD Type 2
+he: ממד משתנה לאט, סוג 2
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- scd2
+- scd type 2
+- SCD
+- slowly changing dimension
+- היסטוריית ממד
+short: כל שינוי יוצר שורה חדשה עם תאריכי תוקף, כך שאפשר לשאול מה היה נכון בתאריך מסוים.
+long: null
+lessons:
+- m05-l3
+see:
+- scd1
+- as-of-join
+- surrogate-key
+- merge
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

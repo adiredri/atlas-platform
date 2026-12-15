@@ -1,0 +1,54 @@
+name: Course
+
+# The Data Atlas course content (course/) and its pipeline (tools/course_ci): validators, the
+# validators' own tests, and the content build. The site (site/) is checked by site.yml, the
+# backend by backend.yml. Kept apart from ci.yml and cd-databricks.yml, which ignore these paths.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "course/**"
+      - "tools/course_ci/**"
+      - "requirements-course.txt"
+      - ".github/workflows/course.yml"
+  push:
+    branches: [main]
+    paths:
+      - "course/**"
+      - "tools/course_ci/**"
+      - "requirements-course.txt"
+      - ".github/workflows/course.yml"
+
+concurrency:
+  group: course-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content:
+    name: content (validators, tests, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-course.txt
+      - run: pip install -r requirements-course.txt
+      - name: Validator tests (golden examples pass, seeded bad examples fail)
+        run: python -m pytest tools/course_ci/tests -q
+      - name: Validate the golden examples
+        run: python -m tools.course_ci validate --root course/examples
+      - name: Validate the course content (coverage is report-only)
+        run: python -m tools.course_ci validate --coverage-json coverage-report.json
+      - name: Build content JSON for the site
+        run: python -m tools.course_ci build --out site/public/content
+      - name: Coverage summary
+        run: python -c "import json;r=json.load(open('coverage-report.json'));print(f\"coverage {r['linked']}/{r['significant']} ({r['percent']}%)\")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-content
+          path: |
+            site/public/content
+            coverage-report.json
+          retention-days: 7

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "module.schema.json",
+  "title": "Module (course/modules/<id>/module.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "order", "stage", "coverage", "title_he", "title_en", "summary", "lessons", "roles"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "order": { "description": "Position in the learning path. Foundations (m-1) is 0, m00 is 1, and so on.", "type": "integer", "minimum": 0 },
+    "stage": {
+      "description": "Lifecycle colour from the design tokens.",
+      "enum": ["entry", "source", "ingestion", "storage", "processing", "serving", "career"]
+    },
+    "coverage": {
+      "description": "full: the repo implements it. part: the repo implements part of it. theory: not in the repo, taught as theory plus a lab.",
+      "enum": ["full", "part", "theory"]
+    },
+    "title_he": { "$ref": "common.schema.json#/$defs/hebrewText" },
+    "title_en": { "$ref": "common.schema.json#/$defs/nonEmptyString" },
+    "summary": { "$ref": "common.schema.json#/$defs/hebrewText" },
+    "lessons": {
+      "description": "Lesson ids in teaching order. Each id must have a file <id>.md next to module.yaml.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/lessonId" }
+    },
+    "lab": {
+      "description": "Optional extension lab (course/labs/<id>.md).",
+      "type": ["string", "null"]
+    },
+    "roles": { "$ref": "common.schema.json#/$defs/roles" }
+  }
+}
