@@ -66,7 +66,12 @@ Changing any of these numbers is a migration that replaces `private.apply_progre
 `bookmarks`, `notes`, `shared_goals`, `notifications` (created by triggers; the client may mark `read_at` or delete).
 - `rpc('create_challenge', {p_friend, p_problem, p_kind: 'send'|'race', p_time_limit?, p_title?})` creates the challenge and both entries.
   Entries are updated by their owner (`status`, `attempts`, `passed`, `solve_ms`, `started_at`, `finished_at`). Weekly challenges
-  (`kind = 'weekly'`, `week_start`) are created by an admin in SQL; members join by inserting their own entry with status `accepted`.
+  (`kind = 'weekly'`, `week_start`) are created by the first member who opens the page, with `rpc('ensure_weekly_challenge', {p_problem})`
+  (no admin; it returns the week's row if it exists, else creates it; the week starts on Sunday, Asia/Jerusalem); members join by
+  inserting their own entry with status `accepted`.
+- Race clock (migration 7): the server stamps `started_at` ("ready", set once) and `finished_at` with its own clock, and a finished entry
+  cannot be changed (error `entry_finished`). Race start = later `started_at` of the two players + 5 s countdown. `rpc('server_now')`
+  returns the server time so a client can measure its clock offset.
 - Discussion: `insert into threads (kind, ref_kind, ref_id) values ('content', 'lesson'|'problem', <id>)` (ignore the unique conflict), then
   `messages(thread_id, parent_id?, body ≤ 2000, meta ≤ 1000 bytes)`. `meta` carries `{spoiler, quote, card}`; always render as text.
 - Chat: `rpc('open_direct_thread', {p_friend})` returns the thread id; messages as above; `thread_members.last_read_at` tracks unread.
