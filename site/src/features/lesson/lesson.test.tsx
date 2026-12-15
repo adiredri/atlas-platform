@@ -53,10 +53,15 @@ describe('path order', () => {
     expect(m.find((x) => x.id === 'm05')?.built).toBe(true);
     expect(m.find((x) => x.id === 'm06')?.built).toBe(false);
   });
-  it('keeps academy modules (order 100 and up) out of the path map', () => {
-    const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m20', 100, ['m20-l1'])]);
-    expect(m.some((x) => x.id === 'm20')).toBe(false);
-    expect(lessonSequence(m).some((l) => l.id === 'm20-l1')).toBe(false);
+  it('keeps academy modules (order 100 to 119) out of the path map', () => {
+    const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m20', 100, ['m20-l1']), mod('m30', 110, ['m30-l1'])]);
+    expect(m.some((x) => x.id === 'm20' || x.id === 'm30')).toBe(false);
+    expect(lessonSequence(m).some((l) => l.id === 'm20-l1' || l.id === 'm30-l1')).toBe(false);
+  });
+  it('shows path modules that come after the academies (order 120 and up)', () => {
+    const m = mergeModules([mod('m05', 6, ['m05-l1']), mod('m40', 120, ['m40-l1']), mod('m45', 125, ['m45-l1'])]);
+    expect(m.some((x) => x.id === 'm40')).toBe(true);
+    expect(lessonSequence(m).map((l) => l.id)).toEqual(['m05-l1', 'm40-l1', 'm45-l1']);
   });
   it('lists lessons in lifecycle order and finds neighbours', () => {
     const seq = lessonSequence(mergeModules([mod('m06', 7, ['m06-l1']), mod('m05', 6, ['m05-l1', 'm05-l2'])]));
