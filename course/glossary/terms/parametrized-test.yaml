@@ -1,0 +1,14 @@
+id: parametrized-test
+en: parametrized test
+he: בדיקה עם פרמטרים
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases: []
+short: בדיקה אחת שרצה על כמה צירופי קלט ופלט, כך שמקרי קצה נוספים הם שורה אחת בטבלה ולא פונקציה חדשה.
+lessons: []
+see: []
+status: stub

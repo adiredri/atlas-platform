@@ -1,0 +1,14 @@
+id: pandas-index
+en: index (pandas)
+he: אינדקס ב-pandas
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: התוויות של השורות ב-Series או ב-DataFrame. פעולות כמו חיבור ויישור נעשות לפי האינדקס ולא לפי המיקום.
+lessons: []
+see: []
+status: stub

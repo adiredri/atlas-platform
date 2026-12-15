@@ -1,0 +1,38 @@
+lesson: m35-l5
+questions:
+- id: q1
+  q: למה משימה ירוקה לא מבטיחה נתונים תקינים?
+  options:
+  - text: כי הקוד יכול לרוץ בהצלחה על נתונים ישנים, חסרים או לא תקינים.
+    correct: true
+    explain: נכון. לכן מודדים טריות, נפח ואיכות של הנתונים עצמם.
+  - text: כי Spark לא מדווח כשלים.
+    correct: false
+    explain: הוא מדווח, אבל רק על כשל בהרצה.
+  - text: כי משימות ירוקות תמיד שקריות.
+    correct: false
+    explain: אין כזה דבר. הן מדווחות על הקוד, לא על הנתונים.
+- id: q2
+  q: מה היתרון של מזהה ריצה בכל בדיקה?
+  options:
+  - text: הוא מקצר את זמן הריצה.
+    correct: false
+    explain: הוא לא משפיע על הזמן.
+  - text: הוא מחליף את שם הטבלה.
+    correct: false
+    explain: הוא עמודה נוספת, לא תחליף לשם.
+  - text: אפשר לשלוף ולחקור ריצה אחת, ולבדוק רק את הריצה האחרונה.
+    correct: true
+    explain: נכון. כך כשל ישן לא חוסם ריצה תקינה.
+- id: q3
+  q: מה סדר העדיפות לסטטוס בטבלת הבריאות?
+  options:
+  - text: FAILING, STALE, WARN, OK, כשמקור שמעולם לא נקלט הוא NO_DATA.
+    correct: true
+    explain: נכון. הסטטוס החמור ביותר מנצח.
+  - text: לפי סדר האלפבית.
+    correct: false
+    explain: הסדר נקבע לפי חומרה.
+  - text: OK, WARN, STALE, FAILING.
+    correct: false
+    explain: זה הסדר ההפוך, מהקל לחמור.

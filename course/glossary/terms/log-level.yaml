@@ -1,0 +1,13 @@
+id: log-level
+en: log level
+he: רמת לוג
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases: []
+short: דרגת חשיבות של הודעה (DEBUG, INFO, WARNING, ERROR). מגדירים רמה מינימלית, ורק הודעות ברמה הזו ומעלה נרשמות.
+lessons: []
+see: []
+status: stub

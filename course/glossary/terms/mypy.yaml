@@ -1,0 +1,14 @@
+id: mypy
+en: mypy
+he: בודק טיפוסים לפייתון
+kind: tool
+domains:
+- languages
+- devops
+tier: 2
+icon: null
+aliases: []
+short: כלי שבודק הערות טיפוסים בקוד פייתון ומדווח על שימושים שאינם מתאימים להן.
+lessons: []
+see: []
+status: stub

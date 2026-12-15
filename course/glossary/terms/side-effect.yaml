@@ -1,0 +1,14 @@
+id: side-effect
+en: side effect
+he: תופעת לוואי
+kind: term
+domains:
+- languages
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: 'שינוי שפונקציה עושה מחוץ לערך שהיא מחזירה: כתיבה לקובץ, קריאה לרשת, הוספה לטבלה. פעולה עם תופעות לוואי קשה יותר לחזור עליה בבטחה.'
+lessons: []
+see: []
+status: stub

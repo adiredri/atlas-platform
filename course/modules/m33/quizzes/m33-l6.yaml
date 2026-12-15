@@ -1,0 +1,38 @@
+lesson: m33-l6
+questions:
+- id: q1
+  q: למה `df[df.x == np.nan]` לא מחזיר שורות?
+  options:
+  - text: כי העמודה חייבת להיות מטיפוס טקסט.
+    correct: false
+    explain: אין קשר לטיפוס.
+  - text: כי NaN לא קיים ב-numpy.
+    correct: false
+    explain: הוא קיים. הבעיה במשמעות ההשוואה.
+  - text: כי NaN לא שווה לעצמו, ולכן ההשוואה תמיד False.
+    correct: true
+    explain: נכון. בודקים עם `isna()`.
+- id: q2
+  q: למה לא כדאי למלא בכל מקום `fillna(0)`?
+  options:
+  - text: כי 'לא ידוע' ו'אפס' הם דברים שונים, והמילוי מסתיר שהנתון חסר.
+    correct: true
+    explain: נכון. אפס הוא ערך אמיתי עם משמעות עסקית.
+  - text: כי `fillna` איטי.
+    correct: false
+    explain: הוא מהיר. הבעיה בעסק.
+  - text: כי 0 לא חוקי ב-pandas.
+    correct: false
+    explain: אפס הוא ערך חוקי לגמרי, ואין בו בעיה טכנית.
+- id: q3
+  q: מה היתרון של הסגר על מחיקה של שורות פגומות?
+  options:
+  - text: הוא מהיר יותר.
+    correct: false
+    explain: אין הבדל משמעותי במהירות.
+  - text: הוא חוסך מקום.
+    correct: false
+    explain: הוא דווקא תופס מקום.
+  - text: אפשר לספור אותן, לחקור ולתקן במקור, והבעיה לא נעלמת בשקט.
+    correct: true
+    explain: נכון. זה מה שהטסט ב-`fact_commission_transactions` מוכיח.

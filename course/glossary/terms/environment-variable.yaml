@@ -1,0 +1,14 @@
+id: environment-variable
+en: environment variable
+he: משתנה סביבה
+kind: term
+domains:
+- devops
+- security
+tier: 2
+icon: null
+aliases: []
+short: ערך שמערכת ההפעלה מעבירה לתהליך מבחוץ. כך אותו קוד רץ על מחשב נייד, ב-CI ובענן עם הגדרות שונות.
+lessons: []
+see: []
+status: stub

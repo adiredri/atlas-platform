@@ -1,0 +1,14 @@
+id: pandas-period
+en: Period (pandas)
+he: תקופה ב-pandas
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: ייצוג של פרק זמן שלם, כמו חודש, ולא של רגע. מתאים לקיבוץ לפי חודש תשלום.
+lessons: []
+see: []
+status: stub

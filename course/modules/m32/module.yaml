@@ -1,0 +1,23 @@
+id: m32
+order: 112
+stage: ingestion
+coverage: part
+title_he: קבצים, פורמטים ו-API
+title_en: Files, formats and APIs
+summary: 'איך Python קורא ומקבל נתונים מהעולם: נתיבים, CSV, JSON, YAML, ביטויים רגולריים, קריאות HTTP, לוגים וסודות. כל שיעור נשען על קוד אמיתי מהצינור שמקבל נתונים מארבעה מקורות.'
+lessons:
+- m32-l1
+- m32-l2
+- m32-l3
+- m32-l4
+- m32-l5
+- m32-l6
+- m32-l7
+- m32-l8
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 3
+  platform: 2
+  architect: 1
+  head: 1

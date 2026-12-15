@@ -1,0 +1,38 @@
+lesson: m35-l2
+questions:
+- id: q1
+  q: מה יקרה כשמעבירים `required="false"` לשדה מוגדר `bool` ב-dataclass רגיל?
+  options:
+  - text: פייתון יזרוק שגיאת טיפוס.
+    correct: false
+    explain: פייתון לא אוכף טיפוסים בזמן ריצה.
+  - text: הערך יתקבל כמחרוזת, והיא נחשבת אמת.
+    correct: true
+    explain: נכון. לכן צריך אימות מפורש.
+  - text: הערך יומר ל-`False` אוטומטית.
+    correct: false
+    explain: המרה כזו מבצעת pydantic, לא dataclass.
+- id: q2
+  q: מה היתרון של pydantic על מאמת ידני כמו `_parse`?
+  options:
+  - text: הוא מהיר בסדר גודל מכל קוד אחר.
+    correct: false
+    explain: המהירות אינה הנימוק העיקרי.
+  - text: הוא אוסף את כל השגיאות וממיר טיפוסים אוטומטית.
+    correct: true
+    explain: נכון. הוא נותן דו"ח מלא על כל השדות.
+  - text: הוא לא דורש להתקין כלום.
+    correct: false
+    explain: זו ספרייה נוספת שצריך להתקין.
+- id: q3
+  q: מה `frozen=True` ב-dataclass עושה?
+  options:
+  - text: מונע השמה לשדות אחרי יצירת האובייקט.
+    correct: true
+    explain: נכון. כך חוזה נשאר כמו שנטען, ואפשר להשתמש בו כמפתח.
+  - text: מאמת את הטיפוסים בזמן ריצה.
+    correct: false
+    explain: זה לא תפקידו.
+  - text: מוחק את האובייקט אחרי שימוש.
+    correct: false
+    explain: הוא לא מוחק כלום.

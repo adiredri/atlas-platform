@@ -1,0 +1,38 @@
+lesson: m35-l6
+questions:
+- id: q1
+  q: מה כיוון התלות הנכון בין שכבות?
+  options:
+  - text: אין חשיבות לכיוון.
+    correct: false
+    explain: הכיוון קובע אם ניתן להחליף ולבדוק חלקים בנפרד.
+  - text: שכבות תחתונות תלויות בעליונות.
+    correct: false
+    explain: זה ההפך. כך שכבת בסיס נעשית תלויה בלוגיקה.
+  - text: שכבות עליונות תלויות בתחתונות, ולא להפך.
+    correct: true
+    explain: נכון. כך אפשר לשנות שכבה עליונה בלי לגעת בבסיס.
+- id: q2
+  q: למה קבצי `jobs/*.py` קצרים כל כך?
+  options:
+  - text: כי הלוגיקה נמצאת בחבילה, שנבדקת ונארזת, והקובץ רק מפעיל אותה.
+    correct: true
+    explain: נכון. כך הכול נבדק פעם אחת.
+  - text: כי Databricks לא מקבל קבצים ארוכים.
+    correct: false
+    explain: אין מגבלה כזו.
+  - text: כי אין בהם צורך.
+    correct: false
+    explain: יש בהם צורך כנקודת כניסה לקובץ.
+- id: q3
+  q: מה הבעיה במעגל בין `sources` ל-`ingestion`?
+  options:
+  - text: Python אוסר מעגלים.
+    correct: false
+    explain: פייתון מתיר, אבל זה מסוכן.
+  - text: הקוד לא ירוץ בכלל.
+    correct: false
+    explain: ברמת הקבצים אין מעגל, ולכן הוא רץ.
+  - text: שתי החבילות אינן באמת נפרדות, ושינוי באחת משפיע על השנייה.
+    correct: true
+    explain: נכון. זה סימן ארכיטקטוני, גם אם הקוד עובד.

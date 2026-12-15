@@ -1,0 +1,14 @@
+id: uri-vs-path
+en: URI vs. filesystem path
+he: כתובת (URI) מול נתיב מקומי
+kind: term
+domains:
+- storage
+- languages
+tier: 2
+icon: null
+aliases: []
+short: נתיב כמו abfss:// או dbfs:/ הוא כתובת באחסון ענן ולא נתיב בדיסק, ולכן כלי נתיבים של מערכת קבצים עלולים לשבור אותו.
+lessons: []
+see: []
+status: stub

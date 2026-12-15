@@ -1,0 +1,14 @@
+id: character-encoding
+en: character encoding
+he: קידוד תווים
+kind: term
+domains:
+- foundations
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: הכלל שמתרגם בתים לתווים. UTF-8 הוא הקידוד הנפוץ, וקובץ שנקרא בקידוד שגוי מציג תווים מקולקלים או נכשל.
+lessons: []
+see: []
+status: stub

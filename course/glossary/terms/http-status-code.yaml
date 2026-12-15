@@ -1,0 +1,13 @@
+id: http-status-code
+en: HTTP status code
+he: קוד סטטוס של HTTP
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: מספר בתשובת שרת שמודיע מה קרה. 2xx הצלחה, 4xx שגיאת הלקוח, 5xx שגיאת השרת, ו-429 אומר שיש יותר מדי בקשות.
+lessons: []
+see: []
+status: stub

@@ -1,0 +1,14 @@
+id: transient-error
+en: transient error
+he: שגיאה זמנית
+kind: term
+domains:
+- ingestion
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: כשל שעשוי להיעלם בניסיון נוסף, כמו חיבור שנפל או שרת עמוס. שגיאה קבועה, כמו בקשה שגויה, לא תיעלם ולכן לא מנסים שוב.
+lessons: []
+see: []
+status: stub

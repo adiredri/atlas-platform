@@ -1,0 +1,14 @@
+id: runtime-validation
+en: runtime validation
+he: אימות בזמן ריצה
+kind: term
+domains:
+- languages
+- quality
+tier: 2
+icon: null
+aliases: []
+short: בדיקה שהנתונים שהתקבלו תואמים לצורה המצופה, בזמן שהקוד רץ. טיפוסים בקוד לא מבטיחים זאת, כי פייתון לא אוכף אותם.
+lessons: []
+see: []
+status: stub

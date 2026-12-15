@@ -1,0 +1,14 @@
+id: lineage-columns
+en: lineage columns
+he: עמודות שושלת
+kind: term
+domains:
+- quality
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: עמודות טכניות שמצמידים לכל שורה בעת הקליטה, כמו קובץ המקור, זמן הקליטה ומזהה הריצה. מאפשרות לעקוב מאיפה כל שורה הגיעה.
+lessons: []
+see: []
+status: stub
