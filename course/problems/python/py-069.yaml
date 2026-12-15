@@ -1,0 +1,64 @@
+id: py-069
+lang: python
+title_he: איתור מפתחות חמים (skew)
+difficulty: medium
+topics:
+- data-skew
+- collections-module
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  keys = ["A01"] * 7 + ["A02"] * 5 + ["A03"] * 2 + ["A04"] + [None] * 5
+starter: |
+  # keys מוגדר כבר
+  result = []
+prompt: '`keys` הם מפתחות ה-join של טבלה גדולה. מפתח "חם" הוא כזה שמופיע ב-25% מהשורות או יותר (מתוך כל
+  השורות, כולל אלה בלי מפתח). החזירו `(key, rows, share)` לכל מפתח חם, מהשכיח אל הנדיר, כש-`share` הוא
+  `rows` חלקי כל השורות. שורות בלי מפתח (`None`) אינן מפתח חם, כי הן אינן מצטרפות בכלל.'
+hints:
+- '`collections.Counter` סופר מופעים. סננו קודם את ה-None.'
+- '`counter.most_common()` נותן מהשכיח לנדיר.'
+- מכנה החלק הוא `len(keys)` (כל השורות), לא מספר השורות עם מפתח.
+solution: |
+  from collections import Counter
+
+  counts = Counter(k for k in keys if k is not None)
+  total = len(keys)
+  result = [(k, n, n / total) for k, n in counts.most_common() if n / total >= 0.25]
+expected:
+  columns:
+  - key
+  - rows
+  - share
+  rows:
+  - - A01
+    - 7
+    - 0.35
+  - - A02
+    - 5
+    - 0.25
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - null
+    - 5
+    - 0.25
+  message_he: שורות בלי מפתח לא מצטרפות, ולכן אינן מפתח חם. סננו None לפני הספירה.
+explanation: 'ב-join מבוזר כל המפתחות הזהים נשלחים לאותו executor. מפתח שמחזיק רבע מהשורות הופך את ה-task
+  שלו לצוואר בקבוק בעוד האחרים מחכים, וזה skew. הצעד הראשון הוא תמיד למדוד, כמו כאן, ואחריו בוחרים טיפול:
+  salting, broadcast, או AQE skew join. ערכי null מטופלים בנפרד, כי הם לא מצטרפים אבל יכולים לנפח partition
+  אחד.'
+interviewer_checks: בודקים שהמועמד מתחיל במדידה, מכיר לפחות שני טיפולים (salting, broadcast) ויודע ש-AQE
+  עוזר.
+spark_note: 'ב-Spark: `df.groupBy("key").count().orderBy(F.desc("count"))` מגלה מפתחות חמים. תיקונים:
+  `spark.sql.adaptive.skewJoin.enabled`, salting (הוספת מספר אקראי למפתח הגדול והכפלת הקטן), או broadcast
+  כשאפשר.'
+lessons:
+- m34-l4
+verified: '2026-12-15'
+status: ready

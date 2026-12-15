@@ -1,0 +1,94 @@
+id: py-079
+lang: python
+title_he: טעינה אידמפוטנטית עם גרסאות
+difficulty: hard
+topics:
+- idempotency
+- upsert
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  batch1 = [
+      {"payment_id": "P1", "status": "PENDING", "version": 1},
+      {"payment_id": "P2", "status": "PAID", "version": 3},
+  ]
+  batch2 = [
+      {"payment_id": "P1", "status": "PAID", "version": 2},
+      {"payment_id": "P2", "status": "PENDING", "version": 2},
+      {"payment_id": "P3", "status": "PAID", "version": 1},
+  ]
+starter: |
+  def apply_batch(store, batch):
+      ...
+python_epilogue: |
+  store = {}
+  c1 = apply_batch(store, batch1)
+  c2 = apply_batch(store, batch2)
+  c3 = apply_batch(store, batch2)
+  c4 = apply_batch(store, batch1)
+  result = [
+      ("changes", f"{c1},{c2},{c3},{c4}"),
+      ("P1", store["P1"]["status"]),
+      ("P2", store["P2"]["status"]),
+      ("P3", store["P3"]["status"]),
+      ("size", len(store)),
+  ]
+prompt: 'כתבו `apply_batch(store, batch)` שמטמיעה `upsert` למילון `store` לפי `payment_id`: שורה חדשה
+  נכנסת, ושורה קיימת מוחלפת **רק אם** הגרסה (`version`) של הנכנסת גבוהה ממש מהקיימת. הפונקציה מחזירה את
+  מספר השורות ששונו. הקוד שבודק אתכם מריץ אצוות, ואז מריץ אותן שוב (replay), ובודק שהמצב לא משתנה.'
+hints:
+- '`store.get(pid)` מחזיר None כשאין שורה. אז מכניסים.'
+- כשיש שורה, משווים `row["version"] > current["version"]`. שימו לב ל-`>` ולא ל-`>=`.
+- שמרו עותק (`dict(row)`) וספרו רק החלפות והכנסות אמיתיות.
+solution: |
+  def apply_batch(store, batch):
+      changed = 0
+      for row in batch:
+          current = store.get(row["payment_id"])
+          if current is None or row["version"] > current["version"]:
+              store[row["payment_id"]] = dict(row)
+              changed += 1
+      return changed
+expected:
+  columns:
+  - check
+  - value
+  rows:
+  - - changes
+    - 2,2,0,0
+  - - P1
+    - PAID
+  - - P2
+    - PAID
+  - - P3
+    - PAID
+  - - size
+    - 3
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: check
+    key: changes
+    col: value
+    equals: 2,2,2,1
+  message_he: טעינה חוזרת שינתה את המצב. עם `>=` שורה בגרסה זהה מוחלפת שוב, ולכן הריצה אינה אידמפוטנטית.
+    השתמשו ב-`>`.
+explanation: 'פעולה אידמפוטנטית נותנת אותו מצב סופי גם כשמריצים אותה שוב, וזה תנאי לכל pipeline אמין:
+  ריצה חוזרת אחרי כשל, backfill, או אצווה שהגיעה פעמיים (at-least-once delivery) אינן צריכות לשנות תוצאה.
+  הדרך היא `upsert` לפי מפתח, עם השוואת גרסה: אצווה ישנה שמגיעה באיחור (P2 בגרסה 2 מול גרסה 3 במצב) לא
+  דורסת מידע חדש יותר, וגרסה זהה לא נחשבת שינוי. אותו כלל הוא ה-`WHEN MATCHED AND src.version > tgt.version`
+  ב-`MERGE` של Delta.'
+interviewer_checks: 'בודקים שהמועמד מגדיר אידמפוטנטיות כמצב סופי, מבדיל replay מטעינה חדשה, ומטפל באצווה
+  שמגיעה מחוץ לסדר. בונוס: MERGE ב-Delta ומפתח טבעי.'
+spark_note: 'ב-Delta Lake: `MERGE INTO target USING source ON target.payment_id = source.payment_id WHEN
+  MATCHED AND source.version > target.version THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *`. אותו
+  תנאי גרסה, בלי לשכתב את הטבלה כולה.'
+lessons:
+- m35-l7
+verified: '2026-12-15'
+status: ready

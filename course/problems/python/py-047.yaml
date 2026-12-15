@@ -1,0 +1,88 @@
+id: py-047
+lang: python
+title_he: נרמול מספרי טלפון נייד
+difficulty: hard
+topics:
+- regex
+- data-quality
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import re
+
+  raw_phones = [
+      "050-123-4567",
+      "+972 52 765 4321",
+      "0541234567",
+      "972-50-111-2222",
+      "03-5551234",
+      "12345",
+      None,
+      "(054) 987-6543",
+  ]
+starter: |
+  def normalize_phone(raw):
+      ...
+python_epilogue: |
+  result = [(p, normalize_phone(p)) for p in raw_phones]
+prompt: |-
+  כתבו `normalize_phone(raw)` שמחזירה מספר נייד ישראלי בצורה קנונית `+972XXXXXXXXX` (אחרי `+972` תשע ספרות, והראשונה היא `5`), או `None` כשהקלט אינו מספר נייד תקין. הקלט יכול להגיע עם מקפים, רווחים, סוגריים, `+972` או `972` בהתחלה, או `0` מקומי. `None`, מספר קווי (`03-...`) ומספר קצר הם לא תקינים.
+
+  הקוד שבודק אתכם מריץ את הפונקציה על רשימת קלטים.
+hints:
+- 'השאירו רק ספרות: `re.sub(r"\D", "", raw)`.'
+- אם הספרות מתחילות ב-972 ויש 12 מהן, החליפו את הקידומת ב-`0`. אחרי זה כל מספר נייד מקומי הוא `05` ועוד
+  שמונה ספרות.
+- 'אמתו עם `re.fullmatch(r"05\d{8}", digits)`. אם התאים: `"+972" + digits[1:]`. אחרת None.'
+solution: |
+  def normalize_phone(raw):
+      if raw is None:
+          return None
+      digits = re.sub(r"\D", "", raw)
+      if digits.startswith("972") and len(digits) == 12:
+          digits = "0" + digits[3:]
+      if re.fullmatch(r"05\d{8}", digits):
+          return "+972" + digits[1:]
+      return None
+expected:
+  columns:
+  - raw
+  - normalized
+  rows:
+  - - 050-123-4567
+    - '+972501234567'
+  - - +972 52 765 4321
+    - '+972527654321'
+  - - '0541234567'
+    - '+972541234567'
+  - - 972-50-111-2222
+    - '+972501112222'
+  - - 03-5551234
+    - null
+  - - '12345'
+    - null
+  - - null
+    - null
+  - - (054) 987-6543
+    - '+972549876543'
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - 03-5551234
+    - '+972355512340'
+  message_he: מספר קווי לא אמור להיחשב נייד. נייד תקין מתחיל ב-05 (אחרי הקידומת).
+explanation: 'בנרמול נפרדים שני צעדים: קודם "מנקים" (משאירים ספרות ומאחדים קידומת), ואחר כך "מאמתים" מול
+  צורה אחת מוגדרת עם `fullmatch`. מי שמנסה לכתוב regex אחד שמכסה את כל הוריאציות מקבל דפוס שאי אפשר לתחזק.
+  מחזירים `None` ולא ערך מנחש: נתון פגום שמוזרם הלאה פוגע יותר מ-NULL שאפשר לספור ולחקור.'
+interviewer_checks: 'בודקים שהמועמד מפריד בין ניקוי לאימות, משתמש ב-fullmatch ולא ב-search, ומחזיר None
+  במקום לנחש. בונוס: ספרייה ייעודית כמו phonenumbers בפרודקשן.'
+lessons:
+- m32-l5
+verified: '2026-12-15'
+status: ready

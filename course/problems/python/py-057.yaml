@@ -1,0 +1,70 @@
+id: py-057
+lang: python
+title_he: התשלום הגדול ביותר לכל סוכן, עם שובר שוויון
+difficulty: medium
+topics:
+- ranking
+- group-by
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P001", "P002", "P003", "P004", "P005", "P006"],
+      "agent_id": ["A01", "A01", "A02", "A02", "A03", "A03"],
+      "amount": [500.0, 900.0, 700.0, 700.0, 100.0, 40.0],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: 'לכל סוכן החזירו את התשלום הגדול ביותר שלו: `agent_id`, `payment_id`, `amount`. כששני תשלומים
+  של אותו סוכן בסכום זהה, בוחרים את זה עם `payment_id` הקטן יותר. שורה אחת בדיוק לכל סוכן.'
+hints:
+- 'מיינו לפי סוכן, אחר כך סכום יורד, ואז `payment_id` עולה: `ascending=[True, False, True]`.'
+- אחרי המיון השורה הראשונה של כל סוכן היא המבוקשת.
+- '`drop_duplicates("agent_id")` שומר את השורה הראשונה לכל סוכן. בחרו את העמודות והחזירו.'
+solution: |
+  ranked = payments.sort_values(
+      ["agent_id", "amount", "payment_id"], ascending=[True, False, True]
+  )
+  result = ranked.drop_duplicates("agent_id")[["agent_id", "payment_id", "amount"]]
+expected:
+  columns:
+  - agent_id
+  - payment_id
+  - amount
+  rows:
+  - - A01
+    - P002
+    - 900.0
+  - - A02
+    - P003
+    - 700.0
+  - - A03
+    - P005
+    - 100.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A02
+    - P004
+    - 700.0
+  message_he: בשוויון נבחר P004. שובר השוויון הוא payment_id הקטן, ולכן P003.
+explanation: 'זה הדפוס של "top-1 לכל קבוצה": ממיינים כך שהשורה הרצויה ראשונה בכל קבוצה, ואז לוקחים את
+  הראשונה. `idxmax` מחזיר שורה אחת בשוויון בלי שליטה במי היא, ולכן כשיש שובר שוויון מפורש ממיינים. ב-SQL
+  זה `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...) = 1`. שובר שוויון חייב להיות דטרמיניסטי, אחרת
+  התוצאה משתנה בין הרצות.'
+interviewer_checks: בודקים שהמועמד מזהה את הצורך בשובר שוויון דטרמיניסטי, ויודע לבטא זאת גם ב-SQL.
+spark_note: 'ב-PySpark: `row_number().over(Window.partitionBy("agent_id").orderBy(F.desc("amount"), "payment_id"))`
+  ואז `filter(rn == 1)`. סדר שורות ב-DataFrame לא מובטח בלי `orderBy`.'
+lessons:
+- m33-l7
+verified: '2026-12-15'
+status: ready

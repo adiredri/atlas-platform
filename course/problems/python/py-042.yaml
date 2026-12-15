@@ -1,0 +1,72 @@
+id: py-042
+lang: python
+title_he: סכום תשלומים מקובץ CSV עם DictReader
+difficulty: easy
+topics:
+- csv
+- python-dict
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import csv
+  import io
+
+  raw = """payment_id,agent_id,amount,status
+  P001,A01,1200.50,PAID
+  P002,A02,450.00,PENDING
+  P003,A01,980.25,PAID
+  P004,A03,,PAID
+  P005,A02,150.00,REVERSED
+  P006,A02,300.00,PAID
+  P007,A04,75.10,PAID
+  P008,A04,20.00,PAID
+  """
+starter: |
+  # raw מוגדר כבר
+  result = []
+prompt: '`raw` הוא טקסט בפורמט CSV של תשלומים. קראו אותו עם `csv.DictReader` וחשבו לכל סוכן את סכום הסכומים
+  של שורות בסטטוס `PAID` בלבד. שורה בלי סכום (שדה ריק) מדלגים עליה. החזירו רשימה של `(agent_id, total)`
+  ממוינת לפי `agent_id`. סוכן בלי שורה תקינה לא מופיע.'
+hints:
+- '`csv.DictReader(io.StringIO(raw))` נותן לכל שורה dict לפי שמות העמודות.'
+- כל הערכים ב-CSV מגיעים כטקסט, ושדה ריק הוא מחרוזת ריקה. בדקו אותה לפני float().
+- 'צברו ב-dict: totals[agent] = totals.get(agent, 0) + float(amount). בסוף sorted(totals.items()).'
+solution: |
+  totals = {}
+  for row in csv.DictReader(io.StringIO(raw)):
+      if row["status"] != "PAID" or not row["amount"]:
+          continue
+      totals[row["agent_id"]] = totals.get(row["agent_id"], 0) + float(row["amount"])
+  result = sorted(totals.items())
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - A01
+    - 2180.75
+  - - A02
+    - 300.0
+  - - A04
+    - 95.1
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A03
+    - 0
+  message_he: סוכן A03 הופיע עם 0. השורה שלו בלי סכום, ולכן לא היה לו תשלום תקין בכלל והוא לא צריך להופיע.
+explanation: '`csv.DictReader` מחזיר כל שורה כ-dict לפי הכותרות, וכל הערכים בו הם טקסט. שדה ריק הוא `""`
+  ולא `None`, ו-`float("")` נכשל, ולכן בודקים אותו לפני ההמרה. זו בדיוק הסיבה שבשכבת Bronze שומרים הכול
+  כטקסט ובשכבת Silver ממירים בבקרה: ההמרה היא המקום שבו שורות פגומות מתגלות.'
+interviewer_checks: בודקים שהמועמד מבין שהכול טקסט ב-CSV, מטפל בשדה ריק, ולא משתמש ב-split(",") שנשבר
+  על שדות עם פסיק.
+lessons:
+- m32-l2
+verified: '2026-12-15'
+status: ready

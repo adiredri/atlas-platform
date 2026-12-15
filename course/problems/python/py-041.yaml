@@ -1,0 +1,72 @@
+id: py-041
+lang: python
+title_he: פירוק נתיב קובץ לפי תיקיות חלוקה
+difficulty: easy
+topics:
+- file-system
+- partitioning
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  from pathlib import PurePosixPath
+
+  paths = [
+      "landing/payments/dt=2026-12-01/part-0001.csv",
+      "landing/payments/dt=2026-12-01/_SUCCESS",
+      "landing/policies/dt=2026-12-02/part-0001.csv.gz",
+      "landing/payments/dt=2026-12-02/part-0002.csv",
+  ]
+starter: |
+  # paths מוגדר כבר. PurePosixPath לא נוגע בדיסק
+  result = []
+prompt: 'ב-`paths` יש נתיבים של קבצים שנחתו באזור ה-landing, בצורה `landing/<dataset>/dt=<תאריך>/<קובץ>`.
+  החזירו שלישיות `(dataset, dt, file)` לכל קובץ **נתונים**: `dataset` הוא שם התיקייה אחרי `landing`, `dt`
+  הוא התאריך מתיקיית החלוקה (בלי `dt=`), ו-`file` הוא שם הקובץ. קבצי סימון כמו `_SUCCESS` (שם שמתחיל ב-`_`)
+  אינם נתונים ולא נכללים.'
+hints:
+- PurePosixPath(p) נותן `.parts` (רכיבי הנתיב) ו-`.name` (שם הקובץ), בלי לגעת בדיסק.
+- קובץ סימון מזהים לפי `p.name.startswith("_")`. דלגו עליו.
+- תיקיית החלוקה היא `p.parts[2]`, בצורה `dt=2026-12-01`. פצלו עם `split("=", 1)` ולקחו את החלק השני.
+solution: |
+  rows = []
+  for p in map(PurePosixPath, paths):
+      if p.name.startswith("_"):
+          continue
+      rows.append((p.parts[1], p.parts[2].split("=", 1)[1], p.name))
+  result = rows
+expected:
+  columns:
+  - dataset
+  - dt
+  - file
+  rows:
+  - - payments
+    - '2026-12-01'
+    - part-0001.csv
+  - - policies
+    - '2026-12-02'
+    - part-0001.csv.gz
+  - - payments
+    - '2026-12-02'
+    - part-0002.csv
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 4
+  message_he: נכנס גם קובץ הסימון `_SUCCESS`. הוא רק מסמן שהטעינה הסתיימה ואין בו נתונים, ולכן מסננים
+    אותו.
+explanation: '`PurePosixPath` מפרק נתיב לרכיבים בלי לגעת בדיסק, ולכן הוא מתאים גם לנתיבים של אחסון אובייקטים
+  (S3, ADLS) שאינם קבצים אמיתיים במחשב שלכם. תיקיות בצורה `dt=2026-12-01` הן מוסכמת החלוקה של Hive, ואותו
+  פירוק עושים ב-Spark כשהוא מגלה partitions. קבצי `_SUCCESS` ו-`_committed` הם סימנים של מערכות הכתיבה,
+  וקוד שקורא תיקייה בלי לסנן אותם קורא "נתונים" שהם בעצם סימון.'
+interviewer_checks: בודקים שהמועמד משתמש ב-pathlib ולא ב-split על `/` בידיים, מכיר את ההבדל בין Pure ל-Path,
+  ולא שוכח את קבצי הסימון.
+lessons:
+- m32-l1
+verified: '2026-12-15'
+status: ready
