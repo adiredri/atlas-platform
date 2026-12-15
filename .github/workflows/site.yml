@@ -1,0 +1,78 @@
+name: site
+
+# Checks for the Data Atlas site (site/): lint, types, unit tests, build, and the Playwright suite
+# (interaction, axe accessibility, visual baselines at 360/768/1280 in light and dark).
+# Vercel builds and deploys the site itself; this workflow only decides whether a change is good.
+#
+# Visual baselines must come from the same machine type that checks them, so they are made here and
+# not on a laptop: add the label `update-visual` to a pull request and this workflow regenerates
+# the screenshots in tests/__screenshots__ and commits them to the branch (then remove the label).
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths: ['site/**', '.github/workflows/site.yml']
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+# contents: write is only used by the "update-visual" label step below.
+permissions:
+  contents: write
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - name: Lint (ESLint, logical-only direction rule, token check)
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+      - name: Regenerate visual baselines (label update-visual, same-repo pull requests only)
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          contains(github.event.pull_request.labels.*.name, 'update-visual')
+        run: |
+          npx playwright test visual --update-snapshots --trace off
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__
+          git diff --cached --quiet || { git commit -m "Update visual baselines (made on the CI runner)"; git push; }
+        env:
+          CI: 'true'
+      - name: Playwright (interaction, axe, visual)
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+      - name: Keep the Playwright report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            site/playwright-report
+            site/test-results
+          retention-days: 7
