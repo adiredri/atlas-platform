@@ -9,7 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: תכונה של חשבון אחסון ב-Azure שנותנת ספריות אמיתיות, שינוי שם אטומי והרשאות בספרייה. היא מה שהופך אחסון blob ל-ADLS Gen2.
-lessons: []
+lessons:
+- m15-l3
 see:
 - adls
 status: stub

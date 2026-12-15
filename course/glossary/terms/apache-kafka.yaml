@@ -12,7 +12,8 @@ aliases:
 - apache_kafka
 short: 'יומן אירועים מבוזר: מערכות כותבות אליו אירועים, ומערכות אחרות קוראות אותם בזמן אמת או מאוחר יותר.'
 long: library/apache-kafka.md
-lessons: []
+lessons:
+- m14-l1
 see:
 - cdc
 - watermark

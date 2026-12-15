@@ -14,7 +14,8 @@ aliases:
 short: שירות אירועים מנוהל של Azure, שתומך גם בפרוטוקול של Kafka. נפוץ בארגונים שעובדים על Azure כחלופה
   מנוהלת ל-Kafka.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - apache-kafka
 - microsoft-azure

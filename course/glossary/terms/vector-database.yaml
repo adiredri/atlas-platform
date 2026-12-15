@@ -15,7 +15,8 @@ aliases:
 short: 'מסד שמאחסן embeddings ומחפש את הקרובים ביותר לשאילתה. משמש ל-RAG. דוגמאות: Databricks Vector Search,
   Pinecone, pgvector.'
 long: null
-lessons: []
+lessons:
+- m16-l3
 see:
 - embedding
 - rag

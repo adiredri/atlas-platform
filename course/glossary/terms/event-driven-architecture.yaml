@@ -12,7 +12,8 @@ aliases:
 - event driven
 short: רכיבים מגיבים לאירועים שמתפרסמים במקום לקרוא זה לזה ישירות. מפחית תלות ביניהם ומקל על הרחבה.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - pub-sub
 - message-broker

@@ -8,7 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: מספר שאפשר לבדוק שמראה מה השתנה בעקבות העבודה, למשל פערי התאמה שירדו או עלות שהופחתה.
-lessons: []
+lessons:
+- m17-l2
 see:
 - data-engineer
 status: stub

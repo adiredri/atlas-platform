@@ -13,7 +13,8 @@ aliases:
 short: 'השאלה הקלאסית של ארכיטקט: לפתח בעצמנו או להשתמש במוצר מנוהל. נשקלים עלות, זמן, התאמה, תלות בספק
   וכישורי הצוות.'
 long: null
-lessons: []
+lessons:
+- m17-l4
 see:
 - adr
 - cost-optimization

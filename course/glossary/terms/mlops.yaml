@@ -12,7 +12,8 @@ aliases:
 - model deployment
 short: 'DevOps למודלים: אימון, גרסאות, פריסה, ניטור ו-retraining מבוקרים. כלים: MLflow, Kubeflow, SageMaker.'
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - mlflow
 - machine-learning

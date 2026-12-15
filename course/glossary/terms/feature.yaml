@@ -13,7 +13,8 @@ aliases:
 short: עמודה שמוזנת למודל ככלי חיזוי, למשל מספר ה-chargebacks של הסוכן ב-90 הימים האחרונים. בניית פיצ׳רים
   היא חלק גדול מעבודת הדאטה.
 long: null
-lessons: []
+lessons:
+- m16-l1
 see:
 - feature-store
 - machine-learning

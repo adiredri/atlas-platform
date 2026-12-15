@@ -8,7 +8,8 @@ tier: 1
 icon: null
 aliases: []
 short: ראיון שבו שואלים על התנהגות בעבר, כמו קונפליקט או כישלון. עונים במבנה STAR עם סיפור קונקרטי.
-lessons: []
+lessons:
+- m17-l3
 see:
 - live-coding-interview
 status: stub

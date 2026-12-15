@@ -9,7 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: ניהול גרסאות של מודלים עם שמות כינוי והרשאות על קידום לייצור.
-lessons: []
+lessons:
+- m16-l2
 see:
 - mlflow
 - mlops

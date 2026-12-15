@@ -11,7 +11,8 @@ aliases:
 - חלון קבוע
 short: חלון זמן בגודל קבוע שלא חופף לחלון הבא, למשל כל חמש דקות. כל אירוע שייך לחלון אחד.
 long: null
-lessons: []
+lessons:
+- m14-l4
 see:
 - window-streaming
 - watermark

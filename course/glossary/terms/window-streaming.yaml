@@ -13,7 +13,8 @@ aliases:
 - window_streaming
 short: 'חלוקת זרם אירועים לקטעי זמן לצורך צבירה: tumbling (קבועים), sliding (חופפים), session (לפי פעילות).'
 long: null
-lessons: []
+lessons:
+- m14-l4
 see:
 - stream-processing
 - watermark
