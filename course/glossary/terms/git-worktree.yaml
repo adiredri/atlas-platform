@@ -1,0 +1,22 @@
+id: git-worktree
+en: Git worktree
+he: עץ עבודה (git worktree)
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- worktree
+- worktrees
+short: עותק עבודה נוסף של אותו ריפו, בענף משלו. מאפשר לכמה סשנים לערוך במקביל בלי לדרוך אחד לשני על הקבצים.
+long: null
+lessons:
+- m45-l4
+see:
+- git
+- directory-ownership
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

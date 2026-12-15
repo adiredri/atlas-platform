@@ -1,0 +1,23 @@
+id: model-routing
+en: Model routing
+he: ניתוב מודלים
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- model selection
+- routing
+short: 'בחירה של מודל ורמת מאמץ לפי סוג המשימה: חזק לתכנון ולבאגים קשים, בינוני לביצוע מוגדר, קטן לעבודה
+  מכנית.'
+long: null
+lessons:
+- m45-l5
+see:
+- effort-level
+- cost-per-merged-pr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: orchestrator
+en: Orchestrator
+he: מתאם (orchestrator)
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- coordinator
+- lead agent
+short: סוכן או אדם שמחלק עבודה לתהליכונים, מוודא תלויות ומקבל את התוצאות. לא עורך קוד בעצמו בדרך כלל.
+long: null
+lessons:
+- m45-l4
+see:
+- work-brief
+- subagent
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

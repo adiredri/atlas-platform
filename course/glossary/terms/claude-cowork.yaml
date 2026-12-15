@@ -1,0 +1,23 @@
+id: claude-cowork
+en: Claude Cowork
+he: Claude Cowork
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- cowork
+- קואוורק
+short: 'אותה ארכיטקטורת סוכן של Claude Code, לעבודה שאינה קוד: ארגון קבצים, גיליונות, מצגות ומחקר, בלי
+  טרמינל. נותנים לו משימה והוא מתכנן ומבצע.'
+long: null
+lessons:
+- m45-l1
+see:
+- claude-code
+- claude-duet
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

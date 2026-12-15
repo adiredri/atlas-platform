@@ -1,0 +1,24 @@
+id: permission-rule
+en: Permission rule
+he: כלל הרשאה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- allow
+- deny
+- ask
+short: 'כלל שמתיר, דורש אישור או אוסר פעולה מסוימת של כלי, למשל קריאת קובץ או פקודת Bash. הערכה לפי הסדר:
+  חסימה, אישור, היתר.'
+long: null
+lessons:
+- m45-l3
+see:
+- permission-mode
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

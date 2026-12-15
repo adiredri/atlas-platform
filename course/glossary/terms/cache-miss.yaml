@@ -1,0 +1,21 @@
+id: cache-miss
+en: Cache miss
+he: החטאת מטמון
+kind: term
+domains:
+- ai-architecture
+tier: 3
+icon: null
+aliases:
+- cache expiry
+short: בקשה שבה התחלת השיחה לא נמצאה במטמון, למשל אחרי הפסקה ארוכה, ולכן כל ההקשר מעובד מחדש במחיר מלא.
+long: null
+lessons:
+- m45-l5
+see:
+- prompt-caching
+- context-hygiene
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

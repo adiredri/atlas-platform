@@ -1,0 +1,21 @@
+id: usage-credits
+en: Usage credits
+he: קרדיט שימוש
+kind: term
+domains:
+- ai-architecture
+tier: 3
+icon: null
+aliases:
+- extra usage
+short: אפשרות להמשיך לעבוד אחרי שחלון השימוש נגמר, בתשלום לפי צריכה, עם תקרת הוצאה שמגדירים.
+long: null
+lessons:
+- m45-l5
+see:
+- usage-window
+- spend-cap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: wiring
+goal: Record the decision in an ADR and add the table to the daily job, without touching pipeline code.
+owns:
+  - "docs/adr/0020-late-payments-digest.md"
+  - "resources/*.yml"
+creates:
+  - "docs/adr/0020-late-payments-digest.md"
+never_touch:
+  - "src/**"
+  - "infra/**"
+depends_on:
+  - contract
+interface: >-
+  ADR 0020 documents the grain and the tolerance. The job task runs the transform after the Gold marts.
+done:
+  commands:
+    - "python -m tools.course_ci validate"
+  statements:
+    - "The ADR names the options considered, not only the choice."
+    - "The job change is reviewed by the owner of resources/, because it deploys."

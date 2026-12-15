@@ -1,0 +1,23 @@
+id: prompt-caching
+en: Prompt caching
+he: מטמון פרומפט
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- prompt cache
+- cache
+short: שמירה זמנית של תחילת הבקשה (הוראות, כלים, היסטוריה) כך שקריאה חוזרת עולה פחות וזולה יותר. פג תוקף
+  אחרי זמן קצוב.
+long: null
+lessons:
+- m45-l2
+see:
+- cache-miss
+- context-window
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

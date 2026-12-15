@@ -1,0 +1,24 @@
+id: usage-window
+en: Usage window
+he: חלון שימוש
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- session limit
+- weekly limit
+- 5-hour window
+short: תקופה שבה מוגבלת הצריכה בתוכנית מנוי, ואחריה היא מתאפסת. בתוכניות מסוימות יש חלון קצר וחלון שבועי,
+  ושניהם משותפים לכל המודלים.
+long: null
+lessons:
+- m45-l5
+see:
+- usage-credits
+- spend-cap
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

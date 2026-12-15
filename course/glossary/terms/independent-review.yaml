@@ -1,0 +1,23 @@
+id: independent-review
+en: Independent review
+he: סקירה בלתי תלויה
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- fresh eyes review
+- second session review
+short: בדיקה של התוצאה על ידי סשן או תת-סוכן שלא ראה איך הקוד נכתב, עם גישת קריאה בלבד. תופסת טעויות שהכותב
+  לא רואה.
+long: null
+lessons:
+- m45-l6
+see:
+- subagent
+- verification-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

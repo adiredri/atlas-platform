@@ -1,0 +1,23 @@
+id: reranking
+en: Reranking
+he: דירוג מחדש
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- re-ranking
+- reranker
+short: שלב שני אחרי האחזור הראשוני, שבו מודל מסדר מחדש את המועמדים לפי הרלוונטיות לשאלה. מעלה דיוק במחיר
+  של זמן.
+long: null
+lessons:
+- m45-l7
+see:
+- hybrid-search
+- recall-at-k
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
