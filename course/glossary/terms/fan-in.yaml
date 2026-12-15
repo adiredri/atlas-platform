@@ -1,0 +1,13 @@
+id: fan-in
+en: "fan-in"
+he: "איחוד חזרה"
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases: []
+short: "שלב שמחכה לכמה משימות מקבילות ורץ אחרי שכולן הסתיימו, כדי לאחד את התוצאות לשלב אחד."
+lessons: []
+see: []
+status: stub

@@ -1,0 +1,38 @@
+lesson: m08-l1
+questions:
+- id: q1
+  q: מדוע ה-DAG חייב להיות חסר מעגלים?
+  options:
+  - text: כי Databricks מגביל כל Job לעשר משימות.
+    correct: false
+    explain: אין הגבלה כזו שקשורה למעגלים.
+  - text: כי משימה שתלויה בעצמה, ישירות או דרך אחרות, לעולם לא תוכל להתחיל.
+    correct: true
+    explain: נכון. מעגל יוצר המתנה אינסופית, ולכן כלי התזמור דוחים אותו.
+  - text: כי מעגלים גורמים לשימוש מוגזם בזיכרון.
+    correct: false
+    explain: 'הבעיה היא לוגית: אין סדר חוקי להריץ.'
+- id: q2
+  q: מתי הייתם מעדיפים Airflow על פני Lakeflow Jobs?
+  options:
+  - text: תמיד, כי Airflow חדש יותר.
+    correct: false
+    explain: אין עדיפות כללית. ההחלטה תלויה בצורך ובעלות.
+  - text: כשיש רק משימה אחת.
+    correct: false
+    explain: לשם כך אין צורך באף מתזמר מורכב.
+  - text: כשצריך לתאם בין הרבה מערכות שונות מחוץ ל-Databricks, למשל SAP, מסדי נתונים ושירותים חיצוניים.
+    correct: true
+    explain: נכון. זה בדיוק התנאי שמחזיר את הדיון ב-ADR 0013 לאפשרות המתזמר החיצוני.
+- id: q3
+  q: מה הערך של הגדרת ה-Job כקוד (YAML ב-bundle)?
+  options:
+  - text: הוא מונע כשלים בריצה.
+    correct: false
+    explain: כשלים עדיין קורים. קוד מקל על שחזור וביקורת בלבד.
+  - text: אפשר לסקור, לבדוק ב-CI ולפרוס את ה-DAG כמו כל קוד אחר, ולשחזר אותו בכל סביבה.
+    correct: true
+    explain: 'נכון. זה infrastructure as code: שינוי ב-Job עובר בדיקה והערות.'
+  - text: הוא מאיץ את הריצה של המשימות.
+    correct: false
+    explain: ההגדרה כקוד לא משפיעה על מהירות הריצה.

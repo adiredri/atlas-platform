@@ -1,0 +1,38 @@
+lesson: m08-l4
+questions:
+- id: q1
+  q: למה משתמשים ב-timezone_id של Asia/Jerusalem ולא ב-UTC?
+  options:
+  - text: כדי שהריצה תישאר ב-20:00 לפי שעון העסק גם אחרי המעבר לשעון קיץ.
+    correct: true
+    explain: נכון. אזור זמן נקרא כולל כללי שעון קיץ, ו-UTC לא זז.
+  - text: כי Databricks לא תומך ב-UTC.
+    correct: false
+    explain: תומך. הבחירה היא לשמור על שעת העסק.
+  - text: כי זה מגדיל את מהירות הריצה.
+    correct: false
+    explain: אין קשר למהירות.
+- id: q2
+  q: מה SLA נותן מעבר ל"הצינור הצליח"?
+  options:
+  - text: הבטחה לגבי עמידה בזמן וטריות, למשל נתון מעודכן עד שעה מסוימת.
+    correct: true
+    explain: נכון. ריצה מוצלחת באיחור עדיין שוברת את ההבטחה לצרכנים.
+  - text: הוא מונע כשלים.
+    correct: false
+    explain: הוא מגדיר רף ובודק עמידה בו, ולא מונע כשל.
+  - text: הוא מחליף את הצורך בבדיקות איכות.
+    correct: false
+    explain: SLA ובדיקות איכות הם שני דברים שונים.
+- id: q3
+  q: מה כלל הבריאות על RUN_DURATION_SECONDS מעל 2700 מתריע עליו?
+  options:
+  - text: על כל שינוי בסכימה.
+    correct: false
+    explain: שינוי סכימה נתפס בבדיקות הנתונים, לא בכלל הבריאות של ה-Job.
+  - text: על ריצה שלוקחת יותר מ-45 דקות, כשהיא רגילה כ-10, עוד לפני שהיא נכשלת.
+    correct: true
+    explain: נכון. ריצה איטית היא סימן מוקדם לבעיה.
+  - text: על כל כישלון של משימה.
+    correct: false
+    explain: כישלון מקבל התראה נפרדת דרך email_notifications.
