@@ -1,0 +1,20 @@
+id: three-valued-logic
+en: Three-valued logic
+he: לוגיקה תלת-ערכית
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- 3vl
+- unknown
+short: ב-SQL תנאי יכול להיות אמת, שקר או לא-ידוע (UNKNOWN). כל השוואה עם NULL נותנת לא-ידוע, ו-WHERE משאיר רק אמת.
+long: null
+lessons: []
+see:
+- 'null'
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

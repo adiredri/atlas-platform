@@ -1,0 +1,21 @@
+id: like-operator
+en: LIKE
+he: חיפוש תבנית בטקסט
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- like
+- wildcard
+- תו כללי
+short: אופרטור שמשווה טקסט לתבנית עם % (כל מספר תווים) ו-_ (תו אחד).
+long: null
+lessons: []
+see:
+- regex
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

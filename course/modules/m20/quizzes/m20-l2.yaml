@@ -1,0 +1,39 @@
+lesson: m20-l2
+questions:
+- id: q1
+  q: איזו תוצאה תחזיר `WHERE agent_status = 'Active' AND license_state = 'NY'`?
+  options:
+  - text: סוכנים פעילים או כאלה שמורשים ב-NY.
+    correct: false
+    explain: AND דורש ששני התנאים יתקיימו יחד. זו התוצאה של OR.
+  - text: רק סוכנים שמקיימים את שני התנאים יחד.
+    correct: true
+    explain: נכון. AND משאיר שורה רק כשכל התנאים נכונים עבורה.
+  - text: סוכנים שאינם פעילים ב-NY.
+    correct: false
+    explain: התנאי הראשון דורש סטטוס Active, ולא להפך.
+- id: q2
+  q: מה יקרה עם `WHERE agent_status = 'active'` כשהערך בטבלה הוא `Active`?
+  options:
+  - text: יחזור סוכן פעיל, כי SQL מתעלם מאותיות.
+    correct: false
+    explain: ב-SQLite השוואת טקסט עם = רגישה לאותיות. ב-SQL Server, למשל, לעיתים לא. לא כדאי להסתמך על זה.
+  - text: לא תחזור אף שורה, כי ההשוואה מדויקת.
+    correct: true
+    explain: נכון. ב-SQLite, DuckDB ו-Spark = על טקסט רגיש לאותיות, ולכן זו שאילתה שלא מחזירה כלום ולא נכשלת.
+  - text: תהיה שגיאה בשאילתה.
+    correct: false
+    explain: אין כאן שגיאה. שאילתה שלא מוצאת שורות חוקית, והיא מחזירה תוצאה ריקה.
+- id: q3
+  q: למה עדיף לסנן ב-WHERE ולא להוריד שורות בדשבורד אחרי השליפה?
+  options:
+  - text: כי המנוע מעביר פחות נתונים וחוסך עבודה בשלבים הבאים.
+    correct: true
+    explain: 'נכון. סינון מוקדם הוא הבסיס לדחיית תנאים (predicate pushdown): מנועים כמו Spark וסריקה של Parquet
+      מדלגים על נתונים שלא יידרשו.'
+  - text: כי רק WHERE יודע לסנן.
+    correct: false
+    explain: אפשר לסנן גם בכלי הדשבורד. הבעיה היא שזה קורה אחרי שכל הנתונים כבר הועברו.
+  - text: כי WHERE הוא חוקי בכל מנוע ו-HAVING לא.
+    correct: false
+    explain: שניהם חוקיים. ההבדל ביניהם בא בשיעור על GROUP BY.

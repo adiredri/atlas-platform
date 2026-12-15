@@ -1,0 +1,21 @@
+id: order-by
+en: ORDER BY
+he: מיון
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- order by
+- sort
+- מיון
+short: הסעיף שמסדר את שורות התוצאה לפי עמודה אחת או יותר. בלעדיו אין שום הבטחה לסדר.
+long: null
+lessons: []
+see:
+- limit
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

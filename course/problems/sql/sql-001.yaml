@@ -1,0 +1,95 @@
+id: sql-001
+lang: sql
+title_he: רשימת הסוכנים
+difficulty: easy
+topics:
+- select
+- column
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'בטבלה agents יש פרטי כל הסוכנים. החזירו את המזהה, השם הפרטי ושם המשפחה של כל סוכן, בשלוש עמודות בלבד: agent_id,
+  first_name, last_name.'
+starter: |
+  -- בחרו את העמודות שביקשו
+  SELECT *
+  FROM agents;
+hints:
+- אילו עמודות ביקשו? כתבו אותן ב-SELECT, מופרדות בפסיק.
+- אחרי SELECT באה רשימת העמודות, ואחרי FROM שם הטבלה.
+- 'הצורה: SELECT agent_id, first_name, last_name FROM agents;'
+solution: |
+  SELECT agent_id, first_name, last_name
+  FROM agents;
+expected:
+  columns:
+  - agent_id
+  - first_name
+  - last_name
+  rows:
+  - - AGT001
+    - Noa
+    - Levi
+  - - AGT002
+    - Daniel
+    - Mizrahi
+  - - AGT003
+    - Maya
+    - Katz
+  - - AGT004
+    - Omer
+    - Peretz
+  - - AGT005
+    - Tamar
+    - Biton
+  - - AGT006
+    - Yossi
+    - Azulay
+  - - AGT007
+    - Lior
+    - Friedman
+  - - AGT008
+    - Shira
+    - Dahan
+  - - AGT009
+    - Amir
+    - Cohen
+  - - AGT010
+    - Rotem
+    - Shapiro
+  - - AGT011
+    - Gal
+    - Navon
+  - - AGT012
+    - Eden
+    - Barak
+  - - AGT013
+    - Itai
+    - Golan
+  - - AGT014
+    - Roni
+    - Segal
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: column_count
+    ne: 3
+  message_he: קיבלתם יותר משלוש עמודות. כתבו רק את שלוש העמודות שביקשו במקום *.
+- when:
+    type: columns_missing
+    names:
+    - agent_id
+  message_he: חסרה העמודה agent_id.
+explanation: רשימת עמודות מפורשת במקום * היא ההרגל הראשון של מי שכותב SQL שנשאר בקוד. היא מגדירה בדיוק מה הצרכן
+  מקבל.
+interviewer_checks: בודקים שהתשובה מציגה רק את העמודות שביקשו ושהמועמד יודע להסביר למה לא * בקוד שנשאר.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l1
+verified: '2026-12-15'
+status: ready

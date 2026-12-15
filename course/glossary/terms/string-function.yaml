@@ -1,0 +1,22 @@
+id: string-function
+en: String function
+he: פונקציית טקסט
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- substr
+- upper
+- lower
+- concat
+short: פונקציה שפועלת על טקסט, למשל חיתוך, חיבור, החלפה או שינוי אותיות. השמות משתנים מעט בין מנועים.
+long: null
+lessons: []
+see:
+- like-operator
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

@@ -1,0 +1,46 @@
+id: sql-011
+lang: sql
+title_he: באילו מדינות יש לסוכנים רישיון
+difficulty: easy
+topics:
+- distinct
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו את רשימת הערכים השונים של license_state בטבלת הסוכנים, בלי כפילויות. עמודה אחת בשם license_state.
+starter: |
+  SELECT license_state
+  FROM agents;
+hints:
+- לסוכנים רבים אותה מדינה, ולכן יש חזרות.
+- DISTINCT מסיר שורות כפולות מהתוצאה.
+- 'הצורה: SELECT DISTINCT license_state FROM agents;'
+solution: |
+  SELECT DISTINCT license_state
+  FROM agents;
+expected:
+  columns:
+  - license_state
+  rows:
+  - - NY
+  - - CA
+  - - TX
+  - - IL
+  - - FL
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: duplicate_rows
+  message_he: יש שורות חוזרות בתוצאה. DISTINCT מסיר כפילויות.
+explanation: DISTINCT פועל על כל השורה בתוצאה, לא על העמודה הראשונה בלבד.
+interviewer_checks: בודקים ש-DISTINCT מובן כפעולה על כל השורה, ושהמועמד לא משתמש בו כדי להסתיר בעיית join.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l6
+verified: '2026-12-15'
+status: ready

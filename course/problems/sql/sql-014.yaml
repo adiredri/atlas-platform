@@ -1,0 +1,83 @@
+id: sql-014
+lang: sql
+title_he: אפשר ליצור קשר עם הסוכן
+difficulty: medium
+topics:
+- case-expression
+- 'null'
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'לכל סוכן החזירו agent_id ועמודה contact_status: terminated אם הסוכן פוטר או עזב (agent_status הוא Terminated),
+  no-email אם אין לו אימייל, ו-ok אחרת. התנאי על פיטורים קודם. מיינו לפי agent_id.'
+starter: |
+  SELECT agent_id, agent_status AS contact_status
+  FROM agents
+  ORDER BY agent_id;
+hints:
+- שלושה מצבים, ולכן CASE עם שני WHEN ו-ELSE.
+- לסוכן אחד חסר אימייל וגם עזב. התנאי שנכתב ראשון מנצח.
+- 'הצורה: WHEN agent_status = ''Terminated'' THEN ''terminated'' WHEN email IS NULL THEN ''no-email'' ELSE ''ok'''
+solution: |
+  SELECT agent_id,
+         CASE
+           WHEN agent_status = 'Terminated' THEN 'terminated'
+           WHEN email IS NULL THEN 'no-email'
+           ELSE 'ok'
+         END AS contact_status
+  FROM agents
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - contact_status
+  rows:
+  - - AGT001
+    - ok
+  - - AGT002
+    - ok
+  - - AGT003
+    - ok
+  - - AGT004
+    - ok
+  - - AGT005
+    - ok
+  - - AGT006
+    - terminated
+  - - AGT007
+    - ok
+  - - AGT008
+    - ok
+  - - AGT009
+    - ok
+  - - AGT010
+    - no-email
+  - - AGT011
+    - ok
+  - - AGT012
+    - ok
+  - - AGT013
+    - ok
+  - - AGT014
+    - no-email
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: AGT006
+    col: contact_status
+    equals: no-email
+  message_he: AGT006 גם עזב וגם חסר לו אימייל. לפי הדרישה הוא terminated, אז התנאי על סטטוס צריך לבוא ראשון.
+explanation: סדר ה-WHEN קובע מי מנצח כששני תנאים נכונים. AGT006 עזב וגם חסר לו אימייל, והתנאי הראשון קובע שהוא terminated.
+interviewer_checks: מחפשים הבנה שהסדר ב-CASE הוא לוגיקה עסקית, ושבודקים NULL עם IS NULL.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l7
+verified: '2026-12-15'
+status: ready
