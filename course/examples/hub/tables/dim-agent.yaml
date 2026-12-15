@@ -1,0 +1,28 @@
+id: dim-agent
+name: dim_agent
+layer: silver
+summary: ממד הסוכנים ב-Silver. שורה אחת לכל סוכן לכל תקופת דרגה, כך שאפשר לחשב עמלה לפי הדרגה שהייתה בתוקף בתאריך העסקה.
+grain: שורה אחת לכל סוכן לכל תקופת דרגה (גרסה של הסוכן).
+columns:
+  - {name: agent_id, type: string, nullable: false, description: מזהה עסקי של הסוכן}
+  - {name: agent_sk, type: string, nullable: false, description: "מפתח חלופי של הגרסה: agent_id ומספר הגרסה"}
+  - {name: tier, type: string, nullable: false, description: דרגת הסוכן בתקופה}
+  - {name: effective_start_date, type: date, nullable: false}
+  - {name: effective_end_date, type: date, nullable: true, description: ריק לגרסה הנוכחית}
+  - {name: is_current, type: boolean, nullable: false}
+  - {name: license_number, type: string, nullable: false, pii: true}
+keys:
+  primary: [agent_sk]
+  foreign:
+    - {columns: [agency_id], references: dim_agency.agency_id}
+writer: {path: src/commissions_pipeline/transformations/dim_agent.py, symbol: run}
+readers:
+  - {path: src/commissions_pipeline/aggregations/agent_commission_summary.py, symbol: "@file"}
+dq_rules:
+  - agent_id_not_null
+  - agent_sk_unique
+  - one_current_row_per_agent
+lineage:
+  upstream: [bronze.agents, bronze.agent_tier_history]
+  downstream: [gold.agent_commission_summary]
+lessons: [m05-l3]

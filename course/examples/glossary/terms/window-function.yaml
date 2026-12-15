@@ -1,0 +1,23 @@
+id: window-function
+en: window function
+he: פונקציית חלון
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- window functions
+- over
+- partition by
+- פונקציות חלון
+short: פונקציה שמחשבת על 'חלון' של שורות סביב השורה הנוכחית, בלי לאחד אותן לשורה אחת. למשל ROW_NUMBER
+  או סכום מצטבר.
+long: null
+lessons: []
+see:
+- deduplication
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

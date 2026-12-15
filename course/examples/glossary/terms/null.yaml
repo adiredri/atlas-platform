@@ -1,0 +1,22 @@
+id: 'null'
+en: 'NULL'
+he: ערך חסר
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- 'null'
+- ריק
+- אין ערך
+short: הסימן ל'אין ערך'. למשל תאריך סיום של דרגה שעדיין בתוקף. השוואה שמערבת NULL לא נותנת true או false
+  אלא NULL.
+long: null
+lessons: []
+see:
+- table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

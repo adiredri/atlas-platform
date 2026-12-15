@@ -1,0 +1,22 @@
+id: merge
+en: MERGE
+he: מיזוג (upsert)
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- upsert
+- merge into
+- מרג'
+short: פקודה אחת שמעדכנת שורות קיימות ומוסיפה חדשות לפי תנאי התאמה על מפתח.
+long: null
+lessons: []
+see:
+- scd2
+- delta-lake
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: dimension
+en: dimension
+he: ממד
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- dimension table
+- dim
+- טבלת ממד
+short: 'טבלה שמתארת ישות עסקית: מי ומה (סוכן, פוליסה, מוצר). מצרפים אליה עובדות כדי לשאול שאלות לפי ממד.'
+long: null
+lessons: []
+see:
+- scd1
+- scd2
+- surrogate-key
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'
