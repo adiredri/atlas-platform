@@ -1,0 +1,38 @@
+lesson: m25-l1
+questions:
+- id: q1
+  q: מה `7 / 2` מחזיר ב-SQLite וב-T-SQL עם מספרים שלמים?
+  options:
+  - text: 3, חילוק שלם. ב-DuckDB וב-Spark לעומת זאת מקבלים 3.5.
+    correct: true
+    explain: נכון. זו הפתעה נפוצה, ולכן מוסיפים הצבה לעשרוני או משתמשים בסימון מפורש כשחשוב.
+  - text: 3.5 בכל המנועים.
+    correct: false
+    explain: ב-SQLite ו-T-SQL חילוק שני שלמים נותן שלם.
+  - text: שגיאה בכל המנועים.
+    correct: false
+    explain: אין שגיאה, והחילוק פשוט מוגדר אחרת.
+- id: q2
+  q: איך מגבילים את מספר השורות ב-T-SQL, שלא כמו ב-SQLite ו-Spark?
+  options:
+  - text: '`SELECT TOP 10 ...`, ולא `LIMIT 10`.'
+    correct: true
+    explain: נכון. התקן מגדיר FETCH FIRST n ROWS ONLY, ורוב המנועים מוסיפים LIMIT.
+  - text: '`LIMIT 10` בכל מקום.'
+    correct: false
+    explain: ב-T-SQL אין LIMIT.
+  - text: '`ROWNUM <= 10` בכל מקום.'
+    correct: false
+    explain: ROWNUM שייך ל-Oracle.
+- id: q3
+  q: מה הדרך הנכונה להתמודד עם הבדלי ניבים בצינור?
+  options:
+  - text: לבודד ביטויים תלויי-ניב בשכבה אחת, ולבדוק על המנוע שבו הצינור באמת רץ.
+    correct: true
+    explain: נכון. בדיקה על SQLite לא מוכיחה שהקוד יעבוד ב-Spark.
+  - text: להניח שכל המנועים זהים.
+    correct: false
+    explain: ההבדלים אמיתיים ושוברים קוד.
+  - text: לכתוב רק מה שמשותף לכולם, תמיד.
+    correct: false
+    explain: זה מוגבל מדי, ולפעמים יכולת ייחודית שווה את המחיר.

@@ -1,0 +1,23 @@
+id: sql-dialect
+en: SQL dialect
+he: ניב של SQL
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- dialect
+- ניב
+- sql flavor
+short: 'הגרסה של SQL שמנוע מסוים מדבר: אותו בסיס, עם הבדלים בפונקציות, בתאריכים, בהגבלת שורות ובתחביר. דוגמאות:
+  SQLite, DuckDB, Spark SQL, T-SQL.'
+long: null
+lessons: []
+see:
+- portability
+- sql
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

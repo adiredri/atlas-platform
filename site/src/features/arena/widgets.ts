@@ -22,6 +22,9 @@ export const SQL_WIDGETS: Record<string, SqlWidget> = {
   'sql-agent-history-duckdb': { dataset: 'agent_history', engine: 'duckdb' },
   'sql-recon-duckdb': { dataset: 'recon', engine: 'duckdb' },
   'sql-events-duckdb': { dataset: 'events', engine: 'duckdb' },
+  'sql-commissions-duckdb': { dataset: 'commissions', engine: 'duckdb' },
+  'sql-fx-duckdb': { dataset: 'fx', engine: 'duckdb' },
+  'sql-agents-duckdb': { dataset: 'agents', engine: 'duckdb' },
 };
 
 export function sqlWidget(id: string | undefined | null): SqlWidget | null {
