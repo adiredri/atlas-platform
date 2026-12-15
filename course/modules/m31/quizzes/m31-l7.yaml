@@ -1,0 +1,50 @@
+lesson: m31-l7
+questions:
+- id: q1
+  q: מה עושה `Counter(xs).most_common(2)`?
+  options:
+  - text: מחזיר את שני הפריטים הנפוצים עם הספירות שלהם
+    correct: true
+    explain: נכון. התוצאה היא רשימה של זוגות.
+  - text: מחזיר את שני הראשונים
+    correct: false
+    explain: הוא ממיין לפי תדירות ולא לפי סדר.
+  - text: סוכם את הערכים
+    correct: false
+    explain: הוא סופר ולא מסכם.
+- id: q2
+  q: מתי `defaultdict(list)` שימושי?
+  options:
+  - text: כשרוצים מילון בלתי ניתן לשינוי
+    correct: false
+    explain: הוא ניתן לשינוי.
+  - text: כשמקבצים ערכים לפי מפתח ורוצים להוסיף בלי לבדוק אם המפתח קיים
+    correct: true
+    explain: נכון. זה מקצר את דפוס הקיבוץ.
+  - text: כשרוצים מילון שמיינים תמיד
+    correct: false
+    explain: הוא לא ממיין.
+- id: q3
+  q: למה צריך למיין לפני `itertools.groupby`?
+  options:
+  - text: כי הוא עובד רק על מספרים
+    correct: false
+    explain: הוא עובד על כל סוג.
+  - text: כי המיון מזרז אותו
+    correct: false
+    explain: המיון לא נועד להאצה.
+  - text: כי הוא מקבץ רק איברים סמוכים
+    correct: true
+    explain: נכון. בלי מיון מקבלים קבוצה נפרדת לכל רצף.
+- id: q4
+  q: איזה כלי מתאים לשאלה "האם ראיתי את המפתח הזה?" בלי צורך בספירה?
+  options:
+  - text: קבוצה (`set`)
+    correct: true
+    explain: נכון. קיום בלבד מספיק, ובדיקה מהירה.
+  - text: '`Counter`'
+    correct: false
+    explain: הוא סופר, וזה מיותר כאן.
+  - text: '`deque`'
+    correct: false
+    explain: זה תור, לא לבדיקת קיום.

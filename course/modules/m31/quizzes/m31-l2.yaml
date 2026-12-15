@@ -1,0 +1,50 @@
+lesson: m31-l2
+questions:
+- id: q1
+  q: מה `@dataclass` מוסיף אוטומטית?
+  options:
+  - text: '`__init__`, `__repr__` ו-`__eq__` לפי השדות'
+    correct: true
+    explain: 'נכון. זה כל הרעיון: פחות קוד חוזר.'
+  - text: בדיקת טיפוסים בזמן ריצה
+    correct: false
+    explain: רמזי טיפוס לא נאכפים. לשם כך יש pydantic.
+  - text: התחברות למסד נתונים
+    correct: false
+    explain: dataclass לא קשור למסדי נתונים.
+- id: q2
+  q: מה עושה `frozen=True`?
+  options:
+  - text: מונע שינוי שדות אחרי היצירה
+    correct: true
+    explain: נכון. ניסיון לשנות זורק שגיאה, והעצם הופך ל-hashable.
+  - text: הופך את המחלקה לאיטית
+    correct: false
+    explain: אין השפעה משמעותית על מהירות.
+  - text: מסתיר את השדות
+    correct: false
+    explain: השדות נשארים גלויים.
+- id: q3
+  q: איך כותבים שדה ברירת מחדל שהוא רשימה?
+  options:
+  - text: '`items: list = []`'
+    correct: false
+    explain: זו שגיאה ש-dataclass עצמו אוסר.
+  - text: '`items: list = field(default_factory=list)`'
+    correct: true
+    explain: נכון. כך נוצרת רשימה חדשה לכל עצם.
+  - text: '`items: list = None`'
+    correct: false
+    explain: זה מתאים, אבל צריך לטפל ב-None בקוד.
+- id: q4
+  q: מה זה `@property`?
+  options:
+  - text: מתודה שנקראת כמו שדה, בלי סוגריים
+    correct: true
+    explain: נכון. מתאים לערך שנגזר משדות אחרים.
+  - text: שדה פרטי
+    correct: false
+    explain: ב-Python אין שדות פרטיים אמיתיים.
+  - text: מחלקה נפרדת
+    correct: false
+    explain: זה מאפיין של מחלקה.

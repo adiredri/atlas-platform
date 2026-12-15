@@ -1,0 +1,50 @@
+lesson: m31-l6
+questions:
+- id: q1
+  q: האם Python אוכף רמזי טיפוס בזמן ריצה?
+  options:
+  - text: כן, תמיד
+    correct: false
+    explain: לא. הרמזים הם מידע לכלים ולקוראים.
+  - text: לא, הם מיועדים לכלים כמו mypy ולעורך
+    correct: true
+    explain: נכון. בלי כלי בדיקה אין אכיפה.
+  - text: רק בפונקציות
+    correct: false
+    explain: גם שם אין אכיפה.
+- id: q2
+  q: איך כותבים "טקסט או חסר"?
+  options:
+  - text: '`str | None`'
+    correct: true
+    explain: נכון. הסימון `|` נתמך בגרסאות החדשות של Python.
+  - text: '`str and None`'
+    correct: false
+    explain: זו פעולה לוגית, ולא טיפוס.
+  - text: '`str?`'
+    correct: false
+    explain: התחביר הזה לא קיים ב-Python.
+- id: q3
+  q: מה מתאר `Callable[[DataFrame], DataFrame]`?
+  options:
+  - text: פונקציה שמקבלת טבלה ומחזירה טבלה
+    correct: true
+    explain: נכון. הרשימה הפנימית היא הפרמטרים, והשני הוא הערך המוחזר.
+  - text: רשימה של טבלאות
+    correct: false
+    explain: זה היה `list[DataFrame]`.
+  - text: טבלה בשם Callable
+    correct: false
+    explain: Callable הוא טיפוס של פונקציות.
+- id: q4
+  q: איפה הכי חשוב להוסיף רמזים?
+  options:
+  - text: בחתימות של פונקציות שאחרים קוראים להן
+    correct: true
+    explain: נכון. זה הגבול, ושם הרמז חוסך הכי הרבה בלבול.
+  - text: בכל שורה
+    correct: false
+    explain: עודף רמזים מרעיש.
+  - text: רק בבדיקות
+    correct: false
+    explain: דווקא הקוד שנקרא על ידי אחרים צריך אותם.
