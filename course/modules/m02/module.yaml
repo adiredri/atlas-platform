@@ -1,0 +1,21 @@
+id: m02
+order: 3
+stage: ingestion
+coverage: full
+title_he: קליטה
+title_en: Ingestion
+summary: >-
+  איך נכנסים הנתונים לפלטפורמה בלי לאבד ובלי לכפול: Bronze כעותק נאמן, מניפסט קבצים, סדר עמודות ו-schema drift, Auto Loader, וספק מטבע עם גיבוי וניסיונות חוזרים.
+lessons:
+  - m02-l1
+  - m02-l2
+  - m02-l3
+  - m02-l4
+  - m02-l5
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 1
