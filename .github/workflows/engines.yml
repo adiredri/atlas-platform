@@ -1,0 +1,40 @@
+name: Engines
+
+# Browser engines (SQL, Python), the answer checker and the tutor function.
+# Course content and the rest of the site are checked by course.yml.
+
+on:
+  pull_request:
+    paths:
+      - "site/src/engines/**"
+      - "site/src/platform/tutor/**"
+      - "site/api/**"
+      - ".github/workflows/engines.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/src/engines/**"
+      - "site/src/platform/tutor/**"
+      - "site/api/**"
+      - ".github/workflows/engines.yml"
+
+jobs:
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site/src/engines
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/src/engines/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      # Real Chromium, strict CSP, SQLite + DuckDB + Pyodide. Wheels download from the Pyodide CDN.
+      - run: npm run test:e2e
