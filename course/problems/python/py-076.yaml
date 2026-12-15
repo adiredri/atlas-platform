@@ -1,0 +1,71 @@
+id: py-076
+lang: python
+title_he: 'type hints: פרמטר שיכול להיות None'
+difficulty: easy
+topics:
+- type-hint
+- python-function
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import typing
+starter: |
+  def net_commission(gross, rate=None):
+      # הוסיפו type hints
+      ...
+python_epilogue: |
+  hints = typing.get_type_hints(net_commission)
+  result = [
+      ("gross_is_float", hints.get("gross") is float),
+      ("rate_allows_none", type(None) in typing.get_args(hints.get("rate"))),
+      ("returns_float", hints.get("return") is float),
+      ("default_rate", net_commission(1000.0)),
+      ("zero_rate", net_commission(1000.0, 0.0)),
+  ]
+prompt: 'כתבו `net_commission(gross, rate=None)` שמחזירה `gross * rate`, ואם `rate` הוא `None` משתמשת
+  ב-`0.05`. הוסיפו type hints: `gross: float`, `rate: float | None`, והחזרה `float`. שימו לב ש-`rate=0.0`
+  הוא ערך תקין (עמלה אפס) ולא "חסר".'
+hints:
+- 'החתימה: `def net_commission(gross: float, rate: float | None = None) -> float:`.'
+- אל תכתבו `rate or 0.05`, כי `0.0` הוא falsy ויוחלף בטעות.
+- בדקו `rate is None` במפורש.
+solution: |
+  def net_commission(gross: float, rate: float | None = None) -> float:
+      effective = 0.05 if rate is None else rate
+      return gross * effective
+expected:
+  columns:
+  - check
+  - value
+  rows:
+  - - gross_is_float
+    - true
+  - - rate_allows_none
+    - true
+  - - returns_float
+    - true
+  - - default_rate
+    - 50.0
+  - - zero_rate
+    - 0.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: check
+    key: zero_rate
+    col: value
+    equals: 50.0
+  message_he: עמלה אפס הוחלפה בברירת המחדל. `rate or 0.05` מתייחס ל-0.0 כאל חסר, ולכן בודקים `is None`.
+explanation: '`float | None` אומר במפורש שהפרמטר אופציונלי, ו-mypy יתריע על כל שימוש בו בלי בדיקה. type
+  hints אינם נאכפים בזמן ריצה, אלא משמשים כלי ניתוח ותיעוד, ולכן אפשר לקרוא אותם בקוד עם `typing.get_type_hints`.
+  המלכודת בגוף הפונקציה היא `or`: הוא מזהה "חסר" עם "ערך falsy", ו-`0.0` נחשב falsy. תמיד מבדילים `None`
+  מערך ריק או אפס.'
+interviewer_checks: בודקים שהמועמד כותב Optional כ-`X | None`, מבין שהאכיפה היא סטטית, ומבדיל None מ-falsy.
+lessons:
+- m35-l4
+verified: '2026-12-15'
+status: ready

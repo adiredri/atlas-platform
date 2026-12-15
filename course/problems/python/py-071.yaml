@@ -1,0 +1,62 @@
+id: py-071
+lang: python
+title_he: פירוק רשימת רכיבים לשורות, ושמירת פוליסות בלי רכיבים
+difficulty: medium
+topics:
+- data-transformation
+- dataframe
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  policies = pd.DataFrame({
+      "policy_id": ["POL1", "POL2", "POL3"],
+      "riders": [["fire", "theft"], [], ["fire"]],
+  })
+starter: |
+  # policies מוגדר כבר
+  result = policies
+prompt: 'בכל פוליסה בטבלת `policies` יש רשימת רכיבי כיסוי (`riders`). פרקו אותה לשורה לכל רכיב: `policy_id`,
+  `rider`. פוליסה בלי אף רכיב (רשימה ריקה) חייבת להישאר בתוצאה עם `rider = "none"`.'
+hints:
+- '`DataFrame.explode("riders")` מפרק רשימה לשורות.'
+- רשימה ריקה הופכת ל-NaN, והשורה נשמרת. מלאו אותה ב-`"none"`.
+- צרו את עמודת `rider` מהעמודה המפורקת ובחרו את `policy_id` ו-`rider`.
+solution: |
+  df = policies.explode("riders")
+  df["rider"] = df["riders"].fillna("none")
+  result = df[["policy_id", "rider"]]
+expected:
+  columns:
+  - policy_id
+  - rider
+  rows:
+  - - POL1
+    - fire
+  - - POL1
+    - theft
+  - - POL2
+    - none
+  - - POL3
+    - fire
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 3
+  message_he: POL2 נעלמה. פוליסה בלי רכיבים צריכה להישאר עם "none".
+explanation: 'פירוק מערך לשורות הוא צעד שכיח בנרמול נתונים מקוננים (JSON, מערכי תגיות). ההתנהגות בקצה
+  היא ההבדל החשוב: `explode` של pandas משאיר רשימה ריקה כשורה עם NaN, ואילו `explode` של Spark **משמיט**
+  שורות כאלה (צריך `explode_outer`). פוליסה שנעלמת בגלל רשימה ריקה היא באג שקט שמופיע רק בספירת הדוחות.'
+interviewer_checks: בודקים שהמועמד זוכר את ההבדל בין explode ל-explode_outer, ובודק מה קורה לרשימה ריקה
+  ול-null.
+spark_note: 'ב-PySpark: `F.explode("riders")` משמיט פוליסות עם מערך ריק או null. כדי לשמור אותן: `F.explode_outer("riders")`,
+  ואז `coalesce` ל-"none".'
+lessons:
+- m34-l1
+verified: '2026-12-15'
+status: ready

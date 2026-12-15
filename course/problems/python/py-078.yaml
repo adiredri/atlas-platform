@@ -1,0 +1,94 @@
+id: py-078
+lang: python
+title_he: איתור מעגל בייבוא בין מודולים
+difficulty: hard
+topics:
+- python-module
+- dag
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  imports = {
+      "ingest": ["config", "bronze"],
+      "bronze": ["config", "schemas"],
+      "schemas": [],
+      "config": [],
+      "silver": ["bronze", "gold"],
+      "gold": ["silver", "schemas"],
+  }
+  ok_graph = {"a": ["b"], "b": ["c"], "c": []}
+starter: |
+  def find_cycle(graph):
+      ...
+python_epilogue: |
+  cyc = find_cycle(imports)
+  result = [
+      ("cyclic", " -> ".join(cyc) if cyc else None),
+      ("acyclic", find_cycle(ok_graph)),
+  ]
+prompt: |-
+  `imports` ממפה כל מודול לרשימת המודולים שהוא מייבא. מעגל ייבוא שובר את הטעינה. כתבו `find_cycle(graph)` שמחזירה **מעגל אחד** כרשימת שמות, שהמודול הראשון חוזר בסופה (למשל `["a", "b", "a"]`), או `None` כשאין מעגל.
+
+  כדי שהתשובה תהיה יחידה: סורקים את המודולים לפי סדר אלפביתי, ובכל מודול את הייבואים לפי הסדר ברשימה (DFS). המעגל מוחזר מרגע שנמצא מודול שכבר נמצא בנתיב הנוכחי.
+hints:
+- 'DFS עם שלושה מצבים: לא ביקרנו, בנתיב הנוכחי, גמרנו. נתיב נוכחי הוא מחסנית.'
+- 'אם השכן כבר במחסנית, מצאתם מעגל: `stack[stack.index(nxt):] + [nxt]`.'
+- בסיום עיבוד מודול, הוציאו אותו מהמחסנית וסמנו אותו כגמור, כדי לא לבקר בו שוב.
+solution: |
+  def find_cycle(graph):
+      state = {}
+      stack = []
+
+      def visit(node):
+          state[node] = "active"
+          stack.append(node)
+          for nxt in graph.get(node, []):
+              if state.get(nxt) == "active":
+                  return stack[stack.index(nxt):] + [nxt]
+              if nxt not in state:
+                  found = visit(nxt)
+                  if found:
+                      return found
+          stack.pop()
+          state[node] = "done"
+          return None
+
+      for node in sorted(graph):
+          if node not in state:
+              found = visit(node)
+              if found:
+                  return found
+      return None
+expected:
+  columns:
+  - case
+  - value
+  rows:
+  - - cyclic
+    - gold -> silver -> gold
+  - - acyclic
+    - null
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: case
+    key: cyclic
+    col: value
+    equals: silver -> gold -> silver
+  message_he: המעגל נכון אבל מתחיל במודול אחר. לפי הכלל, המעגל מתחיל במודול שנמצא בנתיב (כאן `gold`, כי
+    סורקים לפי א-ב).
+explanation: 'גרף ייבוא או גרף תלויות (כמו DAG של Airflow או של Databricks Jobs) חייב להיות חסר מעגלים,
+  ו-DFS עם שלושה צבעים הוא האלגוריתם הסטנדרטי: מצב "בנתיב" הוא מה שמזהה מעגל, ומצב "גמור" מונע בדיקה חוזרת
+  (ולכן זמן ליניארי). בפרויקט מעגל ייבוא נובע בדרך כלל ממודול משותף שמכיר גם את הלקוחות שלו, והפתרון הוא
+  להוציא את החלק המשותף למודול נפרד. אותו אלגוריתם הוא מה ש-orchestrator מריץ לפני שמפעיל DAG.'
+interviewer_checks: 'בודקים שהמועמד מכיר DFS עם צבעים, מסביר למה מצב ''גמור'' נחוץ, וקושר ל-DAG ולמבנה
+  פרויקט. בונוס: topological sort.'
+lessons:
+- m35-l6
+verified: '2026-12-15'
+status: ready

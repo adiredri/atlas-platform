@@ -1,0 +1,75 @@
+id: py-056
+lang: python
+title_he: חלק יחסי מתוך סך הסוכן עם transform
+difficulty: medium
+topics:
+- group-by
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P001", "P002", "P003", "P004", "P005", "P006"],
+      "agent_id": ["A01", "A01", "A02", "A02", "A02", "A03"],
+      "amount": [300.0, 100.0, 50.0, 150.0, 200.0, 70.0],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: 'לכל תשלום חשבו `share`: חלקו מתוך סך הסכומים של הסוכן שלו (מספר בין 0 ל-1), מעוגל לשלוש ספרות.
+  החזירו `payment_id`, `agent_id` ו-`share`, בשורה לכל תשלום (לא שורה לכל סוכן).'
+hints:
+- '`groupby("agent_id")["amount"].sum()` מחזיר שורה לכל סוכן, וזה לא מה שצריך כאן.'
+- '`.transform("sum")` מחזיר Series באורך המקורי, עם סך הסוכן בכל שורה.'
+- 'חלקו: `df["amount"] / df.groupby("agent_id")["amount"].transform("sum")`, ועגלו ל-3.'
+solution: |
+  df = payments.copy()
+  total = df.groupby("agent_id")["amount"].transform("sum")
+  df["share"] = (df["amount"] / total).round(3)
+  result = df[["payment_id", "agent_id", "share"]]
+expected:
+  columns:
+  - payment_id
+  - agent_id
+  - share
+  rows:
+  - - P001
+    - A01
+    - 0.75
+  - - P002
+    - A01
+    - 0.25
+  - - P003
+    - A02
+    - 0.125
+  - - P004
+    - A02
+    - 0.375
+  - - P005
+    - A02
+    - 0.5
+  - - P006
+    - A03
+    - 1.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 3
+  message_he: קיבצתם לשורה לכל סוכן. צריך שורה לכל תשלום, ולכן משתמשים ב-transform ולא ב-sum.
+explanation: '`transform` מחזיר תוצאה באורך הקלט, ולכן הוא המקבילה של פונקציית חלון ב-SQL (`SUM(amount)
+  OVER (PARTITION BY agent_id)`), בעוד `agg` מקביל ל-`GROUP BY` שמקווץ שורות. בחירה נכונה בין השניים היא
+  אחת מהשאלות הנפוצות ב-pandas.'
+interviewer_checks: בודקים שהמועמד מבין את ההבדל בין agg ל-transform ומקשר אותו ל-GROUP BY מול OVER.
+spark_note: 'ב-PySpark: `F.sum("amount").over(Window.partitionBy("agent_id"))`, ואז חילוק. לא צריך join
+  נוסף.'
+lessons:
+- m33-l3
+verified: '2026-12-15'
+status: ready

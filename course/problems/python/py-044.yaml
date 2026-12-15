@@ -1,0 +1,66 @@
+id: py-044
+lang: python
+title_he: קריאה בטוחה מ-JSON מקונן
+difficulty: easy
+topics:
+- json
+- python-dict
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import json
+
+  raw = '''[
+    {"id": "P001", "agent": {"id": "A01", "name": "Cohen"}, "amount": {"value": 1200.5, "currency": "ILS"}},
+    {"id": "P002", "agent": {"id": "A02"}, "amount": {"value": 450, "currency": "USD"}},
+    {"id": "P003", "agent": null, "amount": {"value": 98.25}},
+    {"id": "P004", "amount": null}
+  ]'''
+starter: |
+  # raw מוגדר כבר
+  result = []
+prompt: '`raw` הוא טקסט JSON של תשלומים מ-API. החזירו לכל תשלום שלישייה `(id, agent_name, currency)`.
+  כשאין שם סוכן (המפתח חסר, או `agent` הוא `null`, או שאין בו `name`) כתבו `"UNKNOWN"`. כשאין מטבע כתבו
+  `"ILS"`.'
+hints:
+- '`json.loads(raw)` מחזיר רשימה של dict.'
+- '`r.get("agent", {})` מחזיר None כשהמפתח קיים עם null. השתמשו ב-`r.get("agent") or {}`.'
+- 'אחרי שיש dict בטוח: `agent.get("name", "UNKNOWN")` ו-`amount.get("currency", "ILS")`.'
+solution: |
+  result = []
+  for r in json.loads(raw):
+      agent = r.get("agent") or {}
+      amount = r.get("amount") or {}
+      result.append((r["id"], agent.get("name", "UNKNOWN"), amount.get("currency", "ILS")))
+expected:
+  columns:
+  - id
+  - agent_name
+  - currency
+  rows:
+  - - P001
+    - Cohen
+    - ILS
+  - - P002
+    - UNKNOWN
+    - USD
+  - - P003
+    - UNKNOWN
+    - ILS
+  - - P004
+    - UNKNOWN
+    - ILS
+compare:
+  mode: unordered
+explanation: 'ב-JSON יש הבדל בין מפתח שחסר לבין מפתח שערכו `null`. `dict.get(key, default)` נותן את ברירת
+  המחדל רק כשהמפתח חסר, ולכן `r.get("agent", {})` עדיין מחזיר `None` כשיש `"agent": null`, והשורה הבאה
+  נופלת עם AttributeError. הדפוס `r.get(key) or {}` מכסה את שני המקרים. ב-API אמיתיים זה מקור קלאסי לקריסות
+  ב-Bronze.'
+interviewer_checks: בודקים שהמועמד מבדיל בין חסר ל-null, ולא עוטף הכול ב-try/except רחב.
+lessons:
+- m32-l3
+verified: '2026-12-15'
+status: ready

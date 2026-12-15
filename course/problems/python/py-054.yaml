@@ -1,0 +1,65 @@
+id: py-054
+lang: python
+title_he: סינון עם מסכה בוליאנית
+difficulty: easy
+topics:
+- dataframe
+- where-clause
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P001", "P002", "P003", "P004", "P005", "P006"],
+      "agent_id": ["A01", "A02", None, "A03", "A02", "A01"],
+      "status": ["PAID", "PAID", "PAID", "PENDING", "REVERSED", "PAID"],
+      "amount": [1200.0, 450.5, 980.0, 2300.0, 150.0, 40.0],
+  })
+starter: |
+  # payments מוגדר כבר
+  result = payments
+prompt: החזירו את `payment_id` ו-`amount` של תשלומים בסטטוס `PAID`, בסכום של 100 לפחות, ושיש להם `agent_id`
+  (לא חסר). שלושת התנאים חייבים להתקיים יחד.
+hints:
+- 'כל תנאי הוא Series בוליאני: `payments["status"] == "PAID"`.'
+- חיברו עם `&` (לא `and`) ושימו כל תנאי בסוגריים, כי `&` קודם להשוואות.
+- חסר בודקים עם `.notna()`. אחר כך `payments.loc[mask, ["payment_id", "amount"]]`.
+solution: |
+  mask = (
+      (payments["status"] == "PAID")
+      & (payments["amount"] >= 100)
+      & payments["agent_id"].notna()
+  )
+  result = payments.loc[mask, ["payment_id", "amount"]]
+expected:
+  columns:
+  - payment_id
+  - amount
+  rows:
+  - - P001
+    - 1200.0
+  - - P002
+    - 450.5
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - P003
+    - 980.0
+  message_he: P003 בלי סוכן ולא אמור להיכלל. בדקו `notna()`.
+explanation: 'ב-pandas מסכה בוליאנית היא המקבילה של `WHERE`. שלוש מלכודות קלאסיות: `and` במקום `&` (שגיאה
+  על ערך אמת של Series), חוסר בסוגריים (`&` קודם ל-`>=`), והשוואה ל-`None` עם `==` שלא עובדת, ולכן משתמשים
+  ב-`isna()` / `notna()`.'
+interviewer_checks: בודקים שהמועמד מכיר את שלוש המלכודות, ושהוא מבחין בין `loc` לשרשור סוגריים כפולים.
+spark_note: 'ב-PySpark: `df.filter((F.col("status") == "PAID") & (F.col("amount") >= 100) & F.col("agent_id").isNotNull())`.
+  גם שם `&` והסוגריים חובה.'
+lessons:
+- m33-l2
+verified: '2026-12-15'
+status: ready

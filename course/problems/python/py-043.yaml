@@ -1,0 +1,63 @@
+id: py-043
+lang: python
+title_he: כתיבת CSV עם מירכאות נכונות
+difficulty: medium
+topics:
+- csv
+- serialization
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import csv
+  import io
+
+  rows = [
+      {"payment_id": "P001", "agent": "Cohen, David", "note": "regular", "amount": 1200.5},
+      {"payment_id": "P002", "agent": "Levi", "note": 'said "urgent"', "amount": 450},
+      {"payment_id": "P003", "agent": "Abel", "note": "", "amount": 98.25},
+  ]
+starter: |
+  buf = io.StringIO()
+  # כתבו את rows אל buf
+  result = buf.getvalue().splitlines()
+prompt: 'כתבו את `rows` לטקסט CSV עם `csv.DictWriter` אל `buf`: שורת כותרת ואחריה שורה לכל dict, עם `lineterminator="\n"`.
+  החזירו את שורות הטקסט ברשימה (`buf.getvalue().splitlines()`). אל תרכיבו שורות ידנית עם `join`: שדה עם
+  פסיק או גרשיים חייב לקבל מירכאות.'
+hints:
+- '`csv.DictWriter(buf, fieldnames=[...], lineterminator="\n")` ואז `writeheader()` ו-`writerows(rows)`.'
+- 'שמות העמודות לפי סדר המפתחות של השורה הראשונה: `list(rows[0])`.'
+- ה-writer עוטף במירכאות שדות עם פסיק או גרשיים, ומכפיל גרשיים בתוך שדה. זה בדיוק מה שלא קורה ב-join.
+solution: |
+  buf = io.StringIO()
+  writer = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\n")
+  writer.writeheader()
+  writer.writerows(rows)
+  result = buf.getvalue().splitlines()
+expected:
+  columns:
+  - line
+  rows:
+  - - payment_id,agent,note,amount
+  - - P001,"Cohen, David",regular,1200.5
+  - - P002,Levi,"said ""urgent""",450
+  - - P003,Abel,,98.25
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - P001,Cohen, David,regular,1200.5
+  message_he: השדה `Cohen, David` מכיל פסיק ולא עטפתם אותו במירכאות, ולכן הקורא יראה חמש עמודות. תנו ל-csv.writer
+    לעשות את זה.
+explanation: פורמט CSV נראה פשוט עד שמופיע פסיק, גרשיים או שורה חדשה בתוך שדה. מודול `csv` יודע לעטף במירכאות
+  ולהכפיל גרשיים לפי ה-RFC 4180, ובניית שורות ידנית עם `",".join(...)` יוצרת קבצים שנשברים רק בנתונים
+  אמיתיים. בנוסף `lineterminator` מפורש מונע הבדלים בין מערכות הפעלה.
+interviewer_checks: בודקים שהמועמד לא בונה CSV ידנית ומכיר את כללי המירכאות.
+lessons:
+- m32-l2
+verified: '2026-12-15'
+status: ready
