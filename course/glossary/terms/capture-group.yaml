@@ -1,0 +1,13 @@
+id: capture-group
+en: capture group
+he: קבוצת לכידה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: חלק בסוגריים בביטוי רגולרי שהתוצאה שלו נשמרת בנפרד, כך שאפשר לשלוף ממנו חלק מהטקסט שנמצא.
+lessons: []
+see: []
+status: stub

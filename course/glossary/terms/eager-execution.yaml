@@ -1,0 +1,13 @@
+id: eager-execution
+en: eager execution
+he: ביצוע מיידי
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: כל פעולה מתבצעת ברגע שכותבים אותה. pandas עובד כך, בניגוד ל-Spark שמתכנן קודם ומבצע רק כשמבקשים תוצאה.
+lessons: []
+see: []
+status: stub

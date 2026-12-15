@@ -1,0 +1,13 @@
+id: pathlib
+en: pathlib
+he: מודול נתיבים
+kind: tool
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: מודול בספרייה הסטנדרטית של Python שמייצג נתיבי קבצים כאובייקטים, בלי חיבור ידני של טקסטים עם לוכסנים.
+lessons: []
+see: []
+status: stub

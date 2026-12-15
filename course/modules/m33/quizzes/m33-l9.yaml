@@ -1,0 +1,38 @@
+lesson: m33-l9
+questions:
+- id: q1
+  q: מה ההבדל המרכזי בין pandas ל-Spark בביצוע?
+  options:
+  - text: pandas מיידי ועל מחשב אחד, ו-Spark עצל ומבוזר.
+    correct: true
+    explain: נכון. Spark מתכנן ורק אז מבצע.
+  - text: אין הבדל.
+    correct: false
+    explain: ההבדל קריטי לביצועים ולדיבוג.
+  - text: pandas עצל ו-Spark מיידי.
+    correct: false
+    explain: 'זה בדיוק הפוך: pandas מבצע מיד, ו-Spark מתכנן ומבצע רק כשמבקשים תוצאה.'
+- id: q2
+  q: מה קורה לקבוצת NULL ב-`groupby` של pandas כברירת מחדל?
+  options:
+  - text: הקוד נכשל.
+    correct: false
+    explain: אין כשל. הקבוצה פשוט נעלמת מהתוצאה בלי הודעה.
+  - text: היא נכנסת כקבוצה נפרדת.
+    correct: false
+    explain: זה קורה ב-SQL, ולא כברירת מחדל ב-pandas.
+  - text: היא נעלמת, אלא אם מציינים `dropna=False`.
+    correct: true
+    explain: נכון. לכן סכומים יכולים להיות קטנים מהמקור.
+- id: q3
+  q: למה חשוב ששלוש מימושים של אותה לוגיקה ייבדקו זה מול זה?
+  options:
+  - text: כי ההגדרה העסקית יכולה להישמר אחרת בכל כלי, והשוואה חושפת את הפער.
+    correct: true
+    explain: נכון. פער בין כלים הוא סימן להגדרה שאינה אחידה.
+  - text: כי כל כלי חייב להיות מהיר באותה מידה.
+    correct: false
+    explain: אין קשר בין מהירות להשוואת תוצאות בין כלים.
+  - text: כדי לצבור יותר קוד.
+    correct: false
+    explain: יותר קוד אינו מטרה. ההשוואה נועדה לחשוף פער בהגדרות.

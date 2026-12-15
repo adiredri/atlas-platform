@@ -1,0 +1,14 @@
+id: fixture
+en: fixture
+he: מקבע בדיקה
+kind: term
+domains:
+- devops
+- languages
+tier: 2
+icon: null
+aliases: []
+short: בפייתסט, פונקציה שמכינה משאב לבדיקה (טבלה זמנית, session של Spark) ומוסרת אותו לכל בדיקה שמבקשת אותו בשמו.
+lessons: []
+see: []
+status: stub

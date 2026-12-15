@@ -1,0 +1,13 @@
+id: split-apply-combine
+en: split-apply-combine
+he: פיצול, חישוב ואיחוד
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: 'הדפוס שמאחורי groupby: מפצלים את הנתונים לקבוצות, מחשבים משהו על כל קבוצה, ומאחדים לטבלה אחת.'
+lessons: []
+see: []
+status: stub

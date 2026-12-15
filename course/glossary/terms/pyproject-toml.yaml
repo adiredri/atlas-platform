@@ -1,0 +1,14 @@
+id: pyproject-toml
+en: pyproject.toml
+he: קובץ הגדרת הפרויקט
+kind: format
+domains:
+- devops
+- languages
+tier: 2
+icon: null
+aliases: []
+short: קובץ יחיד שמגדיר שם, תלויות, נקודות כניסה והגדרות כלים של פרויקט פייתון.
+lessons: []
+see: []
+status: stub

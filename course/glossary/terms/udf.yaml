@@ -1,0 +1,14 @@
+id: udf
+en: UDF (user-defined function)
+he: פונקציה שהמשתמש הגדיר
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: פונקציית Python שנרשמת ל-Spark ורצה על כל שורה. גמישה, אבל איטית כי היא יוצאת מהמנוע ל-Python ו-Spark לא יכול לייעל אותה.
+lessons: []
+see: []
+status: stub

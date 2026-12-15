@@ -1,0 +1,38 @@
+lesson: m32-l3
+questions:
+- id: q1
+  q: איך קוראים קובץ JSON Lines בצורה בטוחה?
+  options:
+  - text: שורה-שורה, כל שורה ב-`try/except` על `JSONDecodeError`.
+    correct: true
+    explain: נכון. כך שורה פגומה מופרדת, והשורות התקינות נקראות.
+  - text: מחליפים את שורות הקובץ בפסיקים ועוטפים בסוגריים מרובעים.
+    correct: false
+    explain: זה פתרון שביר ושובר כשיש פסיק בתוך ערך.
+  - text: '`json.loads(file.read())` על כל הקובץ.'
+    correct: false
+    explain: זה לא מסמך JSON יחיד, ולכן הקריאה נכשלת מיד.
+- id: q2
+  q: 'מה `json.loads(''{"x": null}'')[''x'']` מחזיר?'
+  options:
+  - text: '`None`.'
+    correct: true
+    explain: נכון. `null` הופך ל-`None` בפייתון, ובחזרה.
+  - text: '0.'
+    correct: false
+    explain: אפס הוא ערך אמיתי. `None` מסמן שאין ערך.
+  - text: המחרוזת 'null'.
+    correct: false
+    explain: '`null` ב-JSON הוא ערך ריק, לא טקסט.'
+- id: q3
+  q: למה הצינור שומר את השורה הגולמית ב-Bronze במקום לפענח בעת הקליטה?
+  options:
+  - text: כדי ששורה פגומה או שדה חדש לא יפילו את הקליטה, וכדי שאפשר יהיה לעבד שוב.
+    correct: true
+    explain: נכון. Bronze נשאר עותק נאמן, והפענוח נעשה מול חוזה בשלב מאוחר.
+  - text: כי Delta לא תומך בעמודות מקוננות.
+    correct: false
+    explain: Delta תומך. זו בחירה בעקבות ADR 0007.
+  - text: כי JSON איטי לפענוח.
+    correct: false
+    explain: ההבדל במהירות זניח. הסיבה היא עמידות.

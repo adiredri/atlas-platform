@@ -1,0 +1,38 @@
+lesson: m32-l4
+questions:
+- id: q1
+  q: למה משתמשים ב-`yaml.safe_load` ולא ב-`yaml.load`?
+  options:
+  - text: כי `load` נמחק מהספרייה.
+    correct: false
+    explain: הפונקציה קיימת, אבל נחשבת מסוכנת בלי Loader מפורש.
+  - text: כי safe_load מהיר יותר.
+    correct: false
+    explain: הסיבה אינה מהירות אלא בטיחות.
+  - text: כי הוא קורא רק נתונים פשוטים ולא יוצר אובייקטים שרירותיים.
+    correct: true
+    explain: נכון. כך קובץ לא מהימן לא יכול להריץ קוד.
+- id: q2
+  q: 'מה קורה כשכותבים `country: NO` ב-YAML בלי מרכאות?'
+  options:
+  - text: הקובץ נכשל בטעינה.
+    correct: false
+    explain: אין כשל. הערך פשוט משתנה בשקט.
+  - text: הערך הוא הטקסט 'NO'.
+    correct: false
+    explain: בחלק מגרסאות YAML זה נקרא כבוליאני.
+  - text: הערך עלול להיקרא כ-`False`.
+    correct: true
+    explain: נכון. זו מלכודת ידועה, ולכן מצטטים ערכי טקסט כאלה.
+- id: q3
+  q: מה התפקיד של `_parse` מעבר לקריאת הקובץ?
+  options:
+  - text: לאמת שהטיפוסים נתמכים ושהמפתח הראשי מוגדר, ולבנות אובייקט `Contract`.
+    correct: true
+    explain: נכון. אימות אחרי טעינה הוא מה שהופך קובץ לחוזה.
+  - text: לתרגם את החוזה לאנגלית.
+    correct: false
+    explain: אין לזה קשר לתרגום.
+  - text: לדחוס את הקובץ לפני שמירה.
+    correct: false
+    explain: אין דחיסה. הפונקציה מאמתת ומבנה.

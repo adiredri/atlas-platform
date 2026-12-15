@@ -1,0 +1,38 @@
+lesson: m35-l7
+questions:
+- id: q1
+  q: מה קורה כשמריצים `mode("append")` פעמיים עם אותן שורות?
+  options:
+  - text: הטבלה מתרוקנת.
+    correct: false
+    explain: זה קורה ב-`overwrite`, לא ב-`append`.
+  - text: השורות נכתבות פעם אחת בלבד.
+    correct: false
+    explain: '`append` לא בודק מפתחות ומוסיף שוב.'
+  - text: השורות מופיעות פעמיים בטבלה.
+    correct: true
+    explain: נכון. לכן ניסיון חוזר עם `append` מכפיל נתונים.
+- id: q2
+  q: למה `upsert_delta` מקבל `newer_col`?
+  options:
+  - text: כדי שהמיזוג יהיה מהיר יותר.
+    correct: false
+    explain: מטרתו נכונות, לא מהירות.
+  - text: כדי ששחזור של נתונים ישנים לא ידרוס גרסה חדשה יותר.
+    correct: true
+    explain: נכון. הוא מגן מפני חזרה אחורה בזמן.
+  - text: כדי למיין את הטבלה.
+    correct: false
+    explain: הפרמטר לא ממיין.
+- id: q3
+  q: מתי מתאים `insert_new_keys` ולא `upsert_delta`?
+  options:
+  - text: כשהרשומה יכולה להתעדכן לעיתים קרובות.
+    correct: false
+    explain: לעדכונים מתאים upsert.
+  - text: כשהאירוע בלתי ניתן לשינוי, כמו חיוב שנשלח פעמיים.
+    correct: true
+    explain: נכון. האירוע הראשון נשמר, והשליחה החוזרת לא משנה כלום.
+  - text: כשצריך למחוק רשומות.
+    correct: false
+    explain: אף אחד מהם לא מוחק.

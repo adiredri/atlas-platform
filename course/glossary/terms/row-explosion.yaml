@@ -1,0 +1,14 @@
+id: row-explosion
+en: row explosion
+he: התפוצצות שורות
+kind: term
+domains:
+- processing
+- quality
+tier: 2
+icon: null
+aliases: []
+short: מצב שבו join מכפיל שורות כי מפתח כפול בצד אחד. הסכומים מנופחים, והשגיאה שקטה.
+lessons: []
+see: []
+status: stub

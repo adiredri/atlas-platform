@@ -1,0 +1,14 @@
+id: series
+en: Series
+he: סדרה (עמודה ב-pandas)
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'עמודה אחת של נתונים ב-pandas: ערכים עם אינדקס ועם טיפוס אחד. DataFrame הוא אוסף של סדרות.'
+lessons: []
+see: []
+status: stub

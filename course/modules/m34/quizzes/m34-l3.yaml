@@ -1,0 +1,38 @@
+lesson: m34-l3
+questions:
+- id: q1
+  q: מה קורה בחלון בלי `partitionBy` על טבלה גדולה?
+  options:
+  - text: כל הנתונים עוברים ל-partition אחד, וזה איטי או נכשל.
+    correct: true
+    explain: נכון. זה צוואר בקבוק, ולכן מקובל רק בטבלה קטנה.
+  - text: הוא מחזיר שגיאה.
+    correct: false
+    explain: יש אזהרה, אבל לא שגיאה.
+  - text: Spark מחלק אותו אוטומטית לפי עמודה טובה.
+    correct: false
+    explain: אין חלוקה אוטומטית כזו.
+- id: q2
+  q: איך בוחרים את הרשומה האחרונה שנקלטה לכל מפתח?
+  options:
+  - text: '`rank()` על חלון ללא מיון.'
+    correct: false
+    explain: בלי מיון אין משמעות ל'אחרונה'.
+  - text: '`row_number()` על חלון ממוין לפי זמן קליטה עולה, ו-`rn = 1`.'
+    correct: false
+    explain: מיון עולה בוחר את הרשומה הראשונה, לא האחרונה.
+  - text: '`row_number()` על חלון ממוין לפי זמן קליטה יורד, ו-`rn = 1`.'
+    correct: true
+    explain: נכון. הרשומה האחרונה מופיעה ראשונה במיון היורד.
+- id: q3
+  q: למה גרסאות ה-CRM מסודרות לפי `lsn` ולא לפי זמן הגעה?
+  options:
+  - text: כי `lsn` קטן יותר.
+    correct: false
+    explain: הגודל אינו הסיבה.
+  - text: כי אירועים מגיעים שלא לפי הסדר, ו-`lsn` הוא סדר האמת של המקור.
+    correct: true
+    explain: נכון. סדר הגעה משתנה, ומספר הרצף לא.
+  - text: כי Spark לא תומך במיון לפי זמן.
+    correct: false
+    explain: Spark תומך במיון לפי כל עמודה, כולל זמן. הסיבה לבחירה היא סדר האמת.

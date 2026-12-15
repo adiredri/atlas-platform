@@ -1,0 +1,38 @@
+lesson: m32-l5
+questions:
+- id: q1
+  q: מה ההבדל בין `re.match` ל-`re.search`?
+  options:
+  - text: '`search` מחזיר רשימה, ו-`match` מחזיר טקסט.'
+    correct: false
+    explain: שניהם מחזירים אובייקט התאמה או `None`.
+  - text: אין הבדל, הם שמות לאותה פונקציה.
+    correct: false
+    explain: הם שונים. `match` מחפש רק בתחילת המחרוזת.
+  - text: '`match` בודק רק מתחילת המחרוזת, ו-`search` מחפש בכל מקום.'
+    correct: true
+    explain: נכון. כשמחפשים בתוך נתיב ארוך צריך `search`.
+- id: q2
+  q: מה `m.group(1)` מחזיר?
+  options:
+  - text: את כל הטקסט שנמצא.
+    correct: false
+    explain: את כל ההתאמה מחזיר `group(0)`.
+  - text: את הטקסט שנלכד בקבוצה הראשונה בסוגריים.
+    correct: true
+    explain: נכון. כך שולפים רק את החלק שמעניין, כמו `2026-05`.
+  - text: את מיקום ההתאמה במחרוזת.
+    correct: false
+    explain: למיקום יש `start()` ו-`end()`.
+- id: q3
+  q: למה כותבים `r"..."` לפני ביטוי רגולרי?
+  options:
+  - text: כדי שהביטוי יהיה מהיר יותר.
+    correct: false
+    explain: אין השפעה על המהירות.
+  - text: כדי שלוכסן הפוך כמו `\d` לא יפורש בידי פייתון לפני שהביטוי נקרא.
+    correct: true
+    explain: נכון. במחרוזת רגילה `\d` נחשב רצף בריחה לא מוכר, ו-`\n` נהפך לשורה חדשה.
+  - text: כדי שהביטוי יתעלם מאותיות גדולות.
+    correct: false
+    explain: לזה משמש הדגל `re.IGNORECASE`.

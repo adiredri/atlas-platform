@@ -1,0 +1,14 @@
+id: logging
+en: logging
+he: רישום ביומן
+kind: term
+domains:
+- devops
+- languages
+tier: 2
+icon: null
+aliases: []
+short: תיעוד של מה שקרה בזמן ריצה בשורות עם רמה וזמן, כך שאפשר לחקור תקלה אחרי המעשה.
+lessons: []
+see: []
+status: stub

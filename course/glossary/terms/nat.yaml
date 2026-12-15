@@ -1,0 +1,14 @@
+id: nat
+en: NaT (not a time)
+he: ערך זמן חסר
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: הערך הריק של תאריכים ב-pandas, המקביל ל-NaN. נוצר, למשל, כשהמרת תאריך נכשלת עם `errors='coerce'`.
+lessons: []
+see: []
+status: stub
