@@ -55,3 +55,9 @@ jobs:
             site/playwright-report
             site/test-results
           retention-days: 7
+      - name: TEMP print failed screenshots
+        if: failure()
+        run: |
+          for f in $(ls test-results/*/ui-cards-360-light-actual.png test-results/*/ui-shell-360-light-actual.png 2>/dev/null); do
+            echo "B64BEGIN $f"; base64 -w0 "$f"; echo; echo "B64END"
+          done
