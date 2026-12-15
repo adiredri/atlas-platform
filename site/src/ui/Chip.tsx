@@ -36,7 +36,7 @@ const TONE: Record<Tone, string> = {
 /** The coloured dot used by status chips and domain chips. Always paired with a word, never colour alone. */
 export function StatusDot({ className, tone }: { className?: string; tone?: Tone }) {
   const color = tone === 'ok' ? 'bg-ok' : tone === 'warn' ? 'bg-warn' : tone === 'bad' ? 'bg-bad' : 'bg-current';
-  return <span aria-hidden="true" className={cn('inline-block size-dot shrink-0 rounded-full', color, className)} />;
+  return <span aria-hidden="true" data-status-dot="" data-tone={tone} className={cn('inline-block size-dot shrink-0 rounded-full', color, className)} />;
 }
 
 export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
@@ -52,6 +52,8 @@ export interface ChipProps extends HTMLAttributes<HTMLSpanElement> {
 export function Chip({ tone = 'neutral', dot, domain, icon, className, children, ...rest }: ChipProps) {
   return (
     <span
+      data-chip=""
+      data-tone={tone}
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
         domain ? 'border-bd bg-s2 text-t1' : TONE[tone],

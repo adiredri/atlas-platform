@@ -1,0 +1,38 @@
+lesson: m20-l6
+questions:
+- id: q1
+  q: מה ההבדל בין `COUNT(*)` ל-`COUNT(email)`?
+  options:
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל. COUNT(email) מדלג על שורות שבהן email הוא NULL.
+  - text: COUNT(*) סופר כל שורה, ו-COUNT(email) רק שורות שבהן email אינו NULL.
+    correct: true
+    explain: נכון. לכן שתי הספירות שונות בדיוק במספר השורות עם אימייל חסר.
+  - text: COUNT(email) סופר אימיילים שונים.
+    correct: false
+    explain: ספירה של ערכים שונים היא COUNT(DISTINCT email).
+- id: q2
+  q: מה מחזיר `SELECT DISTINCT license_state, agency_id FROM agents`?
+  options:
+  - text: ערכים שונים של license_state, ואז של agency_id.
+    correct: false
+    explain: DISTINCT פועל על הצירוף של כל העמודות ולא על כל אחת לחוד.
+  - text: צירופים ייחודיים של שתי העמודות.
+    correct: true
+    explain: נכון. שורה נחשבת כפולה רק אם כל העמודות שלה זהות.
+  - text: רק את license_state, כי הוא ראשון.
+    correct: false
+    explain: DISTINCT לא מסתכל רק על העמודה הראשונה.
+- id: q3
+  q: מתי DISTINCT הוא סימן אזהרה בשאילתה?
+  options:
+  - text: תמיד, אסור להשתמש בו.
+    correct: false
+    explain: הוא כלי תקין, למשל לרשימת ערכים.
+  - text: כשמוסיפים אותו כדי להעלים כפילויות שנוצרו בטעות מצירוף שגוי.
+    correct: true
+    explain: נכון. במקום לתקן את הסיבה, הוא מסתיר אותה, ומחיר החישוב עולה.
+  - text: רק כשיש NULL בטבלה.
+    correct: false
+    explain: NULL לא קשור לעניין, והוא מטופל כערך אחד.

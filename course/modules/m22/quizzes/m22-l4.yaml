@@ -1,0 +1,38 @@
+lesson: m22-l4
+questions:
+- id: q1
+  q: מה ההבדל בין GROUP BY לבין פונקציית חלון?
+  options:
+  - text: GROUP BY מצמצם שורות, וחלון משאיר את כל השורות ומוסיף עמודה.
+    correct: true
+    explain: נכון. לכן אפשר להציג בכל שורה גם את הערך המחושב על הקבוצה שלה.
+  - text: אין הבדל, אלה שני שמות לאותו דבר.
+    correct: false
+    explain: הם שונים בהתנהגות.
+  - text: חלון עובד רק על מספרים.
+    correct: false
+    explain: חלון יכול לעבוד על כל טיפוס, למשל ROW_NUMBER.
+- id: q2
+  q: למה לא אפשר לכתוב `WHERE ROW_NUMBER() OVER (...) = 1`?
+  options:
+  - text: כי ROW_NUMBER לא קיים ב-SQLite.
+    correct: false
+    explain: הוא קיים בגרסאות עדכניות.
+  - text: כי WHERE רץ לפני שהחלון מחושב, ולכן מסננים אחרי ב-CTE או ב-QUALIFY.
+    correct: true
+    explain: 'נכון. סדר ההרצה: FROM, WHERE, GROUP BY, HAVING, חלונות, SELECT.'
+  - text: כי חלון חייב להיות ב-ORDER BY.
+    correct: false
+    explain: הוא יכול להיות ב-SELECT ובכמה מקומות, אבל לא ב-WHERE.
+- id: q3
+  q: איך מקבלים את ההזמנה האחרונה של כל סוכן?
+  options:
+  - text: ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY date DESC) ואז rn = 1.
+    correct: true
+    explain: נכון. PARTITION BY מחלק לסוכנים, ו-ORDER BY קובע מי ראשון בתוך כל סוכן.
+  - text: ORDER BY date DESC LIMIT 1.
+    correct: false
+    explain: זה נותן שורה אחת כללית, לא אחת לכל סוכן.
+  - text: GROUP BY agent_id, date.
+    correct: false
+    explain: זה מקבץ לפי כל צירוף ולא בוחר שורה.

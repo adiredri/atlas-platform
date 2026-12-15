@@ -1,0 +1,21 @@
+id: recursive-cte
+en: Recursive CTE
+he: CTE רקורסיבי
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- with recursive
+- recursive query
+short: ביטוי WITH RECURSIVE שמפנה לעצמו כדי לעבור על היררכיה או רצף, רמה אחר רמה, עד שאין שורות חדשות.
+long: null
+lessons: []
+see:
+- cte
+- self-join
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

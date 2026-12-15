@@ -1,0 +1,21 @@
+id: select
+en: SELECT
+he: בחירת עמודות
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- select
+- SELECT
+short: הסעיף ב-SQL שקובע אילו עמודות וחישובים יופיעו בתוצאה. כל שאילתה שמחזירה נתונים מתחילה בו.
+long: null
+lessons: []
+see:
+- sql
+- column
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

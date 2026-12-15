@@ -1,0 +1,86 @@
+id: sql-036
+lang: sql
+title_he: סוכנים בשני המקומות הראשונים לפי מספר פוליסות
+difficulty: hard
+topics:
+- ranking
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: ספרו פוליסות פעילות לכל סוכן, ודרגו את הסוכנים מהרב לפחות בעזרת DENSE_RANK. החזירו agent_id, active_policies
+  ו-rank_no (הדירוג), רק לסוכנים שדירוגם 1 או 2. מיינו לפי rank_no ואז agent_id.
+starter: |
+  SELECT agent_id, COUNT(*) AS active_policies
+  FROM policies
+  WHERE policy_status = 'Active'
+  GROUP BY agent_id;
+hints:
+- קודם סופרים לכל סוכן, ואז מדרגים את התוצאה.
+- DENSE_RANK() OVER (ORDER BY active_policies DESC) לא משאיר פערים אחרי שוויון.
+- שימו את הספירה ב-CTE, את הדירוג בשלב שני, ואת הסינון rank_no <= 2 בשלישי.
+solution: |
+  WITH counts AS (
+    SELECT agent_id, COUNT(*) AS active_policies
+    FROM policies
+    WHERE policy_status = 'Active'
+    GROUP BY agent_id
+  ),
+  ranked AS (
+    SELECT agent_id, active_policies,
+           DENSE_RANK() OVER (ORDER BY active_policies DESC) AS rank_no
+    FROM counts
+  )
+  SELECT agent_id, active_policies, rank_no
+  FROM ranked
+  WHERE rank_no <= 2
+  ORDER BY rank_no, agent_id;
+expected:
+  columns:
+  - agent_id
+  - active_policies
+  - rank_no
+  rows:
+  - - AGT001
+    - 5
+    - 1
+  - - AGT003
+    - 5
+    - 1
+  - - AGT009
+    - 5
+    - 1
+  - - AGT002
+    - 4
+    - 2
+  - - AGT004
+    - 4
+    - 2
+  - - AGT005
+    - 4
+    - 2
+  - - AGT007
+    - 4
+    - 2
+  - - AGT008
+    - 4
+    - 2
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 3
+  message_he: קיבלתם רק את הסוכנים בדרגה הראשונה. RANK משאיר פערים אחרי שוויון. נסו DENSE_RANK.
+explanation: RANK משאיר פער אחרי שוויון (1,1,1,4), ו-DENSE_RANK לא (1,1,1,2). לכן DENSE_RANK <= 2 מחזיר את שתי הרמות
+  הראשונות, ו-RANK <= 2 רק את הראשונה.
+interviewer_checks: מבחן ידיעה של ההבדל בין ROW_NUMBER, RANK ו-DENSE_RANK, ושל מה שקורה בשוויון.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l5
+verified: '2026-12-15'
+status: ready

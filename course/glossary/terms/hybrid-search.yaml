@@ -1,0 +1,22 @@
+id: hybrid-search
+en: Hybrid search
+he: חיפוש היברידי
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- hybrid retrieval
+short: שילוב של חיפוש לפי מילים (BM25) וחיפוש לפי משמעות (וקטורים). תופס גם מזהים מדויקים וגם ניסוחים
+  שונים.
+long: null
+lessons:
+- m45-l7
+see:
+- embedding
+- vector-database
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

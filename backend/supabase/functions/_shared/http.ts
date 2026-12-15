@@ -10,6 +10,7 @@ const CORS = {
 /** Hebrew messages shown to the user; `code` is stable for the client. */
 const MESSAGES: Record<string, string> = {
   invalid_json: 'הבקשה אינה תקינה.',
+  invalid_request: 'הבקשה אינה תקינה.',
   invalid_username: 'שם משתמש: 3 עד 20 תווים, אותיות קטנות באנגלית, ספרות וקו תחתון.',
   reserved_username: 'שם המשתמש הזה שמור. בחר אחר.',
   username_taken: 'שם המשתמש כבר תפוס.',

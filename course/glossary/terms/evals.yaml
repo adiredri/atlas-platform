@@ -1,0 +1,25 @@
+id: evals
+en: Evals
+he: הערכות (evals)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- evaluation
+- llm evaluation
+- הערכה
+short: 'בדיקות אוטומטיות לאיכות של פתרון AI על סט זהב: אחזור, עיגון, סירוב נכון ועוד. רצות בכל שינוי בפרומפט,
+  במודל או באינדקס.'
+long: null
+lessons:
+- m45-l7
+see:
+- golden-dataset
+- llm-as-judge
+- tracing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

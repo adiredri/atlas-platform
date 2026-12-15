@@ -1,0 +1,78 @@
+id: sql-029
+lang: sql
+title_he: חודשים חזקים לכל סוכן
+difficulty: medium
+topics:
+- cte
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'חשבו לכל סוכן וחודש (YYYY-MM לפי transaction_date) את סכום העמלות, והחזירו רק צירופים שבהם הסכום גבוה מ-1000.
+  עמודות: agent_id, month, total (מעוגל לשתי ספרות). מיינו לפי agent_id ואז month. השתמשו ב-CTE.'
+starter: |
+  SELECT agent_id, transaction_date, commission_amount
+  FROM commission_transactions;
+hints:
+- קודם מחשבים סכום לכל סוכן וחודש, ואז מסננים.
+- WITH monthly AS (SELECT ... GROUP BY ...) נותן שם לשלב הראשון.
+- 'הצורה: SELECT ... FROM monthly WHERE total > 1000'
+solution: |
+  WITH monthly AS (
+    SELECT agent_id,
+           SUBSTR(transaction_date, 1, 7) AS month,
+           SUM(commission_amount)         AS total
+    FROM commission_transactions
+    GROUP BY agent_id, SUBSTR(transaction_date, 1, 7)
+  )
+  SELECT agent_id, month, ROUND(total, 2) AS total
+  FROM monthly
+  WHERE total > 1000
+  ORDER BY agent_id, month;
+expected:
+  columns:
+  - agent_id
+  - month
+  - total
+  rows:
+  - - AGT001
+    - 2026-11
+    - 1966.25
+  - - AGT003
+    - 2026-10
+    - 1174.46
+  - - AGT003
+    - 2026-11
+    - 4792.11
+  - - AGT004
+    - 2026-10
+    - 1161.8
+  - - AGT007
+    - 2026-09
+    - 1614.08
+  - - AGT008
+    - 2026-08
+    - 1192.2
+  - - AGT010
+    - 2026-10
+    - 1374.56
+  - - AGT011
+    - 2026-09
+    - 1118.04
+  - - AGT014
+    - 2026-09
+    - 3236.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: CTE נותן שם לשלב ביניים. הקוד נקרא מלמעלה למטה, והסינון על total קורה על תוצאה שכבר מחושבת.
+interviewer_checks: בודקים שהמועמד מפרק בעיה לשלבים ושהוא יודע ש-CTE לא בהכרח מאיץ, אלא מבהיר.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l2
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,22 @@
+id: contract
+goal: Define the data contract and the pure transform for the new Gold table late_payments_digest.
+owns:
+  - "src/commissions_pipeline/contracts/late_payments_digest.yaml"
+  - "src/commissions_pipeline/aggregations/late_payments_digest.py"
+creates:
+  - "src/commissions_pipeline/contracts/late_payments_digest.yaml"
+  - "src/commissions_pipeline/aggregations/late_payments_digest.py"
+never_touch:
+  - "infra/**"
+  - "databricks.yml"
+  - "src/commissions_pipeline/governance/**"
+depends_on: []
+interface: >-
+  Module late_payments_digest exposes transform(spark, silver_dir, gold_dir) -> DataFrame with
+  columns agent_id, pay_period, days_late, net_payment_amount. Grain is one row per agent and period.
+done:
+  commands:
+    - "python -m pytest tests/unit/test_contracts.py -q"
+  statements:
+    - "The contract lists every column of the interface above, with types."
+    - "transform has no side effects: it returns a DataFrame and writes nothing."

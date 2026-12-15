@@ -1,0 +1,93 @@
+id: sql-023
+lang: sql
+title_he: סוכן ומנהל
+difficulty: medium
+topics:
+- self-join
+- left-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו לכל סוכן את agent_id, את השם הפרטי שלו בעמודה agent_name ואת השם הפרטי של המנהל הישיר שלו (upline_agent_id)
+  בעמודה upline_name. לסוכן בלי מנהל upline_name יהיה ריק. מיינו לפי agent_id.
+starter: |
+  SELECT agent_id, first_name AS agent_name
+  FROM agents
+  ORDER BY agent_id;
+hints:
+- הנתון על המנהל נמצא באותה טבלה. צריך לצרף את הטבלה לעצמה.
+- 'נותנים לכל עותק כינוי אחר: agents a ו-agents u.'
+- 'הצורה: LEFT JOIN agents u ON u.agent_id = a.upline_agent_id'
+solution: |
+  SELECT a.agent_id,
+         a.first_name AS agent_name,
+         u.first_name AS upline_name
+  FROM agents a
+  LEFT JOIN agents u ON u.agent_id = a.upline_agent_id
+  ORDER BY a.agent_id;
+expected:
+  columns:
+  - agent_id
+  - agent_name
+  - upline_name
+  rows:
+  - - AGT001
+    - Noa
+    - null
+  - - AGT002
+    - Daniel
+    - Noa
+  - - AGT003
+    - Maya
+    - null
+  - - AGT004
+    - Omer
+    - Maya
+  - - AGT005
+    - Tamar
+    - Maya
+  - - AGT006
+    - Yossi
+    - null
+  - - AGT007
+    - Lior
+    - Yossi
+  - - AGT008
+    - Shira
+    - Daniel
+  - - AGT009
+    - Amir
+    - Daniel
+  - - AGT010
+    - Rotem
+    - Tamar
+  - - AGT011
+    - Gal
+    - Lior
+  - - AGT012
+    - Eden
+    - Omer
+  - - AGT013
+    - Itai
+    - Shira
+  - - AGT014
+    - Roni
+    - Amir
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    lt: 14
+  message_he: איבדתם סוכנים. מי שאין לו מנהל נעלם ב-INNER JOIN. השתמשו ב-LEFT JOIN.
+explanation: צירוף עצמי (Self-join) נותן לכל שורה גישה לשורה אחרת באותה טבלה. LEFT JOIN שומר גם סוכנים בלי מנהל.
+interviewer_checks: בודקים שהמועמד משתמש בכינויים נפרדים ושהוא בוחר LEFT ולא INNER כדי לא לאבד את הסוכנים העליונים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l5
+verified: '2026-12-15'
+status: ready

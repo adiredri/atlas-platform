@@ -1,0 +1,23 @@
+id: project-memory
+en: Project memory
+he: זיכרון פרויקט
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- persistent memory
+- memory
+short: 'מסמכים קצרים שנשמרים מחוץ לשיחה ומשמשים תהליכון חדש, עם הדברים שאינם גלויים בקוד: החלטות, מלכודות
+  והעדפות.'
+long: null
+lessons:
+- m45-l4
+see:
+- auto-memory
+- claude-md
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

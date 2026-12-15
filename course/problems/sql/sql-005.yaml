@@ -1,0 +1,61 @@
+id: sql-005
+lang: sql
+title_he: חמשת הסוכנים החדשים ביותר
+difficulty: easy
+topics:
+- order-by
+- limit
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו את agent_id, first_name ו-hire_date של חמשת הסוכנים שהצטרפו אחרונים, מהחדש לישן.
+starter: |
+  SELECT agent_id, first_name, hire_date
+  FROM agents;
+hints:
+- כדי לדעת מי חדש צריך למיין לפי hire_date.
+- מיון מהחדש לישן הוא ORDER BY hire_date DESC.
+- אחרי המיון חותכים לחמש שורות עם LIMIT 5.
+solution: |
+  SELECT agent_id, first_name, hire_date
+  FROM agents
+  ORDER BY hire_date DESC
+  LIMIT 5;
+expected:
+  columns:
+  - agent_id
+  - first_name
+  - hire_date
+  rows:
+  - - AGT014
+    - Roni
+    - '2026-03-02'
+  - - AGT013
+    - Itai
+    - '2025-09-15'
+  - - AGT012
+    - Eden
+    - '2025-02-03'
+  - - AGT011
+    - Gal
+    - '2024-04-22'
+  - - AGT010
+    - Rotem
+    - '2024-01-15'
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: order_only
+  message_he: הסוכנים נכונים אבל הסדר הפוך. הוסיפו DESC כדי שהחדש ביותר יבוא ראשון.
+explanation: LIMIT בלי ORDER BY מחזיר שורות שרירותיות. קודם ממיינים, ואז חותכים.
+interviewer_checks: בודקים שהמועמד מסדר לפני שהוא חותך, ושהוא יודע שאין הבטחת סדר בלי ORDER BY.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks. ב-SQL Server כותבים TOP 5 או OFFSET/FETCH.
+lessons:
+- m20-l3
+verified: '2026-12-15'
+status: ready

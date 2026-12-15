@@ -1,0 +1,23 @@
+id: recall-at-k
+en: Recall@k
+he: recall@k
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- recall at k
+- hit rate
+- MRR
+short: 'מדד לאחזור: האם המקטע שמכיל את התשובה הופיע בתוצאות העליונות. MRR מוסיף כמה גבוה הוא הופיע.'
+long: null
+lessons:
+- m45-l7
+see:
+- golden-dataset
+- reranking
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

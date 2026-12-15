@@ -1,0 +1,22 @@
+id: business-case
+en: Business case
+he: תיק עסקי (business case)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- case for investment
+short: 'ההצדקה להשקעה: בעיה, ערך מוערך, עלות מלאה, סיכונים, חלופות ומדד הצלחה. נכתב לפני הבנייה ונבדק
+  אחריה.'
+long: null
+lessons:
+- m45-l8
+see:
+- tco
+- unit-economics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

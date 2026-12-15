@@ -1,0 +1,20 @@
+id: running-total
+en: Running total
+he: סכום מצטבר
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- cumulative sum
+- rolling sum
+short: סכום שגדל שורה אחרי שורה לפי סדר מוגדר, כמו עמלה מצטברת לאורך זמן. נעשה עם SUM ו-OVER.
+long: null
+lessons: []
+see:
+- window-function
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

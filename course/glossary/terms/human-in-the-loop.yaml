@@ -1,0 +1,22 @@
+id: human-in-the-loop
+en: Human in the loop
+he: אדם בלולאה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- HITL
+- human approval
+short: תכנון שבו אדם מאשר צעדים מסוימים, בעיקר כאלה שאי אפשר לבטל, ולא רק קורא את הסיכום בסוף.
+long: null
+lessons:
+- m45-l6
+see:
+- irreversible-action
+- auto-mode
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

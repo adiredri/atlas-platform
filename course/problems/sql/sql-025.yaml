@@ -1,0 +1,53 @@
+id: sql-025
+lang: sql
+title_he: עמלות לפי חודש
+difficulty: medium
+topics:
+- group-by
+- date-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו לכל חודש (בפורמט YYYY-MM, לפי transaction_date) את הסכום הכולל של העמלות, בעמודות month ו-total_commission
+  (מעוגל לשתי ספרות). מיינו לפי month.
+starter: |
+  SELECT transaction_date, commission_amount
+  FROM commission_transactions;
+hints:
+- צריך לגזור חודש מתאריך.
+- הערך הוא טקסט בפורמט YYYY-MM-DD, ו-SUBSTR(transaction_date, 1, 7) נותן את החודש.
+- GROUP BY על הביטוי עצמו או על הכינוי month, ואחר כך ORDER BY month.
+solution: |
+  SELECT SUBSTR(transaction_date, 1, 7)  AS month,
+         ROUND(SUM(commission_amount), 2) AS total_commission
+  FROM commission_transactions
+  GROUP BY SUBSTR(transaction_date, 1, 7)
+  ORDER BY month;
+expected:
+  columns:
+  - month
+  - total_commission
+  rows:
+  - - 2026-08
+    - 3650.57
+  - - 2026-09
+    - 10148.5
+  - - 2026-10
+    - 6972.53
+  - - 2026-11
+    - 8062.08
+compare:
+  mode: ordered
+diagnostics: []
+explanation: גזירת חודש מתאריך היא הצעד הראשון בכל דוח תקופתי. בפורמט ISO אפשר גם לחתוך טקסט.
+interviewer_checks: בודקים שהמועמד מכיר פונקציות תאריך ולא רק חיתוך טקסט.
+spark_note: 'ב-Spark SQL: date_format(transaction_date, ''yyyy-MM'') או date_trunc(''month'', transaction_date).
+  ב-DuckDB: strftime.'
+lessons:
+- m21-l6
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,19 @@
+id: tests
+goal: Write the unit tests for late_payments_digest against the interface, including the empty-input and chargeback edge cases.
+owns:
+  - "tests/unit/test_late_payments_digest.py"
+creates:
+  - "tests/unit/test_late_payments_digest.py"
+never_touch:
+  - "src/**"
+  - "infra/**"
+depends_on:
+  - contract
+interface: >-
+  Test file test_late_payments_digest.py. Uses only the transform signature stated by the contract brief.
+done:
+  commands:
+    - "python -m pytest tests/unit/test_late_payments_digest.py -q"
+  statements:
+    - "An empty Silver input returns an empty DataFrame with the right columns, not an error."
+    - "A chargeback in a month without sales is not dropped."

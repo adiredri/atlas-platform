@@ -1,0 +1,23 @@
+id: ai-solution-architect
+en: AI Solution Architect
+he: ארכיטקט פתרונות AI
+kind: role
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- AI architect
+- ארכיטקט AI
+short: 'תפקיד שמתכנן פתרונות AI בארגון: בוחר מודל וארכיטקטורה, מגדיר הערכה וממשל, מעריך עלות וסיכון, ומוביל
+  אימוץ יחד עם צוותי נתונים ועסק.'
+long: null
+lessons:
+- m45-l8
+see:
+- data-architect
+- ai-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

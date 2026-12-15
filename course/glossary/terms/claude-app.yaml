@@ -1,0 +1,24 @@
+id: claude-app
+en: Claude app
+he: Claude באפליקציה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- Claude
+- claude.ai
+- קלוד
+short: אפליקציית השיחה של Claude, באתר, בדסקטופ ובטלפון. מתאימה לשאלות, ניתוח וכתיבה, ולעבודה עם מסמכים
+  ו-Projects.
+long: null
+lessons:
+- m45-l1
+see:
+- claude-code
+- claude-cowork
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

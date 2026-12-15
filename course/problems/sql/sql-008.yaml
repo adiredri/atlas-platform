@@ -1,0 +1,75 @@
+id: sql-008
+lang: sql
+title_he: אימייל או ערך חלופי
+difficulty: easy
+topics:
+- 'null'
+- coalesce
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'החזירו לכל סוכן את agent_id ועמודה contact_email: האימייל, ואם הוא חסר הטקסט no-email. מיינו לפי agent_id.'
+starter: |
+  SELECT agent_id, email AS contact_email
+  FROM agents
+  ORDER BY agent_id;
+hints:
+- צריך ערך חלופי כשהאימייל חסר.
+- הפונקציה COALESCE מחזירה את הערך הראשון שאינו NULL.
+- 'הצורה: COALESCE(email, ''no-email'') AS contact_email'
+solution: |
+  SELECT agent_id,
+         COALESCE(email, 'no-email') AS contact_email
+  FROM agents
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - contact_email
+  rows:
+  - - AGT001
+    - noa.levi@example.com
+  - - AGT002
+    - daniel.mizrahi@example.com
+  - - AGT003
+    - maya.katz@example.com
+  - - AGT004
+    - omer.peretz@example.com
+  - - AGT005
+    - tamar.biton@example.com
+  - - AGT006
+    - no-email
+  - - AGT007
+    - lior.friedman@example.com
+  - - AGT008
+    - shira.dahan@example.com
+  - - AGT009
+    - amir.cohen@example.com
+  - - AGT010
+    - no-email
+  - - AGT011
+    - gal.navon@example.com
+  - - AGT012
+    - eden.barak@example.com
+  - - AGT013
+    - itai.golan@example.com
+  - - AGT014
+    - no-email
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: has_nulls
+    col: contact_email
+  message_he: עדיין יש ערכים חסרים בעמודה. עטפו את האימייל ב-COALESCE.
+explanation: COALESCE הופכת NULL לערך מוגדר. בדוחות זה נפוץ, אבל חשוב שהערך החלופי לא ייראה כמו נתון אמיתי.
+interviewer_checks: בודקים ש-COALESCE מוכרת ושהמועמד מבין שהחלפה ב-0 או ברווח יכולה להטעות בחישוב.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l4
+verified: '2026-12-15'
+status: ready

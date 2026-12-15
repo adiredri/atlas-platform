@@ -1,0 +1,38 @@
+lesson: m20-l3
+questions:
+- id: q1
+  q: מה מובטח לגבי סדר השורות בשאילתה בלי ORDER BY?
+  options:
+  - text: הן חוזרות לפי הסדר שבו נכנסו לטבלה.
+    correct: false
+    explain: זה לרוב קורה במקרה, ולא מובטח. אחרי עדכון, מיזוג או הרצה מקבילית הסדר משתנה.
+  - text: שום דבר. הסדר יכול להשתנות בין הרצות.
+    correct: true
+    explain: נכון. טבלה היא קבוצה של שורות ללא סדר, והסדר יובטח רק כשכותבים ORDER BY.
+  - text: הן ממוינות לפי המפתח הראשי.
+    correct: false
+    explain: מפתח ראשי לא קובע סדר תצוגה, ובמנועי נתונים מבוזרים בכלל אין כזה סדר.
+- id: q2
+  q: מה ההבדל בין `ORDER BY annual_premium DESC LIMIT 3` לבין `LIMIT 3 ORDER BY annual_premium DESC`?
+  options:
+  - text: אין הבדל, שתי הצורות חוקיות.
+    correct: false
+    explain: הסדר של הסעיפים קבוע. LIMIT חייב לבוא אחרי ORDER BY, ואחרת השאילתה נכשלת.
+  - text: הצורה השנייה לא חוקית. LIMIT תמיד בא אחרון.
+    correct: true
+    explain: נכון. קודם ממיינים ואז חותכים, וכך גם נכתב.
+  - text: בצורה הראשונה מקבלים שלוש שורות אקראיות.
+    correct: false
+    explain: ההפך. עם ORDER BY לפני LIMIT מקבלים את השלוש הגבוהות.
+- id: q3
+  q: למה כדאי להוסיף עמודה שנייה ב-ORDER BY כשמחפשים Top 3?
+  options:
+  - text: כדי שהשאילתה תרוץ מהר יותר.
+    correct: false
+    explain: זה לא משפר ביצועים, ולפעמים להפך.
+  - text: כדי שכששתי שורות שוות הבחירה תהיה תמיד זהה.
+    correct: true
+    explain: נכון. שובר שוויון הופך את התוצאה לדטרמיניסטית, ולכן הדוח זהה בכל הרצה.
+  - text: כי SQL דורש לפחות שתי עמודות במיון.
+    correct: false
+    explain: מיון לפי עמודה אחת חוקי לגמרי.

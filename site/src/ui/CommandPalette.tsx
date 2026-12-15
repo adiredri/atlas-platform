@@ -20,11 +20,14 @@ export function CommandPalette({
   onOpenChange,
   providers,
   onSelect,
+  onMiss,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   providers: SearchProvider[];
   onSelect: (result: SearchResult) => void;
+  /** called once a typed query (2+ letters) has been still for a moment and matched nothing */
+  onMiss?: (query: string) => void;
 }) {
   const container = usePortalContainer();
   const device = useDevice();
@@ -34,6 +37,11 @@ export function CommandPalette({
   const focus = useRestoreFocus();
   const listId = useId();
   const listRef = useRef<HTMLDivElement>(null);
+  const missTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const onMissRef = useRef(onMiss);
+  useEffect(() => {
+    onMissRef.current = onMiss;
+  }, [onMiss]);
 
   const ordered = useMemo(() => [...providers].sort((a, b) => (a.order ?? 50) - (b.order ?? 50)), [providers]);
 
@@ -50,11 +58,17 @@ export function CommandPalette({
       }),
     ).then((all) => {
       if (cancelled) return;
-      setGroups(all.filter((g) => g.results.length > 0));
+      const found = all.filter((g) => g.results.length > 0);
+      setGroups(found);
       setActive(0);
+      if (found.length === 0 && query.trim().length >= 2) {
+        // wait a beat: a person still typing has not "missed" anything yet
+        missTimer.current = setTimeout(() => onMissRef.current?.(query.trim()), 1200);
+      }
     });
     return () => {
       cancelled = true;
+      clearTimeout(missTimer.current);
     };
   }, [open, query, ordered]);
 

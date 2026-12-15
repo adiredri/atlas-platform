@@ -1,0 +1,38 @@
+lesson: m22-l3
+questions:
+- id: q1
+  q: מה ההבדל בין UNION ל-UNION ALL?
+  options:
+  - text: UNION מסיר שורות כפולות, ו-UNION ALL משאיר אותן.
+    correct: true
+    explain: נכון. הסרת כפילויות עולה בעבודה נוספת, ולכן ברירת המחדל הנכונה היא UNION ALL אלא אם צריך ייחוד.
+  - text: UNION ALL מחבר רק שורות זהות.
+    correct: false
+    explain: הוא מחבר את כל השורות משתי התוצאות.
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל בכפילויות ובעלות.
+- id: q2
+  q: מה חייב להתאים בין שתי שאילתות המאוחדות?
+  options:
+  - text: מספר העמודות והטיפוסים התואמים, לפי המקום.
+    correct: true
+    explain: נכון. השמות לא חשובים, והם נלקחים מהשאילתה הראשונה.
+  - text: שמות העמודות זהים.
+    correct: false
+    explain: השמות נקבעים לפי הראשונה. הסדר הוא החשוב.
+  - text: מספר השורות זהה.
+    correct: false
+    explain: אין צורך במספר שורות שווה.
+- id: q3
+  q: איפה כותבים ORDER BY בשאילתת UNION?
+  options:
+  - text: אחרי כל SELECT בנפרד.
+    correct: false
+    explain: זה לא חוקי ברוב המנועים, ולא היה משפיע על התוצאה הכוללת.
+  - text: פעם אחת בסוף, והוא חל על כל התוצאה המאוחדת.
+    correct: true
+    explain: נכון. המיון הוא על כל השורות, לפי שמות העמודות של השאילתה הראשונה.
+  - text: בכלל אי אפשר למיין אחרי UNION.
+    correct: false
+    explain: אפשר, פעם אחת בסוף.

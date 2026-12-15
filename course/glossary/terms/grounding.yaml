@@ -1,0 +1,22 @@
+id: grounding
+en: Grounding
+he: עיגון בתשובה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- groundedness
+- cite sources
+short: דרישה שכל טענה בתשובה תישען על מקור שאוחזר, עם ציון המקור, ושהמערכת תגיד שהיא לא יודעת כשאין מקור.
+long: null
+lessons:
+- m45-l7
+see:
+- rag
+- hallucination
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

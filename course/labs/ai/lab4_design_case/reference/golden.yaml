@@ -1,0 +1,16 @@
+- question: Can a customer cancel a new policy and get the premiums back?
+  relevant: [P-001]
+- question: What happens if the premium is paid late?
+  relevant: [P-002]
+- question: How can a lapsed policy be reinstated?
+  relevant: [P-003]
+- question: What happens to the agent commission when a policy is cancelled early?
+  relevant: [P-004]
+- question: How long does an agent have to dispute a commission statement?
+  relevant: [P-007]
+- question: When are commissions paid?
+  relevant: [P-006]
+- question: How are premiums in foreign currency converted?
+  relevant: [P-011]
+- question: Is a premium correction that arrives after the payment run lost?
+  relevant: [P-008]

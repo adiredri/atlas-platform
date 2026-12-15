@@ -1,0 +1,54 @@
+id: sql-012
+lang: sql
+title_he: כמה פוליסות פעילות וכמה סוכנים מוכרים
+difficulty: medium
+topics:
+- aggregate-function
+- distinct
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: בשורה אחת, החזירו את מספר הפוליסות בסטטוס Active בעמודה active_policies ואת מספר הסוכנים השונים שמכרו אותן
+  בעמודה selling_agents.
+starter: |
+  SELECT COUNT(*) AS active_policies
+  FROM policies
+  WHERE policy_status = 'Active';
+hints:
+- צריך שתי ספירות באותה שאילתה.
+- COUNT(*) סופר שורות. COUNT(DISTINCT עמודה) סופר ערכים שונים.
+- 'הצורה: COUNT(DISTINCT agent_id) AS selling_agents'
+solution: |
+  SELECT COUNT(*)                 AS active_policies,
+         COUNT(DISTINCT agent_id)  AS selling_agents
+  FROM policies
+  WHERE policy_status = 'Active';
+expected:
+  columns:
+  - active_policies
+  - selling_agents
+  rows:
+  - - 47
+    - 13
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: active_policies
+    key: 47
+    col: selling_agents
+    equals: 47
+  message_he: סופרים סוכנים ולא פוליסות. השתמשו ב-COUNT(DISTINCT agent_id).
+explanation: COUNT(*) סופר שורות, COUNT(DISTINCT x) סופר ערכים שונים. זו בדיוק הספירה שנמצאת בדשבורד של התשלומים.
+interviewer_checks: בודקים את ההבדל בין COUNT(*) ל-COUNT(עמודה) ל-COUNT(DISTINCT), ושהמועמד מכיר את השפעת NULL על
+  כל אחת.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l6
+verified: '2026-12-15'
+status: ready

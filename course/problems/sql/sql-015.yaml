@@ -1,0 +1,81 @@
+id: sql-015
+lang: sql
+title_he: סך העמלות לכל סוכן
+difficulty: easy
+topics:
+- group-by
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: בטבלה commission_transactions יש שורה לכל עמלה. החזירו לכל סוכן את agent_id ואת סכום העמלות שלו בעמודה total_commission,
+  מעוגל לשתי ספרות אחרי הנקודה.
+starter: |
+  SELECT agent_id, commission_amount
+  FROM commission_transactions;
+hints:
+- רוצים שורה אחת לכל סוכן, ולכן צריך לקבץ.
+- GROUP BY agent_id מקבץ, ו-SUM מסכם כל קבוצה.
+- 'הצורה: ROUND(SUM(commission_amount), 2) AS total_commission'
+solution: |
+  SELECT agent_id,
+         ROUND(SUM(commission_amount), 2) AS total_commission
+  FROM commission_transactions
+  GROUP BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - total_commission
+  rows:
+  - - AGT001
+    - 3261.05
+  - - AGT002
+    - 1319.11
+  - - AGT003
+    - 6165.77
+  - - AGT004
+    - 2716.68
+  - - AGT005
+    - 1432.71
+  - - AGT006
+    - 213.6
+  - - AGT007
+    - 2208.58
+  - - AGT008
+    - 1638.35
+  - - AGT009
+    - 1847.45
+  - - AGT010
+    - 1460.0
+  - - AGT011
+    - 1588.64
+  - - AGT012
+    - 955.06
+  - - AGT013
+    - 790.68
+  - - AGT014
+    - 3236.0
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 14
+  message_he: קיבלתם שורה לכל עסקה. הוסיפו GROUP BY agent_id.
+- when:
+    type: columns_missing
+    names:
+    - total_commission
+  message_he: קראו לעמודה total_commission בעזרת AS.
+explanation: GROUP BY הופך שורות לקבוצות, ופונקציית הצבירה מחושבת בנפרד לכל קבוצה. כל עמודה ב-SELECT חייבת להיות
+  בקבוצה או בתוך צבירה.
+interviewer_checks: בודקים שהמועמד מבין למה כל עמודה ב-SELECT חייבת להופיע ב-GROUP BY או להיות מחושבת בצבירה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l1
+verified: '2026-12-15'
+status: ready
