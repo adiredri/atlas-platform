@@ -49,6 +49,11 @@ the ones made on the GitHub runner. After an intended visual change: add the lab
 pull request. The `site` workflow then regenerates `tests/__screenshots__`, commits them to the branch, and
 you remove the label and push once more (a commit made with the workflow token does not start new checks).
 
+## Where it runs
+
+Production: https://data-atlas-six.vercel.app (Vercel project `data-atlas` in team MyBiz, root directory `site`, public).
+The Vercel build runs `npm run build`, whose `prebuild` step makes the course content and the engine assets.
+
 ## Deploys
 
 Vercel deploys are metered, so the site is not built on every push. `vercel.json` runs `scripts/vercel-ignore.sh`
