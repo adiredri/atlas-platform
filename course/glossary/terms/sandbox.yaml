@@ -1,0 +1,22 @@
+id: sandbox
+en: Sandbox
+he: ארגז חול (sandbox)
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- sandboxing
+- ארגז חול
+short: סביבה מבודדת שמגבילה מה פקודה יכולה לראות ולעשות, בקבצים וברשת. הגנה שלא תלויה בכך שהמודל יציית.
+long: null
+lessons:
+- m45-l3
+see:
+- blast-radius
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

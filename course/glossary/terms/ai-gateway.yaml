@@ -1,0 +1,23 @@
+id: ai-gateway
+en: AI gateway
+he: שער AI
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- llm gateway
+- model gateway
+short: 'שכבה אחת שדרכה עוברות כל הקריאות למודלים: אימות, הגבלות קצב, רישום, מעקות ומעקב עלות. כך שולטים
+  בה במקום אחד.'
+long: null
+lessons:
+- m45-l7
+see:
+- guardrail
+- rate-limiting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

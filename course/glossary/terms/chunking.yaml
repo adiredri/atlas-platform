@@ -1,0 +1,23 @@
+id: chunking
+en: Chunking
+he: חלוקה למקטעים
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- chunks
+- text splitting
+short: פיצול מסמך ארוך למקטעים קטנים לפני יצירת וקטורים. מקטע טוב שומר שלמות של רעיון, למשל סעיף אחד,
+  ונושא מזהה יציב.
+long: null
+lessons:
+- m45-l7
+see:
+- rag
+- embedding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

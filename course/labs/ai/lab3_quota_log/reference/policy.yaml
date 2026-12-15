@@ -1,0 +1,32 @@
+# Personal usage policy, written from one week of reference/quota_log.csv (invented data).
+routing:
+  planning:
+    model: opus
+    effort: high
+    why: a wrong plan is the most expensive mistake, so think here
+  content-writing:
+    model: sonnet
+    effort: high
+    why: well-scoped work with a checker (validate) that catches mistakes
+  debugging:
+    model: opus
+    effort: high
+    why: max effort ended without a merged PR twice, so start at high and escalate only on evidence
+  review:
+    model: sonnet
+    effort: medium
+    why: reading and reporting, no edits
+  renaming-refactor:
+    model: sonnet
+    effort: low
+    why: mechanical change, a test run is the check
+stop_rules:
+  - "After two failed corrections on the same problem, clear the session and rewrite the prompt."
+  - "A debugging session with no failing test written in the first 20 minutes stops and goes back to planning."
+  - "Unattended runs always carry a turn cap and a spend cap."
+weekly_cap:
+  usage_pct: 80
+  reserve_for: "one unplanned debugging session"
+review:
+  who: "a person approves every merge and every deploy"
+  evidence: "the output of the check, not the agent's summary of it"

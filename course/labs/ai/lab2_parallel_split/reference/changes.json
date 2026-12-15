@@ -1,0 +1,8 @@
+{
+  "contract": [
+    "src/commissions_pipeline/contracts/late_payments_digest.yaml",
+    "src/commissions_pipeline/aggregations/late_payments_digest.py"
+  ],
+  "tests": ["tests/unit/test_late_payments_digest.py"],
+  "wiring": ["docs/adr/0020-late-payments-digest.md", "resources/commissions_job.yml"]
+}

@@ -1,0 +1,23 @@
+id: spend-cap
+en: Spend cap
+he: תקרת הוצאה
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- budget cap
+- spend limit
+short: מגבלה קשיחה על הוצאה או על מספר צעדים, כמו --max-budget-usd או --max-turns. הגנה מפני ריצה שלא
+  נגמרת.
+long: null
+lessons:
+- m45-l5
+see:
+- usage-window
+- finops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

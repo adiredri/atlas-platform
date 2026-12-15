@@ -1,0 +1,24 @@
+id: effort-level
+en: Effort level
+he: רמת מאמץ
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- effort
+- reasoning effort
+- /effort
+short: הגדרה של כמה המודל חושב לפני שהוא עונה. נמוכה לעבודה מהירה, גבוהה למשימות שבהן קל לפספס מקרי קצה.
+  משפיעה על זמן ועל צריכה.
+long: null
+lessons:
+- m45-l5
+see:
+- extended-thinking
+- model-routing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

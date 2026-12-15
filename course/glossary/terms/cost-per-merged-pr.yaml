@@ -1,0 +1,22 @@
+id: cost-per-merged-pr
+en: Cost per merged PR
+he: עלות לכל PR ממוזג
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- usage per PR
+short: הצריכה (במכסה או בכסף) חלקי מספר ה-PR-ים שהתמזגו בפועל. מדד שמשווה שבועות וגישות, ולא סופר שעות
+  עבודה.
+long: null
+lessons:
+- m45-l5
+see:
+- unit-economics
+- model-routing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

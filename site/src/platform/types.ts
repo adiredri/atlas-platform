@@ -36,7 +36,7 @@ export interface ProgressSummary {
 
 export interface NotificationRow {
   id: number;
-  kind: 'friend_request' | 'friend_accepted' | 'challenge' | 'challenge_result' | 'reply' | 'kudos' | 'goal';
+  kind: 'friend_request' | 'friend_accepted' | 'challenge' | 'challenge_result' | 'reply' | 'kudos' | 'goal' | 'gap_added' | 'gap_update';
   actor_id: string | null;
   ref: Record<string, unknown>;
   read_at: string | null;

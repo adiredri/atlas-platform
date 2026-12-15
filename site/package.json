@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && node scripts/check-tokens.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",
-    "test": "vitest run",
+    "test": "vitest run && node --test scripts/vercel-ignore.test.mjs",
     "test:e2e": "playwright test --trace off",
     "test:e2e:update": "playwright test --trace off --update-snapshots",
     "pretest:e2e": "node scripts/prepare.mjs --fixtures",

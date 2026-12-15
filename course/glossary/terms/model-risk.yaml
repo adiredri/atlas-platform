@@ -1,0 +1,22 @@
+id: model-risk
+en: Model risk
+he: סיכון מודל
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- ai risk
+short: הסיכון שמודל ייתן תשובה שגויה, מוטה או לא בטוחה ושמישהו יפעל על פיה. מנהלים אותו בהערכה, בפיקוח
+  ובהגבלת מה שהמערכת רשאית לעשות.
+long: null
+lessons:
+- m45-l8
+see:
+- hallucination
+- risk-register
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

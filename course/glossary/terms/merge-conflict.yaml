@@ -1,0 +1,21 @@
+id: merge-conflict
+en: Merge conflict
+he: התנגשות מיזוג
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- conflict
+short: מצב ששני ענפים שינו את אותן שורות או קבצים, וגיט לא יודע לאחד לבד. אדם או סוכן צריכים להכריע.
+long: null
+lessons:
+- m45-l4
+see:
+- directory-ownership
+- merge-queue
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
