@@ -1,0 +1,20 @@
+id: scala
+en: Scala
+he: שפת תכנות
+kind: language
+domains:
+- languages
+tier: 3
+icon: scala
+aliases:
+- סקאלה
+short: השפה שבה נכתב Spark. היום רוב העבודה עם Spark נעשית ב-Python, ו-Scala נשארה בעיקר למערכות ותיקות.
+long: null
+lessons: []
+see:
+- apache-spark
+- java
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

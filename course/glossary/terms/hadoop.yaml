@@ -1,0 +1,24 @@
+id: hadoop
+en: Apache Hadoop
+he: Hadoop
+kind: tool
+domains:
+- processing
+- storage
+tier: 3
+icon: apachehadoop
+aliases:
+- hdfs
+- mapreduce
+- hive
+short: 'מערכת ה-big data הקלאסית: HDFS לאחסון ו-MapReduce לעיבוד. כמעט נעלמה מפרויקטים חדשים, אבל המונחים
+  והארכיטקטורה נשארו.'
+long: null
+lessons: []
+see:
+- apache-spark
+- data-lake
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

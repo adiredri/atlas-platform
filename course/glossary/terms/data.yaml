@@ -1,0 +1,24 @@
+id: data
+en: data
+he: נתונים
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- דאטה
+- נתון
+- מידע
+short: 'תיעוד של עובדות על העולם: מספרים, טקסט, תאריכים, קבצים. בפני עצמם הם גולמיים, ורק אחרי עיבוד והקשר
+  הם הופכים למידע.'
+long: null
+lessons: []
+see:
+- dataset
+- table
+- schema
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

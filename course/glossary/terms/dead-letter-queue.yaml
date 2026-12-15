@@ -1,0 +1,24 @@
+id: dead-letter-queue
+en: dead letter queue
+he: תור הודעות כושלות
+kind: term
+domains:
+- streaming
+- quality
+tier: 2
+icon: null
+aliases:
+- DLQ
+- dead letter
+- dead_letter_queue
+short: מקום שבו נשמרות הודעות שלא ניתן היה לעבד, כדי לבדוק אותן אחר כך ולא לעצור את הזרם. המקבילה בפרויקט
+  היא quarantine.
+long: null
+lessons: []
+see:
+- quarantine
+- stream-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

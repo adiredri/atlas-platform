@@ -1,0 +1,20 @@
+id: mongodb
+en: MongoDB
+he: מסד מסמכים
+kind: tool
+domains:
+- storage
+tier: 2
+icon: mongodb
+aliases:
+- mongo
+short: מסד NoSQL שמאחסן מסמכים בצורת JSON. גמיש בסכמה ונפוץ ביישומי אינטרנט, מקור שצריך לשטח כדי לנתח.
+long: null
+lessons: []
+see:
+- nosql
+- json
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

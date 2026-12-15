@@ -1,0 +1,20 @@
+id: kubernetes
+en: Kubernetes
+he: ניהול קונטיינרים
+kind: tool
+domains:
+- devops
+tier: 3
+icon: kubernetes
+aliases:
+- k8s
+short: מריץ ומנהל הרבה קונטיינרים על הרבה שרתים. פחות נפוץ בעבודה היומית של Data Engineer בפלטפורמה מנוהלת.
+long: null
+lessons: []
+see:
+- docker
+- container
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

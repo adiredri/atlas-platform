@@ -1,0 +1,23 @@
+id: azure-key-vault
+en: Azure Key Vault
+he: Azure Key Vault
+kind: tool
+domains:
+- security
+- cloud
+tier: 2
+icon: null
+aliases:
+- key vault
+- kv
+- azure_key_vault
+short: שירות לאחסון סודות, מפתחות ותעודות בצורה מאובטחת עם בקרת גישה ויומן ביקורת. במקום סיסמאות בקוד.
+long: null
+lessons: []
+see:
+- secrets-management
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

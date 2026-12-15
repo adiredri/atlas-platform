@@ -1,0 +1,24 @@
+id: reconciliation
+en: reconciliation
+he: התאמה (reconciliation)
+kind: term
+domains:
+- quality
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- התאמה
+- recon
+- tie out
+short: 'השוואה בין שני מקורות או שתי שכבות שצריכים להסכים, כמו סכום הגבייה בפוליסות מול סכום התשלומים.
+  בפרויקט: reconciliation_report.'
+long: null
+lessons: []
+see:
+- data-quality
+- gold-layer
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

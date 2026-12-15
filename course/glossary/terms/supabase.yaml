@@ -1,0 +1,26 @@
+id: supabase
+en: Supabase
+he: Supabase
+kind: tool
+domains:
+- storage
+- security
+- cloud
+tier: 1
+icon: supabase
+aliases:
+- supabase
+- סופאבייס
+short: 'פלטפורמת Backend בקוד פתוח מעל PostgreSQL: מסד נתונים, Auth, Realtime, אחסון קבצים ו-Edge Functions.
+  באתר: חשבונות, התקדמות, חברים ושיחה.'
+long: null
+lessons: []
+see:
+- postgresql
+- row-level-security
+- jwt
+- realtime
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

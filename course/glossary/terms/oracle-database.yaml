@@ -1,0 +1,22 @@
+id: oracle-database
+en: Oracle Database
+he: Oracle Database
+kind: tool
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- oracle
+- אורקל
+- oracle_database
+short: מסד נתונים יחסי ארגוני וותיק, נפוץ בארגונים גדולים ובמערכות ליבה. מקור CDC קלאסי לצנרת אנליטית.
+long: null
+lessons: []
+see:
+- relational-database
+- cdc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

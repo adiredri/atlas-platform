@@ -1,0 +1,24 @@
+id: adls
+en: Azure Data Lake Storage Gen2
+he: ADLS Gen2
+kind: tool
+domains:
+- storage
+- cloud
+tier: 1
+icon: null
+aliases:
+- adls gen2
+- azure storage
+- blob
+short: אחסון האובייקטים של Azure לאגמי נתונים, עם מרחב שמות היררכי והרשאות לתיקיות. בפרויקט Terraform
+  מגדיר אותו.
+long: library/adls.md
+lessons: []
+see:
+- object-storage
+- microsoft-azure
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

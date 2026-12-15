@@ -1,0 +1,21 @@
+id: openlineage
+en: OpenLineage
+he: OpenLineage
+kind: tool
+domains:
+- governance
+tier: 3
+icon: null
+aliases:
+- lineage standard
+- marquez
+short: תקן פתוח לאיסוף אירועי lineage מכלים כמו Spark, Airflow ו-dbt, כדי שקטלוגים יציגו שושלת אחידה.
+long: null
+lessons: []
+see:
+- data-lineage
+- datahub
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

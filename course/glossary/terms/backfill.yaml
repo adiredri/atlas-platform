@@ -1,0 +1,21 @@
+id: backfill
+en: backfill
+he: מילוי לאחור
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- בקפיל
+- reprocessing
+short: 'הרצה של ה-pipeline על תאריכים מהעבר, למשל אחרי תקלה או כשמוסיפים טבלה חדשה. בפרויקט: commissions_backfill.'
+long: null
+lessons: []
+see:
+- idempotency
+- orchestration
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

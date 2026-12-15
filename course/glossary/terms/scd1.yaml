@@ -1,0 +1,22 @@
+id: scd1
+en: SCD Type 1
+he: ממד משתנה לאט, סוג 1
+kind: term
+domains:
+- modeling
+tier: 2
+icon: null
+aliases:
+- scd1
+- scd type 1
+- דריסה
+short: שינוי דורס את הערך הקודם. אין היסטוריה. מתאים לתיקון טעות או לסטטוס פוליסה.
+long: null
+lessons: []
+see:
+- scd2
+- dimension
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

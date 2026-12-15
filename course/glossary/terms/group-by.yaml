@@ -1,0 +1,24 @@
+id: group-by
+en: GROUP BY and aggregation
+he: קיבוץ וצבירה
+kind: term
+domains:
+- languages
+- foundations
+tier: 1
+icon: null
+aliases:
+- aggregation
+- aggregate
+- agg
+- group_by
+short: חישוב ערך אחד לכל קבוצת שורות, כמו SUM, COUNT ו-AVG לפי סוכן או חודש. הבסיס של כל דוח.
+long: null
+lessons: []
+see:
+- sql
+- window-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

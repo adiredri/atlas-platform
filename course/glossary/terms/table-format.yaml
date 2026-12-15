@@ -1,0 +1,25 @@
+id: table-format
+en: open table format
+he: פורמט טבלאות פתוח
+kind: term
+domains:
+- storage
+- architecture
+tier: 1
+icon: null
+aliases:
+- table formats
+- open table formats
+- table_format
+short: שכבת מטא-דאטה מעל קבצי Parquet שהופכת אוסף קבצים לטבלה עם טרנזקציות, סכמה ו-time travel. Delta,
+  Iceberg ו-Hudi.
+long: null
+lessons: []
+see:
+- delta-lake
+- apache-iceberg
+- lakehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: dagster
+en: Dagster
+he: Dagster
+kind: tool
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- dagster
+short: כלי תזמור שמסתכל על נכסי נתונים (assets) ולא על משימות. נוח לראות מה תלוי במה ולבדוק לוקלית.
+long: null
+lessons: []
+see:
+- apache-airflow
+- prefect
+- orchestration
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

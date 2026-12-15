@@ -1,0 +1,21 @@
+id: apache-hudi
+en: Apache Hudi
+he: Apache Hudi
+kind: format
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- hudi
+- apache_hudi
+short: פורמט טבלאות פתוח שמתמחה בעדכונים ו-upserts תכופים ובקליטה כמעט בזמן אמת. פחות נפוץ מ-Delta ו-Iceberg.
+long: null
+lessons: []
+see:
+- delta-lake
+- apache-iceberg
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

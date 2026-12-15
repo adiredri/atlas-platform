@@ -1,0 +1,22 @@
+id: amazon-athena
+en: Amazon Athena
+he: Amazon Athena
+kind: tool
+domains:
+- processing
+- cloud
+tier: 3
+icon: null
+aliases:
+- athena
+- amazon_athena
+short: שאילתות SQL ישירות על קבצים ב-S3 בלי תשתית, בתשלום לפי כמות הנתונים שנסרקו. מבוסס על Trino.
+long: null
+lessons: []
+see:
+- amazon-s3
+- trino
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

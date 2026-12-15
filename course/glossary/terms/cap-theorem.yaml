@@ -1,0 +1,25 @@
+id: cap-theorem
+en: CAP theorem
+he: משפט CAP
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- CAP
+- consistency
+- availability
+- eventual consistency
+- cap_theorem
+short: מערכת מבוזרת בזמן תקלת רשת חייבת לבחור בין עקביות (Consistency) לזמינות (Availability). בסיס לדיון
+  על מסדי NoSQL.
+long: null
+lessons: []
+see:
+- distributed-computing
+- nosql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

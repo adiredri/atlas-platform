@@ -1,0 +1,26 @@
+id: exactly-once
+en: delivery semantics
+he: סמנטיקת מסירה
+kind: term
+domains:
+- streaming
+- ingestion
+tier: 2
+icon: null
+aliases:
+- at least once
+- at most once
+- exactly once
+- מסירה
+- exactly_once
+short: at-most-once (עלול לאבד), at-least-once (עלול לשכפל), exactly-once (בדיוק פעם אחת). בפועל בונים
+  at-least-once ועושים עיבוד אידמפוטנטי.
+long: null
+lessons: []
+see:
+- idempotency
+- apache-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

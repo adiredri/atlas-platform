@@ -1,0 +1,22 @@
+id: java
+en: Java
+he: Java
+kind: language
+domains:
+- languages
+tier: 3
+icon: openjdk
+aliases:
+- jvm
+- ג׳אווה
+short: 'שפה על ה-JVM שעליה בנויות מערכות רבות בעולם הדאטה: Kafka, Hadoop, Flink ו-Spark (שרצים על ה-JVM).
+  חשוב להכיר ברמה של קריאת שגיאות.'
+long: null
+lessons: []
+see:
+- scala
+- apache-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

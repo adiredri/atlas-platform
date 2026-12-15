@@ -1,0 +1,24 @@
+id: microsoft-fabric
+en: Microsoft Fabric
+he: פלטפורמת דאטה מאוחדת
+kind: tool
+domains:
+- cloud
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- fabric
+- OneLake
+- microsoft_fabric
+short: פלטפורמת SaaS של Microsoft שמאחדת Lakehouse, מחסן, Data Factory ו-Power BI.
+long: library/microsoft-fabric.md
+lessons: []
+see:
+- power-bi
+- azure-data-factory
+- azure-synapse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

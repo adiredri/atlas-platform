@@ -1,0 +1,22 @@
+id: crm
+en: CRM
+he: ניהול קשרי לקוחות
+kind: term
+domains:
+- sources
+tier: 2
+icon: null
+aliases:
+- Salesforce
+- קרם
+short: 'מערכת שמנהלת לקוחות, סוכנים ואינטראקציות (Salesforce, Dynamics). בפרויקט: מקור שינויי הסוכנים,
+  בצורת CDC.'
+long: null
+lessons: []
+see:
+- cdc
+- source-system
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

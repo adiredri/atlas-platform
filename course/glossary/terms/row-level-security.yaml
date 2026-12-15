@@ -1,0 +1,25 @@
+id: row-level-security
+en: row-level security
+he: אבטחה ברמת שורה
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- RLS
+- row filter
+- row filters
+- row level security policy
+- row_level_security
+short: 'כל משתמש רואה רק שורות מותרות, למשל סוכן רואה רק את הסוכנות שלו. בפרויקט: טבלת agency_access וסינון
+  בתוך ה-views. באתר הזה המימוש הוא מדיניות RLS של PostgreSQL ב-Supabase.'
+long: null
+lessons: []
+see:
+- data-masking
+- unity-catalog
+in_project: true
+used_by_site: true
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,25 @@
+id: test-pyramid
+en: test pyramid for data
+he: פירמידת בדיקות לנתונים
+kind: term
+domains:
+- devops
+- quality
+tier: 2
+icon: null
+aliases:
+- unit tests
+- integration tests
+- pytest
+- test_pyramid
+short: 'הרבה בדיקות יחידה מהירות על לוגיקה, פחות בדיקות אינטגרציה על pipeline שלם, ומעט בדיקות מקצה לקצה.
+  בפרויקט: pytest על Spark מקומי.'
+long: null
+lessons: []
+see:
+- pytest
+- ci-cd
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

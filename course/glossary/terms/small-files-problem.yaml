@@ -1,0 +1,23 @@
+id: small-files-problem
+en: small files problem
+he: בעיית הקבצים הקטנים
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- small files
+- compaction
+- small_files_problem
+short: 'הרבה קבצים קטנים מאטים קריאה כי לכל קובץ יש תקורה. פתרון: דחיסה תקופתית (OPTIMIZE) וכתיבה בגדלי
+  קובץ סבירים.'
+long: null
+lessons: []
+see:
+- partitioning
+- optimize-vacuum
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

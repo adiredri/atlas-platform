@@ -1,0 +1,23 @@
+id: data-lineage
+en: data lineage
+he: שושלת נתונים
+kind: term
+domains:
+- governance
+tier: 2
+icon: null
+aliases:
+- lineage
+- שושלת
+- data_lineage
+short: מעקב מאיפה כל טבלה ועמודה הגיעו ולאן הן זורמות. עוזר לנתח השפעה של שינוי ולענות למבקר.
+long: library/data-lineage.md
+lessons: []
+see:
+- catalog
+- openlineage
+- data-governance
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

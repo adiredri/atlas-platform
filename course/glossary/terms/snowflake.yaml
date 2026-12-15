@@ -1,0 +1,22 @@
+id: snowflake
+en: Snowflake
+he: מחסן נתונים בענן
+kind: tool
+domains:
+- storage
+- cloud
+tier: 1
+icon: snowflake
+aliases:
+- סנובלייק
+short: מחסן נתונים מנוהל שמפריד בין אחסון לחישוב. פשוט מאוד לתפעול, ומתחרה מרכזי של Databricks.
+long: library/snowflake.md
+lessons: []
+see:
+- databricks
+- google-bigquery
+- data-warehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

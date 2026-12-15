@@ -1,0 +1,23 @@
+id: dimension
+en: dimension table
+he: טבלת ממד
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- dimension
+- dim
+- ממד
+short: טבלה שמתארת ישויות (סוכן, פוליסה, מוצר) ונותנת הקשר לעובדות.
+long: null
+lessons: []
+see:
+- fact-table
+- scd2
+- star-schema
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

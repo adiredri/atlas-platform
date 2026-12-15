@@ -1,0 +1,24 @@
+id: data-skew
+en: data skew
+he: אי-איזון בנתונים
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- skew
+- חוסר איזון
+- salting
+- data_skew
+short: 'מצב שבו מפתח אחד מכיל הרבה יותר שורות משאר ולכן מחשב אחד עובד שעות בזמן שהאחרים סיימו. פתרונות:
+  salting, AQE.'
+long: null
+lessons: []
+see:
+- shuffle
+- aqe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

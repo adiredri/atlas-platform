@@ -1,0 +1,19 @@
+id: jenkins
+en: Jenkins
+he: Jenkins
+kind: tool
+domains:
+- devops
+tier: 3
+icon: jenkins
+aliases:
+- jenkins
+short: שרת CI/CD ותיק, גמיש עם הרבה תוספים. נפוץ בארגונים ותיקים, ובפרויקטים חדשים לרוב מחליפים אותו.
+long: null
+lessons: []
+see:
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

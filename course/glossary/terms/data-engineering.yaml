@@ -1,0 +1,21 @@
+id: data-engineering
+en: data engineering
+he: הנדסת נתונים
+kind: term
+domains:
+- roles
+tier: 1
+icon: null
+aliases:
+- DE
+- data_engineering
+short: התחום שבונה ומתחזק את התשתית והצנרת שמביאות נתונים אמינים לצרכנים. האתר הזה מוביל אליו.
+long: null
+lessons: []
+see:
+- data-engineer
+- pipeline
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

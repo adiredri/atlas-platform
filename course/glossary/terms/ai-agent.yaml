@@ -1,0 +1,25 @@
+id: ai-agent
+en: AI agent
+he: סוכן AI
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- agent
+- agentic
+- סוכן
+- ai_agent
+short: מערכת שבה מודל שפה מחליט אילו כלים להפעיל (שאילתה, API, קוד) כדי להשלים משימה, בלולאה. דורש ממשל
+  והרשאות מדויקים על הנתונים.
+long: null
+lessons: []
+see:
+- llm
+- rag
+- mcp
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

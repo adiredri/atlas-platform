@@ -1,0 +1,23 @@
+id: foreign-key
+en: foreign key
+he: מפתח זר
+kind: term
+domains:
+- foundations
+- modeling
+tier: 1
+icon: null
+aliases:
+- FK
+- foreign_key
+short: עמודה שמצביעה על המפתח הראשי של טבלה אחרת, וכך מקשרת ביניהן. למשל agent_id בטבלת התשלומים מצביע
+  על טבלת הסוכנים.
+long: null
+lessons: []
+see:
+- primary-key
+- join
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

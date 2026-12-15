@@ -1,0 +1,22 @@
+id: schema
+en: schema
+he: סכמה, מבנה הנתונים
+kind: term
+domains:
+- foundations
+- quality
+tier: 1
+icon: null
+aliases:
+- סכימה
+short: רשימת העמודות, הטיפוסים והכללים של טבלה. "Schema drift" הוא מצב שבו המקור משנה את המבנה בלי להודיע.
+long: null
+lessons: []
+see:
+- data-contract
+- schema-drift
+- schema-evolution
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

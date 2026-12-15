@@ -1,0 +1,25 @@
+id: gdpr
+en: GDPR and privacy law
+he: GDPR וחוקי פרטיות
+kind: term
+domains:
+- security
+- governance
+tier: 2
+icon: null
+aliases:
+- gdpr
+- right to be forgotten
+- erasure
+- פרטיות
+short: התקנה האירופית להגנת מידע אישי, כולל "הזכות להישכח". בישראל חל חוק הגנת הפרטיות. משפיע על שמירה,
+  מחיקה והרשאות.
+long: null
+lessons: []
+see:
+- pii
+- data-governance
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

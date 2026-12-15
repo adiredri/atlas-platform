@@ -1,0 +1,21 @@
+id: dashboard
+en: dashboard
+he: דשבורד
+kind: term
+domains:
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- דשבורד
+short: 'מסך שמרכז ויזואליזציות ומדדים מרכזיים. דשבורד טוב עונה על שאלה אחת ברורה ונשען על טבלת Gold מוכנה.
+  בפרויקט: sql/dashboard.'
+long: null
+lessons: []
+see:
+- business-intelligence
+- gold-layer
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

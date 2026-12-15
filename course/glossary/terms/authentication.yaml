@@ -1,0 +1,27 @@
+id: authentication
+en: authentication (AuthN)
+he: אימות זהות
+kind: term
+domains:
+- security
+- foundations
+tier: 1
+icon: null
+aliases:
+- authn
+- login
+- התחברות
+- אימות
+- זיהוי
+short: 'בדיקה שהמשתמש הוא מי שהוא טוען שהוא, בדרך כלל בשם משתמש וסיסמה, קוד חד-פעמי או התחברות חיצונית.
+  שונה מהרשאה, שבודקת מה מותר לו לעשות. באתר: Supabase Auth.'
+long: null
+lessons: []
+see:
+- authorization
+- jwt
+- supabase
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: micro-batch
+en: micro-batch
+he: מיקרו-אצווה
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- microbatch
+- structured streaming
+- micro_batch
+short: גישה ל-Streaming שמעבדת את הזרם בקבוצות קטנות מאוד, כל כמה שניות. כך Spark Structured Streaming
+  עובד כברירת מחדל.
+long: null
+lessons: []
+see:
+- stream-processing
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

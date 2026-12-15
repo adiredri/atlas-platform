@@ -1,0 +1,22 @@
+id: schema-inference
+en: schema inference
+he: הסקת סכמה
+kind: term
+domains:
+- ingestion
+tier: 3
+icon: null
+aliases:
+- inferSchema
+- schema_inference
+short: מצב שבו הכלי מנחש טיפוסים מתוך הנתונים. נוח, אבל מסוכן בייצור כי ניחוש שונה בין ריצות יכול לשבור
+  pipeline.
+long: null
+lessons: []
+see:
+- schema
+- data-contract
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

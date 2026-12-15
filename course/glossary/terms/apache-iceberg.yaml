@@ -1,0 +1,23 @@
+id: apache-iceberg
+en: Apache Iceberg
+he: פורמט טבלאות פתוח
+kind: format
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- iceberg
+- אייסברג
+- apache_iceberg
+short: פורמט טבלאות פתוח שנתמך בהרבה מנועים (Spark, Trino, Snowflake, Flink). המתחרה העיקרי של Delta.
+long: library/apache-iceberg.md
+lessons: []
+see:
+- delta-lake
+- apache-hudi
+- table-format
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,25 @@
+id: bi-developer
+en: BI Developer
+he: מפתח/ת BI
+kind: role
+domains:
+- roles
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- BI
+- מפתח BI
+- bi_developer
+short: בונה מודלים סמנטיים, דוחות ודשבורדים (Power BI, Tableau) ושכבת נתונים להם. נקודת ההתחלה שלך, וגשר
+  טבעי להנדסת נתונים.
+long: null
+lessons: []
+see:
+- data-analyst
+- analytics-engineer
+- power-bi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

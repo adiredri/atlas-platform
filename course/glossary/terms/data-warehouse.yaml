@@ -1,0 +1,25 @@
+id: data-warehouse
+en: data warehouse
+he: מחסן נתונים
+kind: term
+domains:
+- storage
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- DWH
+- DW
+- מחסן
+- data_warehouse
+short: 'מסד נתונים אנליטי עם מבנה קבוע, מותאם לשאילתות ולדוחות. דוגמאות: Snowflake, BigQuery, Synapse.'
+long: null
+lessons: []
+see:
+- lakehouse
+- data-lake
+- star-schema
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

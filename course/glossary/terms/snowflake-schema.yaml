@@ -1,0 +1,22 @@
+id: snowflake-schema
+en: snowflake schema
+he: סכמת פתית שלג
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- פתית שלג
+- snowflake_schema
+short: וריאציה של סכמת כוכב שבה הממדים עצמם מנורמלים לטבלאות משנה. חוסכת מקום, אבל מוסיפה צירופים ומסבכת
+  שאילתות.
+long: null
+lessons: []
+see:
+- star-schema
+- normalization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

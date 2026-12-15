@@ -1,0 +1,24 @@
+id: rest-api
+en: REST API
+he: ממשק REST
+kind: term
+domains:
+- foundations
+- sources
+tier: 2
+icon: null
+aliases:
+- REST
+- restful
+- rest_api
+short: 'סגנון נפוץ ל-API בנוי על HTTP: כתובת לכל משאב ופעולות GET, POST, PUT, DELETE. מחזיר בדרך כלל JSON.'
+long: null
+lessons: []
+see:
+- api
+- json
+- pagination
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

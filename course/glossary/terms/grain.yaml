@@ -1,0 +1,22 @@
+id: grain
+en: grain
+he: גרנולריות
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- granularity
+- רמת פירוט
+short: 'מה שורה אחת בטבלת עובדות מייצגת: תשלום אחד, עמלה אחת, סוכן ליום. ההחלטה הראשונה והחשובה ביותר
+  במידול.'
+long: null
+lessons: []
+see:
+- fact-table
+- data-modeling
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

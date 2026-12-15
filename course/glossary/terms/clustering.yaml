@@ -1,0 +1,23 @@
+id: clustering
+en: clustering and Z-order
+he: קיבוץ וסידור נתונים
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- Z-order
+- ZORDER
+- data skipping
+short: סידור פיזי של הנתונים בקבצים לפי עמודות מסוימות, כדי שהמנוע ידלג על קבצים שאין בהם מה שחיפשו. Z-order
+  היה הכלי הקלאסי.
+long: null
+lessons: []
+see:
+- liquid-clustering
+- partitioning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

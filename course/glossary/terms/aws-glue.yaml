@@ -1,0 +1,22 @@
+id: aws-glue
+en: AWS Glue
+he: AWS Glue
+kind: tool
+domains:
+- processing
+- cloud
+tier: 3
+icon: null
+aliases:
+- glue
+- aws_glue
+short: שירות ETL וקטלוג מנוהל של AWS שמריץ Spark בלי אשכול. משמש גם כ-metastore של Athena ו-EMR.
+long: null
+lessons: []
+see:
+- amazon-web-services
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

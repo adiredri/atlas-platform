@@ -1,0 +1,24 @@
+id: real-time
+en: real time vs near real time
+he: זמן אמת מול כמעט זמן אמת
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- real-time
+- near real time
+- latency
+- real_time
+short: זמן אמת אמיתי הוא מילישניות והוא נדיר בדאטה. "כמעט זמן אמת" הוא שניות עד דקות, ובדרך כלל זה מה
+  שהעסק באמת צריך.
+long: null
+lessons: []
+see:
+- stream-processing
+- batch-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

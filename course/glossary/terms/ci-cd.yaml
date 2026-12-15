@@ -1,0 +1,26 @@
+id: ci-cd
+en: CI/CD
+he: אינטגרציה ופריסה רציפות
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- CI
+- CD
+- continuous integration
+- continuous delivery
+- ci_cd
+short: 'CI מריץ בדיקות אוטומטית על כל שינוי. CD מפרס אותו אוטומטית לסביבה. בפרויקט: ci.yml לבדיקות ו-cd-databricks.yml
+  לפריסה.'
+long: null
+lessons: []
+see:
+- github-actions
+- git-branch
+- test-pyramid
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

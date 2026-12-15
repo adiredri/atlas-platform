@@ -1,0 +1,21 @@
+id: cte
+en: CTE
+he: ביטוי טבלה משותף
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- WITH
+- common table expression
+short: חלק מכונה בשם בתוך שאילתה, בעזרת WITH, כדי לפרק שאילתה ארוכה לצעדים קריאים. נקרא Common Table Expression.
+long: null
+lessons: []
+see:
+- sql
+- window-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: pytorch
+en: PyTorch
+he: PyTorch
+kind: tool
+domains:
+- ml-ai
+tier: 3
+icon: pytorch
+aliases:
+- torch
+short: מסגרת ללמידה עמוקה, נפוצה במחקר ובמודלי שפה. רלוונטית ל-Data Engineer כשמזינים אימון או משרתים
+  מודלים.
+long: null
+lessons: []
+see:
+- machine-learning
+- llm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

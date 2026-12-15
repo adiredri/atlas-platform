@@ -1,0 +1,23 @@
+id: prometheus-grafana
+en: Prometheus and Grafana
+he: Prometheus ו-Grafana
+kind: tool
+domains:
+- devops
+- quality
+tier: 3
+icon: grafana
+aliases:
+- grafana
+- prometheus
+- prometheus_grafana
+short: Prometheus אוסף מדדים. Grafana מציג אותם בדשבורדים ומתריע. הזוג הנפוץ ביותר לניטור תשתית בקוד פתוח.
+long: null
+lessons: []
+see:
+- observability-logs
+- alerting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

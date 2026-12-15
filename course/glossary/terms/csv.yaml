@@ -1,0 +1,23 @@
+id: csv
+en: CSV
+he: קובץ ערכים מופרדים בפסיק
+kind: format
+domains:
+- foundations
+- storage
+tier: 1
+icon: null
+aliases:
+- קובץ CSV
+- comma separated
+short: קובץ טקסט שבו כל שורה היא רשומה והערכים מופרדים בפסיק. פשוט וקריא, אבל בלי טיפוסים, בלי סכמה ובלי
+  דחיסה.
+long: null
+lessons: []
+see:
+- json
+- apache-parquet
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

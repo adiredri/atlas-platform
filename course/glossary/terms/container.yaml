@@ -1,0 +1,23 @@
+id: container
+en: container
+he: קונטיינר
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- containers
+- image
+- dockerfile
+short: חבילה מבודדת שמכילה קוד וכל מה שהוא צריך כדי לרוץ, ומתנהגת אותו דבר בכל מחשב. נבנית מ-Dockerfile
+  ורצה בעזרת Docker או Kubernetes.
+long: null
+lessons: []
+see:
+- docker
+- kubernetes
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

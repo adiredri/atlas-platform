@@ -1,0 +1,20 @@
+id: docker
+en: Docker
+he: קונטיינרים
+kind: tool
+domains:
+- devops
+tier: 1
+icon: docker
+aliases:
+- דוקר
+short: 'אורז קוד יחד עם כל מה שהוא צריך, כדי שירוץ אותו דבר בכל מחשב. בפרויקט: סביבת Spark מקומית.'
+long: library/docker.md
+lessons: []
+see:
+- container
+- kubernetes
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

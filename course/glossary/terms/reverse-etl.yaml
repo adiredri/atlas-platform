@@ -1,0 +1,23 @@
+id: reverse-etl
+en: reverse ETL
+he: Reverse ETL
+kind: term
+domains:
+- serving-bi
+- ingestion
+tier: 3
+icon: null
+aliases:
+- reverse etl
+- reverse_etl
+short: 'שליחת נתונים מהמחסן בחזרה למערכות תפעוליות, כמו CRM או כלי שיווק, כדי שצוותים יפעלו עליהם. כלים:
+  Census, Hightouch.'
+long: null
+lessons: []
+see:
+- data-warehouse
+- crm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

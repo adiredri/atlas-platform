@@ -1,0 +1,22 @@
+id: r-language
+en: R
+he: R
+kind: language
+domains:
+- languages
+- ml-ai
+tier: 3
+icon: r
+aliases:
+- r lang
+- r_language
+short: שפה לסטטיסטיקה וויזואליזציה, נפוצה באקדמיה ובצוותי מחקר. בהנדסת נתונים פחות נפוצה מ-Python.
+long: null
+lessons: []
+see:
+- python
+- data-scientist
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

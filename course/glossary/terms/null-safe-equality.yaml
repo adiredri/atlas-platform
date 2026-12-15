@@ -1,0 +1,23 @@
+id: null-safe-equality
+en: null-safe equality
+he: השוואה בטוחה ל-NULL
+kind: term
+domains:
+- foundations
+- processing
+tier: 2
+icon: null
+aliases:
+- <=>
+- null safe
+- null_safe_equality
+short: האופרטור <=> ב-Spark SQL מחזיר true כששני הצדדים NULL, ו-false כשרק אחד מהם NULL. השוואה רגילה
+  מחזירה NULL.
+long: null
+lessons: []
+see:
+- 'null'
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

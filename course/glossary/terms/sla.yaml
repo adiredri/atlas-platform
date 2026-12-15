@@ -1,0 +1,23 @@
+id: sla
+en: SLA
+he: הסכם רמת שירות
+kind: term
+domains:
+- orchestration
+- governance
+tier: 2
+icon: null
+aliases:
+- SLO
+- SLI
+- service level
+short: התחייבות מדידה, למשל "דוח העמלות מוכן עד 21:00". מתוך SLA גוזרים ניטור והתראות.
+long: null
+lessons: []
+see:
+- data-freshness
+- alerting
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

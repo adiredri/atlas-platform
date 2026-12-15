@@ -1,0 +1,22 @@
+id: google-cloud-platform
+en: Google Cloud Platform
+he: ענן GCP
+kind: tool
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- gcp
+- google cloud
+- google_cloud_platform
+short: 'הענן של Google, חזק במיוחד באנליטיקה וב-AI: BigQuery, Dataflow, Pub/Sub ו-Vertex AI.'
+long: null
+lessons: []
+see:
+- google-bigquery
+- google-pubsub
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

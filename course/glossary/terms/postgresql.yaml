@@ -1,0 +1,22 @@
+id: postgresql
+en: PostgreSQL
+he: מסד נתונים יחסי
+kind: tool
+domains:
+- storage
+tier: 1
+icon: postgresql
+aliases:
+- postgres
+- פוסטגרס
+short: מסד הנתונים הפתוח הפופולרי ביותר. מקור נפוץ ל-CDC ובסיס למערכות תפעוליות.
+long: null
+lessons: []
+see:
+- relational-database
+- cdc
+- debezium
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

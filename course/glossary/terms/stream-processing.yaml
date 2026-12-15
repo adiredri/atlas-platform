@@ -1,0 +1,25 @@
+id: stream-processing
+en: stream processing
+he: עיבוד זרמים
+kind: term
+domains:
+- foundations
+- streaming
+tier: 1
+icon: null
+aliases:
+- streaming
+- סטרימינג
+- זרם
+- stream_processing
+short: עיבוד אירועים תוך כדי שהם מגיעים, בהשהיה של שניות או פחות, במקום לחכות לקבוצה שלמה.
+long: null
+lessons: []
+see:
+- batch-processing
+- apache-kafka
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

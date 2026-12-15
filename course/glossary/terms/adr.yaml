@@ -1,0 +1,23 @@
+id: adr
+en: ADR
+he: רשומת החלטה ארכיטקטונית
+kind: term
+domains:
+- architecture
+- devops
+tier: 1
+icon: null
+aliases:
+- architecture decision record
+- decision record
+short: 'מסמך קצר שמתעד החלטה: הקשר, אפשרויות, מה נבחר ולמה, ומה המחיר. בפרויקט יש 14 ADR בתיקיית docs/adr,
+  ובראיון אומרים אותם.'
+long: null
+lessons: []
+see:
+- data-architecture
+- lakehouse
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

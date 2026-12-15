@@ -1,0 +1,23 @@
+id: latency
+en: latency
+he: השהיה
+kind: term
+domains:
+- foundations
+- streaming
+tier: 2
+icon: null
+aliases:
+- lag
+- השהייה
+short: הזמן מרגע שאירוע קרה ועד שהתוצאה שלו זמינה. נמדדת בשניות או שעות, ונקבעת לפי הצורך העסקי ולא לפי
+  הטכנולוגיה.
+long: null
+lessons: []
+see:
+- throughput
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

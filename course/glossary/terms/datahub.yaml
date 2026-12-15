@@ -1,0 +1,22 @@
+id: datahub
+en: DataHub
+he: DataHub
+kind: tool
+domains:
+- governance
+tier: 3
+icon: null
+aliases:
+- data catalog
+short: קטלוג נתונים פתוח (נולד ב-LinkedIn) שמרכז metadata, lineage ובעלות. חלופה לקטלוגים מסחריים כמו
+  Atlan ו-Collibra.
+long: null
+lessons: []
+see:
+- catalog
+- openlineage
+- unity-catalog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

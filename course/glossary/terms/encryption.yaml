@@ -1,0 +1,22 @@
+id: encryption
+en: encryption at rest and in transit
+he: הצפנה במנוחה ובמעבר
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- TLS
+- encryption
+- הצפנה
+short: 'at rest: הקבצים מוצפנים באחסון. in transit: התקשורת מוצפנת (TLS). שני אלה הם ברירת מחדל בספקי
+  ענן גדולים.'
+long: null
+lessons: []
+see:
+- secrets-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

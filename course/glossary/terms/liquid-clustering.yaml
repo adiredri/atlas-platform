@@ -1,0 +1,22 @@
+id: liquid-clustering
+en: Liquid Clustering
+he: קיבוץ נזיל
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- liquid cluster
+- liquid_clustering
+short: 'חלופה מודרנית ל-partitioning ב-Delta: הנתונים מסודרים לפי עמודות בלי תיקיות קשיחות, ואפשר לשנות
+  את המפתח בהמשך.'
+long: null
+lessons: []
+see:
+- partitioning
+- delta-lake
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

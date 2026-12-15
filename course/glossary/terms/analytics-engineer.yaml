@@ -1,0 +1,24 @@
+id: analytics-engineer
+en: Analytics Engineer
+he: מהנדס/ת אנליטיקה
+kind: role
+domains:
+- roles
+tier: 2
+icon: null
+aliases:
+- AE
+- analytics engineer
+- analytics_engineer
+short: 'בין Data Engineer ל-Data Analyst: ממדל ומנקה נתונים בשכבת ה-Gold, בעיקר ב-SQL וב-dbt. לרוב הצעד
+  הטבעי מ-BI.'
+long: null
+lessons: []
+see:
+- data-engineer
+- dbt
+- bi-developer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

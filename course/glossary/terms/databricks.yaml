@@ -1,0 +1,24 @@
+id: databricks
+en: Databricks
+he: פלטפורמת Lakehouse בענן
+kind: tool
+domains:
+- cloud
+- processing
+tier: 1
+icon: databricks
+aliases:
+- דאטהבריקס
+- bricks
+short: פלטפורמה מנוהלת שמריצה Spark, Delta ו-Unity Catalog בענן, עם notebooks, jobs, SQL ו-ML במקום אחד.
+long: library/databricks.md
+lessons: []
+see:
+- apache-spark
+- delta-lake
+- unity-catalog
+- lakeflow-jobs
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

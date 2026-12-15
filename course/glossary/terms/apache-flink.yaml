@@ -1,0 +1,23 @@
+id: apache-flink
+en: Apache Flink
+he: מנוע עיבוד זרמים
+kind: tool
+domains:
+- streaming
+tier: 3
+icon: apacheflink
+aliases:
+- flink
+- פלינק
+- apache_flink
+short: מנוע לעיבוד אירועים בזמן אמת עם מצב (state) ודיוק גבוה. נפוץ בחברות עם Streaming כבד.
+long: library/apache-flink.md
+lessons: []
+see:
+- apache-kafka
+- stream-processing
+- state-management
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

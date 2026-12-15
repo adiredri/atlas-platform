@@ -1,0 +1,24 @@
+id: rate-limiting
+en: rate limiting and retries
+he: הגבלת קצב וניסיונות חוזרים
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- backoff
+- retry
+- '429'
+- rate_limiting
+short: 'API מגביל כמה בקשות מותר לשלוח. הלקוח חייב לנסות שוב בהמתנה גדלה (exponential backoff) ולא להפציץ.
+  בפרויקט: לקוח שערי המטבע.'
+long: null
+lessons: []
+see:
+- api
+- retry
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

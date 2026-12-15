@@ -1,0 +1,26 @@
+id: pii
+en: PII
+he: מידע אישי מזהה
+kind: term
+domains:
+- security
+- governance
+tier: 1
+icon: null
+aliases:
+- personal data
+- מידע אישי
+- פרטיות
+- privacy
+short: 'כל נתון שמזהה אדם: שם, ת"ז, טלפון, אימייל. חייב הגנה, מיסוך, הרשאות מצומצמות ויכולת מחיקה. בפרויקט:
+  מסומן בחוזים.'
+long: null
+lessons: []
+see:
+- data-masking
+- gdpr
+- row-level-security
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

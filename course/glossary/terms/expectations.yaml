@@ -1,0 +1,25 @@
+id: expectations
+en: expectations (data tests)
+he: ציפיות (בדיקות נתונים)
+kind: term
+domains:
+- quality
+tier: 1
+icon: null
+aliases:
+- data tests
+- expectation
+- DQ rules
+- בדיקות
+short: 'כללים שאומרים מה צריך להיות נכון בנתונים: לא NULL, ייחודי, חיובי, בתוך קבוצה. בפרויקט: not_null,
+  unique, positive ב-dq/expectations.py.'
+long: library/expectations.md
+lessons: []
+see:
+- data-quality
+- quarantine
+- great-expectations
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

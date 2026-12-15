@@ -1,0 +1,21 @@
+id: monte-carlo
+en: Monte Carlo
+he: Monte Carlo
+kind: tool
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- monte carlo data
+- monte_carlo
+short: פלטפורמת data observability מסחרית שמזהה חריגות בעדכניות, נפח וסכמה באופן אוטומטי ושולחת התראות.
+long: null
+lessons: []
+see:
+- data-observability
+- anomaly-detection
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

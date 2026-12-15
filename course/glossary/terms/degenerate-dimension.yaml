@@ -1,0 +1,22 @@
+id: degenerate-dimension
+en: junk and degenerate dimensions
+he: ממדים מנוונים וממדי זבל
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- junk dimension
+- degenerate_dimension
+short: 'degenerate: מזהה (כמו מספר חשבונית) שנשמר בטבלת העובדות בלי טבלת ממד. junk: איחוד דגלים קטנים
+  בטבלה אחת.'
+long: null
+lessons: []
+see:
+- dimension
+- fact-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

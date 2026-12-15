@@ -1,0 +1,74 @@
+# Glossary domains. `stage` maps a domain to one of the 7 lifecycle colours in the design tokens
+# (entry, source, ingestion, storage, processing, serving, career) or `cross` for cross-cutting topics.
+- id: foundations
+  he: יסודות
+  en: Foundations
+  stage: entry
+- id: sources
+  he: מקורות
+  en: Sources
+  stage: source
+- id: ingestion
+  he: קליטה
+  en: Ingestion
+  stage: ingestion
+- id: streaming
+  he: Streaming
+  en: Streaming
+  stage: ingestion
+- id: storage
+  he: אחסון
+  en: Storage
+  stage: storage
+- id: processing
+  he: עיבוד
+  en: Processing
+  stage: processing
+- id: modeling
+  he: מידול
+  en: Modeling
+  stage: processing
+- id: orchestration
+  he: תזמור
+  en: Orchestration
+  stage: cross
+- id: quality
+  he: איכות
+  en: Quality
+  stage: cross
+- id: governance
+  he: ממשל
+  en: Governance
+  stage: cross
+- id: security
+  he: אבטחה
+  en: Security
+  stage: cross
+- id: serving-bi
+  he: הגשה ו-BI
+  en: Serving and BI
+  stage: serving
+- id: ml-ai
+  he: ML ו-AI
+  en: ML and AI
+  stage: serving
+- id: cloud
+  he: ענן
+  en: Cloud
+  stage: cross
+- id: devops
+  he: DevOps
+  en: DevOps
+  stage: cross
+- id: architecture
+  he: ארכיטקטורה
+  en: Architecture
+  stage: cross
+- id: languages
+  he: שפות
+  en: Languages
+  stage: processing
+- id: roles
+  he: תפקידים
+  en: Roles
+  stage: career

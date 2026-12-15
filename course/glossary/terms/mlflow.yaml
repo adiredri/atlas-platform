@@ -1,0 +1,20 @@
+id: mlflow
+en: MLflow
+he: ניהול מחזור חיי מודלים
+kind: tool
+domains:
+- ml-ai
+tier: 2
+icon: mlflow
+aliases:
+- mlflow
+short: רישום ניסויים, גרסאות מודלים ופריסה. מובנה ב-Databricks.
+long: null
+lessons: []
+see:
+- mlops
+- machine-learning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

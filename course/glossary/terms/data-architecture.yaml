@@ -1,0 +1,24 @@
+id: data-architecture
+en: data architecture
+he: ארכיטקטורת נתונים
+kind: term
+domains:
+- architecture
+tier: 1
+icon: null
+aliases:
+- architecture
+- ארכיטקטורה
+- data_architecture
+short: 'התכנון הגדול של איך נתונים זורמים, נשמרים ומוגשים בארגון: אילו כלים, אילו שכבות, מי אחראי על מה
+  ומה העלות והסיכון.'
+long: null
+lessons: []
+see:
+- lakehouse
+- data-mesh
+- adr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

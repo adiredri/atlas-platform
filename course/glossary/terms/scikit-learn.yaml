@@ -1,0 +1,21 @@
+id: scikit-learn
+en: scikit-learn
+he: scikit-learn
+kind: tool
+domains:
+- ml-ai
+tier: 2
+icon: scikitlearn
+aliases:
+- sklearn
+- scikit_learn
+short: 'ספריית ה-ML הקלאסית של Python: סיווג, רגרסיה, אשכול והכנת נתונים. נקודת הכניסה הנפוצה ללמידת מכונה.'
+long: null
+lessons: []
+see:
+- machine-learning
+- python
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

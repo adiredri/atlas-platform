@@ -1,0 +1,21 @@
+id: git
+en: Git
+he: ניהול גרסאות
+kind: tool
+domains:
+- devops
+- foundations
+tier: 1
+icon: git
+aliases:
+- גיט
+short: שומר היסטוריה של כל שינוי בקוד ומאפשר עבודה במקביל בענפים. כל הפרויקט מנוהל בו.
+long: library/git.md
+lessons: []
+see:
+- git-branch
+- github
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

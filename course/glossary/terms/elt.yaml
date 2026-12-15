@@ -1,0 +1,24 @@
+id: elt
+en: ETL / ELT
+he: חילוץ, המרה וטעינה
+kind: term
+domains:
+- ingestion
+- processing
+tier: 1
+icon: null
+aliases:
+- ETL
+- ELT
+- extract transform load
+short: ETL ממיר לפני הטעינה ליעד. ELT טוען קודם את הנתון הגולמי וממיר בתוך היעד. ב-Lakehouse מודרני עובדים
+  בעיקר ב-ELT.
+long: null
+lessons: []
+see:
+- pipeline
+- medallion-architecture
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

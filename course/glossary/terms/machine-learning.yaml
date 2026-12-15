@@ -1,0 +1,25 @@
+id: machine-learning
+en: machine learning
+he: למידת מכונה
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases:
+- ML
+- למידת מכונה
+- מודל
+- machine_learning
+short: מודלים שלומדים דפוסים מנתונים כדי לחזות או לסווג, בלי שמישהו כתב את הכללים. Data Engineer מספק
+  להם נתוני אימון נקיים ועקביים.
+long: null
+lessons: []
+see:
+- feature-store
+- mlflow
+- mlops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

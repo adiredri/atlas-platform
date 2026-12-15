@@ -1,0 +1,26 @@
+id: incremental-load
+en: incremental load
+he: טעינה אינקרמנטלית
+kind: term
+domains:
+- ingestion
+- processing
+tier: 1
+icon: null
+aliases:
+- incremental
+- delta load
+- טעינה מצטברת
+- incremental_load
+short: קליטה או עיבוד של מה שהשתנה מאז הפעם הקודמת בלבד, בעזרת watermark או CDC. מהירה וזולה, אבל דורשת
+  טיפול בנתונים מאחרים.
+long: null
+lessons: []
+see:
+- watermark
+- cdc
+- idempotency
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: data-quality
+en: data quality
+he: איכות נתונים
+kind: term
+domains:
+- quality
+tier: 1
+icon: null
+aliases:
+- DQ
+- איכות
+- data_quality
+short: המידה שבה הנתונים נכונים, שלמים, עדכניים ועקביים. נמדדת בבדיקות אוטומטיות שרצות לפני שהנתונים מגיעים
+  לצרכן.
+long: null
+lessons: []
+see:
+- expectations
+- quarantine
+- data-contract
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

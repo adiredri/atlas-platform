@@ -1,0 +1,23 @@
+id: command-line
+en: command line (CLI)
+he: שורת פקודה
+kind: term
+domains:
+- foundations
+- devops
+tier: 1
+icon: null
+aliases:
+- CLI
+- טרמינל
+- shell
+- command_line
+short: ממשק טקסטואלי להפעלת תוכנות בהקלדה. כלים כמו git, docker ו-databricks נשלטים בעיקר ממנה.
+long: null
+lessons: []
+see:
+- git
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
