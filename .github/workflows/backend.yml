@@ -1,0 +1,66 @@
+name: backend
+
+# Supabase backend of the Data Atlas course site (WS-M): SQL migrations, RLS tests, Edge Functions.
+on:
+  pull_request:
+    paths: ['backend/**', '.github/workflows/backend.yml']
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/backend.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  functions-unit:
+    name: Edge Functions (lint, types, unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno lint backend/supabase/functions backend/supabase/tests/functions
+      - run: deno check backend/supabase/functions/*/index.ts backend/supabase/tests/functions/*.ts
+      - run: deno test backend/supabase/tests/functions/rules.test.ts
+
+  database-and-e2e:
+    name: Migrations, pgTAP RLS tests, function e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Start the local Supabase stack
+        working-directory: backend
+        run: supabase start -x studio,imgproxy,vector,logflare
+      - name: RLS and engine tests (pgTAP)
+        working-directory: backend
+        run: supabase test db
+      - name: Serve Edge Functions
+        working-directory: backend
+        run: |
+          supabase functions serve > /tmp/functions.log 2>&1 &
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:54321/functions/v1/login -H 'Content-Type: application/json' -d '{}' || true)
+            if [ "$code" = "401" ] || [ "$code" = "400" ]; then echo "functions ready"; break; fi
+            sleep 2
+          done
+      - name: Function e2e tests
+        working-directory: backend
+        run: |
+          eval "$(supabase status -o env | sed 's/^/export /')"
+          deno test -A ../backend/supabase/tests/functions/e2e.test.ts
+      - name: Function logs on failure
+        if: failure()
+        run: tail -n 200 /tmp/functions.log || true
