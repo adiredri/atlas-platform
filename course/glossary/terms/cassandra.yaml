@@ -1,0 +1,20 @@
+id: cassandra
+en: Apache Cassandra
+he: Apache Cassandra
+kind: tool
+domains:
+- storage
+tier: 3
+icon: apachecassandra
+aliases:
+- cassandra
+short: מסד NoSQL מבוזר לכתיבה בקצב גבוה ולזמינות גבוהה. מתאים לעומסים תפעוליים אדירים, פחות לשאילתות אנליטיות.
+long: null
+lessons: []
+see:
+- nosql
+- cap-theorem
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

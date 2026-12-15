@@ -1,0 +1,23 @@
+id: data-analyst
+en: Data Analyst
+he: אנליסט/ית נתונים
+kind: role
+domains:
+- roles
+tier: 1
+icon: null
+aliases:
+- אנליסט
+- analyst
+- data_analyst
+short: 'עונה על שאלות עסקיות מתוך נתונים: שאילתות, דוחות, ניתוח וסיפור. משתמש בכלי BI ו-SQL, ותלוי בנתונים
+  אמינים שהמהנדס מכין.'
+long: null
+lessons: []
+see:
+- bi-developer
+- analytics-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

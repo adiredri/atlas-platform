@@ -1,0 +1,24 @@
+id: azure-data-factory
+en: Azure Data Factory
+he: שירות קליטה ותזמור של Azure
+kind: tool
+domains:
+- cloud
+- orchestration
+tier: 2
+icon: null
+aliases:
+- ADF
+- data factory
+- azure_data_factory
+short: שירות מנוהל להעתקת נתונים ותזמור, עם ממשק גרפי. נפוץ מאוד בארגונים על Azure.
+long: library/azure-data-factory.md
+lessons: []
+see:
+- microsoft-azure
+- orchestration
+- microsoft-fabric
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

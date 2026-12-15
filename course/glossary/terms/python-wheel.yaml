@@ -1,0 +1,26 @@
+id: python-wheel
+en: Python wheel
+he: חבילת wheel
+kind: term
+domains:
+- devops
+- languages
+tier: 2
+icon: null
+aliases:
+- wheel
+- whl
+- package
+- חבילה
+- python_wheel
+short: קובץ .whl שמאגד חבילת Python מוכנה להתקנה. בפרויקט ה-pipeline נארז כ-wheel ש-Databricks מתקין בכל
+  פריסה (ADR 0011).
+long: null
+lessons: []
+see:
+- python
+- ci-cd
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: acid
+en: ACID
+he: עקרונות הטרנזקציה
+kind: term
+domains:
+- foundations
+- storage
+tier: 1
+icon: null
+aliases:
+- טרנזקציה
+- transaction
+short: 'ארבע ערבויות של טרנזקציה: Atomicity (הכול או כלום), Consistency (עקביות), Isolation (בידוד), Durability
+  (עמידות). Delta Lake מביא אותן לקבצים באגם.'
+long: null
+lessons: []
+see:
+- delta-lake
+- transaction
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

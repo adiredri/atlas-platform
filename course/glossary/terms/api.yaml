@@ -1,0 +1,23 @@
+id: api
+en: API
+he: ממשק תכנות יישומים
+kind: term
+domains:
+- foundations
+- sources
+tier: 1
+icon: null
+aliases:
+- REST
+- ממשק
+short: 'דרך מוגדרת לתוכנה אחת לבקש נתונים או פעולות מתוכנה אחרת, בדרך כלל ב-HTTP. בפרויקט: שערי המטבע
+  מגיעים מ-API.'
+long: null
+lessons: []
+see:
+- json
+- rest-api
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

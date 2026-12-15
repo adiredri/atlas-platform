@@ -1,0 +1,24 @@
+id: apache-beam
+en: Apache Beam
+he: Apache Beam
+kind: tool
+domains:
+- processing
+- streaming
+tier: 3
+icon: null
+aliases:
+- beam
+- dataflow
+- apache_beam
+short: מודל תכנות אחד לעיבוד batch ו-streaming שרץ על כמה מנועים, כמו Dataflow ו-Flink. פחות נפוץ מ-Spark
+  ומ-Flink.
+long: null
+lessons: []
+see:
+- apache-flink
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

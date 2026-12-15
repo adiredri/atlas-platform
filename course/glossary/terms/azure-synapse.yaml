@@ -1,0 +1,24 @@
+id: azure-synapse
+en: Azure Synapse Analytics
+he: Azure Synapse Analytics
+kind: tool
+domains:
+- cloud
+- storage
+tier: 2
+icon: null
+aliases:
+- synapse
+- synapse analytics
+- azure_synapse
+short: שירות אנליטיקה של Azure שכולל מחסן SQL, Spark ו-pipelines. Microsoft מכוונת היום את לקוחותיה לעבור
+  ל-Fabric.
+long: null
+lessons: []
+see:
+- microsoft-fabric
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

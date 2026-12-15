@@ -1,0 +1,23 @@
+id: amazon-emr
+en: Amazon EMR
+he: Amazon EMR
+kind: tool
+domains:
+- processing
+- cloud
+tier: 3
+icon: null
+aliases:
+- emr
+- amazon_emr
+short: שירות AWS להרצת Spark, Hadoop ו-Flink על אשכולות מנוהלים. אחד המקומות שבהם Spark מורץ בניהול עצמי
+  יחסי.
+long: null
+lessons: []
+see:
+- apache-spark
+- amazon-web-services
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

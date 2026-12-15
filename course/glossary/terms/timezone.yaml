@@ -1,0 +1,24 @@
+id: timezone
+en: time zone and DST
+he: אזורי זמן ושעון קיץ
+kind: term
+domains:
+- orchestration
+- foundations
+tier: 2
+icon: null
+aliases:
+- UTC
+- DST
+- timestamp
+short: 'מקור קבוע לבאגים: תאריך ה"היום" משתנה לפי אזור הזמן, ושעון קיץ יוצר שעה כפולה או חסרה. כלל טוב:
+  לשמור UTC ולהציג לפי אזור.'
+long: null
+lessons: []
+see:
+- cron
+- event-time
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

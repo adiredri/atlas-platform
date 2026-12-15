@@ -1,0 +1,22 @@
+id: amazon-kinesis
+en: Amazon Kinesis
+he: Amazon Kinesis
+kind: tool
+domains:
+- streaming
+- cloud
+tier: 3
+icon: null
+aliases:
+- kinesis
+- amazon_kinesis
+short: שירות Streaming מנוהל של AWS לקליטת זרמי אירועים ועיבודם. המקבילה של AWS ל-Kafka ול-Event Hubs.
+long: null
+lessons: []
+see:
+- apache-kafka
+- amazon-web-services
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

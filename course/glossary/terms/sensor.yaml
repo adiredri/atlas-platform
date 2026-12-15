@@ -1,0 +1,22 @@
+id: sensor
+en: sensor
+he: חיישן (sensor)
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases:
+- file sensor
+- trigger on arrival
+short: 'משימה שמחכה לתנאי חיצוני, כמו הגעת קובץ, לפני שהמשך ה-pipeline רץ. בפרויקט: check_sources בודקת
+  שהמקורות הגיעו.'
+long: null
+lessons: []
+see:
+- orchestration
+- retry
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

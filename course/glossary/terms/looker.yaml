@@ -1,0 +1,21 @@
+id: looker
+en: Looker
+he: Looker
+kind: tool
+domains:
+- serving-bi
+tier: 3
+icon: looker
+aliases:
+- lookml
+short: כלי BI של Google Cloud שמבוסס על שכבה סמנטית מוגדרת בקוד (LookML), כך שכל הדוחות משתמשים באותם
+  מדדים.
+long: null
+lessons: []
+see:
+- semantic-layer
+- google-cloud-platform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: delta-lake
+en: Delta Lake
+he: פורמט טבלאות עם טרנזקציות
+kind: format
+domains:
+- storage
+tier: 1
+icon: null
+aliases:
+- delta
+- דלתא
+- delta_lake
+short: שכבה מעל קבצי Parquet שמוסיפה טרנזקציות ACID, MERGE, time travel ואכיפת סכמה. בסיס הפרויקט.
+long: library/delta-lake.md
+lessons: []
+see:
+- apache-iceberg
+- apache-parquet
+- transaction-log
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

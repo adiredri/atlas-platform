@@ -1,0 +1,23 @@
+id: shuffle
+en: shuffle
+he: ערבוב נתונים (shuffle)
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- שאפל
+- exchange
+short: העברת שורות בין מחשבים ברשת כדי שיגיעו למקום הנכון, למשל ב-join או groupBy. הפעולה היקרה ביותר
+  ב-Spark.
+long: null
+lessons: []
+see:
+- broadcast-join
+- data-skew
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

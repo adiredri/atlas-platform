@@ -1,0 +1,26 @@
+id: authorization
+en: authorization (AuthZ)
+he: הרשאה
+kind: term
+domains:
+- security
+- foundations
+tier: 1
+icon: null
+aliases:
+- authz
+- permissions
+- הרשאות
+- גישה
+short: 'ההחלטה מה משתמש מזוהה רשאי לעשות או לראות. אחרי authentication מגיע authorization: תפקידים, מדיניות
+  וכללי גישה. באתר: מדיניות RLS בבסיס הנתונים.'
+long: null
+lessons: []
+see:
+- authentication
+- rbac
+- row-level-security
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

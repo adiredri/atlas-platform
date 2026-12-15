@@ -1,0 +1,23 @@
+id: amazon-s3
+en: Amazon S3
+he: Amazon S3
+kind: tool
+domains:
+- storage
+- cloud
+tier: 1
+icon: null
+aliases:
+- s3
+- bucket
+- amazon_s3
+short: אחסון האובייקטים של AWS והבסיס של אגמי נתונים רבים. הפך לסטנדרט שנתמך על ידי כל כלי הדאטה.
+long: null
+lessons: []
+see:
+- object-storage
+- amazon-web-services
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

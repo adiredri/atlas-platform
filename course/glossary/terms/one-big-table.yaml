@@ -1,0 +1,25 @@
+id: one-big-table
+en: One Big Table (OBT)
+he: טבלה אחת גדולה
+kind: term
+domains:
+- modeling
+- serving-bi
+tier: 3
+icon: null
+aliases:
+- OBT
+- wide table
+- flat table
+- one_big_table
+short: טבלה רחבה שמאחדת עובדות וממדים בלי צירופים בזמן שאילתה. מהירה לצרכן ופשוטה, אבל כבדה לתחזוקה וקשה
+  לשינויים.
+long: null
+lessons: []
+see:
+- star-schema
+- data-mart
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

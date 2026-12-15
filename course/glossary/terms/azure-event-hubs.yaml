@@ -1,0 +1,24 @@
+id: azure-event-hubs
+en: Azure Event Hubs
+he: Azure Event Hubs
+kind: tool
+domains:
+- streaming
+- cloud
+tier: 2
+icon: null
+aliases:
+- event hubs
+- eventhub
+- azure_event_hubs
+short: שירות אירועים מנוהל של Azure, שתומך גם בפרוטוקול של Kafka. נפוץ בארגונים שעובדים על Azure כחלופה
+  מנוהלת ל-Kafka.
+long: null
+lessons: []
+see:
+- apache-kafka
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

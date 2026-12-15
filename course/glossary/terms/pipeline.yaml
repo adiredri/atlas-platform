@@ -1,0 +1,24 @@
+id: pipeline
+en: data pipeline
+he: צנרת נתונים
+kind: term
+domains:
+- foundations
+- processing
+tier: 1
+icon: null
+aliases:
+- pipeline
+- פייפליין
+- צנרת
+short: 'רצף שלבים שמעביר נתונים ממקור ליעד ומעבד אותם בדרך. בפרויקט: מקורות, Bronze, Silver, Gold.'
+long: null
+lessons: []
+see:
+- elt
+- orchestration
+- dag
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

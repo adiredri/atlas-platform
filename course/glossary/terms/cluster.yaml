@@ -1,0 +1,22 @@
+id: cluster
+en: cluster
+he: אשכול
+kind: term
+domains:
+- processing
+- cloud
+tier: 1
+icon: null
+aliases:
+- compute
+- אשכול
+short: קבוצת מחשבים שמריצה עבודה מבוזרת כמערכת אחת. ב-Databricks אפשר ליצור אשכול או להשתמש ב-serverless.
+long: null
+lessons: []
+see:
+- serverless
+- driver-executor
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

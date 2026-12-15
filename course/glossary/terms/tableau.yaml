@@ -1,0 +1,19 @@
+id: tableau
+en: Tableau
+he: כלי BI
+kind: tool
+domains:
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- טאבלו
+short: כלי ויזואליזציה ודשבורדים, מתחרה ותיק של Power BI.
+long: null
+lessons: []
+see:
+- power-bi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

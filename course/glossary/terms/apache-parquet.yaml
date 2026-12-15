@@ -1,0 +1,23 @@
+id: apache-parquet
+en: Apache Parquet
+he: פורמט קבצים עמודתי
+kind: format
+domains:
+- storage
+tier: 1
+icon: apacheparquet
+aliases:
+- parquet
+- פרקט
+- apache_parquet
+short: שומר נתונים לפי עמודות ולא לפי שורות, עם דחיסה. שאילתה שקוראת 3 עמודות מתוך 50 קוראת רק אותן.
+long: library/apache-parquet.md
+lessons: []
+see:
+- apache-orc
+- delta-lake
+- compression
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

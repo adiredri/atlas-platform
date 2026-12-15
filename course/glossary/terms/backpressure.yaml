@@ -1,0 +1,21 @@
+id: backpressure
+en: backpressure
+he: לחץ חוזר
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- back pressure
+short: מצב שבו הצרכן איטי מהיצרן, והמערכת צריכה להאט את המקור או לאגור. עיצוב נכון מונע קריסה או אובדן
+  נתונים.
+long: null
+lessons: []
+see:
+- stream-processing
+- throughput
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

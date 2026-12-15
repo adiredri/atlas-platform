@@ -1,0 +1,24 @@
+id: catalyst-optimizer
+en: Catalyst optimizer
+he: מייעל השאילתות של Spark
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- catalyst
+- query plan
+- explain
+- catalyst_optimizer
+short: 'הרכיב ב-Spark שמתרגם שאילתה לתוכנית הרצה יעילה: סדר פעולות, בחירת סוג join ודילוג על עמודות שלא
+  נחוצות.'
+long: null
+lessons: []
+see:
+- lazy-evaluation
+- aqe
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

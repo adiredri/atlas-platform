@@ -1,0 +1,21 @@
+id: dba
+en: Database Administrator (DBA)
+he: מנהל/ת מסדי נתונים
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases:
+- DBA
+short: 'מתחזק מסדי נתונים תפעוליים: ביצועים, גיבוי, אבטחה ושדרוגים. בעולם הענן רוב המשימות האלה מנוהלות
+  או עברו לפלטפורמה.'
+long: null
+lessons: []
+see:
+- relational-database
+- platform-engineer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

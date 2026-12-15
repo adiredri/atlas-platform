@@ -1,0 +1,23 @@
+id: debezium
+en: Debezium
+he: Debezium
+kind: tool
+domains:
+- ingestion
+- streaming
+tier: 2
+icon: null
+aliases:
+- דביזיום
+short: 'כלי קוד פתוח ל-CDC: קורא את יומן הטרנזקציות של מסד (PostgreSQL, MySQL, SQL Server) ושולח כל שינוי
+  כאירוע ל-Kafka.'
+long: null
+lessons: []
+see:
+- cdc
+- apache-kafka
+- kafka-connect
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

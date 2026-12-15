@@ -1,0 +1,26 @@
+id: cost-optimization
+en: FinOps and cost control
+he: FinOps ושליטה בעלויות
+kind: term
+domains:
+- architecture
+- cloud
+tier: 2
+icon: null
+aliases:
+- finops
+- cost
+- DBU
+- עלות
+- cost_optimization
+short: 'ניהול עלות הענן: מדידה לפי ריצה, תיוג, כיבוי משאבים, ובחירת מנוע לפי עומס. בפרויקט: cost_per_run.sql
+  מחשב עלות לפי DBU.'
+long: null
+lessons: []
+see:
+- serverless
+- data-observability
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

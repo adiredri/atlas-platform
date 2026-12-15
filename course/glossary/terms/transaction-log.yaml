@@ -1,0 +1,23 @@
+id: transaction-log
+en: transaction log
+he: יומן טרנזקציות
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- _delta_log
+- delta log
+- commit log
+- transaction_log
+short: קובץ או תיקייה שמתעדים כל שינוי בטבלה לפי סדר. ב-Delta זה _delta_log, והוא מה שמאפשר ACID על קבצים.
+long: null
+lessons: []
+see:
+- delta-lake
+- acid
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

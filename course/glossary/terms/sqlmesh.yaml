@@ -1,0 +1,19 @@
+id: sqlmesh
+en: SQLMesh
+he: SQLMesh
+kind: tool
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- sqlmesh
+short: כלי טרנספורמציות ב-SQL שמתחרה ב-dbt, עם סביבות וירטואליות וזיהוי שינויי סכמה. פחות נפוץ.
+long: null
+lessons: []
+see:
+- dbt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

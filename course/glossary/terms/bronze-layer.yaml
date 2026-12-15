@@ -1,0 +1,25 @@
+id: bronze-layer
+en: Bronze layer
+he: שכבת Bronze
+kind: term
+domains:
+- architecture
+- storage
+tier: 1
+icon: null
+aliases:
+- bronze
+- ברונזה
+- bronze_layer
+short: 'השכבה הראשונה: הנתונים כפי שהגיעו, בלי תיקון, עם עמודות טכניות כמו מקור וזמן קליטה. בפרויקט כל
+  העמודות שם מחרוזות (ADR 0007).'
+long: null
+lessons: []
+see:
+- medallion-architecture
+- silver-layer
+- landing-zone
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

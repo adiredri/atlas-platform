@@ -1,0 +1,25 @@
+id: json
+en: JSON
+he: אובייקטי JavaScript בטקסט
+kind: format
+domains:
+- foundations
+- storage
+tier: 1
+icon: null
+aliases:
+- ג׳ייסון
+- jsonl
+- ndjson
+short: 'פורמט טקסט היררכי של מפתחות וערכים, נפוץ ב-API ובאירועים. גמיש, אבל כבד ולא עמודתי. בפרויקט: אירועי
+  תשלום מהשער.'
+long: null
+lessons: []
+see:
+- csv
+- apache-avro
+- api
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

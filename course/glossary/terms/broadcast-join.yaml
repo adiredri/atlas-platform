@@ -1,0 +1,23 @@
+id: broadcast-join
+en: broadcast join
+he: צירוף בשידור
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- broadcast
+- hint
+- broadcast_join
+short: כשאחת הטבלאות קטנה, שולחים עותק שלה לכל המחשבים וחוסכים shuffle של הטבלה הגדולה. מהאופטימיזציות
+  הפשוטות והיעילות ביותר.
+long: null
+lessons: []
+see:
+- shuffle
+- join
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

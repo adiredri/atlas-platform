@@ -1,0 +1,23 @@
+id: ingestion
+en: ingestion
+he: קליטה
+kind: term
+domains:
+- ingestion
+tier: 1
+icon: null
+aliases:
+- data ingestion
+- קליטת נתונים
+short: השלב שבו נתונים מגיעים ממערכות המקור אל הפלטפורמה שלנו, ונשמרים כמו שהם. מוסיפים מידע טכני כמו
+  מקור וזמן קליטה.
+long: null
+lessons: []
+see:
+- bronze-layer
+- auto-loader
+- full-load
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

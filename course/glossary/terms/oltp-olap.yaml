@@ -1,0 +1,24 @@
+id: oltp-olap
+en: OLTP / OLAP
+he: עיבוד טרנזקציות / עיבוד אנליטי
+kind: term
+domains:
+- foundations
+- architecture
+tier: 1
+icon: null
+aliases:
+- OLTP
+- OLAP
+- oltp_olap
+short: OLTP הן מערכות תפעוליות שכותבות שורה אחת מהר (מערכת פוליסות). OLAP הן מערכות שקוראות מיליוני שורות
+  לדוח.
+long: null
+lessons: []
+see:
+- data-warehouse
+- relational-database
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,25 @@
+id: databricks-asset-bundles
+en: Databricks Asset Bundles
+he: Databricks Asset Bundles
+kind: tool
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- DAB
+- bundle
+- databricks.yml
+- databricks_asset_bundles
+short: חבילת הגדרות (databricks.yml) שמתארת jobs, pipelines וסכמות כקוד, ומפרסת אותם לכל סביבה בפקודה
+  אחת. כך הפרויקט נפרס.
+long: library/databricks-asset-bundles.md
+lessons: []
+see:
+- workflow-as-code
+- databricks
+- environments
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

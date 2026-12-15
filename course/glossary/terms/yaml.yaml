@@ -1,0 +1,21 @@
+id: yaml
+en: YAML
+he: פורמט הגדרות קריא
+kind: format
+domains:
+- foundations
+- devops
+tier: 1
+icon: null
+aliases:
+- yml
+short: 'פורמט טקסט להגדרות שמשתמש בהזחה במקום סוגריים. בפרויקט: חוזי הנתונים, הגדרות ה-Job וה-CI.'
+long: null
+lessons: []
+see:
+- data-contract
+- infrastructure-as-code
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

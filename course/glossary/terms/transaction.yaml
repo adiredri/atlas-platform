@@ -1,0 +1,22 @@
+id: transaction
+en: transaction
+he: טרנזקציה
+kind: term
+domains:
+- foundations
+- storage
+tier: 1
+icon: null
+aliases:
+- עסקה
+short: 'קבוצת פעולות שמתבצעות כיחידה אחת: או שכולן מצליחות, או שאף אחת לא נשמרת. מונעת מצב של נתונים חצי
+  כתובים.'
+long: null
+lessons: []
+see:
+- acid
+- merge
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

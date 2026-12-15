@@ -1,0 +1,23 @@
+id: sql-warehouse
+en: SQL warehouse
+he: SQL warehouse
+kind: term
+domains:
+- processing
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- DBSQL
+- warehouse
+- sql_warehouse
+short: משאב חישוב של Databricks שמיועד לשאילתות SQL ודשבורדים, עם תמחור ופרופיל שונים מאשכול Spark רגיל.
+long: null
+lessons: []
+see:
+- databricks
+- business-intelligence
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

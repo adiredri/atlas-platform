@@ -1,0 +1,22 @@
+id: anomaly-detection
+en: anomaly detection
+he: זיהוי חריגות
+kind: term
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- anomaly
+- outlier
+- anomaly_detection
+short: זיהוי אוטומטי של ערכים או נפחים שחורגים מהרגיל, למשל ירידה פתאומית של 80% במספר התשלומים. משלים
+  בדיקות קבועות.
+long: null
+lessons: []
+see:
+- data-observability
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

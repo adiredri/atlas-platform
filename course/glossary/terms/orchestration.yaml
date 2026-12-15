@@ -1,0 +1,23 @@
+id: orchestration
+en: orchestration
+he: תזמור
+kind: term
+domains:
+- orchestration
+tier: 1
+icon: null
+aliases:
+- orchestrator
+- תזמור
+- workflow
+short: 'ניהול הסדר, התזמון והתלויות בין משימות ב-pipeline: מה רץ, מתי, אחרי מה, ומה קורה כשמשהו נכשל.'
+long: library/orchestration.md
+lessons: []
+see:
+- dag
+- backfill
+- apache-airflow
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

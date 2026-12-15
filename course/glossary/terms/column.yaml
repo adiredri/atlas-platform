@@ -1,0 +1,22 @@
+id: column
+en: column (field)
+he: עמודה (שדה)
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- שדה
+- field
+short: תכונה אחת של כל השורות בטבלה, עם שם וטיפוס קבועים, למשל amount מסוג מספר עשרוני.
+long: null
+lessons: []
+see:
+- row
+- data-type
+- schema
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

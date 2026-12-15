@@ -1,0 +1,21 @@
+id: datadog
+en: Datadog
+he: Datadog
+kind: tool
+domains:
+- devops
+- quality
+tier: 3
+icon: datadog
+aliases:
+- datadog
+short: פלטפורמת ניטור מסחרית ללוגים, מדדים ו-traces של תשתית ויישומים. נפוצה גם בניטור של pipelines.
+long: null
+lessons: []
+see:
+- observability-logs
+- alerting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

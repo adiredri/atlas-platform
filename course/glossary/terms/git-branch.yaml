@@ -1,0 +1,26 @@
+id: git-branch
+en: branch, commit and pull request
+he: ענף, commit ו-Pull Request
+kind: term
+domains:
+- devops
+- foundations
+tier: 1
+icon: null
+aliases:
+- pull request
+- PR
+- merge
+- ענף
+- git_branch
+short: branch הוא קו עבודה נפרד, commit הוא נקודת שמירה, ו-Pull Request הוא בקשה למזג שינויים שעוברת בדיקה
+  וסקירה. כך הפרויקט הזה נבנה.
+long: null
+lessons: []
+see:
+- git
+- ci-cd
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

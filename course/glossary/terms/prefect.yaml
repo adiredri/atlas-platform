@@ -1,0 +1,20 @@
+id: prefect
+en: Prefect
+he: Prefect
+kind: tool
+domains:
+- orchestration
+tier: 3
+icon: prefect
+aliases:
+- prefect
+short: 'כלי תזמור בסגנון Python טבעי: הופכים פונקציות ל-flows עם דקורטורים, וקל להתחיל. חלופה קלה ל-Airflow.'
+long: null
+lessons: []
+see:
+- apache-airflow
+- dagster
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

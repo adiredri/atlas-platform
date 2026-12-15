@@ -1,0 +1,24 @@
+id: data-lake
+en: data lake
+he: אגם נתונים
+kind: term
+domains:
+- storage
+- architecture
+tier: 1
+icon: null
+aliases:
+- אגם
+- Data Lake
+- data_lake
+short: אחסון זול של קבצים בכל פורמט, בלי מבנה מחייב. גמיש וזול, אבל בלי טרנזקציות הוא הופך בקלות ל"ביצה".
+long: null
+lessons: []
+see:
+- lakehouse
+- data-warehouse
+- object-storage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

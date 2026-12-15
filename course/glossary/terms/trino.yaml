@@ -1,0 +1,21 @@
+id: trino
+en: Trino
+he: מנוע שאילתות מבוזר
+kind: tool
+domains:
+- processing
+tier: 3
+icon: trino
+aliases:
+- presto
+- פרסטו
+short: 'מריץ SQL על הרבה מקורות בבת אחת, בלי להעתיק אותם: אגם, מסדי נתונים ו-Kafka.'
+long: null
+lessons: []
+see:
+- apache-iceberg
+- data-lake
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

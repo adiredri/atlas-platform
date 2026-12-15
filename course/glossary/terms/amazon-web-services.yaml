@@ -1,0 +1,23 @@
+id: amazon-web-services
+en: Amazon Web Services
+he: ענן AWS
+kind: tool
+domains:
+- cloud
+tier: 1
+icon: null
+aliases:
+- aws
+- אמזון
+- amazon_web_services
+short: 'ענן הציבורי הגדול בעולם, עם הכי הרבה שירותים: S3, Glue, EMR, Redshift, Athena ו-Kinesis.'
+long: null
+lessons: []
+see:
+- amazon-s3
+- amazon-redshift
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

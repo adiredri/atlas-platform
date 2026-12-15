@@ -1,0 +1,20 @@
+id: soda
+en: Soda
+he: Soda
+kind: tool
+domains:
+- quality
+tier: 3
+icon: null
+aliases:
+- soda core
+short: כלי לבדיקות איכות נתונים שמגדירים בקובץ YAML קריא (SodaCL), ומריצים מול מחסנים ו-Spark.
+long: null
+lessons: []
+see:
+- great-expectations
+- data-quality
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

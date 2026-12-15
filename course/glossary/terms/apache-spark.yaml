@@ -1,0 +1,25 @@
+id: apache-spark
+en: Apache Spark
+he: מנוע עיבוד נתונים מבוזר
+kind: tool
+domains:
+- processing
+tier: 1
+icon: apachespark
+aliases:
+- spark
+- PySpark
+- ספארק
+- apache_spark
+short: מנוע שמחלק עבודה על נתונים גדולים בין הרבה מחשבים. כותבים אליו ב-Python (PySpark), ב-SQL או ב-Scala.
+long: library/apache-spark.md
+lessons: []
+see:
+- databricks
+- pandas
+- duckdb
+- lazy-evaluation
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

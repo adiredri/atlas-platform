@@ -1,0 +1,24 @@
+id: scalability
+en: scalability
+he: סקיילביליות (יכולת הרחבה)
+kind: term
+domains:
+- foundations
+- architecture
+tier: 2
+icon: null
+aliases:
+- scale
+- scale out
+- scale up
+- הרחבה
+short: היכולת להתמודד עם יותר נתונים או משתמשים על ידי הוספת משאבים. אופקית (עוד מחשבים) או אנכית (מחשב
+  חזק יותר).
+long: null
+lessons: []
+see:
+- distributed-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

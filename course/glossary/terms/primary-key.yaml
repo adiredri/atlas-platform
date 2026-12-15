@@ -1,0 +1,24 @@
+id: primary-key
+en: primary key
+he: מפתח ראשי
+kind: term
+domains:
+- foundations
+- modeling
+tier: 1
+icon: null
+aliases:
+- PK
+- מפתח
+- primary_key
+short: עמודה (או כמה) שמזהה כל שורה באופן חד-ערכי. ב-payments זה payment_id.
+long: null
+lessons: []
+see:
+- foreign-key
+- surrogate-key
+- natural-key
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

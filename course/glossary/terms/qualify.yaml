@@ -1,0 +1,21 @@
+id: qualify
+en: QUALIFY
+he: QUALIFY
+kind: term
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- qualify
+short: סעיף SQL שמסנן לפי תוצאה של פונקציית חלון, בלי תת-שאילתה. נתמך ב-Databricks SQL, Snowflake, BigQuery
+  ו-DuckDB.
+long: null
+lessons: []
+see:
+- window-function
+- deduplication
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

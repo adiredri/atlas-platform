@@ -1,0 +1,23 @@
+id: feature
+en: feature
+he: פיצ׳ר (משתנה למודל)
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- features
+- feature engineering
+- פיצר
+short: עמודה שמוזנת למודל ככלי חיזוי, למשל מספר ה-chargebacks של הסוכן ב-90 הימים האחרונים. בניית פיצ׳רים
+  היא חלק גדול מעבודת הדאטה.
+long: null
+lessons: []
+see:
+- feature-store
+- machine-learning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

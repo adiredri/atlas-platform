@@ -1,0 +1,22 @@
+id: azure-devops
+en: Azure DevOps
+he: Azure DevOps
+kind: tool
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- ADO
+- azure pipelines
+- azure_devops
+short: סט כלים של Microsoft לניהול קוד, בנייה ופריסה ומשימות. נפוץ בארגונים שמרכזים הכל ב-Microsoft.
+long: null
+lessons: []
+see:
+- ci-cd
+- microsoft-azure
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

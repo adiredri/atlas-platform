@@ -1,0 +1,25 @@
+id: join
+en: JOIN
+he: צירוף טבלאות
+kind: term
+domains:
+- languages
+- foundations
+tier: 1
+icon: null
+aliases:
+- inner join
+- left join
+- outer join
+- צירוף
+short: חיבור שורות משתי טבלאות לפי עמודה משותפת. INNER מחזיר רק התאמות, LEFT שומר את כל השורות מצד שמאל.
+long: null
+lessons: []
+see:
+- foreign-key
+- broadcast-join
+- as-of-join
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

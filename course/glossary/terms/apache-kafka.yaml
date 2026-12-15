@@ -1,0 +1,24 @@
+id: apache-kafka
+en: Apache Kafka
+he: פלטפורמת אירועים מבוזרת
+kind: tool
+domains:
+- streaming
+tier: 1
+icon: apachekafka
+aliases:
+- kafka
+- קפקא
+- apache_kafka
+short: 'יומן אירועים מבוזר: מערכות כותבות אליו אירועים, ומערכות אחרות קוראות אותם בזמן אמת או מאוחר יותר.'
+long: library/apache-kafka.md
+lessons: []
+see:
+- cdc
+- watermark
+- apache-flink
+- kafka-connect
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

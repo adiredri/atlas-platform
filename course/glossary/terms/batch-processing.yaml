@@ -1,0 +1,24 @@
+id: batch-processing
+en: batch processing
+he: עיבוד אצווה
+kind: term
+domains:
+- foundations
+- processing
+tier: 1
+icon: null
+aliases:
+- batch
+- אצווה
+- באטץ׳
+- batch_processing
+short: עיבוד נתונים בקבוצות בזמנים קבועים, למשל פעם ביום ב-20:00. פשוט, זול ומתאים כשלא צריך תוצאות בשניות.
+long: null
+lessons: []
+see:
+- stream-processing
+- orchestration
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

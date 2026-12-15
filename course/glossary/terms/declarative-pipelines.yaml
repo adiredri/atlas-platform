@@ -1,0 +1,28 @@
+id: declarative-pipelines
+en: Lakeflow Spark Declarative Pipelines
+he: Pipelines הצהרתיים של Databricks
+kind: tool
+domains:
+- processing
+- orchestration
+tier: 2
+icon: null
+aliases:
+- LDP
+- SDP
+- DLT
+- Delta Live Tables
+- lakeflow pipelines
+- declarative_pipelines
+short: מגדירים את הטבלאות ואת הבדיקות, והמנוע בונה את הסדר, מנהל תלויות וטיפול באיחורים. התחיל כ-Delta
+  Live Tables ושמו התעדכן כמה פעמים. ADR 0009.
+long: library/declarative-pipelines.md
+lessons: []
+see:
+- databricks
+- lakeflow-jobs
+- expectations
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

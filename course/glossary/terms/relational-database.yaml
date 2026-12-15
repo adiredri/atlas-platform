@@ -1,0 +1,24 @@
+id: relational-database
+en: relational database
+he: מסד נתונים יחסי
+kind: term
+domains:
+- foundations
+- storage
+tier: 1
+icon: null
+aliases:
+- RDBMS
+- יחסי
+- relational_database
+short: 'מסד שמארגן נתונים בטבלאות עם קשרים ביניהן, ונשאל ב-SQL. דוגמאות: PostgreSQL, SQL Server, Oracle.'
+long: null
+lessons: []
+see:
+- sql
+- primary-key
+- acid
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

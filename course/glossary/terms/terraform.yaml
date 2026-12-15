@@ -1,0 +1,22 @@
+id: terraform
+en: Terraform
+he: תשתית כקוד
+kind: tool
+domains:
+- devops
+- cloud
+tier: 2
+icon: terraform
+aliases:
+- טרפורם
+- hcl
+short: 'מגדירים משאבי ענן בקבצי קוד, ו-Terraform יוצר ומעדכן אותם. בפרויקט: תשתית Azure שעוד לא הופעלה.'
+long: library/terraform.md
+lessons: []
+see:
+- infrastructure-as-code
+- microsoft-azure
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

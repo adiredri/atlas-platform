@@ -1,0 +1,24 @@
+id: auto-loader
+en: Auto Loader
+he: Auto Loader (קליטת קבצים אוטומטית)
+kind: tool
+domains:
+- ingestion
+tier: 1
+icon: null
+aliases:
+- cloudFiles
+- autoloader
+- auto_loader
+short: יכולת ב-Databricks שקולטת רק קבצים חדשים מתיקייה באחסון, עוקבת אחרי מה שכבר נקלט ומטפלת בשינויי
+  סכמה.
+long: library/auto-loader.md
+lessons: []
+see:
+- databricks
+- landing-zone
+- incremental-load
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

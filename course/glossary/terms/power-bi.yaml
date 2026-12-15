@@ -1,0 +1,24 @@
+id: power-bi
+en: Power BI
+he: כלי BI של Microsoft
+kind: tool
+domains:
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- powerbi
+- DAX
+- פאואר בי איי
+- power_bi
+short: כלי ה-BI הנפוץ בארגונים. מכיר אותו? המודל הסמנטי שלו הוא סכמת כוכב.
+long: library/power-bi.md
+lessons: []
+see:
+- star-schema
+- microsoft-fabric
+- semantic-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

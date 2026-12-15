@@ -1,0 +1,24 @@
+id: head-of-data
+en: Head of Data
+he: ראש/ת צוות נתונים
+kind: role
+domains:
+- roles
+tier: 1
+icon: null
+aliases:
+- head of data
+- VP data
+- CDO
+- head_of_data
+short: 'מוביל את כל אסטרטגיית הנתונים: צוותים, תקציב, ארכיטקטורה, ערך עסקי וקשר להנהלה. דורש שילוב של
+  עומק טכני ויכולת ניהול.'
+long: null
+lessons: []
+see:
+- data-architect
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

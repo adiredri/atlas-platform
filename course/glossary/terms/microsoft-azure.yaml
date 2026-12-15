@@ -1,0 +1,25 @@
+id: microsoft-azure
+en: Microsoft Azure
+he: ענן Azure
+kind: tool
+domains:
+- cloud
+tier: 1
+icon: null
+aliases:
+- azure
+- אזור
+- אז׳ור
+- microsoft_azure
+short: ענן הציבורי של Microsoft. נפוץ בארגונים בישראל וברחבי העולם, ושם רוב עבודת Databricks, ADF ו-Fabric.
+  תשתית הפרויקט מוגדרת עליו ב-Terraform.
+long: null
+lessons: []
+see:
+- databricks
+- adls
+- terraform
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

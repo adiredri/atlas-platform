@@ -1,0 +1,21 @@
+id: prompt-engineering
+en: prompt engineering
+he: הנדסת פרומפטים
+kind: term
+domains:
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- prompt
+- פרומפט
+- prompt_engineering
+short: ניסוח הוראות והקשר למודל שפה כך שיתן תשובה אמינה וקבועה. כולל דוגמאות, מבנה פלט ובדיקות.
+long: null
+lessons: []
+see:
+- llm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

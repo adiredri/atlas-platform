@@ -1,0 +1,20 @@
+id: coalesce
+en: COALESCE
+he: איחוד ערכים (הראשון שאינו NULL)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- ifnull
+- nvl
+short: פונקציית SQL שמחזירה את הערך הראשון ברשימה שאינו NULL. נפוצה להחלפת NULL בערך ברירת מחדל.
+long: null
+lessons: []
+see:
+- 'null'
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

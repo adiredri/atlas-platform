@@ -1,0 +1,22 @@
+id: github-actions
+en: GitHub Actions
+he: אוטומציית CI/CD
+kind: tool
+domains:
+- devops
+tier: 2
+icon: githubactions
+aliases:
+- actions
+- workflow
+- github_actions
+short: 'מריץ בדיקות ופריסה אוטומטית על כל שינוי בקוד. בפרויקט: CI עם pytest ופריסה ל-Databricks.'
+long: library/github-actions.md
+lessons: []
+see:
+- ci-cd
+- github
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

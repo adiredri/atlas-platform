@@ -1,0 +1,24 @@
+id: data-classification
+en: data classification and tags
+he: סיווג נתונים ותגיות
+kind: term
+domains:
+- governance
+tier: 2
+icon: null
+aliases:
+- tags
+- classification
+- תגיות
+- data_classification
+short: 'הצמדת תגיות לעמודות וטבלאות (PII, פיננסי, פנימי) כדי שמדיניות הגנה תחול אוטומטית לפי הסיווג. בפרויקט:
+  tag_sql.'
+long: null
+lessons: []
+see:
+- pii
+- data-governance
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

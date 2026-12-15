@@ -1,0 +1,22 @@
+id: idempotency
+en: idempotency
+he: אידמפוטנטיות
+kind: term
+domains:
+- processing
+tier: 1
+icon: null
+aliases:
+- idempotent
+- אידמפוטנטי
+short: הרצה חוזרת נותנת אותה תוצאה, בלי כפילויות. דרישת יסוד בכל pipeline שאפשר להריץ שוב אחרי כשל.
+long: library/idempotency.md
+lessons: []
+see:
+- merge
+- backfill
+- upsert
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

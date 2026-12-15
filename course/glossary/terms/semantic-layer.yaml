@@ -1,0 +1,23 @@
+id: semantic-layer
+en: semantic layer
+he: שכבה סמנטית
+kind: term
+domains:
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- metrics layer
+- metric views
+- headless BI
+- semantic_layer
+short: הגדרה אחת ומרכזית של מדדים ומושגים עסקיים, כדי שכל דוח יחשב "הכנסה" באותה צורה.
+long: null
+lessons: []
+see:
+- star-schema
+- metric-definition
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

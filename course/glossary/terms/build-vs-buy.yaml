@@ -1,0 +1,23 @@
+id: build-vs-buy
+en: build vs buy
+he: לבנות או לקנות
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases:
+- buy vs build
+- managed vs self-hosted
+- build_vs_buy
+short: 'השאלה הקלאסית של ארכיטקט: לפתח בעצמנו או להשתמש במוצר מנוהל. נשקלים עלות, זמן, התאמה, תלות בספק
+  וכישורי הצוות.'
+long: null
+lessons: []
+see:
+- adr
+- cost-optimization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

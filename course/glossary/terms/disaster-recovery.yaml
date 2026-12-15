@@ -1,0 +1,26 @@
+id: disaster-recovery
+en: backup and disaster recovery
+he: גיבוי והתאוששות מאסון
+kind: term
+domains:
+- architecture
+- security
+tier: 2
+icon: null
+aliases:
+- RPO
+- RTO
+- DR
+- backup
+- disaster_recovery
+short: 'תוכנית לשחזור הנתונים והשירות אם משהו קורס: RPO (כמה נתונים מותר לאבד) ו-RTO (כמה זמן מותר להיות
+  למטה).'
+long: null
+lessons: []
+see:
+- time-travel
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

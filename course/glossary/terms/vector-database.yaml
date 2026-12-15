@@ -1,0 +1,25 @@
+id: vector-database
+en: vector database
+he: מסד נתונים וקטורי
+kind: term
+domains:
+- ml-ai
+- storage
+tier: 2
+icon: null
+aliases:
+- vector search
+- pgvector
+- pinecone
+- vector_database
+short: 'מסד שמאחסן embeddings ומחפש את הקרובים ביותר לשאילתה. משמש ל-RAG. דוגמאות: Databricks Vector Search,
+  Pinecone, pgvector.'
+long: null
+lessons: []
+see:
+- embedding
+- rag
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

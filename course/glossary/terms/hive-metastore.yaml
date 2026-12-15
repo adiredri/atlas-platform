@@ -1,0 +1,23 @@
+id: hive-metastore
+en: Hive Metastore
+he: Hive Metastore
+kind: tool
+domains:
+- storage
+- governance
+tier: 3
+icon: null
+aliases:
+- HMS
+- metastore
+- hive_metastore
+short: קטלוג הטבלאות הוותיק של עולם Hadoop ו-Spark. עדיין בשימוש רב, אבל Unity Catalog מחליף אותו ב-Databricks.
+long: null
+lessons: []
+see:
+- catalog
+- unity-catalog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

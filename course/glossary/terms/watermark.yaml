@@ -1,0 +1,24 @@
+id: watermark
+en: watermark
+he: סימן מים
+kind: term
+domains:
+- processing
+- streaming
+tier: 2
+icon: null
+aliases:
+- high watermark
+- סימן מים
+short: הערך האחרון שעובד. בהרצה הבאה קוראים רק מה שאחריו. ב-Streaming זה גם הגבול של כמה זמן מחכים לאירועים
+  מאחרים.
+long: library/watermark.md
+lessons: []
+see:
+- incremental-load
+- late-arriving-data
+- stream-processing
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

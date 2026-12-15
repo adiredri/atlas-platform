@@ -1,0 +1,20 @@
+id: mysql
+en: MySQL
+he: MySQL
+kind: tool
+domains:
+- storage
+tier: 2
+icon: mysql
+aliases:
+- mariadb
+short: מסד נתונים יחסי פתוח נפוץ מאוד באתרים וביישומים. כמו PostgreSQL, הוא מקור נפוץ ל-CDC.
+long: null
+lessons: []
+see:
+- postgresql
+- relational-database
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

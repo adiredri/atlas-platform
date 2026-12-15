@@ -1,0 +1,23 @@
+id: time-travel
+en: time travel
+he: נסיעה בזמן
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- VERSION AS OF
+- TIMESTAMP AS OF
+- time_travel
+short: היכולת לשאול טבלה כפי שהייתה בגרסה או בזמן קודם, למשל VERSION AS OF 12. מבוסס על יומן הטרנזקציות
+  של Delta.
+long: null
+lessons: []
+see:
+- delta-lake
+- optimize-vacuum
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: schema-evolution
+en: schema evolution
+he: התפתחות סכמה
+kind: term
+domains:
+- storage
+- ingestion
+tier: 2
+icon: null
+aliases:
+- evolution
+- schema_evolution
+short: היכולת של פורמט או טבלה לקבל שינויי מבנה (הוספת עמודה, הרחבת טיפוס) בלי לשכתב את כל הנתונים.
+long: null
+lessons: []
+see:
+- schema-drift
+- delta-lake
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

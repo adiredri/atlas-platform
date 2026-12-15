@@ -1,0 +1,22 @@
+id: predicate-pushdown
+en: predicate pushdown
+he: דחיפת תנאי סינון
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- pushdown
+- column pruning
+- predicate_pushdown
+short: העברת תנאי WHERE לשכבה שקוראת את הנתונים, כך שרק מה שנחוץ נקרא מהאחסון. עובד היטב עם Parquet.
+long: null
+lessons: []
+see:
+- apache-parquet
+- data-skipping
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: serialization
+en: serialization
+he: סריאליזציה
+kind: term
+domains:
+- foundations
+- storage
+tier: 3
+icon: null
+aliases:
+- serialize
+- deserialize
+short: 'הפיכת אובייקט בזיכרון לרצף בתים שאפשר לשמור או לשלוח, והחזרה ממנו. פורמטים: JSON, Avro, Protobuf,
+  Parquet.'
+long: null
+lessons: []
+see:
+- apache-avro
+- json
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

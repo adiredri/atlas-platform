@@ -1,0 +1,19 @@
+id: redpanda
+en: Redpanda
+he: Redpanda
+kind: tool
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- redpanda
+short: פלטפורמת Streaming תואמת ל-Kafka API, שנכתבה מחדש ב-C++ בלי JVM. מוצעת כחלופה פשוטה יותר לתפעול.
+long: null
+lessons: []
+see:
+- apache-kafka
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

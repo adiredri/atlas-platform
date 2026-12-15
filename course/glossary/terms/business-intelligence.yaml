@@ -1,0 +1,25 @@
+id: business-intelligence
+en: business intelligence (BI)
+he: בינה עסקית
+kind: term
+domains:
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- BI
+- דשבורד
+- dashboard
+- דוחות
+- business_intelligence
+short: דוחות ודשבורדים שמסכמים את מצב העסק לפי נתונים. זו נקודת ההתחלה שלך, ושכבת ה-Gold בנויה בשבילה.
+long: null
+lessons: []
+see:
+- power-bi
+- star-schema
+- gold-layer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

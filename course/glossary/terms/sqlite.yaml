@@ -1,0 +1,21 @@
+id: sqlite
+en: SQLite
+he: SQLite
+kind: tool
+domains:
+- storage
+tier: 2
+icon: sqlite
+aliases:
+- sqlite3
+short: מסד נתונים יחסי בקובץ אחד, בלי שרת. נמצא בכל טלפון ודפדפן. בקורס הזה הוא מריץ שאילתות SQL בתוך
+  הדפדפן.
+long: null
+lessons: []
+see:
+- duckdb
+- relational-database
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,20 @@
+id: github
+en: GitHub
+he: GitHub
+kind: tool
+domains:
+- devops
+tier: 1
+icon: github
+aliases:
+- גיטהאב
+short: פלטפורמה לאירוח ריפו Git, Pull Requests, ביקורת קוד ו-Actions. הפרויקט והקורס יושבים עליה.
+long: null
+lessons: []
+see:
+- git
+- github-actions
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

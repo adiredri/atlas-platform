@@ -1,0 +1,23 @@
+id: hugging-face
+en: Hugging Face
+he: Hugging Face
+kind: tool
+domains:
+- ml-ai
+tier: 3
+icon: huggingface
+aliases:
+- huggingface
+- transformers
+- hugging_face
+short: מרכז מודלים ומערכי נתונים פתוחים, וספריית transformers. נקודת המפגש העיקרית לשימוש במודלי שפה בקוד
+  פתוח.
+long: null
+lessons: []
+see:
+- llm
+- pytorch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

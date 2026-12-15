@@ -1,0 +1,26 @@
+id: data-observability
+en: data observability
+he: צפיות בנתונים
+kind: term
+domains:
+- quality
+- governance
+tier: 2
+icon: null
+aliases:
+- observability
+- monitoring
+- ניטור
+- data_observability
+short: 'ניטור בריאות הנתונים עצמם: עדכניות, נפח, סכמה, התפלגות ו-lineage, כדי לגלות בעיות לפני שהמשתמש
+  מגלה. בפרויקט: monitoring/health.py.'
+long: null
+lessons: []
+see:
+- data-freshness
+- alerting
+- data-lineage
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

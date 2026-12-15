@@ -1,0 +1,24 @@
+id: lakehouse
+en: lakehouse
+he: לייקהאוס (משתמשים במונח האנגלי)
+kind: term
+domains:
+- architecture
+- storage
+tier: 1
+icon: null
+aliases:
+- lake house
+- לייקהאוז
+short: 'שילוב של אגם ומחסן: קבצים פתוחים באחסון זול, ומעליהם שכבת טבלאות עם טרנזקציות, סכמה וממשל. זו
+  הארכיטקטורה של הפרויקט.'
+long: library/lakehouse.md
+lessons: []
+see:
+- delta-lake
+- data-lake
+- data-warehouse
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,23 @@
+id: ml-engineer
+en: ML Engineer
+he: מהנדס/ת למידת מכונה
+kind: role
+domains:
+- roles
+- ml-ai
+tier: 3
+icon: null
+aliases:
+- MLE
+- מהנדס ML
+- ml_engineer
+short: 'לוקח מודל ממחברת למערכת ייצור: צנרת אימון, פריסה, ניטור וסקיילינג. חופף חלקית ל-Data Engineer.'
+long: null
+lessons: []
+see:
+- mlops
+- data-scientist
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

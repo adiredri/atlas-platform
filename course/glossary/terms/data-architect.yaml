@@ -1,0 +1,25 @@
+id: data-architect
+en: Data Architect
+he: ארכיט/ית נתונים
+kind: role
+domains:
+- roles
+- architecture
+tier: 1
+icon: null
+aliases:
+- ארכיטקט נתונים
+- architect
+- data_architect
+short: 'מתכנן את הארכיטקטורה הכוללת של נתונים בארגון: מודלים, כלים, זרימות, אבטחה ועלויות, ומחליט בין
+  חלופות. היעד שלך.'
+long: null
+lessons: []
+see:
+- data-engineer
+- head-of-data
+- adr
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

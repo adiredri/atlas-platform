@@ -1,0 +1,22 @@
+id: aqe
+en: Adaptive Query Execution
+he: הרצה אדפטיבית של שאילתות
+kind: term
+domains:
+- processing
+tier: 3
+icon: null
+aliases:
+- AQE
+short: 'יכולת של Spark לשנות את תוכנית ההרצה תוך כדי, לפי גדלים אמיתיים: למשל לאחד מחיצות קטנות או להחליף
+  join ל-broadcast.'
+long: null
+lessons: []
+see:
+- shuffle
+- data-skew
+- catalyst-optimizer
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

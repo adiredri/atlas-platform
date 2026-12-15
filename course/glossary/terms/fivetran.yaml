@@ -1,0 +1,22 @@
+id: fivetran
+en: Fivetran
+he: Fivetran
+kind: tool
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- פייבטרן
+short: שירות מנוהל עם מחברים מוכנים שמעתיק נתונים ממערכות SaaS ומסדי נתונים למחסן. מתחרה של Airbyte. התמזגה
+  עם dbt Labs ב-1 ביוני 2026.
+long: null
+lessons: []
+see:
+- airbyte
+- dbt
+- elt
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,19 @@
+id: metabase
+en: Metabase
+he: Metabase
+kind: tool
+domains:
+- serving-bi
+tier: 3
+icon: metabase
+aliases:
+- metabase
+short: כלי BI פתוח וקל להפעלה, מתאים לצוותים קטנים שרוצים דוחות פשוטים בלי רישוי יקר.
+long: null
+lessons: []
+see:
+- business-intelligence
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

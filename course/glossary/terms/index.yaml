@@ -1,0 +1,22 @@
+id: index
+en: index
+he: אינדקס
+kind: term
+domains:
+- foundations
+- storage
+tier: 2
+icon: null
+aliases:
+- אינדקסים
+short: מבנה עזר שמאיץ חיפוש בטבלה לפי עמודה, כמו אינדקס בסוף ספר. במחסני נתונים עמודתיים מחליפים אותו
+  לרוב בסידור ובדילוג על קבצים.
+long: null
+lessons: []
+see:
+- partitioning
+- clustering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

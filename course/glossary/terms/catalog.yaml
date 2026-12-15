@@ -1,0 +1,25 @@
+id: catalog
+en: data catalog
+he: קטלוג נתונים
+kind: term
+domains:
+- governance
+- storage
+tier: 1
+icon: null
+aliases:
+- catalog
+- קטלוג
+- metastore
+short: המקום שמתעד אילו טבלאות קיימות, איפה הן, מי הבעלים והרשאות. ב-Databricks זה Unity Catalog, שמארגן
+  catalog.schema.table.
+long: null
+lessons: []
+see:
+- unity-catalog
+- hive-metastore
+- data-lineage
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

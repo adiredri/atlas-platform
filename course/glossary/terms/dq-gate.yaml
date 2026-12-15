@@ -1,0 +1,24 @@
+id: dq-gate
+en: data quality gate
+he: שער איכות
+kind: term
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- quality gate
+- failure ratio
+- circuit breaker
+- dq_gate
+short: 'נקודה ב-pipeline שעוצרת את ההמשך אם אחוז השורות הפסולות עולה על סף. בפרויקט: הגבלת כישלון שמונעת
+  תשלום על נתונים פגומים.'
+long: null
+lessons: []
+see:
+- data-quality
+- expectations
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

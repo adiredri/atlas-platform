@@ -1,0 +1,24 @@
+id: data-modeling
+en: data modeling
+he: מידול נתונים
+kind: term
+domains:
+- modeling
+tier: 1
+icon: null
+aliases:
+- מידול
+- data model
+- data_modeling
+short: 'תכנון המבנה של הטבלאות והקשרים ביניהן כך שישרתו את השאלות העסקיות: אילו טבלאות, באיזה גרנולריות
+  ועם אילו מפתחות.'
+long: null
+lessons: []
+see:
+- star-schema
+- grain
+- normalization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

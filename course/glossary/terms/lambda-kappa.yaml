@@ -1,0 +1,24 @@
+id: lambda-kappa
+en: Lambda and Kappa architecture
+he: ארכיטקטורות Lambda ו-Kappa
+kind: term
+domains:
+- architecture
+- streaming
+tier: 3
+icon: null
+aliases:
+- lambda
+- kappa
+- lambda_kappa
+short: Lambda מריצה נתיב batch ונתיב streaming במקביל. Kappa מבוססת על נתיב streaming אחד שאפשר להריץ
+  שוב על ההיסטוריה.
+long: null
+lessons: []
+see:
+- stream-processing
+- batch-processing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

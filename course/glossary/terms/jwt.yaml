@@ -1,0 +1,26 @@
+id: jwt
+en: JWT
+he: אסימון JWT (JSON Web Token)
+kind: term
+domains:
+- security
+tier: 1
+icon: null
+aliases:
+- json web token
+- token
+- access token
+- אסימון
+- טוקן
+short: 'אסימון חתום שמכיל פרטי משתמש ותוקף, ושהלקוח שולח עם כל בקשה כדי להוכיח מי הוא. השרת מאמת את החתימה
+  בלי לפנות למסד. באתר: Supabase מנפיק JWT אחרי התחברות.'
+long: null
+lessons: []
+see:
+- authentication
+- authorization
+- supabase
+in_project: false
+used_by_site: true
+status: ready
+verified: '2026-12-15'

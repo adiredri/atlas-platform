@@ -1,0 +1,24 @@
+id: star-schema
+en: star schema
+he: סכמת כוכב
+kind: term
+domains:
+- modeling
+- serving-bi
+tier: 1
+icon: null
+aliases:
+- star
+- כוכב
+- star_schema
+short: טבלת עובדות במרכז, מוקפת בטבלאות ממד. המבנה הנפוץ ביותר ל-BI. אתה מכיר אותו מ-Power BI.
+long: library/star-schema.md
+lessons: []
+see:
+- snowflake-schema
+- fact-table
+- dimension
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

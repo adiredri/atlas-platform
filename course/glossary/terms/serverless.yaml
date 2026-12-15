@@ -1,0 +1,22 @@
+id: serverless
+en: serverless compute
+he: מחשוב serverless
+kind: term
+domains:
+- cloud
+- processing
+tier: 1
+icon: null
+aliases:
+- serverless
+short: 'המנוע מנוהל לגמרי על ידי הספק: אין אשכול להגדיר, והוא עולה ויורד לבד. בפרויקט ב-Free Edition כל
+  הריצות serverless (ADR 0011).'
+long: null
+lessons: []
+see:
+- databricks
+- cluster
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

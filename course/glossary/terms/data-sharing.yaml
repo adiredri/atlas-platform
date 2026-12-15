@@ -1,0 +1,23 @@
+id: data-sharing
+en: data sharing
+he: שיתוף נתונים
+kind: term
+domains:
+- serving-bi
+- governance
+tier: 3
+icon: null
+aliases:
+- delta sharing
+- secure sharing
+- data_sharing
+short: 'מתן גישה לקריאה לנתונים לצד חיצוני בלי להעתיק אותם. דוגמאות: Delta Sharing, Snowflake Secure Sharing.'
+long: null
+lessons: []
+see:
+- delta-lake
+- data-product
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

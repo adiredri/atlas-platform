@@ -1,0 +1,23 @@
+id: source-system
+en: source system
+he: מערכת מקור
+kind: term
+domains:
+- sources
+tier: 1
+icon: null
+aliases:
+- מקור
+- source
+- source_system
+short: 'המערכת שיוצרת את הנתון במקור: מערכת פוליסות, שער תשלומים, CRM. הנתונים שלה לא נוצרו בשביל אנליטיקה,
+  ולכן הם מלוכלכים ולא יציבים.'
+long: null
+lessons: []
+see:
+- ingestion
+- data-contract
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

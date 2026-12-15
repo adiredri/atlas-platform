@@ -1,0 +1,25 @@
+id: great-expectations
+en: Great Expectations
+he: Great Expectations
+kind: tool
+domains:
+- quality
+tier: 2
+icon: null
+aliases:
+- GX
+- gx core
+- great_expectations
+short: 'ספריית Python לבדיקות איכות נתונים: מגדירים expectations, מריצים אותן ומקבלים דוח. הרעיון זהה
+  לבדיקות ב-dq/expectations.py. הפרויקט נשאר Apache 2.0, ו-Fivetran הודיעה במאי 2026 שתהיה הגורם המנהל
+  אותו.'
+long: null
+lessons: []
+see:
+- expectations
+- data-quality
+- soda
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

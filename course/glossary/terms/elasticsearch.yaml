@@ -1,0 +1,21 @@
+id: elasticsearch
+en: Elasticsearch
+he: Elasticsearch
+kind: tool
+domains:
+- storage
+tier: 3
+icon: elasticsearch
+aliases:
+- elastic
+- opensearch
+- ELK
+short: מנוע חיפוש ואנליטיקה על טקסט ולוגים. משמש לחיפוש חופשי ולניטור, פחות כמחסן נתונים עסקי.
+long: null
+lessons: []
+see:
+- observability-logs
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

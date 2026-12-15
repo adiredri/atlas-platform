@@ -1,0 +1,23 @@
+id: data-fabric
+en: Data Fabric
+he: Data Fabric
+kind: term
+domains:
+- architecture
+tier: 3
+icon: null
+aliases:
+- data fabric
+- fabric architecture
+- data_fabric
+short: שכבת חיבור וממשל שמאחדת נתונים ממקומות רבים באמצעות מטא-דאטה ואוטומציה. מושג שיווקי למחצה, שחופף
+  חלקית ל-Mesh.
+long: null
+lessons: []
+see:
+- data-mesh
+- catalog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,25 @@
+id: cloud-computing
+en: cloud computing
+he: מחשוב ענן
+kind: term
+domains:
+- foundations
+- cloud
+tier: 1
+icon: null
+aliases:
+- ענן
+- cloud
+- cloud_computing
+short: שכירת שרתים, אחסון ושירותים מנוהלים מספק חיצוני (Azure, AWS, GCP) ותשלום לפי שימוש, במקום לתחזק
+  חומרה בעצמך.
+long: null
+lessons: []
+see:
+- microsoft-azure
+- amazon-web-services
+- google-cloud-platform
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

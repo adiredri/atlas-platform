@@ -1,0 +1,21 @@
+id: polars
+en: Polars
+he: Polars
+kind: tool
+domains:
+- processing
+tier: 2
+icon: polars
+aliases:
+- פולארס
+short: ספריית DataFrame מהירה שנכתבה ב-Rust, עם הרצה עצלה ושימוש בכל הליבות. חלופה מודרנית ל-pandas על
+  מחשב אחד.
+long: null
+lessons: []
+see:
+- pandas
+- duckdb
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

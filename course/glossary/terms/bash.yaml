@@ -1,0 +1,25 @@
+id: bash
+en: Bash and shell
+he: Bash (שורת פקודה)
+kind: language
+domains:
+- languages
+- devops
+tier: 2
+icon: gnubash
+aliases:
+- shell
+- sh
+- zsh
+- סקריפט
+short: 'שפת הפקודות של לינוקס ו-macOS. משמשת לסקריפטים קצרים, אוטומציה ב-CI ועבודה מול שרתים. בפרויקט:
+  scripts/run_pipeline.sh.'
+long: null
+lessons: []
+see:
+- command-line
+- ci-cd
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

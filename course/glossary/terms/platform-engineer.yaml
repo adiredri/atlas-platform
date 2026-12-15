@@ -1,0 +1,25 @@
+id: platform-engineer
+en: Data Platform Engineer
+he: מהנדס/ת פלטפורמת נתונים
+kind: role
+domains:
+- roles
+- devops
+tier: 2
+icon: null
+aliases:
+- platform engineer
+- DataOps
+- DevOps
+- platform_engineer
+short: 'בונה את התשתית המשותפת שהצוותים משתמשים בה: סביבות, הרשאות, CI/CD, ניטור ועלויות. מתמקד בפלטפורמה
+  ולא בצנרת אחת.'
+long: null
+lessons: []
+see:
+- data-engineer
+- infrastructure-as-code
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

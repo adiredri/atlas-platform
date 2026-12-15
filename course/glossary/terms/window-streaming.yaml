@@ -1,0 +1,23 @@
+id: window-streaming
+en: windowing
+he: חלונות זמן בזרם
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- tumbling window
+- sliding window
+- session window
+- window_streaming
+short: 'חלוקת זרם אירועים לקטעי זמן לצורך צבירה: tumbling (קבועים), sliding (חופפים), session (לפי פעילות).'
+long: null
+lessons: []
+see:
+- stream-processing
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

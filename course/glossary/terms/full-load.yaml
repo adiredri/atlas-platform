@@ -1,0 +1,22 @@
+id: full-load
+en: full load
+he: טעינה מלאה
+kind: term
+domains:
+- ingestion
+tier: 1
+icon: null
+aliases:
+- full refresh
+- טעינה מלאה
+- full_load
+short: קליטה של כל הטבלה בכל פעם. פשוטה ובטוחה, אבל לא מתאימה כשהטבלה גדולה, ולא רואה מחיקות אלא אם משווים.
+long: null
+lessons: []
+see:
+- incremental-load
+- cdc
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,27 @@
+id: window-function
+en: window function
+he: פונקציית חלון
+kind: term
+domains:
+- processing
+- languages
+tier: 1
+icon: null
+aliases:
+- window
+- OVER
+- ROW_NUMBER
+- partition by
+- window_function
+short: 'פונקציית SQL שמחשבת על קבוצת שורות קשורות בלי לצמצם אותן: ROW_NUMBER, LAG, SUM OVER. בסיס לדדופליקציה
+  ולמגמות.'
+long: null
+lessons: []
+see:
+- sql
+- deduplication
+- qualify
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

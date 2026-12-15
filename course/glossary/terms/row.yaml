@@ -1,0 +1,21 @@
+id: row
+en: row (record)
+he: שורה (רשומה)
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- רשומה
+- record
+short: 'רשומה אחת בטבלה: למשל תשלום אחד, או סוכן אחד, עם ערך לכל עמודה.'
+long: null
+lessons: []
+see:
+- table
+- column
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

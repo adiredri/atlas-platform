@@ -1,0 +1,25 @@
+id: silver-layer
+en: Silver layer
+he: שכבת Silver
+kind: term
+domains:
+- architecture
+- storage
+tier: 1
+icon: null
+aliases:
+- silver
+- סילבר
+- silver_layer
+short: 'שכבה מנוקה: טיפוסים נכונים, כפילויות הוסרו, שורות פסולות בהסגר, ומפתחות מעוגנים. כאן נבנים הממדים
+  והעובדות.'
+long: null
+lessons: []
+see:
+- bronze-layer
+- gold-layer
+- quarantine
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

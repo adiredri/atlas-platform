@@ -1,0 +1,24 @@
+id: data-product
+en: data product
+he: מוצר נתונים
+kind: term
+domains:
+- architecture
+- governance
+tier: 2
+icon: null
+aliases:
+- מוצר דאטה
+- data_product
+short: 'ערכת נתונים שמטופלת כמוצר: יש לה בעלים, חוזה, SLA ותיעוד, ויש לה צרכנים שסומכים עליה. מושג מרכזי
+  ב-Data Mesh.'
+long: null
+lessons: []
+see:
+- data-mesh
+- data-contract
+- sla
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

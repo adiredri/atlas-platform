@@ -1,0 +1,25 @@
+id: metric-definition
+en: metric and KPI definition
+he: הגדרת מדד
+kind: term
+domains:
+- serving-bi
+tier: 2
+icon: null
+aliases:
+- KPI
+- measure
+- metric
+- מדד
+- metric_definition
+short: ניסוח מדויק של חישוב מדד (מה נכלל, באיזו גרנולריות, באיזה תאריך). חילוקי דעות על הגדרות הם מקור
+  מרכזי ל"המספרים לא מסתדרים".
+long: null
+lessons: []
+see:
+- semantic-layer
+- grain
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

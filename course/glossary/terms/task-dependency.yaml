@@ -1,0 +1,24 @@
+id: task-dependency
+en: task dependency
+he: תלות בין משימות
+kind: term
+domains:
+- orchestration
+tier: 1
+icon: null
+aliases:
+- depends_on
+- upstream
+- downstream
+- task_dependency
+short: 'כלל שאומר שמשימה B רצה רק אחרי ש-A הסתיימה (בהצלחה, או בכל מצב, לפי ההגדרה). בפרויקט: depends_on
+  ו-run_if.'
+long: null
+lessons: []
+see:
+- dag
+- orchestration
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

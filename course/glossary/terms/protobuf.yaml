@@ -1,0 +1,22 @@
+id: protobuf
+en: Protocol Buffers
+he: Protobuf
+kind: format
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- protobuf
+- proto
+- protocol buffers
+short: פורמט הסריאליזציה הבינארי של Google, מהיר וקומפקטי, עם סכמה בקובץ proto. נפוץ ב-gRPC ובשירותים.
+long: null
+lessons: []
+see:
+- apache-avro
+- serialization
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

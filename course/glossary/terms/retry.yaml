@@ -1,0 +1,23 @@
+id: retry
+en: retry
+he: ניסיון חוזר
+kind: term
+domains:
+- orchestration
+- ingestion
+tier: 1
+icon: null
+aliases:
+- retries
+- ניסיונות חוזרים
+short: 'הרצה חוזרת אוטומטית של משימה שנכשלה, בדרך כלל עם המתנה ביניהן. עובד רק אם המשימה אידמפוטנטית.
+  בפרויקט: max_retries ב-job.'
+long: null
+lessons: []
+see:
+- idempotency
+- orchestration
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

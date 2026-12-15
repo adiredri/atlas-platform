@@ -1,0 +1,25 @@
+id: driver-executor
+en: driver and executors
+he: Driver ו-Executors
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- driver
+- executor
+- worker
+- cluster
+- driver_executor
+short: ב-Spark ה-driver מתכנן ומתאם, וה-executors הם התהליכים שמבצעים את העבודה במקביל על חלקי הנתונים.
+  collect מושך הכול ל-driver, ולכן מסוכן.
+long: null
+lessons: []
+see:
+- apache-spark
+- distributed-computing
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

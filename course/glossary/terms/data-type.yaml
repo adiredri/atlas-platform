@@ -1,0 +1,24 @@
+id: data-type
+en: data type
+he: טיפוס נתונים
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- טיפוס
+- type
+- data_type
+short: 'סוג הערך שעמודה יכולה להכיל: מספר שלם, עשרוני, מחרוזת, תאריך, בוליאני. הטיפוס קובע אילו פעולות
+  מותרות.'
+long: null
+lessons: []
+see:
+- column
+- schema
+- casting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

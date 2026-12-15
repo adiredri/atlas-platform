@@ -1,0 +1,25 @@
+id: database
+en: database
+he: מסד נתונים
+kind: term
+domains:
+- foundations
+- storage
+tier: 1
+icon: null
+aliases:
+- DB
+- בסיס נתונים
+- דאטהבייס
+short: מערכת שמאחסנת נתונים בצורה מסודרת ומאפשרת לשאול אותם, לעדכן ולהגן עליהם. יש מסדים יחסיים (SQL),
+  מסמכים, גרפים ועוד.
+long: null
+lessons: []
+see:
+- relational-database
+- sql
+- nosql
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

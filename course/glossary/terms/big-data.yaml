@@ -1,0 +1,24 @@
+id: big-data
+en: big data
+he: ביג דאטה (נתוני עתק)
+kind: term
+domains:
+- foundations
+tier: 2
+icon: null
+aliases:
+- ביגדאטה
+- 3V
+- volume velocity variety
+- big_data
+short: נתונים שגדולים, מהירים או מגוונים מדי למחשב אחד או לכלים רגילים. היום לרוב מתכוונים פשוט לכל מה
+  שדורש מערכת מבוזרת.
+long: null
+lessons: []
+see:
+- distributed-computing
+- apache-spark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
