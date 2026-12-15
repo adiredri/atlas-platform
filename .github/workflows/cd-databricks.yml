@@ -3,18 +3,9 @@ name: CD - Deploy to Databricks
 # main      -> deploy the bundle to the dev target (skipped until Databricks secrets exist)
 # tag v*    -> deploy to prod, behind the "prod" GitHub Environment's required reviewers
 # manual    -> deploy dev and optionally seed data / run the pipeline end to end
-# paths-ignore applies to branch pushes only (GitHub ignores it for tag pushes), and keeps
-# the Data Atlas course/site work from triggering a bundle deploy.
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "course/**"
-      - "site/**"
-      - "tools/course_ci/**"
-      - "backend/**"
-      - "requirements-course.txt"
-      - ".github/workflows/course.yml"
     tags: ["v*"]
   workflow_dispatch:
     inputs:

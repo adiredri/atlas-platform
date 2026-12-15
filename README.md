@@ -1,4 +1,13 @@
-# Insurance Agent Commissions & Payments Platform
+# Data Atlas Platform: Insurance Agent Commissions & Payments
+
+> Part of **Data Atlas**: this repository is the data platform (PySpark, Delta, Databricks). The Hebrew learning site and course that teaches with it is [data-atlas](https://github.com/adiredri/data-atlas); its lessons link to the exact lines of this code (pinned by `platform.lock` over there).
+
+| | |
+|---|---|
+| Status | phases 0-7 done: medallion pipeline, incremental and idempotent loads, Lakeflow pipeline, governance, monitoring, daily multi-source orchestration |
+| Runs on | Databricks Free Edition (serverless), deployed by GitHub Actions; Azure Terraform is written but not applied |
+| Version | see [`CHANGELOG.md`](CHANGELOG.md) and [`docs/VERSIONING.md`](docs/VERSIONING.md) |
+| Rules for Claude | [`CLAUDE.md`](CLAUDE.md) |
 
 A production-shaped lakehouse pipeline that simulates and processes commission
 payments for an insurance company's independent sales agents — new business
@@ -62,11 +71,7 @@ infra/terraform/              # Azure resources: ADLS Gen2, Databricks workspace
 docker/                       # local dev environment (avoids Windows/Spark friction entirely)
 tests/unit/                   # pytest — generator business rules + transformation logic
 docs/                         # architecture, ERD, data dictionary, ADRs
-.github/workflows/            # CI, CD-Databricks, CD-Terraform, course content, site, hub
-course/                       # Data Atlas content: lessons, glossary, problems, org map (Hebrew)
-tools/course_ci/              # validators and builder for the course content
-site/                         # Data Atlas web app (React, Vite), see site/README.md
-backend/                      # Supabase schema, RLS policies, Edge Functions for the site
+.github/workflows/            # CI, CD-Databricks, CD-Terraform
 ```
 
 ## Getting started
@@ -237,7 +242,7 @@ applied, since Azure requires a paid subscription:
 
 - [`docs/daily_operations_he.md`](docs/daily_operations_he.md) (Hebrew): how the daily
   system works, how to replay a day or a range, what to do when a run fails.
-- [`docs/adr`](docs/adr): the architecture decision records (pipeline, course platform and site), each with options and trade-offs.
+- [`docs/adr`](docs/adr): the architecture decision records of the platform (0001-0014), each with options and trade-offs. Decisions about the learning site are in the Data Atlas repository.
 - [`docs/interview_prep_he.md`](docs/interview_prep_he.md) (Hebrew): interview questions from
   Data Engineer to Head of Data, answered with this project, plus STAR stories and a glossary.
 - [`docs/setup_databricks_free_edition.md`](docs/setup_databricks_free_edition.md) (Hebrew):
@@ -245,11 +250,11 @@ applied, since Azure requires a paid subscription:
 
 ## Data Atlas (the learning site)
 
-This repo is also the case study of a Hebrew learning site for the whole data world, built on top of it:
-lessons that link to real code in this repo, a glossary, SQL and Python practice, an interview room and a
-project hub generated from the code. The content checks (`python -m tools.course_ci validate --enforce-coverage`)
-fail when a lesson points to code that moved, and require every significant repo file to be covered by a lesson.
-See [`site/README.md`](site/README.md) and [`course/AUTHORING.md`](course/AUTHORING.md).
+The learning site lives in its own repository, [data-atlas](https://github.com/adiredri/data-atlas) (ADR 0022 there explains the split):
+Hebrew lessons that link to real code in this repo, a glossary, SQL and Python practice, an interview room and a project hub
+generated from this code. Its checks fail when a lesson points to code that moved, and require every significant file
+here (`src/`, `jobs/`, `resources/`, `sql/`, `docs/adr/`, `infra/terraform/`, the CI/CD workflows ...) to be covered by a lesson.
+So when you rename or add such a file, expect a "bump platform pin" pull request over there that says which lessons to update.
 
 ## License
 

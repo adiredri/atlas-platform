@@ -59,13 +59,3 @@ htmlcov/
 dist/
 build/
 spark-warehouse/
-
-## Data Atlas site
-site/node_modules/
-site/dist/
-site/test-results/
-site/playwright-report/
-site/.vercel/
-site/public/content/
-site/public/engines/
-site/.cache/

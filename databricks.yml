@@ -17,15 +17,6 @@ bundle:
 include:
   - resources/*.yml
 
-# The Data Atlas learning site (course/, site/, tools/course_ci/, backend/) lives in this repo but is
-# not part of the deployed bundle: keep it out of the workspace file sync.
-sync:
-  exclude:
-    - course/**
-    - site/**
-    - tools/course_ci/**
-    - backend/**
-
 artifacts:
   commissions_wheel:
     type: whl
