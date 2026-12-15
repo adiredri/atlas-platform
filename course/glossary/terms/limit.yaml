@@ -1,0 +1,21 @@
+id: limit
+en: LIMIT
+he: הגבלת שורות
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- limit
+- top
+- fetch first
+short: הסעיף שחותך את התוצאה ל-N שורות. בלי ORDER BY הוא מחזיר שורות שרירותיות.
+long: null
+lessons: []
+see:
+- order-by
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

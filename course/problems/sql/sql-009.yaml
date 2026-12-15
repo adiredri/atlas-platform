@@ -1,0 +1,48 @@
+id: sql-009
+lang: sql
+title_he: שמות פרטיים שמתחילים ב-S
+difficulty: easy
+topics:
+- like-operator
+- string-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו את agent_id ו-first_name של סוכנים שהשם הפרטי שלהם מתחיל באות S.
+starter: |
+  SELECT agent_id, first_name
+  FROM agents;
+hints:
+- צריך חיפוש תבנית בטקסט.
+- האופרטור הוא LIKE, ו-% מייצג כל מספר תווים.
+- 'הצורה: WHERE first_name LIKE ''S%'''
+solution: |
+  SELECT agent_id, first_name
+  FROM agents
+  WHERE first_name LIKE 'S%';
+expected:
+  columns:
+  - agent_id
+  - first_name
+  rows:
+  - - AGT008
+    - Shira
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 3
+  message_he: קיבלתם יותר מדי שורות. התבנית צריכה להתחיל ב-S ולא להכיל אותו בכל מקום.
+explanation: '% מייצג כל מספר תווים, ו-_ מייצג תו אחד. ב-SQLite LIKE אינו רגיש לאותיות, ובמנועים אחרים הוא כן. לא
+  כדאי להסתמך על זה.'
+interviewer_checks: בודקים שהמועמד מכיר את התווים הכלליים, ויודע שרגישות לאותיות משתנה בין מנועים.
+spark_note: ב-Spark SQL LIKE רגיש לאותיות. לחיפוש לא רגיש משתמשים ב-ILIKE או ב-lower().
+lessons:
+- m20-l5
+verified: '2026-12-15'
+status: ready

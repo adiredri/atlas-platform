@@ -1,0 +1,68 @@
+id: sql-018
+lang: sql
+title_he: מוצרים עם פרמיה ממוצעת גבוהה
+difficulty: medium
+topics:
+- having
+- where-clause
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: מבין הפוליסות בסטטוס Active, החזירו את המוצרים (product_id) שהפרמיה הממוצעת שלהם גבוהה מ-1900, יחד עם הממוצע
+  בעמודה avg_premium (מעוגל לספרה אחת). מיינו לפי product_id.
+starter: |
+  SELECT product_id, ROUND(AVG(annual_premium), 1) AS avg_premium
+  FROM policies
+  GROUP BY product_id
+  ORDER BY product_id;
+hints:
+- 'שני סינונים: אחד על שורות ואחד על קבוצות.'
+- הסטטוס הולך ל-WHERE, והממוצע ל-HAVING.
+- 'הצורה: WHERE policy_status = ''Active'' ... HAVING AVG(annual_premium) > 1900'
+solution: |
+  SELECT product_id,
+         ROUND(AVG(annual_premium), 1) AS avg_premium
+  FROM policies
+  WHERE policy_status = 'Active'
+  GROUP BY product_id
+  HAVING AVG(annual_premium) > 1900
+  ORDER BY product_id;
+expected:
+  columns:
+  - product_id
+  - avg_premium
+  rows:
+  - - HLTH
+    - 2355.4
+  - - HOME
+    - 1955.0
+  - - LTERM
+    - 1968.6
+  - - LWHOLE
+    - 4930.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 7
+  message_he: אף מוצר לא סונן. חסר תנאי HAVING על הממוצע.
+- when:
+    type: cell
+    key_col: product_id
+    key: AUTO
+    col: avg_premium
+    equals: 1833.3
+  message_he: המוצר AUTO לא צריך להופיע, כי הממוצע שלו נמוך מ-1900.
+explanation: 'שני סוגי סינון באותה שאילתה: WHERE על שורות לפני הקיבוץ, HAVING על קבוצות אחריו. שינוי הסדר משנה את
+  התוצאה.'
+interviewer_checks: בודקים שהמועמד מנמק למה הסטטוס ב-WHERE והממוצע ב-HAVING, ולא להפך.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l2
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,196 @@
+id: sql-013
+lang: sql
+title_he: רמת פרמיה לכל פוליסה פעילה
+difficulty: medium
+topics:
+- case-expression
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: 'לכל פוליסה בסטטוס Active החזירו policy_id, annual_premium ועמודה premium_band: low אם הפרמיה קטנה מ-1000,
+  mid אם היא מ-1000 ועד פחות מ-2500, ו-high אחרת. מיינו לפי policy_id.'
+starter: |
+  SELECT policy_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active'
+  ORDER BY policy_id;
+hints:
+- צריך ערך שונה לפי טווח, וזה תפקיד של CASE.
+- CASE WHEN תנאי THEN ערך ... ELSE ערך END, ואחריו כינוי.
+- 'התנאים נבדקים לפי הסדר. התחילו מהקטן: WHEN annual_premium < 1000 THEN ''low''.'
+solution: |
+  SELECT policy_id,
+         annual_premium,
+         CASE
+           WHEN annual_premium < 1000 THEN 'low'
+           WHEN annual_premium < 2500 THEN 'mid'
+           ELSE 'high'
+         END AS premium_band
+  FROM policies
+  WHERE policy_status = 'Active'
+  ORDER BY policy_id;
+expected:
+  columns:
+  - policy_id
+  - annual_premium
+  - premium_band
+  rows:
+  - - POL0001
+    - 1170.0
+    - mid
+  - - POL0002
+    - 2510.0
+    - high
+  - - POL0003
+    - 2250.0
+    - mid
+  - - POL0004
+    - 2210.0
+    - mid
+  - - POL0005
+    - 2840.0
+    - high
+  - - POL0006
+    - 1950.0
+    - mid
+  - - POL0007
+    - 1320.0
+    - mid
+  - - POL0008
+    - 1000.0
+    - mid
+  - - POL0009
+    - 2340.0
+    - mid
+  - - POL0010
+    - 2640.0
+    - high
+  - - POL0011
+    - 2410.0
+    - mid
+  - - POL0012
+    - 2710.0
+    - high
+  - - POL0013
+    - 400.0
+    - low
+  - - POL0014
+    - 3250.0
+    - high
+  - - POL0015
+    - 3350.0
+    - high
+  - - POL0016
+    - 530.0
+    - low
+  - - POL0018
+    - 1770.0
+    - mid
+  - - POL0021
+    - 640.0
+    - low
+  - - POL0022
+    - 4820.0
+    - high
+  - - POL0023
+    - 2090.0
+    - mid
+  - - POL0025
+    - 1870.0
+    - mid
+  - - POL0026
+    - 1150.0
+    - mid
+  - - POL0027
+    - 890.0
+    - low
+  - - POL0029
+    - 220.0
+    - low
+  - - POL0030
+    - 3420.0
+    - high
+  - - POL0032
+    - 2310.0
+    - mid
+  - - POL0033
+    - 2010.0
+    - mid
+  - - POL0034
+    - 1590.0
+    - mid
+  - - POL0036
+    - 1790.0
+    - mid
+  - - POL0037
+    - 1840.0
+    - mid
+  - - POL0038
+    - 1580.0
+    - mid
+  - - POL0039
+    - 1760.0
+    - mid
+  - - POL0040
+    - 320.0
+    - low
+  - - POL0043
+    - 2300.0
+    - mid
+  - - POL0044
+    - 230.0
+    - low
+  - - POL0045
+    - 1470.0
+    - mid
+  - - POL0046
+    - 2620.0
+    - high
+  - - POL0047
+    - 2100.0
+    - mid
+  - - POL0048
+    - 2360.0
+    - mid
+  - - POL0049
+    - 2670.0
+    - high
+  - - POL0050
+    - 1790.0
+    - mid
+  - - POL0051
+    - 1680.0
+    - mid
+  - - POL0052
+    - 2500.0
+    - high
+  - - POL0053
+    - 2530.0
+    - high
+  - - POL0054
+    - 5040.0
+    - high
+  - - POL0056
+    - 2090.0
+    - mid
+  - - POL0058
+    - 1270.0
+    - mid
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: has_nulls
+    col: premium_band
+  message_he: יש שורות בלי ערך ברמה. הוסיפו ELSE ל-CASE.
+explanation: CASE בודק את התנאים לפי הסדר ועוצר בראשון שמתקיים, ולכן אין צורך לכתוב גם את הגבול התחתון.
+interviewer_checks: בודקים שהמועמד מבין שהסדר חשוב ושהוא לא שוכח ELSE (שבלעדיו מתקבל NULL).
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l7
+verified: '2026-12-15'
+status: ready

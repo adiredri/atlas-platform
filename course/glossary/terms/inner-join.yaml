@@ -1,0 +1,21 @@
+id: inner-join
+en: INNER JOIN
+he: צירוף פנימי
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- inner join
+- join
+short: צירוף שמחזיר רק שורות שיש להן התאמה בשתי הטבלאות. שורה בלי התאמה נעלמת.
+long: null
+lessons: []
+see:
+- join
+- left-join
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

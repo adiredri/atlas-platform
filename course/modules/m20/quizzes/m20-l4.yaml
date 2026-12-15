@@ -1,0 +1,38 @@
+lesson: m20-l4
+questions:
+- id: q1
+  q: מה מחזירה השאילתה `SELECT * FROM agents WHERE email = NULL`?
+  options:
+  - text: את הסוכנים בלי אימייל.
+    correct: false
+    explain: זה מה שרוצים, אבל = NULL אף פעם לא נותן אמת. התוצאה ריקה.
+  - text: תוצאה ריקה, בלי שגיאה.
+    correct: true
+    explain: נכון. השוואה עם NULL נותנת לא-ידוע, ו-WHERE משאיר רק אמת.
+  - text: שגיאת תחביר.
+    correct: false
+    explain: 'השאילתה חוקית. זה מה שהופך אותה למסוכנת: היא פשוט לא עובדת.'
+- id: q2
+  q: סוכן עם `termination_date` ריק. האם `WHERE termination_date <> '2026-08-31'` יכלול אותו?
+  options:
+  - text: כן, כי ריק שונה מהתאריך.
+    correct: false
+    explain: ריק אינו ערך. ההשוואה נותנת לא-ידוע, ולכן השורה מסוננת.
+  - text: לא, השורה תיפול מהתוצאה.
+    correct: true
+    explain: נכון. מי שרוצה גם סוכנים בלי תאריך צריך להוסיף OR termination_date IS NULL.
+  - text: תהיה שגיאה בגלל הריק.
+    correct: false
+    explain: אין שגיאה. השורה פשוט לא אמת.
+- id: q3
+  q: מה COALESCE(email, 'no-email') עושה?
+  options:
+  - text: מוחק שורות בלי אימייל.
+    correct: false
+    explain: הוא לא מוחק שורות. הוא מחליף ערך בתוצאה.
+  - text: מחזיר את הערך הראשון שאינו NULL מהרשימה.
+    correct: true
+    explain: נכון. אם יש אימייל מחזירים אותו, ואחרת את הערך החלופי.
+  - text: משווה את האימייל לטקסט no-email.
+    correct: false
+    explain: זו לא השוואה אלא בחירת ערך.

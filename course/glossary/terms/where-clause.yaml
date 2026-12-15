@@ -1,0 +1,21 @@
+id: where-clause
+en: WHERE
+he: סינון שורות
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- where
+- filter
+short: הסעיף שמשאיר רק את השורות שמקיימות תנאי. הוא רץ לפני החישובים ולכן חוסך עבודה.
+long: null
+lessons: []
+see:
+- select
+- 'null'
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

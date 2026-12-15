@@ -1,0 +1,38 @@
+lesson: m21-l5
+questions:
+- id: q1
+  q: למה בצירוף עצמי חייבים כינויים שונים לשני העותקים?
+  options:
+  - text: כדי שהמנוע ידע לאיזה עותק שייכת כל עמודה.
+    correct: true
+    explain: 'נכון. בלי כינוי, agents.agent_id לא ברור: של הסוכן או של המנהל.'
+  - text: כי SQL לא מאפשר להזכיר טבלה פעמיים.
+    correct: false
+    explain: הוא מאפשר, אבל חייבים כינוי שונה לכל הופעה.
+  - text: כדי שהשאילתה תרוץ מהר יותר.
+    correct: false
+    explain: הכינוי לא משפיע על מהירות.
+- id: q2
+  q: איזה צירוף שומר גם סוכן בלי מנהל?
+  options:
+  - text: INNER JOIN.
+    correct: false
+    explain: הוא מוריד סוכן שאין לו מנהל.
+  - text: LEFT JOIN מהסוכן אל המנהל.
+    correct: true
+    explain: נכון. לסוכנים העליונים upline_name יהיה NULL, והם נשארים.
+  - text: CROSS JOIN.
+    correct: false
+    explain: מכפלה קרטזית, לא קשר.
+- id: q3
+  q: מתי אפשר להימנע מצירוף עצמי?
+  options:
+  - text: כשרק סופרים או מקבצים לפי עמודת הקשר, כמו upline_agent_id.
+    correct: true
+    explain: נכון. אין צורך בנתוני המנהל עצמו, ולכן מספיק GROUP BY על העמודה.
+  - text: אף פעם, אי אפשר לדעת מי המנהל בלי צירוף.
+    correct: false
+    explain: אפשר לקבץ ישירות לפי המזהה.
+  - text: כשהטבלה קטנה מאוד בלבד.
+    correct: false
+    explain: גודל הטבלה אינו הקריטריון.

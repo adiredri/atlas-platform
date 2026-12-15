@@ -1,0 +1,54 @@
+id: sql-006
+lang: sql
+title_he: שלוש הפוליסות הגדולות עם שובר שוויון
+difficulty: medium
+topics:
+- order-by
+- limit
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו את policy_id ו-annual_premium של שלוש הפוליסות הפעילות עם הפרמיה השנתית הגבוהה ביותר. אם לשתי פוליסות
+  אותה פרמיה, הקטנה יותר לפי policy_id באה קודם.
+starter: |
+  SELECT policy_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active';
+hints:
+- צריך מיון לפי פרמיה, מהגבוהה לנמוכה.
+- ORDER BY מקבל כמה עמודות, מופרדות בפסיק. העמודה השנייה פועלת רק כששתי שורות שוות בראשונה.
+- ORDER BY annual_premium DESC, policy_id ואז LIMIT 3.
+solution: |
+  SELECT policy_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active'
+  ORDER BY annual_premium DESC, policy_id
+  LIMIT 3;
+expected:
+  columns:
+  - policy_id
+  - annual_premium
+  rows:
+  - - POL0054
+    - 5040.0
+  - - POL0022
+    - 4820.0
+  - - POL0030
+    - 3420.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: order_only
+  message_he: הפוליסות נכונות אבל הסדר שונה. בדקו את כיוון המיון ואת שובר השוויון לפי policy_id.
+explanation: שובר שוויון הופך את התוצאה לדטרמיניסטית. בלעדיו, שתי הרצות יכולות להחזיר פוליסות שונות כשיש שוויון.
+interviewer_checks: מחפשים ידיעה שמיון בלי שובר שוויון אינו דטרמיניסטי, ושזה קריטי בעמוד תוצאות ובדוחות שחוזרים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l3
+verified: '2026-12-15'
+status: ready

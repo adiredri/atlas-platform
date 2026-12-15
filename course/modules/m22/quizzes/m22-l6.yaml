@@ -1,0 +1,38 @@
+lesson: m22-l6
+questions:
+- id: q1
+  q: מה ייתן `SUM(x) OVER (ORDER BY d)` לעומת `SUM(x) OVER ()`?
+  options:
+  - text: הראשון נותן סכום מצטבר לפי הסדר, והשני סכום כולל זהה בכל שורה.
+    correct: true
+    explain: נכון. ORDER BY בתוך חלון הופך את הסכום למצטבר.
+  - text: שניהם נותנים סכום כולל.
+    correct: false
+    explain: ORDER BY משנה את משמעות החלון.
+  - text: הראשון נכשל.
+    correct: false
+    explain: הוא חוקי ושימושי.
+- id: q2
+  q: מה מחזיר LAG(total) בשורה הראשונה בחלון?
+  options:
+  - text: '0.'
+    correct: false
+    explain: אין ערך קודם, ולכן לא אפס.
+  - text: NULL, כי אין שורה קודמת.
+    correct: true
+    explain: נכון. אפשר להגדיר ערך ברירת מחדל כפרמטר שלישי.
+  - text: שגיאה.
+    correct: false
+    explain: אין שום שגיאה כאן.
+- id: q3
+  q: מדוע חשוב שובר שוויון בסכום מצטבר על תאריכים?
+  options:
+  - text: כי שורות עם אותו תאריך יכולות להיספר בסדר שרירותי ולתת סכומים לא יציבים.
+    correct: true
+    explain: נכון. בשוויון בעמודת המיון, הסכום המצטבר של שורות שוות לא מוגדר.
+  - text: כי SUM דורש שני תנאי מיון.
+    correct: false
+    explain: אין דרישה כזו.
+  - text: כי תאריכים הם טקסט.
+    correct: false
+    explain: הבעיה היא שוויון, לא טיפוס.

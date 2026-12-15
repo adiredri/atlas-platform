@@ -1,0 +1,49 @@
+id: sql-021
+lang: sql
+title_he: סוכנים בלי אף פוליסה
+difficulty: medium
+topics:
+- left-join
+- anti-join
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו את agent_id ו-first_name של סוכנים שאין להם אף פוליסה בטבלה policies.
+starter: |
+  SELECT a.agent_id, a.first_name
+  FROM agents a
+  JOIN policies p ON p.agent_id = a.agent_id;
+hints:
+- INNER JOIN מוריד בדיוק את הסוכנים שמחפשים.
+- LEFT JOIN שומר את כל הסוכנים, ובשורה ללא התאמה עמודות הפוליסה הן NULL.
+- WHERE p.policy_id IS NULL אחרי LEFT JOIN.
+solution: |
+  SELECT a.agent_id, a.first_name
+  FROM agents a
+  LEFT JOIN policies p ON p.agent_id = a.agent_id
+  WHERE p.policy_id IS NULL;
+expected:
+  columns:
+  - agent_id
+  - first_name
+  rows:
+  - - AGT006
+    - Yossi
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 0
+  message_he: אין תוצאות. INNER JOIN מוריד את הסוכנים בלי פוליסות. השתמשו ב-LEFT JOIN.
+explanation: 'זה Anti-join: LEFT JOIN ואחריו בדיקת NULL בצד הימני. הדפוס הזה הוא הבסיס לכל בדיקת פער בין שתי מערכות.'
+interviewer_checks: מחפשים הבנה של Anti-join, ושהמועמד מכיר גם NOT EXISTS כחלופה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks. ב-Spark יש גם LEFT ANTI JOIN.
+lessons:
+- m21-l4
+verified: '2026-12-15'
+status: ready

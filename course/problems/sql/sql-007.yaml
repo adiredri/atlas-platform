@@ -1,0 +1,52 @@
+id: sql-007
+lang: sql
+title_he: סוכנים בלי אימייל
+difficulty: easy
+topics:
+- 'null'
+- where-clause
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו את agent_id ו-first_name של סוכנים שאין להם אימייל (הערך חסר).
+starter: |
+  SELECT agent_id, first_name
+  FROM agents
+  WHERE email = NULL;
+hints:
+- הרצה של השאילתה ההתחלתית מחזירה 0 שורות. למה?
+- אי אפשר להשוות ל-NULL עם =. ההשוואה נותנת לא-ידוע, ו-WHERE משאיר רק אמת.
+- השתמשו ב-IS NULL.
+solution: |
+  SELECT agent_id, first_name
+  FROM agents
+  WHERE email IS NULL;
+expected:
+  columns:
+  - agent_id
+  - first_name
+  rows:
+  - - AGT006
+    - Yossi
+  - - AGT010
+    - Rotem
+  - - AGT014
+    - Roni
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 0
+  message_he: אף שורה לא חזרה. ההשוואה = NULL אף פעם לא אמת. השתמשו ב-IS NULL.
+explanation: NULL הוא ערך חסר, לא ערך. לכן בודקים אותו עם IS NULL, לא עם =.
+interviewer_checks: בודקים שהמועמד מסביר מדוע = NULL אינו אמת ושהוא מכיר IS NULL ו-IS NOT NULL.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l4
+verified: '2026-12-15'
+status: ready

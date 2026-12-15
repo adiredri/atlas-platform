@@ -1,0 +1,84 @@
+id: sql-022
+lang: sql
+title_he: מספר פוליסות לכל סוכן, כולל אפס
+difficulty: medium
+topics:
+- left-join
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו לכל אחד מ-14 הסוכנים את agent_id ואת מספר הפוליסות שלו בעמודה policies, גם אם הוא אפס. מיינו לפי
+  agent_id.
+starter: |
+  SELECT a.agent_id, COUNT(*) AS policies
+  FROM agents a
+  JOIN policies p ON p.agent_id = a.agent_id
+  GROUP BY a.agent_id
+  ORDER BY a.agent_id;
+hints:
+- צריך את כל הסוכנים, ולכן LEFT JOIN.
+- COUNT(*) סופר שורות, גם שורה שנוצרה מהצד השמאלי בלבד.
+- COUNT(p.policy_id) מדלג על NULL ולכן נותן 0.
+solution: |
+  SELECT a.agent_id,
+         COUNT(p.policy_id) AS policies
+  FROM agents a
+  LEFT JOIN policies p ON p.agent_id = a.agent_id
+  GROUP BY a.agent_id
+  ORDER BY a.agent_id;
+expected:
+  columns:
+  - agent_id
+  - policies
+  rows:
+  - - AGT001
+    - 5
+  - - AGT002
+    - 6
+  - - AGT003
+    - 5
+  - - AGT004
+    - 5
+  - - AGT005
+    - 5
+  - - AGT006
+    - 0
+  - - AGT007
+    - 5
+  - - AGT008
+    - 4
+  - - AGT009
+    - 6
+  - - AGT010
+    - 3
+  - - AGT011
+    - 4
+  - - AGT012
+    - 3
+  - - AGT013
+    - 3
+  - - AGT014
+    - 4
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: AGT006
+    col: policies
+    equals: 1
+  message_he: לסוכן AGT006 אין פוליסות, אבל קיבל 1. COUNT(*) סופר את שורת ה-LEFT JOIN. ספרו עמודה מהצד הימני.
+explanation: COUNT(עמודה מהצד הימני) נותן 0 לסוכן בלי פוליסות, ואילו COUNT(*) היה נותן 1. זו אחת הטעויות הנפוצות
+  ביותר.
+interviewer_checks: בודקים שהמועמד מבדיל בין COUNT(*) ל-COUNT(עמודה) אחרי LEFT JOIN.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l4
+verified: '2026-12-15'
+status: ready
