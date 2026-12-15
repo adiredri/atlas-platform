@@ -1,0 +1,21 @@
+id: sampling
+en: Sampling
+he: דגימה
+kind: term
+domains:
+- languages
+tier: 3
+icon: null
+aliases:
+- sample
+- tablesample
+- random sample
+short: בחירת חלק מהשורות לבדיקה או פיתוח. דגימה דטרמיניסטית נגזרת ממפתח, ולכן חוזרת על עצמה בין ריצות.
+long: null
+lessons: []
+see:
+- data-profiling
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

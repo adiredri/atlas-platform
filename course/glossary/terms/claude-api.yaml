@@ -1,0 +1,24 @@
+id: claude-api
+en: Claude API
+he: Claude API
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- anthropic api
+- messages api
+short: הגישה הישירה למודלי Claude מהקוד שלכם. אתם כותבים בעצמכם את לולאת הכלים, או משתמשים בספרייה שעושה
+  זאת.
+long: null
+lessons:
+- m45-l1
+see:
+- claude-agent-sdk
+- token
+- tool-use
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

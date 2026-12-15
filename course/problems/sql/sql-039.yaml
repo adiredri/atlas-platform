@@ -1,0 +1,89 @@
+id: sql-039
+lang: sql
+title_he: הגרסה האחרונה של כל תשלום
+difficulty: hard
+topics:
+- deduplication
+- window-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'בטבלה payments_raw יש כמה גרסאות לאותו payment_id. החזירו את הגרסה האחרונה של כל תשלום לפי updated_at,
+  ובשוויון לפי source_file הגדול יותר: payment_id, net_payment_amount, payment_status. מיינו לפי payment_id.'
+starter: |
+  SELECT payment_id, net_payment_amount, payment_status
+  FROM payments_raw
+  ORDER BY payment_id;
+hints:
+- זה אותו דפוס של 'שורה אחת לכל קבוצה', על מפתח payment_id.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC, source_file DESC).'
+- בשוויון ב-updated_at מכריע source_file. בלי זה התוצאה אינה דטרמיניסטית.
+solution: |
+  WITH ranked AS (
+    SELECT payment_id, net_payment_amount, payment_status,
+           ROW_NUMBER() OVER (
+             PARTITION BY payment_id
+             ORDER BY updated_at DESC, source_file DESC
+           ) AS rn
+    FROM payments_raw
+  )
+  SELECT payment_id, net_payment_amount, payment_status
+  FROM ranked
+  WHERE rn = 1
+  ORDER BY payment_id;
+expected:
+  columns:
+  - payment_id
+  - net_payment_amount
+  - payment_status
+  rows:
+  - - PAY-2026-11-001
+    - 1966.25
+    - HELD
+  - - PAY-2026-11-003
+    - 4792.11
+    - PAID
+  - - PAY-2026-11-004
+    - 140.0
+    - PAID
+  - - PAY-2026-11-005
+    - 336.0
+    - PAID
+  - - PAY-2026-11-006
+    - 310.0
+    - PAID
+  - - PAY-2026-11-008
+    - 25.4
+    - PAID
+  - - PAY-2026-11-009
+    - 501.26
+    - PAID
+  - - PAY-2026-11-013
+    - 167.64
+    - PAID
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 9
+  message_he: קיבלתם יותר משורה לתשלום. סננו על הגרסה האחרונה בלבד.
+- when:
+    type: cell
+    key_col: payment_id
+    key: PAY-2026-11-004
+    col: net_payment_amount
+    equals: 100
+  message_he: בשוויון ב-updated_at בחרתם את source_file הקטן. הנכון הוא הגדול יותר.
+explanation: 'זה בדיוק מה שעושה conform_and_dedup בקוד של הפרויקט: חלון לפי מפתח, מיון לפי זמן קליטה ואז שם הקובץ,
+  ובחירת הראשון.'
+interviewer_checks: מחפשים שובר שוויון דטרמיניסטי והסבר למה הוא חשוב לאידמפוטנטיות של טעינה חוזרת.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks. ב-Databricks אפשר עם QUALIFY.
+lessons:
+- m22-l7
+verified: '2026-12-15'
+status: ready

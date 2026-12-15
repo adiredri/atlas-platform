@@ -1,0 +1,23 @@
+id: auto-mode
+en: Auto mode
+he: מצב אוטומטי
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- auto mode
+- classifier
+short: מצב הרשאות שבו מודל מסווג נפרד בודק פעולות לפני ההרצה וחוסם את אלה שנראות מסוכנות, כמו פריסה לפרודקשן
+  או push בכוח.
+long: null
+lessons:
+- m45-l3
+see:
+- permission-mode
+- human-in-the-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,24 @@
+id: claude-code
+en: Claude Code
+he: Claude Code (סוכן קוד)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- claude code
+- קלוד קוד
+short: 'סוכן שעובד על קוד: קורא את הריפו, עורך קבצים, מריץ פקודות ובדיקות ופותח PR-ים. זמין בטרמינל, ב-IDE,
+  בדסקטופ ובווב, כולם על אותו מנוע.'
+long: null
+lessons:
+- m45-l1
+see:
+- claude-agent-sdk
+- surface
+- claude-md
+in_project: true
+used_by_site: false
+status: ready
+verified: '2026-12-15'

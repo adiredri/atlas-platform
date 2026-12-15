@@ -1,0 +1,38 @@
+lesson: m24-l3
+questions:
+- id: q1
+  q: מה קורה לסכום כשמצרפים טבלה עם כמה שורות לכל מפתח ואז מסכמים?
+  options:
+  - text: כל ערך נספר כמספר השורות התואמות, והסכום מנופח.
+    correct: true
+    explain: נכון. זו הכפלת שורות (fan-out), והפתרון הוא לסכם כל צד לפני הצירוף.
+  - text: הסכום נשאר זהה.
+    correct: false
+    explain: הוא משתנה כשיש יותר משורה אחת לכל מפתח.
+  - text: השאילתה נכשלת.
+    correct: false
+    explain: אין שגיאה, והתוצאה פשוט שגויה.
+- id: q2
+  q: מה יתרון EXISTS על צירוף כשצריך רק לדעת אם יש התאמה?
+  options:
+  - text: הוא לא מכפיל שורות, ומפסיק בהתאמה הראשונה.
+    correct: true
+    explain: נכון. ולכן אין צורך ב-DISTINCT אחריו.
+  - text: הוא מחזיר עמודות מהטבלה השנייה.
+    correct: false
+    explain: הוא לא מחזיר עמודות משם.
+  - text: הוא תמיד איטי יותר.
+    correct: false
+    explain: בדרך כלל הוא מהיר יותר או שווה.
+- id: q3
+  q: מתי צירוף broadcast עדיף?
+  options:
+  - text: כשצד אחד קטן מספיק כדי לשדר אותו לכל המכונות ולחסוך shuffle.
+    correct: true
+    explain: נכון. הסף ב-Spark ברירת מחדל קטן, והמנוע מחליט לפי גודל משוער.
+  - text: כשהטבלאות גדולות באותה מידה.
+    correct: false
+    explain: אז בדרך כלל נבחר sort-merge join.
+  - text: כשאין מפתח צירוף.
+    correct: false
+    explain: בלי מפתח זה צירוף מכפלה, וזה בעיה אחרת.

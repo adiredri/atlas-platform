@@ -1,0 +1,231 @@
+id: sql-062
+lang: sql
+title_he: עמלות והחזרים לכל פוליסה בלי הכפלה
+difficulty: hard
+topics:
+- fan-out
+- cte
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: לכל פוליסה שיש לה עסקאות עמלה, החזירו policy_id, gross (סכום commission_amount) ו-chargeback_total (סכום
+  chargeback_amount, 0 כשאין החזרים), שניהם מעוגלים ל-2 ספרות. סכמו כל טבלה בנפרד לפני הצירוף כדי לא להכפיל. ממוינות
+  לפי policy_id.
+starter: |
+  WITH g AS (
+    -- סכמו עמלות לכל פוליסה
+  ),
+  c AS (
+    -- סכמו החזרים לכל פוליסה
+  )
+  SELECT g.policy_id, g.gross, COALESCE(c.chargeback_total, 0) AS chargeback_total
+  FROM g LEFT JOIN c ON c.policy_id = g.policy_id
+  ORDER BY g.policy_id;
+hints:
+- שני סיכומים נפרדים, ורק אז צירוף.
+- 'g: SUM(commission_amount), c: SUM(chargeback_amount), שניהם GROUP BY policy_id.'
+- ROUND(SUM(...), 2) בשני ה-CTE, ו-COALESCE על החזרים.
+solution: |
+  WITH g AS (
+    SELECT policy_id, ROUND(SUM(commission_amount), 2) AS gross
+    FROM commission_transactions
+    GROUP BY policy_id
+  ),
+  c AS (
+    SELECT policy_id, ROUND(SUM(chargeback_amount), 2) AS chargeback_total
+    FROM chargebacks
+    GROUP BY policy_id
+  )
+  SELECT g.policy_id, g.gross, COALESCE(c.chargeback_total, 0) AS chargeback_total
+  FROM g LEFT JOIN c ON c.policy_id = g.policy_id
+  ORDER BY g.policy_id;
+expected:
+  columns:
+  - policy_id
+  - gross
+  - chargeback_total
+  rows:
+  - - POL0001
+    - 125.54
+    - 0
+  - - POL0002
+    - 190.51
+    - 0
+  - - POL0003
+    - 782.55
+    - 0
+  - - POL0004
+    - 145.86
+    - 0
+  - - POL0005
+    - 234.3
+    - 0
+  - - POL0006
+    - 589.88
+    - 0
+  - - POL0007
+    - 132.0
+    - 0
+  - - POL0008
+    - 52.8
+    - 0
+  - - POL0009
+    - 514.8
+    - 0
+  - - POL0010
+    - 686.4
+    - 0
+  - - POL0011
+    - 445.85
+    - 0
+  - - POL0012
+    - 411.92
+    - 0
+  - - POL0013
+    - 54.0
+    - 0
+  - - POL0014
+    - 585.0
+    - 0
+  - - POL0015
+    - 737.0
+    - 0
+  - - POL0016
+    - 63.6
+    - 0
+  - - POL0017
+    - 152.0
+    - -132.0
+  - - POL0018
+    - 892.08
+    - 0
+  - - POL0019
+    - 440.0
+    - -400.0
+  - - POL0020
+    - 741.4
+    - -674.0
+  - - POL0021
+    - 458.05
+    - 0
+  - - POL0022
+    - 2795.6
+    - 0
+  - - POL0023
+    - 376.2
+    - 0
+  - - POL0024
+    - 203.4
+    - 0
+  - - POL0025
+    - 467.5
+    - 0
+  - - POL0026
+    - 161.0
+    - 0
+  - - POL0027
+    - 103.24
+    - 0
+  - - POL0028
+    - 27.0
+    - -21.6
+  - - POL0029
+    - 42.9
+    - 0
+  - - POL0030
+    - 752.4
+    - 0
+  - - POL0031
+    - 660.24
+    - 0
+  - - POL0032
+    - 1164.24
+    - 0
+  - - POL0033
+    - 305.52
+    - 0
+  - - POL0034
+    - 241.68
+    - 0
+  - - POL0035
+    - 190.0
+    - -165.0
+  - - POL0036
+    - 447.5
+    - 0
+  - - POL0037
+    - 279.31
+    - 0
+  - - POL0038
+    - 284.4
+    - 0
+  - - POL0039
+    - 267.52
+    - 0
+  - - POL0040
+    - 43.2
+    - 0
+  - - POL0041
+    - 662.2
+    - -602.0
+  - - POL0042
+    - 48.12
+    - -43.12
+  - - POL0043
+    - 349.6
+    - 0
+  - - POL0044
+    - 27.6
+    - 0
+  - - POL0045
+    - 271.95
+    - 0
+  - - POL0046
+    - 576.4
+    - 0
+  - - POL0047
+    - 360.36
+    - 0
+  - - POL0048
+    - 1189.44
+    - 0
+  - - POL0049
+    - 587.4
+    - 0
+  - - POL0050
+    - 224.82
+    - 0
+  - - POL0051
+    - 369.6
+    - 0
+  - - POL0052
+    - 1966.25
+    - 0
+  - - POL0053
+    - 384.05
+    - 0
+  - - POL0054
+    - 4057.2
+    - 0
+  - - POL0056
+    - 317.26
+    - 0
+  - - POL0058
+    - 193.04
+    - 0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: אם מצרפים עסקאות והחזרים ישירות ואז מסכמים, כל עמלה נספרת כמספר ההחזרים של הפוליסה (fan-out). סיכום
+  מראש מצמצם כל צד לשורה אחת לפוליסה לפני הצירוף, ולכן גם נפח ה-shuffle קטן יותר.
+interviewer_checks: 'בודקים: איך תוכיח שיש הכפלה בצורה הלא נכונה? מה הקרדינליות של כל צד אחרי הסיכום? איפה זה משפיע
+  על ביצועים בקנה מידה גדול?'
+spark_note: ב-Spark, סיכום מקדים (partial aggregation) מקטין את הנתונים שעוברים ב-shuffle, ולכן מחיר הצירוף יורד.
+lessons:
+- m24-l3
+verified: '2026-12-15'
+status: ready

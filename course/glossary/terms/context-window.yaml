@@ -1,0 +1,24 @@
+id: context-window
+en: Context window
+he: חלון הקשר
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- context length
+- חלון ההקשר
+short: 'כל מה שהמודל רואה בבקשה אחת: הוראות מערכת, ההיסטוריה, תוצאות כלים, הגדרות כלים והתשובה עצמה. יש
+  לו גודל מקסימלי.'
+long: null
+lessons:
+- m45-l2
+see:
+- token
+- context-rot
+- compaction
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

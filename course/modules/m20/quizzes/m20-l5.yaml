@@ -1,0 +1,38 @@
+lesson: m20-l5
+questions:
+- id: q1
+  q: איזה ערך יתאים לתבנית `LIKE 'S%'`?
+  options:
+  - text: Shira
+    correct: true
+    explain: נכון. % מייצג כל מספר תווים, כולל אפס, אחרי S.
+  - text: Lior Sasson
+    correct: false
+    explain: הטקסט לא מתחיל ב-S, ולכן הוא לא תואם. כדי לחפש בכל מקום צריך %S%.
+  - text: שם ריק
+    correct: false
+    explain: הטקסט הריק לא כולל S, ולכן הוא לא תואם.
+- id: q2
+  q: מה מחזיר `SUBSTR('Levi', 1, 1)`?
+  options:
+  - text: L
+    correct: true
+    explain: נכון. הספירה ב-SQL מתחילה מ-1, ולכן מחזירים תו אחד מהמקום הראשון.
+  - text: e
+    correct: false
+    explain: זה היה קורה אם הספירה הייתה מ-0, כמו בשפות תכנות רבות. ב-SQL היא מ-1.
+  - text: Levi
+    correct: false
+    explain: האורך הוא 1, ולכן מוחזר תו אחד.
+- id: q3
+  q: למה בדיקת `license_state = 'NY'` יכולה לפספס סוכנים בנתונים אמיתיים?
+  options:
+  - text: כי SQL לא מבין אותיות באנגלית.
+    correct: false
+    explain: הוא מבין, אבל משווה בדיוק.
+  - text: כי חלק מהערכים נכתבו 'ny' או עם רווח, וההשוואה מדויקת.
+    correct: true
+    explain: נכון. לכן בשכבת Silver מנקים בעזרת upper ו-trim לפני שמסננים, כפי שנעשה בקוד הפרויקט.
+  - text: כי = לא פועל על טקסט.
+    correct: false
+    explain: הוא פועל, אבל בהשוואה מדויקת.

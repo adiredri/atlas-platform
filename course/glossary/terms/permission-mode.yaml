@@ -1,0 +1,24 @@
+id: permission-mode
+en: Permission mode
+he: מצב הרשאות
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- permission modes
+- manual mode
+- plan mode
+short: ההגדרה שקובעת אילו פעולות הסוכן עושה בלי לשאול. למשל מצב ידני, מצב תכנון, ומצב אוטומטי שבו מודל
+  מסווג בודק את הפעולות.
+long: null
+lessons:
+- m45-l3
+see:
+- auto-mode
+- permission-rule
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

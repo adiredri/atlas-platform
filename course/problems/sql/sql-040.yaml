@@ -1,0 +1,78 @@
+id: sql-040
+lang: sql
+title_he: נטו ששולם לכל סוכן לפי הגרסה האחרונה
+difficulty: hard
+topics:
+- deduplication
+- cte
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'חשבו לכל סוכן את סך ה-net_payment_amount של תשלומים שהגרסה האחרונה שלהם בסטטוס PAID (גרסה אחרונה לפי updated_at
+  ואז source_file). עמודות: agent_id, net_paid (מעוגל לשתי ספרות). מיינו לפי agent_id.'
+starter: |
+  SELECT agent_id, ROUND(SUM(net_payment_amount), 2) AS net_paid
+  FROM payments_raw
+  WHERE payment_status = 'PAID'
+  GROUP BY agent_id
+  ORDER BY agent_id;
+hints:
+- השאילתה ההתחלתית סופרת גרסאות ישנות שהיו PAID. קודם צריך לבחור את הגרסה האחרונה.
+- בנו CTE עם ROW_NUMBER, וסננו rn = 1 לפני כל תנאי סטטוס.
+- רק אחרי הבחירה סננו payment_status = 'PAID' וקבצו.
+solution: |
+  WITH ranked AS (
+    SELECT agent_id, net_payment_amount, payment_status,
+           ROW_NUMBER() OVER (
+             PARTITION BY payment_id
+             ORDER BY updated_at DESC, source_file DESC
+           ) AS rn
+    FROM payments_raw
+  )
+  SELECT agent_id,
+         ROUND(SUM(net_payment_amount), 2) AS net_paid
+  FROM ranked
+  WHERE rn = 1 AND payment_status = 'PAID'
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - net_paid
+  rows:
+  - - AGT003
+    - 4792.11
+  - - AGT004
+    - 140.0
+  - - AGT005
+    - 336.0
+  - - AGT006
+    - 310.0
+  - - AGT008
+    - 25.4
+  - - AGT009
+    - 501.26
+  - - AGT013
+    - 167.64
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: AGT004
+    col: net_paid
+    equals: -230
+  message_he: 'בדקו את הסדר: הסרת כפילויות קודם, סינון הסטטוס אחר כך.'
+explanation: 'הסדר חשוב: קודם הסרת כפילויות, ואחר כך סינון עסקי. אם מסננים PAID קודם, גרסה ישנה ששולמה נספרת למרות
+  שהגרסה האחרונה שונה.'
+interviewer_checks: בודקים את הסדר 'קודם dedup ואז סינון', שהוא מקור שגיאות נפוץ בצינורות אמיתיים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l7
+verified: '2026-12-15'
+status: ready

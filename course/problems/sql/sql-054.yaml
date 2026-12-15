@@ -1,0 +1,72 @@
+id: sql-054
+lang: sql
+title_he: מה ייכנס, מה יתעדכן ומה לא ישתנה
+difficulty: hard
+topics:
+- upsert
+- merge
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: 'הגרסה האחרונה של כל תשלום ב-payments_raw (לפי updated_at, ובשוויון source_file הגדול) היא מה שמגיע, והטבלה
+  payments היא מה שקיים. החזירו לכל תשלום שמגיע payment_id ו-action: INSERT אם אינו קיים ב-payments, UPDATE אם net_payment_amount
+  או payment_status שונים, ו-SKIP אחרת. מיינו לפי payment_id.'
+starter: |
+  SELECT payment_id, net_payment_amount, payment_status
+  FROM payments_raw;
+hints:
+- קודם בוחרים את הגרסה האחרונה (חלון).
+- LEFT JOIN ל-payments לפי payment_id מזהה מה חסר.
+- 'CASE: p.payment_id IS NULL, אחרת השוואת שני השדות, אחרת SKIP.'
+solution: |
+  WITH latest AS (
+    SELECT payment_id, net_payment_amount, payment_status,
+           ROW_NUMBER() OVER (PARTITION BY payment_id ORDER BY updated_at DESC, source_file DESC) AS rn
+    FROM payments_raw
+  )
+  SELECT l.payment_id,
+         CASE
+           WHEN p.payment_id IS NULL THEN 'INSERT'
+           WHEN p.net_payment_amount <> l.net_payment_amount OR p.payment_status <> l.payment_status THEN 'UPDATE'
+           ELSE 'SKIP'
+         END AS action
+  FROM latest l
+  LEFT JOIN payments p ON p.payment_id = l.payment_id
+  WHERE l.rn = 1
+  ORDER BY l.payment_id;
+expected:
+  columns:
+  - payment_id
+  - action
+  rows:
+  - - PAY-2026-11-001
+    - SKIP
+  - - PAY-2026-11-003
+    - SKIP
+  - - PAY-2026-11-004
+    - UPDATE
+  - - PAY-2026-11-005
+    - UPDATE
+  - - PAY-2026-11-006
+    - SKIP
+  - - PAY-2026-11-008
+    - SKIP
+  - - PAY-2026-11-009
+    - SKIP
+  - - PAY-2026-11-013
+    - SKIP
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'זה מה ש-MERGE עושה מאחורי הקלעים: משווה מקור ליעד לפי מפתח ומחליט על הכנסה, עדכון או דילוג. כשכותבים
+  את זה כ-SELECT אפשר לבדוק לפני שמריצים.'
+interviewer_checks: מחפשים הבנה של MERGE כצירוף עם תנאי, ושל החשיבות של בחירת גרסה אחת לפני המיזוג.
+spark_note: 'ב-Delta: MERGE INTO ... WHEN MATCHED THEN UPDATE WHEN NOT MATCHED THEN INSERT.'
+lessons:
+- m23-l6
+verified: '2026-12-15'
+status: ready

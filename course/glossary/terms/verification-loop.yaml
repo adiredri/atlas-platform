@@ -1,0 +1,23 @@
+id: verification-loop
+en: Verification loop
+he: לולאת אימות
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- self-check
+- run the check
+short: הסוכן מריץ בדיקה שמחזירה עבר או נכשל, קורא את התוצאה ומתקן, עד שהבדיקה עוברת. זה מה שמחליף את האדם
+  בתור סט הבדיקות.
+long: null
+lessons:
+- m45-l6
+see:
+- acceptance-criteria
+- agentic-loop
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

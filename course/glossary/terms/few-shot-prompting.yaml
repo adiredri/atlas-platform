@@ -1,0 +1,23 @@
+id: few-shot-prompting
+en: Few-shot prompting
+he: הנחיה עם דוגמאות
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- few shot
+- few-shot
+- דוגמאות בפרומפט
+short: מצרפים לבקשה כמה דוגמאות של קלט ופלט רצויים, כדי שהמודל יראה את הפורמט והסגנון במקום לנחש.
+long: null
+lessons:
+- m45-l2
+see:
+- prompt-engineering
+- context-engineering
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

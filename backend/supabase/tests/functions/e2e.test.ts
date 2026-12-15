@@ -145,6 +145,45 @@ Deno.test('admin: invites and password reset need the admin flag', async () => {
   assertEquals((await call('login', { username: target.username, password: 'correct horse 1' })).status, 401);
 });
 
+Deno.test('gaps notebook: users write, the admin decides through gap-admin, the owner is notified', async () => {
+  const adminName = uniq();
+  const a = await call('signup', { username: adminName, password: 'admin pass 123', invite_code: await invite({ grantsAdmin: true, reserved: adminName }) });
+  assertEquals(a.status, 201);
+  const adminToken = a.body.session.access_token as string;
+  const learner = await signup();
+  const lt = userClient(learner.res.body.session.access_token);
+
+  const id1 = crypto.randomUUID();
+  const id2 = crypto.randomUUID();
+  const ins = await lt.from('gap_notes').insert([
+    { id: id1, kind: 'term', text: 'what is a watermark?', page_ref: '/lesson/m05-l3', status: 'sent' },
+    { id: id2, kind: 'term', text: 'watermark?', page_ref: '/lesson/m05-l4', status: 'sent' },
+  ]);
+  assert(!ins.error, ins.error?.message);
+  // a retry of the same insert (an offline queue replaying) is refused by the primary key, never duplicated
+  const replay = await lt.from('gap_notes').insert({ id: id1, kind: 'term', text: 'what is a watermark?' });
+  assert(replay.error);
+
+  assertEquals((await call('gap-admin', { action: 'list' }, learner.res.body.session.access_token)).status, 403);
+  assertEquals((await call('gap-admin', { action: 'list' })).status, 401);
+  const listed = await call('gap-admin', { action: 'list' }, adminToken);
+  assertEquals(listed.status, 200);
+  const mine = (listed.body.items as Array<{ id: string; username: string }>).filter((i) => i.id === id1 || i.id === id2);
+  assertEquals(mine.length, 2);
+  assertEquals(mine[0].username, learner.username);
+
+  assertEquals((await call('gap-admin', { action: 'set_status', id: id1, status: 'draft' }, adminToken)).status, 400);
+  assertEquals((await call('gap-admin', { action: 'set_status', id: 'nope', status: 'added' }, adminToken)).status, 400);
+  assertEquals((await call('gap-admin', { action: 'merge', ids: [id2], target: id1 }, adminToken)).body.changed, 1);
+  const done = await call('gap-admin', { action: 'set_status', id: id1, status: 'added', note: 'נוסף', ref: '/term/watermark' }, adminToken);
+  assertEquals(done.body.changed, 2);
+
+  const { data: notes } = await lt.from('gap_notes').select('id, status, resolved_ref').order('created_at');
+  assertEquals(notes?.every((n) => n.status === 'added' && n.resolved_ref === '/term/watermark'), true);
+  const { data: bell } = await lt.from('notifications').select('kind, ref').eq('kind', 'gap_added');
+  assertEquals(bell?.length, 2);
+});
+
 Deno.test('RLS over the real API: strangers see only public profile fields', async () => {
   const a = await signup();
   const b = await signup();

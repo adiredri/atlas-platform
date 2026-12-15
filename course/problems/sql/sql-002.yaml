@@ -1,0 +1,83 @@
+id: sql-002
+lang: sql
+title_he: שם מלא בכינוי
+difficulty: easy
+topics:
+- select
+- alias
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו לכל סוכן את agent_id ועמודה אחת בשם full_name, שבה השם הפרטי ושם המשפחה מחוברים ברווח אחד ביניהם
+  (למשל Noa Levi).
+starter: |
+  -- חברו שני טקסטים לעמודה אחת וקראו לה full_name
+  SELECT agent_id
+  FROM agents;
+hints:
+- חיבור טקסטים ב-SQL עושים עם האופרטור ||.
+- 'צריך רווח בין השמות: first_name || '' '' || last_name.'
+- כדי לקרוא לעמודה full_name מוסיפים AS full_name אחרי הביטוי.
+solution: |
+  SELECT agent_id,
+         first_name || ' ' || last_name AS full_name
+  FROM agents;
+expected:
+  columns:
+  - agent_id
+  - full_name
+  rows:
+  - - AGT001
+    - Noa Levi
+  - - AGT002
+    - Daniel Mizrahi
+  - - AGT003
+    - Maya Katz
+  - - AGT004
+    - Omer Peretz
+  - - AGT005
+    - Tamar Biton
+  - - AGT006
+    - Yossi Azulay
+  - - AGT007
+    - Lior Friedman
+  - - AGT008
+    - Shira Dahan
+  - - AGT009
+    - Amir Cohen
+  - - AGT010
+    - Rotem Shapiro
+  - - AGT011
+    - Gal Navon
+  - - AGT012
+    - Eden Barak
+  - - AGT013
+    - Itai Golan
+  - - AGT014
+    - Roni Segal
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: columns_missing
+    names:
+    - full_name
+  message_he: העמודה צריכה להיקרא full_name. השתמשו ב-AS.
+- when:
+    type: cell
+    key_col: agent_id
+    key: AGT001
+    col: full_name
+    equals: 0
+  message_he: קיבלתם 0 במקום שם. + ב-SQLite הוא חיבור מספרים. לחיבור טקסט השתמשו ב-||.
+explanation: הכינוי נותן לתוצאה שם קריא. הוא לא משנה את הטבלה. שימו לב שחיבור טקסט הוא ||, לא +.
+interviewer_checks: בודקים שהמועמד מבדיל בין חיבור טקסטים לחיבור מספרים ושם שמות עמודות ברורים לצרכן.
+spark_note: ב-Spark SQL אפשר גם concat(first_name, ' ', last_name). || עובד גם הוא.
+lessons:
+- m20-l1
+verified: '2026-12-15'
+status: ready

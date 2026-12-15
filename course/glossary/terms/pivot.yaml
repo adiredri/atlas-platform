@@ -1,0 +1,23 @@
+id: pivot
+en: Pivot
+he: הפיכת שורות לעמודות
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- unpivot
+- cross tab
+- crosstab
+- wide to long
+short: הפיכת ערכים של עמודה אחת לעמודות נפרדות, כמו סוג עסקה שהופך לעמודה. מבצעים עם SUM(CASE ...) או עם PIVOT.
+long: null
+lessons: []
+see:
+- case-expression
+- group-by
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

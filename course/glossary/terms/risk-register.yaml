@@ -1,0 +1,21 @@
+id: risk-register
+en: Risk register
+he: רישום סיכונים
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- risk log
+short: 'טבלה של סיכונים: מה יכול להשתבש, כמה סביר, כמה חמור, מה המענה ומי הבעלים. מתעדכנת במשך חיי הפרויקט.'
+long: null
+lessons:
+- m45-l8
+see:
+- model-risk
+- ai-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

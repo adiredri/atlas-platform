@@ -1,0 +1,21 @@
+id: merge-queue
+en: Merge queue
+he: תור מיזוג
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- merge train
+short: סדר שבו PR-ים נכנסים ל-main, עם בדיקה לפני כל כניסה. קובע גם את הקצב וגם מי מתאם מחדש כשהבסיס השתנה.
+long: null
+lessons:
+- m45-l4
+see:
+- merge-conflict
+- ci-cd
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

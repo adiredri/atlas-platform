@@ -1,0 +1,73 @@
+# Design of an AI solution for the project: a policy question assistant (RAG over policy documents).
+title: Policy questions assistant for agents and the support team
+problem: >-
+  Agents and support staff ask the same questions about policy terms every day (cancellation,
+  grace period, commission clawback). Answers sit in long documents and a few people know them.
+users:
+  - role: agent
+    need: a fast answer with the clause, before calling support
+  - role: support analyst
+    need: the exact clause to quote in a reply
+non_goals:
+  - giving legal advice
+  - changing any record or paying anything
+data:
+  sources:
+    - name: policy documents
+      owner: product and legal
+      freshness: re-indexed on every approved version
+  data_engineer_must_provide:
+    - versioned and approved documents only, with an effective-from date
+    - chunk ids that are stable between re-indexes
+    - access labels, so a user only retrieves what they may read
+architecture:
+  pattern: RAG
+  steps:
+    - parse and chunk approved documents by clause
+    - embed chunks and store them in a vector index governed by the same access rules as the source
+    - retrieve top-k with hybrid search, then rerank
+    - generate an answer that must cite chunk ids, or say it does not know
+    - log the question, the retrieved ids, the answer and the user feedback as a trace
+evaluation:
+  golden_set_size: 150
+  metrics: [recall@5, mrr, groundedness, refusal-correctness]
+  release_gate:
+    recall@5: 0.9
+    groundedness: 0.95
+  regression_rule: any prompt, model or index change reruns the golden set before release
+cost_model:
+  illustrative: true
+  requests_per_month: 20000
+  input_tokens_per_request: 3000
+  output_tokens_per_request: 300
+  price_input_per_million_tokens: 3.0
+  price_output_per_million_tokens: 15.0
+  monthly_cost: 270.0
+  note: Prices here are round numbers for the exercise. Replace them with the current price page and write the date.
+risks:
+  - risk: wrong answer about a cancellation right
+    mitigation: must-cite rule, refusal when no clause is retrieved, legal reviews the golden set
+    owner: product and legal
+  - risk: answer from an outdated document version
+    mitigation: index only approved versions, show the effective date next to the citation
+    owner: data engineering
+  - risk: user sees a clause they may not read
+    mitigation: access labels applied at retrieval time, not after generation
+    owner: security
+  - risk: prompt injection through text inside a document
+    mitigation: documents are data, the assistant has no tools that change anything
+    owner: security
+  - risk: cost growth
+    mitigation: caching of the static prompt prefix, per-team monthly cap, alert at 80 percent
+    owner: platform
+human_oversight:
+  - low-confidence answers are routed to a support analyst
+  - a weekly sample of 50 answers is reviewed by a person
+rollout:
+  - stage: shadow mode, answers are logged but not shown
+  - stage: support team only, with a feedback button
+  - stage: agents, after the release gate holds for four weeks
+success_measures:
+  - share of support questions answered without escalation
+  - median time to answer
+  - rate of answers flagged wrong by a reviewer

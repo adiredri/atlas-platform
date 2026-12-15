@@ -1,0 +1,107 @@
+id: sql-055
+lang: sql
+title_he: אירועי תשלום בלי כפילויות
+difficulty: medium
+topics:
+- idempotency
+- deduplication
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'אותו אירוע (event_id) יכול להגיע יותר מפעם אחת. החזירו אירוע אחד לכל event_id: event_id, event_type, amount,
+  ובשוויון הראשון לפי occurred_at ואז gateway_reference. מיינו לפי event_id.'
+starter: |
+  SELECT event_id, event_type, amount
+  FROM payment_events
+  ORDER BY event_id;
+hints:
+- זה אותו דפוס של בחירת שורה אחת לקבוצה.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY event_id ORDER BY occurred_at, gateway_reference).'
+- סננו rn = 1 מעל CTE.
+solution: |
+  WITH ranked AS (
+    SELECT event_id, event_type, amount,
+           ROW_NUMBER() OVER (PARTITION BY event_id ORDER BY occurred_at, gateway_reference) AS rn
+    FROM payment_events
+  )
+  SELECT event_id, event_type, amount
+  FROM ranked
+  WHERE rn = 1
+  ORDER BY event_id;
+expected:
+  columns:
+  - event_id
+  - event_type
+  - amount
+  rows:
+  - - E0001
+    - CHARGED
+    - 97.5
+  - - E0002
+    - CHARGED
+    - 209.17
+  - - E0003
+    - CHARGED
+    - 187.5
+  - - E0004
+    - FAILED
+    - 184.17
+  - - E0005
+    - CHARGED
+    - 184.17
+  - - E0006
+    - CHARGED
+    - 236.67
+  - - E0007
+    - CHARGED
+    - 162.5
+  - - E0008
+    - REFUNDED
+    - 162.5
+  - - E0009
+    - FAILED
+    - 110.0
+  - - E0010
+    - CHARGED
+    - 83.33
+  - - E0011
+    - FAILED
+    - 195.0
+  - - E0012
+    - CHARGED
+    - 195.0
+  - - E0013
+    - CHARGED
+    - 220.0
+  - - E0014
+    - CHARGED
+    - 200.83
+  - - E0015
+    - CHARGED
+    - 225.83
+  - - E0016
+    - REFUNDED
+    - 225.83
+  - - E0017
+    - CHARGED
+    - 33.33
+  - - E0018
+    - FAILED
+    - 270.83
+  - - E0019
+    - CHARGED
+    - 270.83
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'אידמפוטנטיות: אם אותו אירוע נקלט פעמיים, התוצאה זהה. מפתח האירוע הוא מה שמאפשר זאת.'
+interviewer_checks: בודקים שהמועמד מגדיר מפתח אירוע ושובר שוויון, ומבין שזה מבטיח אידמפוטנטיות.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l7
+verified: '2026-12-15'
+status: ready

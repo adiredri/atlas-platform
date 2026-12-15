@@ -1,17 +1,22 @@
 id: tco
-en: total cost of ownership (TCO)
-he: עלות בעלות כוללת
+en: Total cost of ownership
+he: עלות בעלות כוללת (TCO)
 kind: term
 domains:
-- business
-tier: 1
+- ai-architecture
+tier: 2
 icon: null
 aliases:
 - TCO
-short: 'כל העלויות לאורך חיי הפתרון: רישוי, תשתית, אנשים, תחזוקה והדרכה. לא רק מחיר הרכישה.'
+- total cost of ownership
+short: 'כל העלות לאורך זמן: ממשק המודל, תשתית, אנשים, הערכה, תחזוקה ואבטחה. לא רק חשבון ה-API.'
 long: null
-lessons: []
-see: []
+lessons:
+- m45-l8
+see:
+- finops
+- business-case
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: surface
+en: Surface
+he: משטח (surface)
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- claude code surface
+short: 'המקום שבו פוגשים את המנוע: טרמינל, הרחבת IDE, אפליקציית דסקטופ או ווב. אותו מנוע, ולכן אותן הגדרות
+  ואותו CLAUDE.md.'
+long: null
+lessons:
+- m45-l1
+see:
+- claude-code
+- claude-md
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,150 @@
+id: sql-069
+lang: sql
+title_he: עסקאות מעל הממוצע של הסוכן
+difficulty: medium
+topics:
+- window-function
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'החזירו עסקאות שה-commission_amount שלהן גדול מהממוצע של אותו סוכן: transaction_id, agent_id, commission_amount.
+  ממוינות לפי transaction_id. השתמשו בחלון ולא בצירוף עצמי.'
+starter: |
+  WITH x AS (
+    SELECT transaction_id, agent_id, commission_amount,
+           -- הוסיפו ממוצע לסוכן
+    FROM commission_transactions
+  )
+  SELECT transaction_id, agent_id, commission_amount
+  FROM x
+  WHERE commission_amount > avg_amount
+  ORDER BY transaction_id;
+hints:
+- ממוצע לכל סוכן, בלי לצמצם שורות.
+- AVG כפונקציית חלון עם PARTITION BY agent_id.
+- 'הצורה: AVG(commission_amount) OVER (PARTITION BY agent_id) AS avg_amount'
+solution: |
+  WITH x AS (
+    SELECT transaction_id, agent_id, commission_amount,
+           AVG(commission_amount) OVER (PARTITION BY agent_id) AS avg_amount
+    FROM commission_transactions
+  )
+  SELECT transaction_id, agent_id, commission_amount
+  FROM x
+  WHERE commission_amount > avg_amount
+  ORDER BY transaction_id;
+expected:
+  columns:
+  - transaction_id
+  - agent_id
+  - commission_amount
+  rows:
+  - - T0001
+    - AGT008
+    - 468.0
+  - - T0003
+    - AGT001
+    - 686.4
+  - - T0004
+    - AGT005
+    - 397.65
+  - - T0006
+    - AGT013
+    - 357.72
+  - - T0010
+    - AGT004
+    - 520.0
+  - - T0012
+    - AGT008
+    - 670.0
+  - - T0018
+    - AGT004
+    - 856.68
+  - - T0020
+    - AGT005
+    - 400.0
+  - - T0022
+    - AGT007
+    - 674.0
+  - - T0023
+    - AGT006
+    - 67.4
+  - - T0024
+    - AGT009
+    - 445.25
+  - - T0026
+    - AGT014
+    - 2699.2
+  - - T0033
+    - AGT002
+    - 430.1
+  - - T0042
+    - AGT002
+    - 190.51
+  - - T0043
+    - AGT007
+    - 684.0
+  - - T0044
+    - AGT006
+    - 68.4
+  - - T0045
+    - AGT012
+    - 634.04
+  - - T0047
+    - AGT011
+    - 1118.04
+  - - T0049
+    - AGT013
+    - 265.32
+  - - T0055
+    - AGT002
+    - 411.7
+  - - T0060
+    - AGT003
+    - 782.55
+  - - T0065
+    - AGT004
+    - 602.0
+  - - T0069
+    - AGT007
+    - 303.6
+  - - T0074
+    - AGT008
+    - 242.55
+  - - T0076
+    - AGT004
+    - 524.0
+  - - T0079
+    - AGT010
+    - 1142.24
+  - - T0081
+    - AGT009
+    - 534.0
+  - - T0086
+    - AGT009
+    - 589.88
+  - - T0087
+    - AGT005
+    - 336.0
+  - - T0089
+    - AGT001
+    - 1966.25
+  - - T0092
+    - AGT003
+    - 4057.2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: פונקציית חלון מחשבת צבירה בלי לצמצם שורות, ולכן אפשר להשוות כל שורה לממוצע הקבוצה שלה בסריקה אחת. הצירוף
+  העצמי עם GROUP BY קורא פעמיים.
+interviewer_checks: 'בודקים: כמה סריקות כל גישה? מה ההבדל בין GROUP BY לחלון? מה קורה לביצועים אם הקבוצה ענקית?'
+spark_note: ב-Spark החלון דורש shuffle לפי agent_id, וצירוף עצמי דורש שני shuffles. לכן החלון בדרך כלל עדיף.
+lessons:
+- m24-l5
+verified: '2026-12-15'
+status: ready

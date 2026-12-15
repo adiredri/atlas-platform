@@ -1,0 +1,39 @@
+lesson: m20-l7
+questions:
+- id: q1
+  q: מה מחזיר CASE כשאף תנאי לא מתקיים ואין ELSE?
+  options:
+  - text: שגיאה.
+    correct: false
+    explain: אין שגיאה. הביטוי תקין.
+  - text: NULL.
+    correct: true
+    explain: נכון. לכן כמעט תמיד כותבים ELSE, או בודקים שכל המצבים מכוסים.
+  - text: את התנאי האחרון.
+    correct: false
+    explain: CASE לא מחזיר ערך של תנאי שלא התקיים.
+- id: q2
+  q: 'סוכן עם agent_status = ''Terminated'' וגם email NULL. התנאים נכתבו בסדר: email IS NULL, אחר כך Terminated.
+    מה יקבל?'
+  options:
+  - text: שני הערכים, כי שניהם נכונים.
+    correct: false
+    explain: CASE מחזיר ערך אחד בלבד.
+  - text: את התווית של התנאי הראשון, כלומר no-email.
+    correct: true
+    explain: נכון. CASE עוצר בתנאי הראשון שמתקיים, ולכן הסדר הוא לוגיקה עסקית.
+  - text: NULL.
+    correct: false
+    explain: יש תנאי שהתקיים, ולכן יש ערך.
+- id: q3
+  q: איפה אפשר לכתוב CASE?
+  options:
+  - text: רק ב-SELECT.
+    correct: false
+    explain: אפשר גם ב-ORDER BY, כמו בדשבורד, וב-WHERE ובצבירות.
+  - text: בכל מקום שמצפים בו לערך, כמו SELECT ו-ORDER BY.
+    correct: true
+    explain: נכון. זה ביטוי שמחזיר ערך, והוא נכנס לכל סעיף.
+  - text: רק בתוך פונקציית צבירה.
+    correct: false
+    explain: אין הגבלה כזו.

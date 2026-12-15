@@ -1,0 +1,22 @@
+id: trust-boundary
+en: Trust boundary
+he: גבול אמון
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- trust boundaries
+short: הקו בין מה שאתם שולטים בו (הוראות שלכם) לבין מה שבא מבחוץ (אתרים, מסמכים, משתמשים). תוכן מעבר לקו
+  הוא נתון, לא הוראה.
+long: null
+lessons:
+- m45-l6
+see:
+- prompt-injection
+- least-privilege
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: sargable
+en: Sargable predicate
+he: תנאי שניתן לאינדקס
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- sarg
+- search argument
+- index-friendly
+short: תנאי סינון שמנוע יכול להשתמש בו כדי לדלג על נתונים, כי העמודה מופיעה בו חשופה, בלי פונקציה סביבה.
+long: null
+lessons: []
+see:
+- index
+- predicate-pushdown
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

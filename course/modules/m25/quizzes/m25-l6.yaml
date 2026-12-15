@@ -1,0 +1,38 @@
+lesson: m25-l6
+questions:
+- id: q1
+  q: מה `VERSION AS OF` עושה בטבלת Delta?
+  options:
+  - text: קורא את הטבלה כפי שהייתה בגרסה מסוימת, מתוך יומן העסקאות.
+    correct: true
+    explain: נכון. זו נסיעה בזמן (time travel), והיא תלויה בכך שהקבצים והיומן עדיין קיימים.
+  - text: מוחק גרסאות ישנות.
+    correct: false
+    explain: זה תפקיד של VACUUM.
+  - text: מעתיק את הטבלה.
+    correct: false
+    explain: הוא רק קורא.
+- id: q2
+  q: מה VACUUM עושה, ולמה זה משפיע על נסיעה בזמן?
+  options:
+  - text: מוחק קבצים ישנים שאינם בשימוש, ולכן גרסאות שהיו תלויות בהם כבר אי אפשר לקרוא.
+    correct: true
+    explain: נכון. ברירת המחדל משאירה שבעה ימים לקבצים, והיומן עצמו נשמר 30 ימים. הערכים ניתנים להגדרה.
+  - text: מוסיף גרסה חדשה.
+    correct: false
+    explain: הוא לא יוצר גרסה של נתונים.
+  - text: מכווץ שורות ישנות.
+    correct: false
+    explain: זה תפקיד של OPTIMIZE.
+- id: q3
+  q: איך MERGE INTO נכשל כשהמקור מכיל כמה גרסאות של אותו מפתח?
+  options:
+  - text: כמה שורות מקור תואמות לאותה שורת יעד, והמנוע מסרב כי העדכון לא חד-משמעי.
+    correct: true
+    explain: נכון. לכן מסירים כפילויות במקור לפני המיזוג.
+  - text: הוא מדלג על המפתח.
+    correct: false
+    explain: הוא לא מדלג.
+  - text: הוא מוחק את שורת היעד.
+    correct: false
+    explain: הוא לא מוחק בלי פסקת מחיקה.

@@ -1,0 +1,69 @@
+id: sql-024
+lang: sql
+title_he: כפופים ישירים לכל מנהל
+difficulty: medium
+topics:
+- self-join
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו לכל מנהל שיש לו כפופים את agent_id שלו בעמודה manager_id ואת מספר הכפופים הישירים בעמודה direct_reports.
+  מיינו מהגבוה לנמוך, ובשוויון לפי manager_id.
+starter: |
+  SELECT upline_agent_id AS manager_id, COUNT(*) AS direct_reports
+  FROM agents
+  GROUP BY upline_agent_id;
+hints:
+- אפשר לקבץ ישירות לפי upline_agent_id, בלי צירוף.
+- סוכנים בלי מנהל (NULL) לא אמורים להיספר כמנהל.
+- WHERE upline_agent_id IS NOT NULL ואז ORDER BY direct_reports DESC, manager_id.
+solution: |
+  SELECT upline_agent_id AS manager_id,
+         COUNT(*)         AS direct_reports
+  FROM agents
+  WHERE upline_agent_id IS NOT NULL
+  GROUP BY upline_agent_id
+  ORDER BY direct_reports DESC, manager_id;
+expected:
+  columns:
+  - manager_id
+  - direct_reports
+  rows:
+  - - AGT002
+    - 2
+  - - AGT003
+    - 2
+  - - AGT001
+    - 1
+  - - AGT004
+    - 1
+  - - AGT005
+    - 1
+  - - AGT006
+    - 1
+  - - AGT007
+    - 1
+  - - AGT008
+    - 1
+  - - AGT009
+    - 1
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: has_nulls
+    col: manager_id
+  message_he: יש שורה עם NULL. אלה הסוכנים בלי מנהל, וצריך לסנן אותם.
+explanation: 'לפעמים אין צורך בצירוף עצמי: קיבוץ לפי עמודת הקשר מספיק. NULL הופך לקבוצה משלו ב-GROUP BY, ולכן מסננים
+  אותו.'
+interviewer_checks: מחפשים מועמד שלא מצרף כשאין בכך צורך ושם לב ש-NULL נהיה קבוצה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l5
+verified: '2026-12-15'
+status: ready

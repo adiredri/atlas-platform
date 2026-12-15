@@ -1,0 +1,24 @@
+id: m45
+order: 125
+stage: career
+coverage: part
+title_he: ארכיטקט פתרונות AI
+title_en: AI Solution Architect
+summary: >-
+  איך עובדים עם Claude כמו מהנדס מסודר ולא כמו מי ששואל צ'אט, ואיך מתכננים פתרון AI על נתוני הארגון. הפרויקט הזה עצמו הוא המקרה הבוחן: אנחנו בונים אותו בתהליכונים מקבילים של Claude Code. כולל ארבע מעבדות שאפשר להריץ ושלושה מקרי תכנון לראיון.
+lessons:
+  - m45-l1
+  - m45-l2
+  - m45-l3
+  - m45-l4
+  - m45-l5
+  - m45-l6
+  - m45-l7
+  - m45-l8
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

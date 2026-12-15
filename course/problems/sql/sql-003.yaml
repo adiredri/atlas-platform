@@ -1,0 +1,58 @@
+id: sql-003
+lang: sql
+title_he: סוכנים פעילים ב-NY
+difficulty: easy
+topics:
+- where-clause
+- sql
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו את agent_id ו-first_name של סוכנים שהסטטוס שלהם הוא Active וגם רישיון המדינה שלהם הוא NY.
+starter: |
+  SELECT agent_id, first_name
+  FROM agents;
+hints:
+- הוסיפו סעיף WHERE אחרי ה-FROM.
+- שני תנאים שחייבים להתקיים יחד מחברים עם AND.
+- 'זכרו שערכי טקסט כותבים בגרשיים בודדים, ושההשוואה רגישה לאותיות: ''Active''.'
+solution: |
+  SELECT agent_id, first_name
+  FROM agents
+  WHERE agent_status = 'Active'
+    AND license_state = 'NY';
+expected:
+  columns:
+  - agent_id
+  - first_name
+  rows:
+  - - AGT001
+    - Noa
+  - - AGT002
+    - Daniel
+  - - AGT009
+    - Amir
+  - - AGT014
+    - Roni
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 5
+  message_he: קיבלתם יותר מדי שורות. ודאו שהתנאים מחוברים ב-AND ולא ב-OR.
+- when:
+    type: row_count
+    eq: 0
+  message_he: 'לא חזרה אף שורה. בדקו כתיב ואותיות גדולות: ''Active'' ו-''NY''.'
+explanation: AND משאיר שורה רק כששני התנאים נכונים. שימו לב שהשוואת טקסט היא רגישה לאותיות.
+interviewer_checks: בודקים שהמועמד כותב תנאי מורכב נכון, ויודע ש-AND קודם ל-OR.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l2
+verified: '2026-12-15'
+status: ready

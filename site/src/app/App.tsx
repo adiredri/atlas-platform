@@ -71,6 +71,8 @@ function Shell() {
   const providers = useMemo(() => [navProvider, ...registry.providers], []);
   const AccountMenu = registry.slots.accountMenu ?? DefaultAccountMenu;
   const Notifications = registry.slots.notifications;
+  const Appearance = registry.slots.appearance ?? ThemeMenu;
+  const onMiss = useCallback((q: string) => registry.searchMissHandlers.forEach((h) => h(q)), []);
 
   // global shortcuts: "/" and ⌘K / Ctrl+K open the palette
   useEffect(() => {
@@ -134,7 +136,7 @@ function Shell() {
         topActions={
           <>
             {Notifications ? <Notifications /> : null}
-            <ThemeMenu />
+            <Appearance />
             <AccountMenu />
           </>
         }
@@ -143,7 +145,10 @@ function Shell() {
         {crumbs && <Breadcrumbs items={crumbs} className="mb-3" />}
         <Suspense fallback={<SkeletonBlock lines={4} className="py-6" onRetry={() => window.location.reload()} />}>{page}</Suspense>
       </AppShell>
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} providers={providers} onSelect={onSelect} />
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} providers={providers} onSelect={onSelect} onMiss={onMiss} />
+      {registry.overlays.map((Overlay, i) => (
+        <Overlay key={i} />
+      ))}
     </>
   );
 }

@@ -1,0 +1,38 @@
+lesson: m22-l5
+questions:
+- id: q1
+  q: שלושה סוכנים עם אותו מספר פוליסות במקום הראשון. מה ייתן DENSE_RANK לסוכן הבא?
+  options:
+  - text: '2.'
+    correct: true
+    explain: נכון. DENSE_RANK לא משאיר פערים אחרי שוויון.
+  - text: '4.'
+    correct: false
+    explain: זה מה ש-RANK נותן, עם פער אחרי השוויון.
+  - text: '1.'
+    correct: false
+    explain: הסוכן הבא הוא כבר בדרגה נמוכה יותר.
+- id: q2
+  q: מה ההבדל בין ROW_NUMBER ל-RANK בשוויון?
+  options:
+  - text: ROW_NUMBER נותן מספרים שונים אפילו בשוויון, ו-RANK נותן אותו מספר.
+    correct: true
+    explain: נכון. לכן ROW_NUMBER מתאים לבחירה של שורה אחת, ו-RANK לדירוג הוגן.
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל מהותי בשוויון.
+  - text: RANK לא עובד עם PARTITION BY.
+    correct: false
+    explain: הוא עובד כרגיל.
+- id: q3
+  q: למה Top N בכל קבוצה לא נפתר עם LIMIT?
+  options:
+  - text: כי LIMIT חל על כל התוצאה ולא על כל קבוצה.
+    correct: true
+    explain: נכון. לכל קבוצה צריך חלון עם PARTITION BY.
+  - text: כי LIMIT לא עובד עם ORDER BY.
+    correct: false
+    explain: הוא עובד איתו.
+  - text: כי LIMIT חוקי רק בטבלה אחת.
+    correct: false
+    explain: אין הגבלה כזו.

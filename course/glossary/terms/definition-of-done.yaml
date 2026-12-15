@@ -1,17 +1,23 @@
 id: definition-of-done
-en: definition of done
-he: הגדרת גמור
+en: Definition of done
+he: הגדרת סיום
 kind: term
 domains:
-- business
+- ai-architecture
 tier: 1
 icon: null
 aliases:
 - DoD
-short: 'רשימת תנאים שהצוות מסכים שעבודה חייבת לעמוד בהם כדי להיחשב גמורה: קוד, בדיקות, תיעוד ומעקב.'
+- definition of done
+short: רשימה קצרה של תנאים בדיקים שחייבים להתקיים כדי שמשימה תיחשב גמורה, למשל CI ירוק ובדיקה עצמית. כתובה
+  לפני שמתחילים.
 long: null
-lessons: []
-see: []
+lessons:
+- m45-l4
+see:
+- acceptance-criteria
+- work-brief
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

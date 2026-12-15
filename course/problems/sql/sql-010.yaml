@@ -1,0 +1,79 @@
+id: sql-010
+lang: sql
+title_he: שם קצר עם ראשי תיבות
+difficulty: medium
+topics:
+- string-function
+- alias
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו לכל סוכן את agent_id ועמודה short_name בצורה האות הראשונה של השם הפרטי, נקודה, רווח ושם המשפחה (למשל
+  N. Levi). מיינו לפי agent_id.
+starter: |
+  SELECT agent_id, first_name AS short_name
+  FROM agents
+  ORDER BY agent_id;
+hints:
+- צריך לחתוך את האות הראשונה של השם.
+- SUBSTR(first_name, 1, 1) מחזיר תו אחד מהמקום הראשון.
+- 'הצורה: SUBSTR(first_name, 1, 1) || ''. '' || last_name AS short_name'
+solution: |
+  SELECT agent_id,
+         SUBSTR(first_name, 1, 1) || '. ' || last_name AS short_name
+  FROM agents
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - short_name
+  rows:
+  - - AGT001
+    - N. Levi
+  - - AGT002
+    - D. Mizrahi
+  - - AGT003
+    - M. Katz
+  - - AGT004
+    - O. Peretz
+  - - AGT005
+    - T. Biton
+  - - AGT006
+    - Y. Azulay
+  - - AGT007
+    - L. Friedman
+  - - AGT008
+    - S. Dahan
+  - - AGT009
+    - A. Cohen
+  - - AGT010
+    - R. Shapiro
+  - - AGT011
+    - G. Navon
+  - - AGT012
+    - E. Barak
+  - - AGT013
+    - I. Golan
+  - - AGT014
+    - R. Segal
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: agent_id
+    key: AGT001
+    col: short_name
+    equals: oa Levi
+  message_he: התחלת החיתוך שגויה. הספירה ב-SUBSTR מתחילה מ-1.
+explanation: בטקסט, SUBSTR(טקסט, התחלה, אורך) סופרת מ-1. שימו לב שהאינדקס הראשון הוא 1 ולא 0.
+interviewer_checks: בודקים שהמועמד זוכר שהספירה מתחילה ב-1 ושהוא מחבר את החלקים בלי שגיאת רווח.
+spark_note: ב-Spark SQL הפונקציה היא substring, וגם substr עובדת.
+lessons:
+- m20-l5
+verified: '2026-12-15'
+status: ready

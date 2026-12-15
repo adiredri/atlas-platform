@@ -1,0 +1,22 @@
+id: blast-radius
+en: Blast radius
+he: רדיוס פגיעה
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- blast radius
+short: כמה נזק יכולה לגרום פעולה אחת שהשתבשה. מקטינים אותו בהרשאות מינימליות, בענף נפרד, בארגז חול ובסביבה
+  שאפשר לאפס.
+long: null
+lessons:
+- m45-l6
+see:
+- sandbox
+- irreversible-action
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

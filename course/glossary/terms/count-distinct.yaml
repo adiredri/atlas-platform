@@ -1,0 +1,22 @@
+id: count-distinct
+en: COUNT DISTINCT
+he: ספירת ערכים שונים
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- approx_count_distinct
+- distinct count
+- hyperloglog
+short: ספירה של ערכים שונים בלבד. יקרה כי המנוע חייב לזכור כל ערך שנראה. קיימת גם הערכה מהירה (approx).
+long: null
+lessons: []
+see:
+- distinct
+- aggregate-function
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

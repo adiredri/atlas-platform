@@ -1,0 +1,22 @@
+id: anti-join
+en: Anti-join
+he: צירוף שלילי
+kind: term
+domains:
+- languages
+- quality
+tier: 1
+icon: null
+aliases:
+- anti join
+- not exists
+- left anti join
+short: מציאת שורות בצד אחד שאין להן התאמה בצד השני. נכתב עם LEFT JOIN ובדיקת NULL, או NOT EXISTS.
+long: null
+lessons: []
+see:
+- left-join
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

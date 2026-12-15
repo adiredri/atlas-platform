@@ -1,0 +1,78 @@
+id: sql-047
+lang: sql
+title_he: הפרשים לא מוסברים בין חישוב לתשלום
+difficulty: hard
+topics:
+- reconciliation
+- left-join
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: recon
+prompt: 'השוו את agent_commission_summary (net_commission) לתשלומים (payments, net_payment_amount) לפי agent_id
+  ו-pay_period. החזירו רק צירופים בעייתיים: בעמודה status החזירו BREAK כששני הצדדים קיימים והפער גדול מ-0.01, CALCULATED_BUT_NOT_PAID
+  כשיש חישוב בלי תשלום, ו-PAID_WITHOUT_CALCULATION כשיש תשלום בלי חישוב. עמודות: agent_id, pay_period, status. מיינו
+  לפי agent_id ואז pay_period. אין FULL JOIN ב-SQLite הישן, ולכן בנו אותו מ-LEFT JOIN ו-UNION.'
+starter: |
+  SELECT agent_id, pay_period, net_commission
+  FROM agent_commission_summary;
+hints:
+- 'שני כיוונים: מי יש בחישוב ואין בתשלום, ומי להפך.'
+- LEFT JOIN מהחישוב לתשלום, UNION ל-LEFT JOIN מהתשלום לחישוב.
+- CASE על NULL בכל צד נותן את הסטטוס. סנני התאמות תקינות בשלב עוטף.
+solution: |
+  WITH calc AS (
+    SELECT agent_id, pay_period, net_commission FROM agent_commission_summary
+  ),
+  paid AS (
+    SELECT agent_id, pay_period, net_payment_amount FROM payments
+  ),
+  joined AS (
+    SELECT c.agent_id, c.pay_period, c.net_commission, p.net_payment_amount
+    FROM calc c LEFT JOIN paid p ON p.agent_id = c.agent_id AND p.pay_period = c.pay_period
+    UNION
+    SELECT p.agent_id, p.pay_period, c.net_commission, p.net_payment_amount
+    FROM paid p LEFT JOIN calc c ON c.agent_id = p.agent_id AND c.pay_period = p.pay_period
+  )
+  SELECT agent_id, pay_period,
+         CASE
+           WHEN net_payment_amount IS NULL THEN 'CALCULATED_BUT_NOT_PAID'
+           WHEN net_commission IS NULL THEN 'PAID_WITHOUT_CALCULATION'
+           ELSE 'BREAK'
+         END AS status
+  FROM joined
+  WHERE net_payment_amount IS NULL
+     OR net_commission IS NULL
+     OR ABS(net_commission - net_payment_amount) > 0.01
+  ORDER BY agent_id, pay_period;
+expected:
+  columns:
+  - agent_id
+  - pay_period
+  - status
+  rows:
+  - - AGT003
+    - 2026-10
+    - BREAK
+  - - AGT006
+    - 2026-11
+    - PAID_WITHOUT_CALCULATION
+  - - AGT009
+    - 2026-11
+    - BREAK
+  - - AGT011
+    - 2026-11
+    - CALCULATED_BUT_NOT_PAID
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'זו אותה לוגיקה של דוח ההתאמות בפרויקט: צירוף מלא, ואחריו סיווג לפי מי חסר ובאיזה צד.'
+interviewer_checks: מחפשים התייחסות לשני הכיוונים (FULL), סיווג לפי NULL, וטולרנס בהשוואת סכומים.
+spark_note: ב-Spark וב-DuckDB כותבים FULL OUTER JOIN ישירות.
+lessons:
+- m23-l3
+verified: '2026-12-15'
+status: ready

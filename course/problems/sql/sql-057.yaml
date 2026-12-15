@@ -1,0 +1,61 @@
+id: sql-057
+lang: sql
+title_he: פוליסות עם עסקת חידוש
+difficulty: medium
+topics:
+- semi-join
+- subquery
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו את מזהי הפוליסות שיש להן לפחות עסקת עמלה אחת מסוג Renewal. כל פוליסה פעם אחת, ממוינות לפי policy_id.
+  עדיף צורה שמתרגמת לחצי-צירוף ולא מכפילה שורות.
+starter: |
+  SELECT p.policy_id
+  FROM policies p
+  -- השלימו
+  ORDER BY p.policy_id;
+hints:
+- שאלו האם קיימת עסקה כזו, לא כמה יש.
+- EXISTS עם תת-שאילתה מתואמת על policy_id וסוג העסקה.
+- 'הצורה: WHERE EXISTS (SELECT 1 FROM commission_transactions t WHERE t.policy_id = p.policy_id AND t.transaction_type
+  = ''Renewal'')'
+solution: |
+  SELECT p.policy_id
+  FROM policies p
+  WHERE EXISTS (
+    SELECT 1 FROM commission_transactions t
+    WHERE t.policy_id = p.policy_id AND t.transaction_type = 'Renewal'
+  )
+  ORDER BY p.policy_id;
+expected:
+  columns:
+  - policy_id
+  rows:
+  - - POL0001
+  - - POL0002
+  - - POL0003
+  - - POL0004
+  - - POL0005
+  - - POL0006
+  - - POL0007
+  - - POL0008
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: duplicate_rows
+  message_he: יש פוליסה שחוזרת יותר מפעם אחת. השתמשו בבדיקת קיום ולא בצירוף שמכפיל שורות.
+explanation: EXISTS בודק קיום ומפסיק בהתאמה הראשונה, ולכן לא מכפיל פוליסה עם כמה חידושים. צירוף רגיל היה מחזיר שורה
+  לכל חידוש, ודורש DISTINCT. בקנה מידה גדול המנוע מתרגם EXISTS לחצי-צירוף (semi-join), שאינו מייצר את המכפלה.
+interviewer_checks: 'בודקים: האם פוליסה עם כמה חידושים מופיעה פעם אחת? מה ההבדל בין EXISTS לבין IN? איך תבדוק בתוכנית
+  הרצה שנבחר חצי-צירוף?'
+spark_note: ב-Spark התוכנית תציג LeftSemi join. אותה שאילתה עם INNER JOIN ו-DISTINCT תבצע shuffle וכפילות מיותרים.
+lessons:
+- m24-l3
+verified: '2026-12-15'
+status: ready

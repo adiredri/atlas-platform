@@ -1,0 +1,23 @@
+id: token
+en: Token
+he: טוקן (token)
+kind: term
+domains:
+- ai-architecture
+tier: 1
+icon: null
+aliases:
+- tokens
+- טוקנים
+short: היחידה שבה מודל שפה קורא וכותב טקסט ושעל פיה מחשבים עלות ומגבלות. מילה או חלק ממילה, לא תו ולא
+  מילה שלמה.
+long: null
+lessons:
+- m45-l2
+see:
+- context-window
+- claude-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

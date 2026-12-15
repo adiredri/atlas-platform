@@ -1,0 +1,58 @@
+id: sql-050
+lang: sql
+title_he: דוח בדיקות איכות
+difficulty: medium
+topics:
+- data-quality
+- union
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'בנו דוח עם שורה לכל בדיקה ומספר השורות שנכשלו: (1) agents_without_email: סוכנים בלי אימייל, (2) transactions_after_termination:
+  עסקאות של סוכן אחרי תאריך הסיום שלו (termination_date), (3) positive_chargebacks: החזרים עם סכום חיובי (לא אמור
+  להיות). עמודות: check_name ו-failed_rows. מיינו לפי check_name.'
+starter: |
+  SELECT 'agents_without_email' AS check_name, COUNT(*) AS failed_rows
+  FROM agents
+  WHERE email IS NULL;
+hints:
+- כל בדיקה היא שאילתת COUNT, ואיחוד עם UNION ALL נותן דוח אחד.
+- הבדיקה השנייה דורשת צירוף של עסקאות וסוכנים והשוואת תאריכים.
+- בדיקה שלא נכשלת מחזירה 0 ולא נעלמת מהדוח.
+solution: |
+  SELECT 'agents_without_email' AS check_name, COUNT(*) AS failed_rows
+  FROM agents WHERE email IS NULL
+  UNION ALL
+  SELECT 'transactions_after_termination', COUNT(*)
+  FROM commission_transactions t
+  JOIN agents a ON a.agent_id = t.agent_id
+  WHERE a.termination_date IS NOT NULL AND t.transaction_date > a.termination_date
+  UNION ALL
+  SELECT 'positive_chargebacks', COUNT(*)
+  FROM chargebacks WHERE chargeback_amount > 0
+  ORDER BY check_name;
+expected:
+  columns:
+  - check_name
+  - failed_rows
+  rows:
+  - - agents_without_email
+    - 3
+  - - positive_chargebacks
+    - 0
+  - - transactions_after_termination
+    - 4
+compare:
+  mode: ordered
+diagnostics: []
+explanation: דוח איכות הוא UNION ALL של בדיקות בודדות, ויש בו גם שורות עם 0. כך רואים שהבדיקה אכן רצה.
+interviewer_checks: מחפשים בדיקות עסקיות, לא רק NULL, ושורת 0 במקום היעדר שורה.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l4
+verified: '2026-12-15'
+status: ready

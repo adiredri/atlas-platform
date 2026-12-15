@@ -1,0 +1,21 @@
+id: date-function
+en: Date function
+he: פונקציית תאריך
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- date_trunc
+- strftime
+- date_format
+short: 'פונקציה שגוזרת או מחשבת על תאריכים: חודש משנה, הפרש ימים, תחילת חודש. השמות משתנים בין מנועים.'
+long: null
+lessons: []
+see:
+- timezone
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

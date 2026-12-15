@@ -1,0 +1,76 @@
+id: sql-016
+lang: sql
+title_he: פרמיה ממוצעת לכל מוצר
+difficulty: easy
+topics:
+- group-by
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: לפוליסות בסטטוס Active בלבד, החזירו לכל מוצר את product_id, את מספר הפוליסות בעמודה policies ואת הפרמיה
+  השנתית הממוצעת בעמודה avg_premium מעוגלת לספרה אחת. מיינו לפי product_id.
+starter: |
+  SELECT product_id, annual_premium
+  FROM policies
+  WHERE policy_status = 'Active';
+hints:
+- הסינון של הסטטוס קורה לפני הקיבוץ.
+- COUNT(*) סופר שורות בקבוצה ו-AVG מחשב ממוצע.
+- ROUND(AVG(annual_premium), 1) AS avg_premium, ואז GROUP BY product_id ו-ORDER BY product_id.
+solution: |
+  SELECT product_id,
+         COUNT(*)                    AS policies,
+         ROUND(AVG(annual_premium), 1) AS avg_premium
+  FROM policies
+  WHERE policy_status = 'Active'
+  GROUP BY product_id
+  ORDER BY product_id;
+expected:
+  columns:
+  - product_id
+  - policies
+  - avg_premium
+  rows:
+  - - AUTO
+    - 12
+    - 1833.3
+  - - HLTH
+    - 13
+    - 2355.4
+  - - HOME
+    - 8
+    - 1955.0
+  - - LTERM
+    - 7
+    - 1968.6
+  - - LWHOLE
+    - 2
+    - 4930.0
+  - - RENT
+    - 1
+    - 220.0
+  - - UMB
+    - 4
+    - 370.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: product_id
+    key: AUTO
+    col: policies
+    equals: 14
+  message_he: ספרתם גם פוליסות לא פעילות. הוסיפו WHERE policy_status = 'Active'.
+explanation: WHERE מסנן שורות לפני הקיבוץ, ולכן הממוצע נעשה רק על פוליסות פעילות.
+interviewer_checks: בודקים שהסינון על שורות נעשה ב-WHERE ולא אחרי הקיבוץ.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l1
+verified: '2026-12-15'
+status: ready

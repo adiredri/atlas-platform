@@ -1,0 +1,20 @@
+id: case-expression
+en: CASE expression
+he: ביטוי תנאי
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- case when
+- if else
+short: ביטוי שמחזיר ערך לפי תנאים, כמו if-else בתוך שאילתה.
+long: null
+lessons: []
+see:
+- select
+in_project: false
+used_by_site: false
+status: stub
+verified: '2026-12-15'

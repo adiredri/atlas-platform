@@ -16,6 +16,15 @@ describe('feature registry', () => {
     expect(Object.keys(r.slots).sort()).toEqual(['accountMenu', 'notifications']);
   });
 
+  it('collects search-miss handlers and overlays from any number of features', () => {
+    const miss = () => {};
+    const a: FeatureManifest = { id: 'a', routes: [], onSearchMiss: miss, overlay: Slot };
+    const b: FeatureManifest = { id: 'b', routes: [], overlay: Slot };
+    const r = buildRegistry([a, b]);
+    expect(r.searchMissHandlers).toEqual([miss]);
+    expect(r.overlays).toHaveLength(2);
+  });
+
   it('fails when two features claim the same route', () => {
     const a: FeatureManifest = { id: 'a', routes: [route('/x')] };
     const b: FeatureManifest = { id: 'b', routes: [route('/x')] };
