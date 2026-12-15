@@ -1,0 +1,14 @@
+id: nan
+en: NaN
+he: ערך מספרי חסר
+kind: term
+domains:
+- processing
+- quality
+tier: 2
+icon: null
+aliases: []
+short: הערך שמציין מספר חסר ב-pandas. הוא לא שווה לעצמו (NaN != NaN), ולכן בודקים אותו עם `isna()`.
+lessons: []
+see: []
+status: stub

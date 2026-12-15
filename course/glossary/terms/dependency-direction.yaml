@@ -1,0 +1,14 @@
+id: dependency-direction
+en: dependency direction
+he: כיוון התלות
+kind: term
+domains:
+- architecture
+- devops
+tier: 2
+icon: null
+aliases: []
+short: הכלל לגבי מי רשאי לייבא את מי. שכבות גבוהות תלויות בנמוכות, ולא להפך, ובלי מעגלים.
+lessons: []
+see: []
+status: stub

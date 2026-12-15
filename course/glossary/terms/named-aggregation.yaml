@@ -1,0 +1,14 @@
+id: named-aggregation
+en: named aggregation
+he: צבירה עם שמות
+kind: term
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: תחביר של `agg` ב-pandas שבו כל עמודת תוצאה מקבלת שם, עמודת מקור ופונקציה, כמו `gross=('amount', 'sum')`.
+lessons: []
+see: []
+status: stub

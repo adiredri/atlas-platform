@@ -1,0 +1,13 @@
+id: timeout
+en: timeout
+he: מגבלת זמן
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: הזמן המרבי שמוכנים לחכות לתשובה. בלי מגבלה, קריאה תקועה תוקע את כל המשימה.
+lessons: []
+see: []
+status: stub

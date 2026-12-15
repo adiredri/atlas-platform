@@ -1,0 +1,14 @@
+id: exit-code
+en: exit code
+he: קוד יציאה
+kind: term
+domains:
+- devops
+- orchestration
+tier: 2
+icon: null
+aliases: []
+short: מספר שתוכנית מחזירה בסיומה. 0 אומר הצלחה, וכל ערך אחר אומר כשל. כך מערכת תזמון יודעת אם משימה נכשלה.
+lessons: []
+see: []
+status: stub

@@ -1,0 +1,38 @@
+lesson: m32-l1
+questions:
+- id: q1
+  q: מה `P('abfss://c@acct.dfs.core.windows.net/x')` מחזיר כשמדפיסים אותו?
+  options:
+  - text: שגיאה, כי `Path` מזהה שזו לא כתובת מקומית.
+    correct: false
+    explain: אין בדיקה כזו. `Path` מקבל כל טקסט ופשוט מנרמל אותו.
+  - text: את הכתובת המקורית, בדיוק כפי שהוזנה.
+    correct: false
+    explain: '`PurePosixPath` מכווץ לוכסנים כפולים, ולכן הכתובת משתנה.'
+  - text: כתובת עם לוכסן יחיד אחרי abfss:, והיא שבורה.
+    correct: true
+    explain: נכון. הלוכסן הכפול נחשב מיותר בנתיב מקומי, וכך נוצרת כתובת לא תקפה בלי שגיאה.
+- id: q2
+  q: למה הסימולטור כותב קובץ לשם שמתחיל בנקודה ואז מחליף את השם?
+  options:
+  - text: כדי שקורא כמו Spark יתעלם מקובץ שעדיין נכתב ולא יראה תוכן חלקי.
+    correct: true
+    explain: נכון. כלים כמו Spark מדלגים על שמות שמתחילים ב-`.` או ב-`_`, והחלפת שם היא פעולה אטומית.
+  - text: כי מערכות קבצים דורשות שם זמני לכל כתיבה.
+    correct: false
+    explain: אין דרישה כזו. זו החלטת תכנון של הצינור.
+  - text: כדי שהקובץ יהיה מוסתר מהמשתמש לתמיד.
+    correct: false
+    explain: השם הזמני נעלם בהחלפה. המטרה היא לא להסתיר אלא למנוע קריאה של קובץ חלקי.
+- id: q3
+  q: איזו שורה מוצאת את כל קבצי ה-JSON של הספק בתיקיות `date=...`?
+  options:
+  - text: '`root.glob(''date=*/*.json'')`'
+    correct: true
+    explain: נכון. `glob` מחזיר נתיבים שמתאימים לתבנית, ואפשר להמשיך לשאול אותם `.parent`, `.exists()` ועוד.
+  - text: '`root.listdir(''*.json'')`'
+    correct: false
+    explain: ל-`Path` אין שיטה כזו. `listdir` שייכת ל-`os`, והיא לא מבינה תבניות.
+  - text: '`root + ''/date=*/*.json''`'
+    correct: false
+    explain: זה רק מחבר טקסטים, ולא מחפש כלום.

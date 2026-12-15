@@ -1,0 +1,24 @@
+id: m33
+order: 113
+stage: processing
+coverage: part
+title_he: 'pandas: טבלאות בזיכרון'
+title_en: 'pandas: tables in memory'
+summary: 'טבלאות בזיכרון: בחירה, groupby, merge, תאריכים, ניקוי, חלונות, וקטוריזציה, והשוואה מלאה ל-SQL. הדוגמאות מגיעות מהמחולל והסימולטור של הפרויקט.'
+lessons:
+- m33-l1
+- m33-l2
+- m33-l3
+- m33-l4
+- m33-l5
+- m33-l6
+- m33-l7
+- m33-l8
+- m33-l9
+roles:
+  analyst: 3
+  analytics_engineer: 3
+  engineer: 3
+  platform: 1
+  architect: 1
+  head: 1

@@ -1,0 +1,14 @@
+id: idempotency-key
+en: idempotency key
+he: מפתח אידמפוטנטיות
+kind: term
+domains:
+- architecture
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: מזהה שמאפשר לזהות שפעולה כבר בוצעה, כמו מפתח ראשי או מזהה אירוע, כך שביצוע חוזר לא יוצר תוצאה כפולה.
+lessons: []
+see: []
+status: stub

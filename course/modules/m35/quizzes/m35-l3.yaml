@@ -1,0 +1,38 @@
+lesson: m35-l3
+questions:
+- id: q1
+  q: מה `commissions_bronze = "commissions_pipeline.ingestion.bronze_ingest:main"` אומר?
+  options:
+  - text: שם המשימה בענן.
+    correct: false
+    explain: זה לא שם משימה אלא שם נקודת כניסה.
+  - text: הפעלת `commissions_bronze` קוראת לפונקציה `main` במודול הזה.
+    correct: true
+    explain: נכון. הצורה היא `שם = מודול:פונקציה`.
+  - text: שם הקובץ שיכתב לדיסק.
+    correct: false
+    explain: אין כתיבה של קובץ בשם הזה.
+- id: q2
+  q: למה צריך `package-data` לקבצי ה-YAML של החוזים?
+  options:
+  - text: כי YAML לא נתמך ב-wheel.
+    correct: false
+    explain: הוא נתמך, אבל צריך להצהיר עליו.
+  - text: כדי שהקבצים יהיו קריאים יותר.
+    correct: false
+    explain: הקריאות אינה הסיבה.
+  - text: כי בלי זה הקבצים לא נארזים ב-wheel, והקוד בענן לא ימצא אותם.
+    correct: true
+    explain: נכון. מקומית הקוד נטען מהמקור ולכן הבעיה מוסתרת.
+- id: q3
+  q: למה ב-`dependencies` הפרויקט לא מגדיר גבול גרסה ל-`numpy` ו-`pandas`?
+  options:
+  - text: כי הפלטפורמה מספקת אותם כזוג מהודר, ושדרוג של אחד מהם שובר את השני.
+    correct: true
+    explain: נכון. זה מה שקרה בפריסה הראשונה, ו-ADR 0011 מתעד זאת.
+  - text: כי pip לא מבין גבולות.
+    correct: false
+    explain: pip מבין גבולות, וזו הסיבה לבעיה.
+  - text: כי הם לא חשובים.
+    correct: false
+    explain: הם חשובים מאוד.

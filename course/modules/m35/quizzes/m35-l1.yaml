@@ -1,0 +1,38 @@
+lesson: m35-l1
+questions:
+- id: q1
+  q: מה `scope="session"` ב-fixture אומר?
+  options:
+  - text: ה-fixture נמחק אחרי הבדיקה הראשונה.
+    correct: false
+    explain: הוא נשמר עד סוף הריצה.
+  - text: ה-fixture נוצר מחדש לכל בדיקה.
+    correct: false
+    explain: זה ברירת המחדל (function), לא session.
+  - text: ה-fixture נוצר פעם אחת לכל הריצה ומשותף לכל הבדיקות.
+    correct: true
+    explain: נכון. זה מתאים למשאב יקר כמו session של Spark.
+- id: q2
+  q: מה היתרון של `parametrize` על כמה פונקציות בדיקה דומות?
+  options:
+  - text: הוא מונע צורך ב-`assert`.
+    correct: false
+    explain: ה-`assert` עדיין נדרש.
+  - text: הוא מהיר יותר.
+    correct: false
+    explain: מהירות אינה העניין.
+  - text: מקרה חדש הוא שורה בטבלה, והטבלה מראה את כל המקרים במבט אחד.
+    correct: true
+    explain: נכון. זה מקל על הוספת מקרי קצה.
+- id: q3
+  q: למה משתמשים ב-`tmp_path` ולא בתיקייה קבועה בבדיקות?
+  options:
+  - text: כי `tmp_path` מהיר יותר מדיסק.
+    correct: false
+    explain: הוא על דיסק רגיל. היתרון הוא בידוד.
+  - text: כי תיקייה קבועה לא עובדת ב-Windows.
+    correct: false
+    explain: היא עובדת. הבעיה היא ערבוב בין בדיקות.
+  - text: כי כל בדיקה מקבלת תיקייה נקייה משלה, והבדיקות לא משפיעות זו על זו.
+    correct: true
+    explain: נכון. כך אין תלות בסדר הריצה.

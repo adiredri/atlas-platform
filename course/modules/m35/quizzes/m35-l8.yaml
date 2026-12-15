@@ -1,0 +1,38 @@
+lesson: m35-l8
+questions:
+- id: q1
+  q: למה `main` מקבלת `argv=None`?
+  options:
+  - text: כדי שאפשר יהיה להעביר רשימת ארגומנטים בבדיקה, בלי שורת פקודה אמיתית.
+    correct: true
+    explain: נכון. כשהערך `None`, argparse קורא את `sys.argv`.
+  - text: כדי שהפונקציה תרוץ מהר יותר.
+    correct: false
+    explain: אין השפעה על המהירות.
+  - text: כי argparse דורש זאת.
+    correct: false
+    explain: הוא לא דורש. זו החלטת תכנון.
+- id: q2
+  q: מה קורה כשמשימה מדפיסה שגיאה ומסתיימת בלי `sys.exit`?
+  options:
+  - text: הקוד יוצא עם 0, והמתזמן רואה הצלחה למרות הכישלון.
+    correct: true
+    explain: נכון. לכן מסמנים כישלון עם קוד שאינו אפס.
+  - text: המתזמן קורא את ההודעה ומבין.
+    correct: false
+    explain: מתזמן לא מפרש טקסט.
+  - text: המתזמן רואה כישלון.
+    correct: false
+    explain: המתזמן מחליט לפי קוד היציאה, לא לפי ההדפסה.
+- id: q3
+  q: למה תאריך הריצה הוא פרמטר ולא `date.today()` בתוך הקוד?
+  options:
+  - text: כי argparse לא יכול לקרוא שעון.
+    correct: false
+    explain: argparse רק מפרק את הארגומנטים שהמשתמש העביר ואין לו קשר לשעון, ולכן זה לא הנימוק.
+  - text: כדי שאפשר יהיה להריץ שוב יום ישן (backfill) ולבדוק את המשימה.
+    correct: true
+    explain: נכון. ברירת מחדל נקבעת בנקודה אחת לפי אזור הזמן העסקי.
+  - text: כי `date.today()` לא קיים.
+    correct: false
+    explain: הפונקציה קיימת, אבל היא מחזירה את התאריך של עכשיו ולכן לא מאפשרת לחזור אחורה.
