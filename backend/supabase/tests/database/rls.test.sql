@@ -252,5 +252,91 @@ select is((public.svc_claim_invite('TEST-ADMN-0001', 'adir') ->> 'grants_admin')
 select lives_ok($$select public.svc_insert_invite('TEST-OLD-00001', null, 1, now() - interval '1 day', 'expired', false, null)$$, 'expired invite created');
 select is((public.svc_claim_invite('TEST-OLD-00001', 'gina') ->> 'ok')::boolean, false, 'expired invites are refused');
 
+
+-- display preferences: one private row per user ----------------------------------------------------------
+select tests.login('a1111111-1111-1111-1111-111111111111');
+select lives_ok($$insert into public.user_preferences (preferences) values ('{"theme":"dark","textScale":130}')$$, 'alice saves her preferences');
+select lives_ok($$update public.user_preferences set preferences = '{"theme":"light"}'$$, 'alice updates them');
+select throws_ok($$insert into public.user_preferences (user_id, preferences) values ('b2222222-2222-2222-2222-222222222222', '{}')$$, '42501', null, 'alice cannot write bob''s preferences');
+select throws_ok($$update public.user_preferences set preferences = '[1]'$$, '23514', null, 'preferences must be a JSON object');
+select tests.logout();
+select tests.login('b2222222-2222-2222-2222-222222222222');
+select is((select count(*) from public.user_preferences), 0::bigint, 'a friend cannot read alice''s preferences');
+select tests.logout();
+select tests.anon();
+select throws_ok('select * from public.user_preferences', '42501', null, 'anon cannot read preferences');
+select tests.logout();
+
+-- gaps notebook ---------------------------------------------------------------------------------------------
+insert into public.admins (user_id) values ('c3333333-3333-3333-3333-333333333333');
+select tests.login('a1111111-1111-1111-1111-111111111111');
+select lives_ok($$insert into public.gap_notes (id, kind, text, page_ref, quote) values ('00000000-0000-4000-8000-000000000001', 'term', 'what is a watermark?', '/lesson/m05-l3#intro', 'watermark')$$, 'alice saves a draft');
+select lives_ok($$insert into public.gap_notes (id, kind, text) values ('00000000-0000-4000-8000-000000000002', 'idea', 'a cheat sheet for window functions')$$, 'alice saves a second draft');
+select lives_ok($$insert into public.gap_notes (id, kind, text, status) values ('00000000-0000-4000-8000-000000000003', 'unclear', 'the lineage explanation lost me', 'sent')$$, 'alice sends a note directly');
+select is((select sent_at is not null from public.gap_notes where id = '00000000-0000-4000-8000-000000000003'), true, 'sending stamps sent_at');
+select is((select sent_at is null from public.gap_notes where id = '00000000-0000-4000-8000-000000000001'), true, 'a draft has no sent_at');
+select throws_ok($$insert into public.gap_notes (kind, text, status) values ('term', 'x', 'added')$$, '42501', null, 'a user cannot create a note that is already decided');
+select throws_ok($$insert into public.gap_notes (kind, text) values ('term', '   ')$$, '23514', null, 'blank text is refused');
+select throws_ok($$insert into public.gap_notes (kind, text) values ('term', repeat('x', 1001))$$, '23514', null, 'text over 1000 characters is refused');
+select throws_ok($$insert into public.gap_notes (kind, text) values ('term', E'bad\x01byte')$$, '23514', null, 'control characters are refused');
+select throws_ok($$insert into public.gap_notes (kind, text) values ('weird', 'x')$$, '23514', null, 'unknown kinds are refused');
+select throws_ok($$insert into public.gap_notes (kind, text, page_ref) values ('term', 'x', 'https://evil.example/')$$, '23514', null, 'page_ref must be a site path');
+select throws_ok($$insert into public.gap_notes (kind, text, admin_note) values ('bug', 'typo', 'forged')$$, '42501', null, 'a user cannot pre-fill the admin note');
+select throws_ok($$insert into public.gap_notes (kind, text, resolved_ref) values ('bug', 'typo', '/term/forged')$$, '42501', null, 'a user cannot pre-fill the resolved link');
+select lives_ok($$insert into public.gap_notes (id, kind, text) values ('00000000-0000-4000-8000-000000000004', 'bug', 'typo on the home page')$$, 'alice saves a throwaway draft');
+select lives_ok($$update public.gap_notes set text = 'what is a watermark in streaming?' where id = '00000000-0000-4000-8000-000000000001'$$, 'a draft can be edited');
+select lives_ok($$update public.gap_notes set status = 'sent' where id = '00000000-0000-4000-8000-000000000001'$$, 'a draft can be sent');
+select is((select sent_at is not null from public.gap_notes where id = '00000000-0000-4000-8000-000000000001'), true, 'sent_at is stamped when a draft is sent');
+select lives_ok($$update public.gap_notes set text = 'rewritten after sending' where id = '00000000-0000-4000-8000-000000000001'$$, 'editing a sent note affects no rows');
+select is((select text from public.gap_notes where id = '00000000-0000-4000-8000-000000000001'), 'what is a watermark in streaming?', 'a sent note cannot be edited by its owner');
+select throws_ok($$update public.gap_notes set status = 'added' where id = '00000000-0000-4000-8000-000000000002'$$, '42501', null, 'a user cannot decide their own note');
+select throws_ok($$update public.gap_notes set admin_note = 'ok' where id = '00000000-0000-4000-8000-000000000002'$$, '42501', null, 'a user cannot write the admin note');
+select lives_ok($$delete from public.gap_notes where id = '00000000-0000-4000-8000-000000000003'$$, 'deleting a sent note affects no rows');
+select is((select count(*) from public.gap_notes where id = '00000000-0000-4000-8000-000000000003'), 1::bigint, 'a sent note cannot be deleted by its owner');
+select lives_ok($$delete from public.gap_notes where id = '00000000-0000-4000-8000-000000000004'$$, 'a draft can be deleted');
+select is((select count(*) from public.gap_notes), 3::bigint, 'alice sees her three remaining notes');
+select tests.logout();
+
+select tests.login('b2222222-2222-2222-2222-222222222222');
+select is((select count(*) from public.gap_notes), 0::bigint, 'a friend sees none of alice''s notes');
+select tests.logout();
+select tests.login('d4444444-4444-4444-4444-444444444444');
+select is((select count(*) from public.gap_notes), 0::bigint, 'a stranger sees none of alice''s notes');
+select tests.logout();
+select tests.login('c3333333-3333-3333-3333-333333333333');
+select is((select count(*) from public.gap_notes), 2::bigint, 'the admin sees sent notes only (not the draft)');
+select lives_ok($$update public.gap_notes set status = 'added'$$, 'the admin cannot change status through the table');
+select is((select count(*) from public.gap_notes where status = 'added'), 0::bigint, 'nothing changed');
+select tests.logout();
+select tests.anon();
+select throws_ok('select * from public.gap_notes', '42501', null, 'anon cannot read gap notes');
+select tests.logout();
+
+-- gap-admin service functions
+select is((select count(*) from public.svc_gap_list()), 2::bigint, 'svc_gap_list returns the sent notes');
+select is((select count(*) from public.svc_gap_list('in_progress')), 0::bigint, 'and can filter by status');
+select is(public.svc_gap_merge(array['00000000-0000-4000-8000-000000000003']::uuid[], '00000000-0000-4000-8000-000000000001'), 1, 'a note is grouped under another');
+select throws_ok($$select public.svc_gap_merge(array['00000000-0000-4000-8000-000000000001']::uuid[], '00000000-0000-4000-8000-000000000003')$$, 'P0001', 'invalid_target', 'a duplicate cannot be the group target');
+select throws_ok($$select public.svc_gap_set_status('00000000-0000-4000-8000-000000000001', 'draft', null, null)$$, 'P0001', 'invalid_status', 'draft is not a status the admin can set');
+select is(public.svc_gap_set_status('00000000-0000-4000-8000-000000000001', 'added', 'נוסף למילון', '/term/watermark'), 2, 'deciding the representative decides its duplicates too');
+select tests.login('a1111111-1111-1111-1111-111111111111');
+select is((select count(*) from public.notifications where kind = 'gap_added'), 2::bigint, 'alice is notified for each added note');
+select is((select resolved_ref from public.gap_notes where id = '00000000-0000-4000-8000-000000000003'), '/term/watermark', 'the link to what was created is stored');
+select is((select admin_note from public.gap_notes where id = '00000000-0000-4000-8000-000000000001'), 'נוסף למילון', 'alice reads the admin note');
+select tests.logout();
+select is(public.svc_gap_set_status('00000000-0000-4000-8000-000000000001', 'rejected', 'מחוץ לתחום', 'https://evil.example'), 2, 'a note can be rejected later');
+select tests.login('a1111111-1111-1111-1111-111111111111');
+select is((select count(*) from public.notifications where kind = 'gap_update'), 2::bigint, 'rejections notify with their own kind');
+select is((select resolved_ref from public.gap_notes where id = '00000000-0000-4000-8000-000000000001'), null, 'only site paths are kept as links');
+select lives_ok($$delete from public.gap_notes where id = '00000000-0000-4000-8000-000000000001'$$, 'a rejected note can be deleted by its owner');
+select is((select count(*) from public.gap_notes where id = '00000000-0000-4000-8000-000000000001'), 0::bigint, 'and it is gone');
+select tests.logout();
+
+-- the rate limit: 30 new notes an hour
+select tests.login('d4444444-4444-4444-4444-444444444444');
+select lives_ok($$insert into public.gap_notes (kind, text) select 'idea', 'n' || g from generate_series(1, 30) g$$, 'thirty notes in an hour are fine');
+select throws_ok($$insert into public.gap_notes (kind, text) values ('idea', 'one too many')$$, 'P0001', 'gap_rate_limited', 'the thirty-first is refused');
+select tests.logout();
+
 select * from finish();
 rollback;

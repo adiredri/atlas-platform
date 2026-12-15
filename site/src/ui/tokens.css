@@ -173,23 +173,24 @@
   --font-latin: 'Geist', 'Heebo', ui-sans-serif, -apple-system, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* type scale 12/13/15/17/20/24/30/34, and display 48-64 (home page and module openers only) */
+  /* type scale 12/13/15/17/20/24/30/34, and display 48-64 (home page and module openers only).
+     Every size except display follows the reader's text-size choice: --fs-scale is 1 unless the accessibility panel sets it. */
   --text-*: initial;
-  --text-xs: 0.75rem;
+  --text-xs: calc(0.75rem * var(--fs-scale, 1));
   --text-xs--line-height: 1.4;
-  --text-sm: 0.8125rem;
+  --text-sm: calc(0.8125rem * var(--fs-scale, 1));
   --text-sm--line-height: 1.45;
-  --text-base: 0.9375rem;
+  --text-base: calc(0.9375rem * var(--fs-scale, 1));
   --text-base--line-height: 1.55;
-  --text-md: 1.0625rem;
+  --text-md: calc(1.0625rem * var(--fs-scale, 1));
   --text-md--line-height: 1.65;
-  --text-lg: 1.25rem;
+  --text-lg: calc(1.25rem * var(--fs-scale, 1));
   --text-lg--line-height: 1.35;
-  --text-xl: 1.5rem;
+  --text-xl: calc(1.5rem * var(--fs-scale, 1));
   --text-xl--line-height: 1.25;
-  --text-2xl: 1.875rem;
+  --text-2xl: calc(1.875rem * var(--fs-scale, 1));
   --text-2xl--line-height: 1.15;
-  --text-3xl: 2.125rem;
+  --text-3xl: calc(2.125rem * var(--fs-scale, 1));
   --text-3xl--line-height: 1.1;
   --text-display: clamp(3rem, 2.2rem + 3.4vw, 4rem);
   --text-display--line-height: 1.02;
@@ -383,4 +384,51 @@
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+  Accessibility variants (WS-Q). The preference attributes are set on <html> by features/prefs; nothing here is read by a
+  component. High contrast is AAA-level text on plain surfaces with strong borders. The colour-blind palette is the
+  Okabe-Ito set (blue, orange, vermillion) with darker "ink" variants so text on tints stays at 4.5:1 or better.
+*/
+:root[data-contrast='high'] {
+  --bg: light-dark(#ffffff, #000000);
+  --s1: light-dark(#ffffff, #000000);
+  --s2: light-dark(#ececf1, #161824);
+  --bd: light-dark(#4a4a55, #b9bfd6);
+  --t1: light-dark(#000000, #ffffff);
+  --t2: light-dark(#25252d, #e8eaf3);
+  --glass: light-dark(rgb(255 255 255 / 0.97), rgb(0 0 0 / 0.95));
+  --scrim: light-dark(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.8));
+  --pri: light-dark(#004fa8, #62b3ff);
+  --pri-ink: light-dark(#003a80, #96ceff);
+  --on-pri: light-dark(#ffffff, #000000);
+  --pri-s: light-dark(#e1edff, rgb(98 179 255 / 0.22));
+  --ok: light-dark(#0b5d27, #5af08a);
+  --ok-ink: light-dark(#0b5d27, #5af08a);
+  --ok-s: light-dark(#e3f5ea, rgb(90 240 138 / 0.18));
+  --warn: light-dark(#7a3500, #ffe14d);
+  --warn-s: light-dark(#fff1dc, rgb(255 225 77 / 0.18));
+  --bad: light-dark(#a80f0f, #ff8f86);
+  --bad-ink: light-dark(#8f0b0b, #ffb0a9);
+  --bad-s: light-dark(#fde8e8, rgb(255 143 134 / 0.2));
+  --bw: 2px;
+  --bw-strong: 3px;
+}
+:root[data-cb='on'] {
+  --ok: light-dark(#0072b2, #56b4e9);
+  --ok-ink: light-dark(#005a8c, #56b4e9);
+  --ok-s: light-dark(#e6f2fa, rgb(86 180 233 / 0.16));
+  --warn: light-dark(#8a4b00, #f0e442);
+  --warn-s: light-dark(#fff3dc, rgb(240 228 66 / 0.14));
+  --bad: light-dark(#d55e00, #ff9a4d);
+  --bad-ink: light-dark(#a33c00, #ffb27a);
+  --bad-s: light-dark(#fdeadb, rgb(255 154 77 / 0.16));
+}
+/* a high-contrast colour-blind reader gets both: the blue/orange hues over the stronger ink values */
+:root[data-contrast='high'][data-cb='on'] {
+  --ok: light-dark(#004a75, #8fd0f5);
+  --ok-ink: light-dark(#004a75, #8fd0f5);
+  --bad: light-dark(#8a3200, #ffb27a);
+  --bad-ink: light-dark(#7a2b00, #ffc9a0);
 }
