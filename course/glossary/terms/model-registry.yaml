@@ -1,0 +1,16 @@
+id: model-registry
+en: model registry
+he: מרשם מודלים
+kind: term
+domains:
+- ml-ai
+- governance
+tier: 2
+icon: null
+aliases: []
+short: ניהול גרסאות של מודלים עם שמות כינוי והרשאות על קידום לייצור.
+lessons: []
+see:
+- mlflow
+- mlops
+status: stub

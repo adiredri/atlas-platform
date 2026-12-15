@@ -1,0 +1,15 @@
+id: hierarchical-namespace
+en: hierarchical namespace
+he: מרחב שמות היררכי
+kind: term
+domains:
+- storage
+- cloud
+tier: 2
+icon: null
+aliases: []
+short: תכונה של חשבון אחסון ב-Azure שנותנת ספריות אמיתיות, שינוי שם אטומי והרשאות בספרייה. היא מה שהופך אחסון blob ל-ADLS Gen2.
+lessons: []
+see:
+- adls
+status: stub

@@ -1,0 +1,38 @@
+lesson: m17-l3
+questions:
+- id: q1
+  q: מה נבדק בראיון קוד חי מעבר לפתרון?
+  options:
+  - text: מהירות ההקלדה.
+    correct: false
+    explain: זה לא מה שנבדק.
+  - text: 'התהליך: הבהרה, פתרון פשוט, בדיקה ותקשורת.'
+    correct: true
+    explain: נכון. המראיין רוצה לראות איך אתם חושבים.
+  - text: שינון של תחביר.
+    correct: false
+    explain: תחביר חשוב פחות מתהליך.
+- id: q2
+  q: איזה מבנה מתאים לשאלה התנהגותית?
+  options:
+  - text: 'STAR: מצב, משימה, פעולה ותוצאה.'
+    correct: true
+    explain: נכון. הדגש על הפעולה שלכם ועל תוצאה שאפשר לבדוק.
+  - text: רשימה של כלים.
+    correct: false
+    explain: זה לא עונה על שאלה התנהגותית.
+  - text: תשובה כללית על העבודה בצוות.
+    correct: false
+    explain: בלי סיפור קונקרטי התשובה חלשה.
+- id: q3
+  q: מה עושים כשנתקעים בקוד חי?
+  options:
+  - text: שותקים עד שמגיע רעיון.
+    correct: false
+    explain: שתיקה לא מאפשרת למראיין לעזור או להעריך.
+  - text: אומרים איפה תקועים, ושואלים רמז.
+    correct: true
+    explain: נכון. זה מראה עבודה עם אחרים.
+  - text: מחליפים נושא.
+    correct: false
+    explain: הימנעות נראית רע.

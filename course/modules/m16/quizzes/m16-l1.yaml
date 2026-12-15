@@ -1,0 +1,38 @@
+lesson: m16-l1
+questions:
+- id: q1
+  q: איזו מהאפשרויות היא דליפה?
+  options:
+  - text: שימוש בשיעור הביטולים של 3 החודשים שלפני החיתוך.
+    correct: false
+    explain: זה feature תקין, הוא מבוסס על מה שהיה ידוע.
+  - text: פיצול אקראי של סדרת זמן לאימון ולמבחן.
+    correct: true
+    explain: נכון. המודל רואה את העתיד של דוגמאות המבחן באימון.
+  - text: שימוש בחוק עסקי קיים כקו בסיס.
+    correct: false
+    explain: קו בסיס אינו דליפה, הוא נקודת ייחוס.
+- id: q2
+  q: למה `chargeback_exposure` לא מספיקה לאימון?
+  options:
+  - text: כי הסף נמוך מדי.
+    correct: false
+    explain: הסף אינו הבעיה.
+  - text: כי היא תמונת מצב נוכחית, ואין בה את מה שהיה ידוע בנקודות זמן קודמות.
+    correct: true
+    explain: נכון. צריך טבלה חודשית או snapshots.
+  - text: כי היא כתובה ב-Spark.
+    correct: false
+    explain: ל-Spark אין קשר לדליפה.
+- id: q3
+  q: מה פותר training-serving skew?
+  options:
+  - text: קוד חישוב אחד ל-features באימון ובהגשה, או feature store.
+    correct: true
+    explain: נכון. כך אותו feature מתנהג זהה.
+  - text: מודל גדול יותר.
+    correct: false
+    explain: גודל המודל אינו קשור להבדל בחישוב.
+  - text: יותר נתוני אימון.
+    correct: false
+    explain: זה לא מבטל הבדל בין שני קודים.

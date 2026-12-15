@@ -1,0 +1,38 @@
+lesson: m14-l3
+questions:
+- id: q1
+  q: מה נשאר זהה כשמחליפים מקור קבצים ב-Kafka?
+  options:
+  - text: הפירוס מול החוזה, הסרת הכפילויות וההסגר של שורות פגומות.
+    correct: true
+    explain: נכון. הם חיים ב-Silver ואינם תלויים באופן ההגעה.
+  - text: 'הסימנייה: רשימת קבצים.'
+    correct: false
+    explain: ב-Kafka הסימנייה היא היסטים לכל מחיצה, ונשמרת ב-checkpoint.
+  - text: כל קוד הקליטה.
+    correct: false
+    explain: בלוק הקורא משתנה. אחרים נשארים.
+- id: q2
+  q: למה בכסף בוחרים `failOnDataLoss=true`?
+  options:
+  - text: כדי שהזרם ירוץ מהר יותר.
+    correct: false
+    explain: מהירות אינה קשורה לכך.
+  - text: כדי שהיסט שנמחק יעצור את הזרם ברעש ולא ייבלע בשקט.
+    correct: true
+    explain: נכון. פער בנתונים כספיים חייב להתגלות, לא להיעלם.
+  - text: כדי ש-Kafka ישמור נתונים לנצח.
+    correct: false
+    explain: ההגדרה לא משפיעה על תקופת השמירה ב-Kafka.
+- id: q3
+  q: מה מטרת `maxOffsetsPerTrigger`?
+  options:
+  - text: להגדיל את מספר המחיצות.
+    correct: false
+    explain: מספר המחיצות מוגדר ב-topic, לא בקורא.
+  - text: להגביל כמה אירועים נקראים באצווה אחת, כדי להתמודד עם פיגור.
+    correct: true
+    explain: נכון. אחרי הפסקה ארוכה זה מונע בליעה של כל הצבר בבת אחת.
+  - text: לקבוע מאיפה הריצה הראשונה מתחילה.
+    correct: false
+    explain: זה תפקידו של `startingOffsets`.

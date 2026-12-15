@@ -1,0 +1,16 @@
+id: self-serve-platform
+en: self-serve data platform
+he: פלטפורמת נתונים self-serve
+kind: term
+domains:
+- architecture
+- devops
+tier: 2
+icon: null
+aliases: []
+short: פלטפורמה שמאפשרת לצוות דומיין לפרסם מוצר נתונים בלי להיות מומחה תשתית.
+lessons: []
+see:
+- data-mesh
+- platform-engineer
+status: stub

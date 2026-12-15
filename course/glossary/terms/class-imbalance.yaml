@@ -1,0 +1,14 @@
+id: class-imbalance
+en: class imbalance
+he: חוסר איזון מחלקות
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases: []
+short: 'אחת המחלקות נדירה מאוד, ולכן דיוק כללי מטעה: מודל שלא מתריע אף פעם מקבל ציון גבוה.'
+lessons: []
+see:
+- precision-recall
+status: stub

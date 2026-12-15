@@ -1,0 +1,15 @@
+id: t-shaped-skills
+en: T-shaped skills
+he: כישורי T (עומק ורוחב)
+kind: term
+domains:
+- roles
+tier: 2
+icon: null
+aliases: []
+short: עומק בתחום אחד ורוחב בתחומים סמוכים. מאפשר לעבור בין תפקידים קרובים בלי להתחיל מאפס.
+lessons: []
+see:
+- data-engineer
+- data-architect
+status: stub

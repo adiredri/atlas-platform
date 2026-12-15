@@ -1,0 +1,14 @@
+id: ninety-day-plan
+en: 30-60-90 day plan
+he: תוכנית 90 הימים הראשונים
+kind: term
+domains:
+- roles
+tier: 2
+icon: null
+aliases: []
+short: 'תוכנית לשלושת החודשים הראשונים בתפקיד חדש: להקשיב ולהבין, לייצב, ואז לבנות. נועדה להרוויח אמון לפני שינוי גדול.'
+lessons: []
+see:
+- head-of-data
+status: stub

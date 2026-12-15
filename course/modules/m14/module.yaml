@@ -1,0 +1,19 @@
+id: m14
+order: 15
+stage: ingestion
+coverage: part
+title_he: Streaming ואירועים
+title_en: Streaming and events
+summary: 'מקבצים יומיים לזרם אירועים. יומן אירועים בסגנון Kafka ו-Event Hubs, מה באמת אומר exactly-once, מה משתנה בקוד כשעוברים ממקור קבצים למקור Kafka, וזמן בזרם: event time, watermark, חלונות ו-Lambda מול Kappa. כולל מעבדת הרחבה שמוסיפה מקור תשלומים בזמן אמת.'
+lessons:
+- m14-l1
+- m14-l2
+- m14-l3
+- m14-l4
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 3
+  platform: 2
+  architect: 3
+  head: 1
