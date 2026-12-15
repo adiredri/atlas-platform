@@ -1,0 +1,38 @@
+lesson: m11-l5
+questions:
+- id: q1
+  q: למה apply רץ אחרי מיזוג ומחובר לשער אישור?
+  options:
+  - text: כדי שאדם יראה את התוכנית לפני ששינוי בתשתית יתבצע בפועל.
+    correct: true
+    explain: נכון. שינוי קטן בקוד יכול למחוק משאב, ולכן אדם מאשר.
+  - text: כי Terraform לא יכול לרוץ בלי Environment.
+    correct: false
+    explain: הוא יכול, אבל כאן נבחר לשים שער.
+  - text: כי apply איטי ולכן מריצים אותו מאוחר.
+    correct: false
+    explain: ההחלטה היא על בטיחות ולא על מהירות.
+- id: q2
+  q: איפה שומרים את ה-state של Terraform?
+  options:
+  - text: באחסון מרוחק מוגן, ולא ב-git.
+    correct: true
+    explain: נכון. הוא מתאר מה נוצר בפועל ועלול להכיל מידע רגיש.
+  - text: ב-git ליד הקוד.
+    correct: false
+    explain: זה חושף מידע רגיש ויוצר התנגשויות.
+  - text: בזיכרון של הרץ בכל פעם.
+    correct: false
+    explain: בלי state נשמר, Terraform לא יודע מה כבר קיים.
+- id: q3
+  q: למה מפרידים בין Terraform ל-Asset Bundles?
+  options:
+  - text: כי Terraform לא יכול ליצור Jobs.
+    correct: false
+    explain: הוא יכול, אבל ההפרדה נבחרת מסיבות תהליכיות.
+  - text: כי Bundles לא תומכים בענן.
+    correct: false
+    explain: הם תומכים, והם מפרסמים עומס עבודה על הסביבה.
+  - text: כי תשתית משתנה לאט ובהרשאות גבוהות, ו-Jobs משתנים כל יום, וכל אחד נפרס בקצב ובזהות משלו.
+    correct: true
+    explain: נכון. זו חלוקה נפוצה בצוותי פלטפורמה.

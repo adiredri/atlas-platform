@@ -1,0 +1,38 @@
+lesson: m11-l3
+questions:
+- id: q1
+  q: למה מצב development מוסיף קידומת לכל משאב?
+  options:
+  - text: כי Unity Catalog דורש קידומות.
+    correct: false
+    explain: זו החלטה של Asset Bundles.
+  - text: כדי להאיץ את הפריסה.
+    correct: false
+    explain: הקידומת לא קשורה למהירות.
+  - text: כדי ששני מפתחים יוכלו לפרוס במקביל בלי לדרוס זה את העבודה של זה.
+    correct: true
+    explain: נכון. שם המשתמש בקידומת הופך כל משאב לייחודי.
+- id: q2
+  q: למה בייצור ה-Jobs רצים כזהות שירות ולא כאדם?
+  options:
+  - text: כי אדם עלול לעזוב או להיחסם, והצינור ייפול איתו.
+    correct: true
+    explain: נכון. זהות שירות יציבה וניתנת להגבלה.
+  - text: כי זהות שירות מהירה יותר.
+    correct: false
+    explain: אין הבדל ביצועים.
+  - text: כי אדם לא מורשה להריץ Jobs.
+    correct: false
+    explain: הוא מורשה, אבל זו בחירה מסוכנת לייצור.
+- id: q3
+  q: למה ב-dev הוגדר job_pause_status כ-UNPAUSED במפורש?
+  options:
+  - text: כי לפי ההערה בקובץ development mode משהה תזמונים, ו-dev הוא הסביבה היחידה שבה התזמון באמת רץ.
+    correct: true
+    explain: נכון. הערך המפורש גובר על ברירת המחדל.
+  - text: כי UNPAUSED מחייב serverless.
+    correct: false
+    explain: המצב הזה אינו קשור לסוג המחשוב, והתזמון עובד גם על serverless.
+  - text: כדי שה-Jobs ירוצו רק ידנית.
+    correct: false
+    explain: זה ההפך מהמטרה.
