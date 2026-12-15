@@ -27,7 +27,7 @@
 
 ## שלב 3: שמירת הסודות ב-GitHub
 
-1. נכנסים ל-https://github.com/adiredri/insurance-agent-commissions/settings/environments
+1. נכנסים ל-https://github.com/adiredri/data-atlas-platform/settings/environments
 2. **New environment**, ושם הסביבה: `dev`.
 3. תחת **Environment secrets → Add secret** מוסיפים שני סודות:
    - `DATABRICKS_HOST_DEV`: ה-Host משלב 1
@@ -35,7 +35,7 @@
 
 ## שלב 4: פריסה והרצה ראשונה
 
-1. נכנסים ל-https://github.com/adiredri/insurance-agent-commissions/actions/workflows/cd-databricks.yml
+1. נכנסים ל-https://github.com/adiredri/data-atlas-platform/actions/workflows/cd-databricks.yml
 2. **Run workflow**, מסמנים את `seed_data` ואת `run_pipeline`, ולוחצים Run.
 3. ההרצה הראשונה לוקחת כ-10 עד 15 דקות. היא בונה את ה-wheel (חבילת Python של הקוד שלנו), יוצרת את הסכמות, ה-Volume וה-Jobs, מייצרת נתונים ומריצה את ה-pipeline.
 
