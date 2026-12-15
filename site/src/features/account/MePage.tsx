@@ -135,6 +135,17 @@ export default function MePage() {
         <StatTile value={summary?.points_total ?? 0} label="נקודות" />
       </section>
 
+      <nav aria-label="חברים" className="grid gap-2 rounded-xl border border-bd bg-s1 p-4">
+        <h2 className="m-0 text-lg font-semibold text-t1">חברים (אופציונלי)</h2>
+        <p className="m-0 text-sm text-t2">החשבון הוא קודם כול הזיכרון האישי שלך. אם תרצו, אפשר להוסיף חברים, להשוות קצב, לשלוח אתגרים ולדבר על שיעור.</p>
+        <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+          <AppLink to="/friends">החברים שלי</AppLink>
+          <AppLink to="/friends/compare">ראש בראש</AppLink>
+          <AppLink to="/friends/challenges">אתגרים</AppLink>
+          <AppLink to="/friends/chat">צ׳אט</AppLink>
+        </p>
+      </nav>
+
       {!details ? (
         <Skeleton className="h-64" />
       ) : (

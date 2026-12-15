@@ -27,6 +27,8 @@ import { DIFFICULTY_LABEL, INTERVIEW_MINUTES, type ArenaProblem } from './proble
 import { HintsPanel, InterviewBar, InterviewIntro, InterviewSummary, SolutionPanel, SolvedBanner, useCountdown, type InterviewResult } from './panels';
 import { loadDraft, recordAttempt, recordHint, recordInterview, saveDraft, useProgress } from './progress';
 import { RichText } from './RichText';
+import { emitSubmit } from '@/features/social/challenge';
+import { ProblemBanner, ProblemDiscussion } from '@/features/social/ProblemSocial';
 import { SchemaPanel } from './SchemaPanel';
 import { SqlEditor } from './SqlEditor';
 import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
@@ -131,6 +133,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
     setOutcome(o);
     if (!r.error_he) {
       recordAttempt(problem.id, meta, o.ok, elapsed(), revealed);
+      emitSubmit({ id: problem.id, passed: o.ok, code, lang: problem.lang, ms: elapsed() });
       if (o.ok && interviewing) finishInterview('solved', true);
     }
   }, [runner, code, problem, meta, revealed, interviewing, finishInterview]);
@@ -345,6 +348,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       </nav>
 
       {header}
+      <ProblemBanner problemId={problem.id} />
 
       {mode === 'off' && !solved && <InterviewIntro minutes={INTERVIEW_MINUTES[problem.difficulty]} onStart={startInterview} />}
       {interviewing && <InterviewBar left={left} total={total} onGiveUp={() => finishInterview('gave_up', false)} />}
@@ -380,6 +384,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           {editorSection}
         </div>
       )}
+      <ProblemDiscussion problemId={problem.id} />
     </div>
   );
 }
