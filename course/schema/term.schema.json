@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "term.schema.json",
+  "title": "Glossary / library entry (course/glossary/terms/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "en", "he", "kind", "domains", "tier", "aliases", "short", "status"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/termId" },
+    "en": { "$ref": "common.schema.json#/$defs/nonEmptyString" },
+    "he": { "$ref": "common.schema.json#/$defs/nonEmptyString" },
+    "kind": { "enum": ["term", "tool", "language", "format", "role"] },
+    "domains": {
+      "description": "ids from course/glossary/domains.yaml (membership is checked by the validator). The first one sets the card colour.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/termId" }
+    },
+    "tier": { "description": "1 core, 2 common, 3 advanced or niche.", "type": "integer", "minimum": 1, "maximum": 3 },
+    "icon": { "description": "Simple Icons slug, or null (the UI draws a monogram).", "type": ["string", "null"], "pattern": "^[a-z0-9]+$" },
+    "aliases": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/nonEmptyString" } },
+    "short": { "$ref": "common.schema.json#/$defs/hebrewText" },
+    "long": {
+      "description": "Extended entry, path relative to course/ (existence is checked by the validator), or null.",
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9_/-]+\\.md$"
+    },
+    "lessons": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/lessonId" } },
+    "see": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/termId" } },
+    "in_project": { "type": "boolean" },
+    "used_by_site": { "type": "boolean" },
+    "status": { "enum": ["ready", "stub"] },
+    "verified": { "$ref": "common.schema.json#/$defs/date" }
+  },
+  "allOf": [
+    {
+      "description": "A ready entry carries a verification date and is not an empty shell.",
+      "if": { "properties": { "status": { "const": "ready" } } },
+      "then": { "required": ["verified", "lessons", "see"] }
+    }
+  ]
+}

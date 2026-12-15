@@ -1,0 +1,21 @@
+# Domains used by the golden examples (the real list is course/glossary/domains.yaml).
+- id: foundations
+  he: יסודות
+  en: Foundations
+  stage: entry
+- id: storage
+  he: אחסון
+  en: Storage
+  stage: storage
+- id: processing
+  he: עיבוד
+  en: Processing
+  stage: processing
+- id: modeling
+  he: מידול
+  en: Modelling
+  stage: processing
+- id: quality
+  he: איכות
+  en: Quality
+  stage: cross

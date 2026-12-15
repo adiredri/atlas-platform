@@ -1,0 +1,24 @@
+id: join
+en: JOIN
+he: חיבור טבלאות
+kind: term
+domains:
+- foundations
+- processing
+tier: 1
+icon: null
+aliases:
+- joins
+- חיבור
+- inner join
+- left join
+short: חיבור של שתי טבלאות לפי עמודה משותפת, כמו VLOOKUP באקסל.
+long: null
+lessons: []
+see:
+- as-of-join
+- primary-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

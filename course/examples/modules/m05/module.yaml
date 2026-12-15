@@ -1,0 +1,16 @@
+id: m05
+order: 6
+stage: storage
+coverage: full
+title_he: מידול נתונים
+title_en: Data modelling
+summary: איך מסדרים את הנתונים בטבלאות כך שאפשר לשאול אותם שאלות עסקיות ולסמוך על התשובות, כולל היסטוריה של שינויים.
+lessons:
+  - m05-l3
+roles:
+  analyst: 3
+  analytics_engineer: 3
+  engineer: 3
+  platform: 1
+  architect: 3
+  head: 2
