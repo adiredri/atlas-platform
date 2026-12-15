@@ -8,7 +8,7 @@ export function SchemaPanel({ dataset }: { dataset: DatasetSpec | null }) {
   if (!dataset) return <p className="text-sm text-t2">הטבלאות נטענות…</p>;
   const tables = Object.entries(dataset.tables);
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
       {dataset.title_he && <p className="text-sm text-t2">{dataset.title_he}</p>}
       {tables.map(([name, t]) => (
         <details key={name} open={tables.length <= 2} className="rounded-md border border-bd bg-s1">

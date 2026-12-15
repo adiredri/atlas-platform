@@ -178,7 +178,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         { value: 'solution', label: 'פתרון' },
       ]}
     >
-      <TabPanel value="question" className="grid gap-4 pt-4">
+      <TabPanel value="question" className="grid grid-cols-[minmax(0,1fr)] gap-4 pt-4">
         <RichText text={problem.prompt} className="text-base leading-relaxed" />
         <section aria-label="הטבלאות">
           <h2 className="mb-2 text-md font-semibold">הטבלאות</h2>
@@ -339,7 +339,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
         </>
       ) : (
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="min-w-0">{statement}</div>
+          <div className="min-w-0 overflow-hidden">{statement}</div>
           {editorSection}
         </div>
       )}

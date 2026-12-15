@@ -32,8 +32,8 @@ test.describe('desktop', () => {
     await page.evaluate(() => ((window as unknown as { __marker: number }).__marker = 1));
     await nav.getByRole('link', { name: 'SQL' }).click();
     await expect(page).toHaveURL(/\/sql$/);
-    // the content bundle is not built in this suite, so the page shows its load-error state
-    await expect(page.getByText('לא הצלחנו לטעון את האקדמיה')).toBeVisible();
+    // with the content bundle built the academy shows; without it the page shows its load-error state
+    await expect(page.getByRole('heading', { name: 'אקדמיית SQL', exact: true }).or(page.getByText('לא הצלחנו לטעון את האקדמיה'))).toBeVisible();
     await expect(nav.getByRole('link', { name: 'SQL' })).toHaveAttribute('aria-current', 'page');
     expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(1);
   });
