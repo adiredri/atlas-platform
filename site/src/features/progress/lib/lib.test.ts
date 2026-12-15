@@ -57,7 +57,7 @@ describe('readiness', () => {
     expect(skillOfModule(skills, 'm05')).toBe('modeling');
     expect(skillOfModule(skills, 'm99')).toBeNull();
     // a skill can collect lessons from further modules through `modules`
-    expect(skillOfModule([...skills, { id: 'sql', he: 'x', en: 'SQL', module: null, modules: ['m20', 'm21'] }], 'm21')).toBe('sql');
+    expect(skillOfModule([...skills, { id: 'sql', he: 'x', en: 'SQL', module: null, modules: ['m30', 'm31'] }], 'm31')).toBe('sql');
   });
 });
 
