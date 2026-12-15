@@ -222,7 +222,7 @@ validated against `table.schema.json`. `writer` and `readers` are code refs and 
 
 Validates first, then writes chunked JSON (every file at most 100 KB) to
 `site/public/content/` (git-ignored). `manifest.json` lists, per area (`modules`, `path`,
-`glossary`, `library`, `problems`, `datasets`, `hub`, `search`), the chunk files with size and hash, plus an
+`glossary`, `library`, `problems`, `datasets`, `hub`, `search`, and since WS-K `interview`, `interview-meta`, `roles`, `progress-index`), the chunk files with size and hash, plus an
 `id -> file` lookup, the commit SHA and the glossary domains. The site fetches by relative path.
 Lessons come out with the 10 sections as sanitised HTML, the quiz, and code refs resolved to
 `https://github.com/adiredri/insurance-agent-commissions/blob/<sha>/<path>#L<n>`. The search
@@ -241,3 +241,34 @@ To add an area (for example `interview/`), add a loader to `common.py`, a `write
 - [ ] Hebrew reads naturally aloud. No literal translation. No manual bidi marks.
 - [ ] Each quiz option has an explanation. The interview rubric has 3 to 6 points.
 - [ ] The exercise command runs on a clean checkout.
+
+## 13. Interview room, roles and progress (WS-K)
+
+**Roles and skills** (`course/roles/roles.yaml`, schema `course/schema/roles.schema.json`). `skills` lists 27 skills: one per module
+(`module: m05` ...) plus `sql` and `python` (`module: null`). `roles` lists 8 roles (`bi_de`, `analyst`, `analytics_engineer`, `engineer`,
+`platform`, `architect`, `head`, `ai_architect`), each with a weight 0-3 per module (the heatmap of the spec), `extra: {sql, python}` and
+`target` (80). A weight of 3 asks for skill level 3 ("mastered"), 2 for level 2, 1 for level 1. Readiness is the weighted share of
+requirements met. A new module needs a skill line and a weight in every role, or `validate` (check `interview`) fails.
+
+**Rounds** (`course/interview/rounds.yaml`): the interview rounds with `depth` per role (0 not asked, 1 know it, 2 important, 3 core).
+
+**Questions** (`course/interview/questions/<round>.yaml`, the file name is the round id). Fields: `id` (`iq-<round prefix>-NN`), `level` 1-5,
+`roles` (optional: only for these roles), `q`, `model_answer`, `rubric` (3-6 lines the learner ticks), `follow_ups`, `skills`, `terms`,
+`lessons`, `adr`, `code_refs` (resolved like lesson code refs), `verified`. In YAML quote `"null"` and `"yes"`.
+
+**Stories** (`course/interview/stories.yaml`): the English pitch, Hebrew notes, four STAR stories, the known limits.
+
+**Build areas** written by `build_interview` and `build_progress_index`: `interview` (questions), `interview-meta` (rounds, stories), `roles`,
+`progress-index` (one item per module with each lesson's terms, linked files, quiz size and interview question: the meters read it).
+Questions also go into the search records (`k: question`).
+
+**Progress events** (the contract is `backend/SCHEMA.md`). Features never talk to the server about progress: they call `track()`.
+The lesson page announces `atlas:progress`; `features/progress/lib/bridge.ts` turns it into `quiz_answer` (ref `<lesson>:<question>`),
+`lesson_completed` (with `module`, `skills` and `cards`) and `minutes`. Card ids for spaced repetition: `t:<term>`, `lq:<lesson>` (a lesson's
+interview question), `iq-...` (a bank question). Send `skill` (a roles.yaml skill id) and `term` with every answer: they move the skill meter and the
+weak spots (a spot closes after 3 correct answers on different days).
+
+**Continue where I left off.** Lesson state (`atlas.lessons.v1`), the arena's unsent code (`atlas.arena.code.v1`, announced with the `atlas:draft`
+event) and a pointer to the last lesson and problem are copied to `resume_state` (migration 6, `rpc save_resume`) and restored on sign-in on any device.
+`ContinueCard` is the single place that decides where "continue" goes. A new feature that keeps per-item state the learner would miss on another
+device should store it through `save_resume` rather than invent a table.

@@ -11,6 +11,7 @@ import { Prose } from './Prose';
 import { Quiz } from './Quiz';
 import { percentOf, progress, useProgress } from './progress';
 import { WIDGETS } from './widgets';
+import { NoteTools } from '@/features/progress/NoteTools';
 import { SqlLessonWidget } from './widgets/SqlLessonWidget';
 import { PyLessonWidget } from './widgets/PyLessonWidget';
 import type { Lesson } from './types';
@@ -186,6 +187,7 @@ function LessonBody({ lesson }: { lesson: Lesson }) {
             נבדק מול מקורות חיצוניים: <Ltr>{lesson.verified}</Ltr>
           </span>
         </div>
+        <NoteTools kind="lesson" refId={lesson.id} />
         <nav aria-label="ניווט בין שיעורים" className="grid gap-3 sm:grid-cols-2">
           {prev ? (
             <AppLink to={`/lesson/${prev.id}`} className="flex items-center gap-2 rounded-lg border border-bd bg-s1 p-3.5 no-underline">

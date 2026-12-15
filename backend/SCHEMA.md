@@ -12,7 +12,7 @@ All tables are in `public`, RLS is on everywhere, `anon` has no access. A signed
 | `profile_details` (bio, roles, goals, privacy, study time, timezone) | yes | yes | yes | no |
 | `progress_summary`, `weekly_stats`, `skill_mastery`, `activity_feed` | yes | yes | yes | no |
 | `lesson_state`, `attempts`, `weak_spots` | yes | no | yes | no |
-| `progress_events`, `srs_cards`, `notes`, `bookmarks` | yes | no | no | no |
+| `progress_events`, `srs_cards`, `notes`, `bookmarks`, `resume_state` | yes | no | no | no |
 | `friendships`, `notifications`, `kudos` (sent or received) | own rows | | | no |
 | `user_preferences`, `gap_notes` | yes | no | no | no (admin reads sent `gap_notes`) |
 | Lesson/problem discussion `messages` | author | yes (friends of the author) | yes | no |
@@ -72,6 +72,10 @@ Changing any of these numbers is a migration that replaces `private.apply_progre
 - Chat: `rpc('open_direct_thread', {p_friend})` returns the thread id; messages as above; `thread_members.last_read_at` tracks unread.
 - At most 20 messages per minute per user; 500 content threads per user.
 - Realtime (`postgres_changes`, filtered by RLS) is enabled for `messages`, `notifications`, `challenge_entries`, `friendships`, `thread_members`.
+
+**Resume ("continue where I left off", WS-K):** `resume_state(user_id, ref_kind lesson|problem, ref_id, state jsonb ≤ 8000 bytes, updated_at)` is
+private memory of where the learner stopped and what they answered, so another device restores the same spot. Write only with
+`rpc('save_resume', {p_kind, p_ref, p_state})` (insert or replace); read with `select`, newest first by `updated_at`. At most 800 positions per user.
 
 **Display preferences and the gaps notebook (WS-Q):**
 - `user_preferences(user_id, preferences jsonb ≤ 2000 bytes, updated_at)`: one private row per user (theme, text size and the other
