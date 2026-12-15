@@ -14,6 +14,7 @@ All tables are in `public`, RLS is on everywhere, `anon` has no access. A signed
 | `lesson_state`, `attempts`, `weak_spots` | yes | no | yes | no |
 | `progress_events`, `srs_cards`, `notes`, `bookmarks` | yes | no | no | no |
 | `friendships`, `notifications`, `kudos` (sent or received) | own rows | | | no |
+| `user_preferences`, `gap_notes` | yes | no | no | no (admin reads sent `gap_notes`) |
 | Lesson/problem discussion `messages` | author | yes (friends of the author) | yes | no |
 | Direct `messages` | members only | | | no |
 | `challenges`, `challenge_entries` | participants | participants only; weekly challenges: all members, entries by tier | | no |
@@ -72,6 +73,19 @@ Changing any of these numbers is a migration that replaces `private.apply_progre
 - At most 20 messages per minute per user; 500 content threads per user.
 - Realtime (`postgres_changes`, filtered by RLS) is enabled for `messages`, `notifications`, `challenge_entries`, `friendships`, `thread_members`.
 
+**Display preferences and the gaps notebook (WS-Q):**
+- `user_preferences(user_id, preferences jsonb ≤ 2000 bytes, updated_at)`: one private row per user (theme, text size and the other
+  accessibility settings). Upsert with `from('user_preferences').upsert({user_id, preferences})`. It is not in `profile_details` on
+  purpose: that table is readable by friends.
+- `gap_notes(id, user_id, kind term|topic|unclear|idea|bug, text 1..1000, page_ref (a site path), quote ≤ 300, priority, status
+  draft|sent|in_progress|added|rejected, admin_note, resolved_ref, dup_of, created_at, sent_at)`. The client chooses `id` (a UUID) so an
+  offline queue can retry safely. A user inserts with status `draft` or `sent`, edits and sends only drafts, and deletes only drafts and
+  rejected notes. After `sent` the note belongs to the admin: `admin_note`, `resolved_ref` and `dup_of` are written only by the
+  `gap-admin` function. Limits: 30 new notes an hour and 500 in total per user (errors `gap_rate_limited`, `gap_too_many`). The admin
+  reads every note except drafts. Always render `text`, `quote`, `admin_note` as text.
+- Notifications: `gap_added` (the note became a term or lesson; `ref = {note_id, status, resolved_ref, text}`, `resolved_ref` is a site
+  path) and `gap_update` (rejected; read `admin_note` on the note).
+
 ## Edge Functions (all `POST`, JSON)
 | function | body | returns |
 |---|---|---|
@@ -79,6 +93,7 @@ Changing any of these numbers is a migration that replaces `private.apply_progre
 | `login` | `{username, password}` | `{session}` (use `supabase.auth.setSession`) |
 | `recover` | `{username, recovery_code, new_password}` | `{recovery_code}` (new one-time code) |
 | `admin-reset` | `{username, new_password?}` + admin bearer token | `{temporary_password}` |
+| `gap-admin` | `{action: 'list', status?}`, `{action: 'set_status', id, status: 'sent'\|'in_progress'\|'added'\|'rejected', note?, ref?}`, `{action: 'merge', ids, target}`, `{action: 'unmerge', ids}` + admin bearer token | `{items}` / `{changed}` (a decision applies to the note and the duplicates grouped under it) |
 | `admin-invites` | `{action: 'list'}`, `{action: 'create', count?, max_uses?, expires_days?, note?}`, `{action: 'revoke', code}` + admin bearer token | `{invites}` / `{codes}` / `{ok}` |
 
 Errors: `{error: {code, message_he, retry_after?}}` with a stable `code` (`invalid_invite`, `username_taken`, `invalid_credentials`,
