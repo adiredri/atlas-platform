@@ -156,8 +156,9 @@ def test_build_is_deterministic_and_pins_links_to_the_sha(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
     ma, mb = build(c, a, "deadbee"), build(c, b, "deadbee")
     assert ma == mb
-    for f in a.iterdir():
-        assert f.read_bytes() == (b / f.name).read_bytes()
+    for f in a.rglob("*"):
+        if f.is_file():
+            assert f.read_bytes() == (b / f.relative_to(a)).read_bytes()
     lesson = json.loads((a / "path-1.json").read_text(encoding="utf8"))["items"][0]
     assert [s["id"] for s in lesson["sections"]] == [
         "field",
@@ -174,6 +175,18 @@ def test_build_is_deterministic_and_pins_links_to_the_sha(tmp_path):
     assert all("deadbee" in r["url"] for r in lesson["code_refs"])
     assert len(lesson["quiz"]) == 5
     assert ma["areas"]["glossary"]["count"] == 13 and ma["areas"]["library"]["count"] == 1
+    # datasets: one file per dataset in the engines' DatasetSpec shape; inline datasets get the problem id
+    assert sorted(ma["areas"]["datasets"]["lookup"]) == ["payments", "sql-018"]
+    ds = json.loads((a / "datasets" / "payments.json").read_text(encoding="utf8"))
+    assert ds["name"] == "payments" and ds["tables"]["fact_payments_raw"]["columns"][0] == {
+        "name": "payment_id",
+        "type": "TEXT",
+    }
+    probs = {
+        p["id"]: p for p in json.loads((a / "problems-1.json").read_text(encoding="utf8"))["items"]
+    }
+    assert probs["sql-018"]["dataset"] == "sql-018" and "inline_dataset" not in probs["sql-018"]
+    assert probs["sql-017"]["engine"] == "sqlite" and probs["sql-018"]["engine"] == "duckdb"
 
 
 def test_build_refuses_invalid_content(tmp_path, capsys):
