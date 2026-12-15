@@ -1,0 +1,14 @@
+id: auto-cdc
+en: "AUTO CDC flow"
+he: "זרם CDC אוטומטי"
+kind: term
+domains:
+- processing
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: "הצהרה ב-Lakeflow שמחילה שינויים (יצירה, עדכון, מחיקה) על טבלת יעד לפי מפתח וסדר, כולל טיפול באירועים שהגיעו בסדר שגוי."
+lessons: []
+see: []
+status: stub
