@@ -10,6 +10,7 @@ on:
       - "course/**"
       - "tools/course_ci/**"
       - "requirements-course.txt"
+      - "site/src/engines/workers/result_table.py"
       - ".github/workflows/course.yml"
   push:
     branches: [main]
@@ -17,6 +18,7 @@ on:
       - "course/**"
       - "tools/course_ci/**"
       - "requirements-course.txt"
+      - "site/src/engines/workers/result_table.py"
       - ".github/workflows/course.yml"
 
 concurrency:

@@ -19,6 +19,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 from typing import Any
 
 from .checker import Outcome, ResultSet, check as check_result, eval_when, to_cell
@@ -26,15 +27,21 @@ from .common import Content
 
 PY_TIMEOUT_S = 20
 
+# One source of truth with the browser: the Pyodide worker bundles this same file as text.
+RESULT_TABLE_PY = Path(__file__).resolve().parents[2] / "site/src/engines/workers/result_table.py"
+
 _RUNNER = r"""
 import json, sys
 src = json.load(sys.stdin)
 ns = {"__name__": "__problem__"}
+exec(compile(src["helper"], "result_table.py", "exec"), ns)
 exec(compile(src["prelude"], "<prelude>", "exec"), ns)
 exec(compile(src["code"], "<solution>", "exec"), ns)
+if src["epilogue"]:
+    exec(compile(src["epilogue"], "<epilogue>", "exec"), ns)
 if "result" not in ns:
     raise SystemExit("the solution must set a variable named `result`")
-print("\n__RESULT__" + json.dumps(ns["result"], default=str))
+print("\n__RESULT__" + ns["atlas_result_table"](ns["result"], src["columns"]))
 """
 
 SQLITE_TYPES = {
@@ -117,8 +124,16 @@ def run_sql(dataset: dict | None, sql: str, engine: str) -> ResultSet:
         con.close()
 
 
-def run_python(prelude: str | None, code: str, columns: list[str]) -> ResultSet:
-    payload = json.dumps({"prelude": prelude or "", "code": code})
+def run_python(prelude: str | None, code: str, columns: list[str], epilogue: str | None = None) -> ResultSet:
+    payload = json.dumps(
+        {
+            "helper": RESULT_TABLE_PY.read_text(encoding="utf-8"),
+            "prelude": prelude or "",
+            "code": code,
+            "epilogue": epilogue or "",
+            "columns": columns,
+        }
+    )
     with tempfile.TemporaryDirectory() as tmp:
         p = subprocess.run(  # noqa: S603 - runs repo-authored content in an isolated interpreter
             [sys.executable, "-I", "-c", _RUNNER],
@@ -135,14 +150,7 @@ def run_python(prelude: str | None, code: str, columns: list[str]) -> ResultSet:
     if len(marker) != 2:
         raise RuntimeError("no result produced")
     res = json.loads(marker[1])
-    if isinstance(res, list) and res and isinstance(res[0], dict):
-        return ResultSet(columns, [[to_cell(r.get(k)) for k in columns] for r in res])
-    if isinstance(res, list):
-        return ResultSet(
-            columns,
-            [[to_cell(x) for x in (r if isinstance(r, (list, tuple)) else [r])] for r in res],
-        )
-    return ResultSet(columns, [[to_cell(res)]])
+    return ResultSet(res["columns"], [[to_cell(v) for v in row] for row in res["rows"]])
 
 
 def dataset_for(c: Content, p: dict) -> dict | None:
@@ -177,7 +185,9 @@ def check(c: Content) -> None:
                     continue
                 res = run_sql(dataset_for(c, p), p["solution"], p.get("engine", "sqlite"))
             else:
-                res = run_python(p.get("python_prelude"), p["solution"], exp["columns"])
+                res = run_python(
+                    p.get("python_prelude"), p["solution"], exp["columns"], p.get("python_epilogue")
+                )
         except Exception as e:  # noqa: BLE001 - any failure of the solution is the finding
             engine = p.get("engine", "python")
             c.error(

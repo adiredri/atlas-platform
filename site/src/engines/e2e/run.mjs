@@ -268,6 +268,21 @@ if (only.has('python')) {
     eq(r.error_he, null, r.error_raw ?? '');
     eq(r.result, '12');
   });
+  await test('python: arena run: prelude, learner function, epilogue, result as a table', async () => {
+    const r = await evaluate(() => window.py.run('def sq(n):\n    return n * n\n', {
+      prelude: 'CASES = [3, 4]',
+      epilogue: 'result = [(n, sq(n)) for n in CASES]',
+      capture: { variable: 'result', columns: ['n', 'sq'] },
+    }));
+    eq(r.error_he, null, r.error_raw ?? '');
+    eq(r.table, { columns: ['n', 'sq'], rows: [[3, 9], [4, 16]] });
+  });
+  await test('python: arena run: list of dicts and a missing result', async () => {
+    const a = await evaluate(() => window.py.run('result = [{"k": "a", "v": 1}, {"k": "b", "v": None}]', { capture: { variable: 'result', columns: ['k', 'v'] } }));
+    eq(a.table, { columns: ['k', 'v'], rows: [['a', 1], ['b', null]] });
+    const b = await evaluate(() => window.py.run('x = 1', { capture: { variable: 'result', columns: ['x'] } }));
+    truthy(b.error_raw && /name 'result' is not defined/.test(b.error_raw), b.error_raw ?? 'no error');
+  });
   await test('python: errors are explained in Hebrew, with the line', async () => {
     const r = await evaluate(() => window.py.run('a = 1\nprint(undefined_name)'));
     truthy(r.error_he && /undefined_name/.test(r.error_he) && /שורה 2/.test(r.error_he), r.error_he ?? 'no error');

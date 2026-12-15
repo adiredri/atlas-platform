@@ -14,7 +14,7 @@ vi.mock('./engineHost', () => ({
 }));
 vi.mock('./content', async (orig) => {
   const real = await orig<Record<string, unknown>>();
-  return { ...real, loadSqlProblems: vi.fn(), loadProblemDataset: vi.fn(), loadTermNames: vi.fn() };
+  return { ...real, loadArenaProblems: vi.fn(), loadProblemDataset: vi.fn(), loadTermNames: vi.fn() };
 });
 
 import * as content from './content';
@@ -46,7 +46,7 @@ beforeEach(() => {
   localStorage.clear();
   resetProgressForTests();
   run.mockReset();
-  vi.mocked(content.loadSqlProblems).mockResolvedValue([normalizeProblem(RAW_17), normalizeProblem(RAW_18)]);
+  vi.mocked(content.loadArenaProblems).mockResolvedValue([normalizeProblem(RAW_17), normalizeProblem(RAW_18)]);
   vi.mocked(content.loadProblemDataset).mockResolvedValue(dataset);
   vi.mocked(content.loadTermNames).mockResolvedValue({ 'window-function': 'פונקציית חלון', deduplication: 'הסרת כפילויות', join: 'צירוף טבלאות' });
 });
@@ -211,7 +211,7 @@ describe('ArenaPage', () => {
   });
 
   it('shows a retry when the content does not load', async () => {
-    vi.mocked(content.loadSqlProblems).mockRejectedValueOnce(new Error('x'));
+    vi.mocked(content.loadArenaProblems).mockRejectedValueOnce(new Error('x'));
     render(
       <Wrap>
         <ArenaPage />
