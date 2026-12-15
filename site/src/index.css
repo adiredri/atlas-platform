@@ -2,6 +2,10 @@
 @import './ui/tokens.css';
 
 @layer base {
+  /* a <fieldset> defaults to min-inline-size: min-content, which lets one long option push the whole page sideways on a phone */
+  fieldset {
+    min-inline-size: 0;
+  }
   html {
     background: var(--bg);
     color: var(--t1);
@@ -53,6 +57,11 @@
   }
   a {
     color: var(--pri-ink);
+  }
+  /* a link inside a sentence that carries no class of its own must not rely on colour alone (WCAG 1.4.1) */
+  a:not([class]) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   code,
   kbd,

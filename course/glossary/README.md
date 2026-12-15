@@ -3,7 +3,7 @@
 One YAML file per entry in `terms/<id>.yaml`. An entry is a term, tool, language, format or role.
 Extended entries (the "library" pages) add `long: library/<id>.md`, a Markdown file with six fixed
 Hebrew sections: מה זה, מתי משתמשים, דוגמה, חלופות, עלות ומורכבות, איפה זה בפרויקט.
-`domains.yaml` lists the 18 domains and maps each to a lifecycle colour (`stage`).
+`domains.yaml` lists the 21 domains and maps each to a lifecycle colour (`stage`).
 
 ## Fields
 

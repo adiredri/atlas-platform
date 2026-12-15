@@ -16,7 +16,8 @@ export function indexOrg(items: OrgItem[]): OrgData {
     roles: new Map(items.filter((i): i is RoleCard => i.kind === 'role').map((r) => [r.slug, r])),
     people,
     personById: new Map(people.map((p) => [p.slug, p])),
-    meetings: items.filter((i): i is Meeting => i.kind === 'meeting'),
+    // `documents` and `repo` are optional in the content schema, so a meeting file may lack them
+    meetings: items.filter((i): i is Meeting => i.kind === 'meeting').map((m) => ({ ...m, documents: m.documents ?? [], repo: m.repo ?? null })),
     documents: items.filter((i): i is DocumentType => i.kind === 'document'),
     journey: items.find((i): i is Journey => i.kind === 'journey'),
   };

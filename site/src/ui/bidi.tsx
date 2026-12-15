@@ -15,7 +15,7 @@ export function Ltr({
   as?: ElementType;
 }) {
   return (
-    <Tag dir="ltr" className={cn('[unicode-bidi:isolate]', mono && 'font-mono', className)}>
+    <Tag dir="ltr" className={cn('[unicode-bidi:isolate] [overflow-wrap:anywhere]', mono && 'font-mono', className)}>
       {children}
     </Tag>
   );
