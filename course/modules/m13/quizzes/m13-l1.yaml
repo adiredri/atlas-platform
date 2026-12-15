@@ -1,0 +1,38 @@
+lesson: m13-l1
+questions:
+- id: q1
+  q: מה הגרגיר של agent_commission_summary?
+  options:
+  - text: עסקה אחת.
+    correct: false
+    explain: זה הגרגיר של טבלת העסקאות, לפני הסיכום.
+  - text: סוכן אחד לתקופת תשלום אחת.
+    correct: true
+    explain: נכון. הוא קובע איך מסכמים ומצרפים.
+  - text: סוכנות אחת לחודש.
+    correct: false
+    explain: סוכנות היא תכונה של הסוכן ולא הגרגיר.
+- id: q2
+  q: למה הצירוף בין עמלות לביטולים הוא full outer?
+  options:
+  - text: כי full outer מהיר יותר.
+    correct: false
+    explain: אין קשר למהירות.
+  - text: כי Delta לא תומכת ב-left join.
+    correct: false
+    explain: Delta תומכת, והבחירה היא מסיבות נכונות.
+  - text: כי סוכן יכול לקבל ביטול בחודש שבו לא מכר כלום, ו-left join היה מאבד את הניכוי.
+    correct: true
+    explain: נכון. התוצאה היא תשלום גבוה מדי.
+- id: q3
+  q: למה מסכמים כל עובדה לגרגיר המשותף לפני הצירוף?
+  options:
+  - text: כי אי אפשר לצרף טבלאות לא מסוכמות.
+    correct: false
+    explain: אפשר, אבל התוצאה תהיה שגויה.
+  - text: כי זה נדרש ב-Unity Catalog.
+    correct: false
+    explain: אין דרישה כזו.
+  - text: כדי שהצירוף לא יכפיל שורות ולא ינפח סכומים.
+    correct: true
+    explain: נכון. אחרת סוכן עם הרבה עסקאות יוכפל במספר הביטולים.
