@@ -1,0 +1,50 @@
+lesson: m-1-l6
+questions:
+- id: q1
+  q: מהו DataFrame?
+  options:
+  - text: טבלה בתוך תוכנית, עם עמודות בעלות שם וסוג.
+    correct: true
+    explain: נכון. הוא הצורה שבה עובדים עם טבלאות בקוד.
+  - text: סוג של קובץ.
+    correct: false
+    explain: DataFrame הוא אובייקט בתוכנית, לא קובץ.
+  - text: שפת תכנות.
+    correct: false
+    explain: שפת התכנות היא Python.
+- id: q2
+  q: מה ההבדל העיקרי בין pandas ל-Spark?
+  options:
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל משמעותי בקנה מידה.
+  - text: pandas על מחשב אחד, ו-Spark על כמה מחשבים.
+    correct: true
+    explain: נכון. לכן Spark מתאימה לנפחים גדולים.
+  - text: pandas עובדת רק עם SQL.
+    correct: false
+    explain: pandas עובדת בקוד Python.
+- id: q3
+  q: מה חסר בקוד df["x"].sum ללא סוגריים?
+  options:
+  - text: שם העמודה.
+    correct: false
+    explain: שם העמודה כבר קיים.
+  - text: ספרייה נוספת.
+    correct: false
+    explain: אין צורך בספרייה.
+  - text: סוגריים להפעלת הפונקציה.
+    correct: true
+    explain: נכון. בלעדיהם מקבלים את הפונקציה ולא את התוצאה.
+- id: q4
+  q: מה עדיף כשמתחילים לקרוא קוד?
+  options:
+  - text: לקרוא קודם את שמות הפונקציות כדי להבין מה קורה.
+    correct: true
+    explain: נכון. שמות טובים מספרים את הסיפור.
+  - text: לקרוא כל שורה לפי הסדר.
+    correct: false
+    explain: זה איטי ולא נחוץ.
+  - text: לדלג ישר לסוף.
+    correct: false
+    explain: בלי הקשר קשה להבין.

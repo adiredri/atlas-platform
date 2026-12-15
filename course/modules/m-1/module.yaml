@@ -1,0 +1,24 @@
+id: m-1
+order: 0
+stage: entry
+coverage: full
+title_he: יסודות למתחילים מאפס
+title_en: Data foundations from zero
+summary: למי שמתחיל מאפס או רוצה לסגור חורים. מה זה נתון, טבלה, שורה ועמודה, קבצים, מסד נתונים, SQL ו-Python ראשונים, שורת פקודה ו-Git, ענן ו-API.
+lessons:
+  - m-1-l1
+  - m-1-l2
+  - m-1-l3
+  - m-1-l4
+  - m-1-l5
+  - m-1-l6
+  - m-1-l7
+  - m-1-l8
+  - m-1-l9
+roles:
+  analyst: 3
+  analytics_engineer: 3
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 2

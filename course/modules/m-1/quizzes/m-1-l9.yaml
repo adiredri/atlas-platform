@@ -1,0 +1,50 @@
+lesson: m-1-l9
+questions:
+- id: q1
+  q: מהי מערכת מקור?
+  options:
+  - text: המערכת שבה הנתון נוצר.
+    correct: true
+    explain: נכון. למשל מערכת ניהול הפוליסות.
+  - text: הדשבורד שבו רואים נתונים.
+    correct: false
+    explain: זה היעד, לא המקור.
+  - text: טבלה בשכבת Gold.
+    correct: false
+    explain: זו תוצאה של עיבוד.
+- id: q2
+  q: מהו צינור נתונים?
+  options:
+  - text: סוג של מסד נתונים.
+    correct: false
+    explain: מסד נתונים הוא מקום לשמירה.
+  - text: סדרת שלבים אוטומטית שמעבירה ומעבדת נתונים.
+    correct: true
+    explain: נכון. מהמקור ועד התוצר.
+  - text: קובץ CSV גדול.
+    correct: false
+    explain: קובץ הוא אחד מהקלטים.
+- id: q3
+  q: למה חשוב שהרצה חוזרת של צינור לא תשנה את התוצאה?
+  options:
+  - text: כי כך הוא רץ מהר יותר.
+    correct: false
+    explain: הסיבה היא נכונות.
+  - text: כי אי אפשר להריץ פעמיים.
+    correct: false
+    explain: אפשר, ואף קורה.
+  - text: כי הרצות חוזרות קורות, ואסור שייווצרו כפילויות או שגיאות.
+    correct: true
+    explain: נכון. זה נקרא אידמפוטנטיות.
+- id: q4
+  q: מה הסדר הנכון של התחנות?
+  options:
+  - text: מקור, קליטה, ניקוי, חישוב, דשבורד.
+    correct: true
+    explain: נכון. כל תחנה נשענת על הקודמת.
+  - text: דשבורד, חישוב, ניקוי, קליטה, מקור.
+    correct: false
+    explain: זה הסדר ההפוך.
+  - text: חישוב, מקור, דשבורד, ניקוי, קליטה.
+    correct: false
+    explain: בלי סדר הנתונים לא מגיעים.
