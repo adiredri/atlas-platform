@@ -34,8 +34,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
-    // the engines have their own vitest config (Node environment) and workflow: .github/workflows/engines.yml
-    exclude: ['src/engines/**', 'node_modules/**'],
     css: false,
   },
 });
