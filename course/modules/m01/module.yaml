@@ -1,0 +1,20 @@
+id: m01
+order: 2
+stage: source
+coverage: full
+title_he: מקורות נתונים
+title_en: Source systems
+summary: >-
+  ארבעת המקורות בפרויקט, כל אחד עם דרך מסירה אחרת: קובצי PAS, אירועי תשלום ב-JSON, שינויים מה-CRM וקובץ שערי מטבע. איך נראה מקור אמיתי ומה משתבש בו.
+lessons:
+  - m01-l1
+  - m01-l2
+  - m01-l3
+  - m01-l4
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 1

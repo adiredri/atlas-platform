@@ -1,0 +1,14 @@
+id: atomic-delivery
+en: "atomic delivery"
+he: "מסירה אטומית"
+kind: term
+domains:
+- ingestion
+- sources
+tier: 2
+icon: null
+aliases: []
+short: "דרך למסור קבצים כך שהצרכן רואה אותם שלמים או לא רואה בכלל: כותבים בשם זמני, משנים שם, ובסוף מניחים קובץ סימון ריק."
+lessons: []
+see: []
+status: stub
