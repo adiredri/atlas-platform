@@ -1,0 +1,50 @@
+lesson: m-1-l7
+questions:
+- id: q1
+  q: מה עושה Git?
+  options:
+  - text: מתעד היסטוריה של שינויים בקוד ומאפשר לעבוד במקביל.
+    correct: true
+    explain: נכון. אפשר לחזור לכל נקודה.
+  - text: מריץ את הקוד בענן.
+    correct: false
+    explain: זה עושים בשרתים וב-CI, לא ב-Git.
+  - text: מנקה את הנתונים.
+    correct: false
+    explain: זה לא קשור לתפקיד של Git.
+- id: q2
+  q: מה זה ענף?
+  options:
+  - text: סוג של קובץ.
+    correct: false
+    explain: ענף אינו קובץ.
+  - text: עותק מקביל שבו עובדים על שינוי בלי לפגוע בקוד הראשי.
+    correct: true
+    explain: נכון. מאחדים אותו חזרה כשהוא מוכן.
+  - text: כלי לבדיקות.
+    correct: false
+    explain: בדיקות הן דבר אחר.
+- id: q3
+  q: למה פותחים pull request?
+  options:
+  - text: כדי למחוק את הענף.
+    correct: false
+    explain: זה לא התפקיד.
+  - text: כדי להתקין ספריות.
+    correct: false
+    explain: זה עושים בעבודה אחרת.
+  - text: כדי שהצוות יבדוק את השינוי ושבדיקות אוטומטיות ירוצו לפני המיזוג.
+    correct: true
+    explain: נכון. כך קוד שבור לא מגיע לענף הראשי.
+- id: q4
+  q: מה זה commit?
+  options:
+  - text: שמירה של שינוי עם הסבר, בהיסטוריה של Git.
+    correct: true
+    explain: נכון. כל commit הוא נקודה שאפשר לחזור אליה.
+  - text: העתקה של כל הפרויקט.
+    correct: false
+    explain: זה לא מה שקורה.
+  - text: הרצת בדיקות.
+    correct: false
+    explain: בדיקות רצות בנפרד.

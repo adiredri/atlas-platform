@@ -1,0 +1,50 @@
+lesson: m-1-l8
+questions:
+- id: q1
+  q: מהו API?
+  options:
+  - text: דרך שבה תוכנה אחת מבקשת מידע מתוכנה אחרת.
+    correct: true
+    explain: נכון. כך מערכות מדברות.
+  - text: סוג של מסד נתונים.
+    correct: false
+    explain: API הוא ממשק, לא מסד נתונים.
+  - text: שפת תכנות.
+    correct: false
+    explain: API אינו שפה.
+- id: q2
+  q: מתי לנסות שוב אחרי תקלה בקריאה ל-API?
+  options:
+  - text: תמיד.
+    correct: false
+    explain: על שגיאה קבועה זה חסר טעם.
+  - text: כשהתקלה זמנית, כמו עומס, ולא כשהיא קבועה.
+    correct: true
+    explain: נכון. ניסיון חוזר על שגיאה קבועה רק מבזבז זמן.
+  - text: אף פעם.
+    correct: false
+    explain: תקלות זמניות עוברות בדרך כלל בניסיון נוסף.
+- id: q3
+  q: למה חשוב להגדיר זמן המתנה מקסימלי?
+  options:
+  - text: כדי שהתשובה תהיה מהירה יותר.
+    correct: false
+    explain: זה לא מזרז את השרת.
+  - text: כדי לחסוך כסף.
+    correct: false
+    explain: זו לא המטרה.
+  - text: כדי שהתוכנית לא תיתקע לנצח אם השרת לא עונה.
+    correct: true
+    explain: נכון. בלעדיו אין סימן שמשהו לא בסדר.
+- id: q4
+  q: מה היתרון העיקרי של ענן?
+  options:
+  - text: שוכרים מחשבים ואחסון לפי שימוש, ולכן אפשר להתחיל קטן.
+    correct: true
+    explain: נכון. אין צורך לקנות ציוד.
+  - text: הוא תמיד זול יותר.
+    correct: false
+    explain: זה תלוי בשימוש.
+  - text: אין בו תקלות.
+    correct: false
+    explain: יש תקלות גם בענן.

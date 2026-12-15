@@ -1,0 +1,50 @@
+lesson: m-1-l1
+questions:
+- id: q1
+  q: מה מייצגת שורה בטבלה?
+  options:
+  - text: רשומה אחת, למשל סוכן אחד.
+    correct: true
+    explain: נכון. כל שורה היא דבר אחד.
+  - text: תכונה אחת של כל הרשומות.
+    correct: false
+    explain: זו הגדרה של עמודה, לא של שורה.
+  - text: קובץ שלם.
+    correct: false
+    explain: קובץ יכול להכיל טבלה, אבל שורה היא רשומה אחת.
+- id: q2
+  q: מה מייצגת עמודה?
+  options:
+  - text: דבר אחד בטבלה.
+    correct: false
+    explain: זו הגדרה של שורה, לא של עמודה.
+  - text: תכונה אחת של כל הרשומות, כמו שם או תאריך גיוס.
+    correct: true
+    explain: נכון. בכל שורה יש ערך לעמודה.
+  - text: כל הנתונים של סוכן.
+    correct: false
+    explain: אלה כל העמודות בשורה אחת.
+- id: q3
+  q: למה כדאי שלכל שורה יהיה מזהה ייחודי?
+  options:
+  - text: כדי שהקובץ יהיה קטן יותר.
+    correct: false
+    explain: המזהה לא חוסך מקום.
+  - text: כי זה חוק.
+    correct: false
+    explain: זו שיטה, לא חוק.
+  - text: כדי שאפשר יהיה להפנות לשורה אחת בדיוק.
+    correct: true
+    explain: נכון. בלי מזהה אי אפשר לדעת על איזה סוכן מדובר.
+- id: q4
+  q: אילו עמודות יש בשורה שנייה של הטבלה?
+  options:
+  - text: אותן עמודות כמו בכל שורה אחרת.
+    correct: true
+    explain: נכון. בטבלה אין שורה עם עמודות אחרות.
+  - text: תלוי בשורה.
+    correct: false
+    explain: בטבלה תקינה לכל השורות אותן עמודות.
+  - text: אין בה עמודות.
+    correct: false
+    explain: שורה בלי עמודות היא שורה ריקה.

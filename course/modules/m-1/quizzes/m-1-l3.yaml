@@ -1,0 +1,50 @@
+lesson: m-1-l3
+questions:
+- id: q1
+  q: איזה פורמט הוא קובץ טקסט שבו כל שורה היא רשומה והערכים מופרדים בפסיקים?
+  options:
+  - text: CSV.
+    correct: true
+    explain: נכון. הוא פשוט וקריא.
+  - text: Parquet.
+    correct: false
+    explain: Parquet הוא פורמט בינארי.
+  - text: JSON.
+    correct: false
+    explain: JSON מבוסס על אובייקטים ולא על שורות מופרדות בפסיקים.
+- id: q2
+  q: איזה פורמט מתאים לאירוע עם שדות בתוך שדות?
+  options:
+  - text: CSV.
+    correct: false
+    explain: CSV שטוח, בלי קינון.
+  - text: JSON.
+    correct: true
+    explain: נכון. הוא תומך במבנה מקונן.
+  - text: Parquet.
+    correct: false
+    explain: Parquet תומך בקינון, אבל בדרך כלל לא משתמשים בו להעברה בין מערכות.
+- id: q3
+  q: למה Parquet מתאים לניתוח?
+  options:
+  - text: כי הוא קריא לעין.
+    correct: false
+    explain: הוא בינארי ואי אפשר לקרוא אותו בעין.
+  - text: כי הוא טקסט.
+    correct: false
+    explain: הוא לא טקסט.
+  - text: הוא מאחסן לפי עמודות, מכווץ וכולל סוגים.
+    correct: true
+    explain: נכון. שאילתה על עמודה אחת קוראת רק אותה.
+- id: q4
+  q: למה Bronze שומר את כל העמודות כטקסט?
+  options:
+  - text: כדי לא לנחש סוגים, ולהמיר במקום אחד לפי חוזה.
+    correct: true
+    explain: נכון. ניחוש משתנה מקובץ לקובץ.
+  - text: כי אין סוגים ב-Delta.
+    correct: false
+    explain: יש, אבל זו בחירה מכוונת.
+  - text: כי טקסט מהיר יותר.
+    correct: false
+    explain: הסיבה היא עקביות.

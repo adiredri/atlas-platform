@@ -1,0 +1,50 @@
+lesson: m-1-l4
+questions:
+- id: q1
+  q: מה מייצר מפתח ראשי?
+  options:
+  - text: מזהה ייחודי לכל שורה, שאינו ריק.
+    correct: true
+    explain: נכון. בלעדיו אי אפשר להפנות לשורה.
+  - text: רשימה של כל העמודות.
+    correct: false
+    explain: המפתח הוא עמודה או כמה, לא כולן.
+  - text: קישור לטבלה אחרת.
+    correct: false
+    explain: זה מפתח זר, ולא ראשי.
+- id: q2
+  q: מה זה מפתח זר?
+  options:
+  - text: עמודה שמזהה את השורה שלה.
+    correct: false
+    explain: זה מפתח ראשי, ולא זר.
+  - text: עמודה שמצביעה על מפתח ראשי בטבלה אחרת.
+    correct: true
+    explain: נכון. כך מחברים טבלאות.
+  - text: עמודה שנמחקת בסוף.
+    correct: false
+    explain: אין בזה קשר.
+- id: q3
+  q: מה היא שורה יתומה?
+  options:
+  - text: שורה בלי עמודות.
+    correct: false
+    explain: זו שורה ריקה.
+  - text: שורה אחרונה בטבלה.
+    correct: false
+    explain: המיקום לא קובע.
+  - text: שורה שהמפתח הזר שלה לא קיים בטבלה שאליה הוא מצביע.
+    correct: true
+    explain: נכון. בדרך כלל זו תקלה.
+- id: q4
+  q: למה בודקים ייחודיות של מפתח ראשי בנתונים מבחוץ?
+  options:
+  - text: כי כפילויות קורות, ובלי בדיקה הן נדרסות בשקט.
+    correct: true
+    explain: נכון. בדיקה נותנת התראה מוקדמת.
+  - text: כי מסדי נתונים אוסרים כפילויות תמיד.
+    correct: false
+    explain: במחסן נתונים זה לא נאכף אוטומטית.
+  - text: כי זה מהיר יותר.
+    correct: false
+    explain: הסיבה היא נכונות.
