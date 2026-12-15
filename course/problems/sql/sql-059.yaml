@@ -1,0 +1,66 @@
+id: sql-059
+lang: sql
+title_he: עמלות נובמבר בלי פונקציה על העמודה
+difficulty: medium
+topics:
+- sargable
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: חשבו לכל סוכן את סכום העמלות (commission_amount, מעוגל ל-2 ספרות) בנובמבר 2026. כתבו את הסינון כטווח על
+  transaction_date, בלי להפעיל פונקציה על העמודה. ממוינות לפי agent_id.
+starter: |
+  SELECT agent_id, ROUND(SUM(commission_amount), 2) AS total
+  FROM commission_transactions
+  WHERE -- השלימו
+  GROUP BY agent_id
+  ORDER BY agent_id;
+hints:
+- טווח פתוח בסוף עדיף על BETWEEN עם התאריך האחרון.
+- transaction_date >= תחילת החודש וגם < תחילת החודש הבא.
+- 'הצורה: WHERE transaction_date >= ''2026-11-01'' AND transaction_date < ''2026-12-01'''
+solution: |
+  SELECT agent_id, ROUND(SUM(commission_amount), 2) AS total
+  FROM commission_transactions
+  WHERE transaction_date >= '2026-11-01' AND transaction_date < '2026-12-01'
+  GROUP BY agent_id
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - total
+  rows:
+  - - AGT001
+    - 1966.25
+  - - AGT003
+    - 4792.11
+  - - AGT004
+    - 132.0
+  - - AGT005
+    - 336.0
+  - - AGT008
+    - 25.4
+  - - AGT009
+    - 589.88
+  - - AGT011
+    - 52.8
+  - - AGT013
+    - 167.64
+compare:
+  mode: ordered
+diagnostics: []
+explanation: תנאי טווח על העמודה עצמה (sargable) מאפשר לאינדקס או לגיזום מחיצות להתאים אותו. הצורה `strftime('%Y-%m',
+  transaction_date) = '2026-11'` מחשבת פונקציה לכל שורה ומונעת שימוש באינדקס. הטווח חצי-פתוח בטוח גם כשיש רכיב שעה.
+interviewer_checks: 'בודקים: למה טווח חצי-פתוח ולא BETWEEN? מה קורה לאינדקס כשעוטפים את העמודה בפונקציה? איך זה
+  מתורגם לגיזום מחיצות ב-Delta?'
+spark_note: ב-Delta, סינון טווח על עמודת המחיצה או על עמודה עם סטטיסטיקות מאפשר data skipping. פונקציה על העמודה
+  לעיתים מונעת זאת.
+lessons:
+- m24-l2
+verified: '2026-12-15'
+status: ready

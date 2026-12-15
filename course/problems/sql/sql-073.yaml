@@ -1,0 +1,110 @@
+id: sql-073
+lang: sql
+title_he: טבלת סכומים לפי סוג עסקה עם PIVOT
+difficulty: medium
+topics:
+- pivot
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: duckdb
+dataset: commissions
+prompt: 'הציגו לכל סוכן את סכום העמלות (מעוגל ל-2 ספרות) בעמודה נפרדת לכל סוג עסקה, בעזרת PIVOT של DuckDB. עמודות:
+  agent_id ואחר כך עמודה לכל סוג עסקה בשמו. ממוינים לפי agent_id.'
+starter: |
+  SELECT *
+  FROM (
+    -- השלימו עם PIVOT
+  )
+  ORDER BY agent_id;
+hints:
+- PIVOT לוקח את הערכים של עמודה והופך אותם לעמודות.
+- PIVOT טבלה ON עמודה USING צבירה GROUP BY מפתח.
+- 'הצורה: PIVOT commission_transactions ON transaction_type USING ROUND(SUM(commission_amount), 2) GROUP BY agent_id'
+solution: |
+  SELECT *
+  FROM (
+    PIVOT commission_transactions
+    ON transaction_type
+    USING ROUND(SUM(commission_amount), 2)
+    GROUP BY agent_id
+  )
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - New Business
+  - Override
+  - Renewal
+  rows:
+  - - AGT001
+    - 3055.91
+    - 79.6
+    - 125.54
+  - - AGT002
+    - 878.6
+    - 250.0
+    - 190.51
+  - - AGT003
+    - 5037.82
+    - 345.4
+    - 782.55
+  - - AGT004
+    - 2502.68
+    - 82.0
+    - 132.0
+  - - AGT005
+    - 1186.65
+    - 100.2
+    - 145.86
+  - - AGT006
+    - null
+    - 213.6
+    - null
+  - - AGT007
+    - 1871.48
+    - 102.8
+    - 234.3
+  - - AGT008
+    - 1518.55
+    - 119.8
+    - null
+  - - AGT009
+    - 1091.37
+    - 166.2
+    - 589.88
+  - - AGT010
+    - 1460.0
+    - null
+    - null
+  - - AGT011
+    - 1535.84
+    - null
+    - 52.8
+  - - AGT012
+    - 955.06
+    - null
+    - null
+  - - AGT013
+    - 790.68
+    - null
+    - null
+  - - AGT014
+    - 3236.0
+    - null
+    - null
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'PIVOT המובנה של DuckDB מחליף את SUM(CASE ...) הידני, ומגלה את הערכים לבד. היתרון: קוד קצר. החיסרון:
+  מספר העמודות תלוי בנתונים, ולכן בצינורות עדיף לפרט את הערכים במפורש כדי שהסכמה תהיה יציבה. תאים בלי נתונים הם
+  NULL.'
+interviewer_checks: 'בודקים: מה החיסרון של סכמה שתלויה בנתונים? איך היית כותב את זה בלי PIVOT? מה עושים עם NULL
+  בתאים ריקים?'
+spark_note: 'Spark SQL תומך ב-PIVOT עם רשימת ערכים מפורשת: PIVOT (SUM(x) FOR col IN (''a'',''b'')).'
+lessons:
+- m25-l3
+verified: '2026-12-15'
+status: ready

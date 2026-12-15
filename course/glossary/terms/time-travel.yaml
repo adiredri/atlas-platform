@@ -15,6 +15,7 @@ short: היכולת לשאול טבלה כפי שהייתה בגרסה או בז
 long: null
 lessons:
 - m03-l2
+- m25-l6
 see:
 - delta-lake
 - optimize-vacuum

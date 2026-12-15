@@ -1,0 +1,38 @@
+lesson: m25-l5
+questions:
+- id: q1
+  q: מה שני חלקי CTE רקורסיבי?
+  options:
+  - text: חלק בסיס שמחזיר את השורות ההתחלתיות, וחלק רקורסיבי שמרחיב אותן רמה אחר רמה.
+    correct: true
+    explain: נכון. מחברים אותם עם UNION ALL, והביצוע נעצר כשהצעד לא מחזיר שורות חדשות.
+  - text: שתי שאילתות זהות.
+    correct: false
+    explain: הן שונות במהותן.
+  - text: שאילתה אחת עם GROUP BY.
+    correct: false
+    explain: זו לא רקורסיה.
+- id: q2
+  q: מה קורה כשיש מעגל בנתונים (A מנהל של B ו-B מנהל של A)?
+  options:
+  - text: הרקורסיה לא נגמרת, ולכן שומרים מגבלת עומק או בודקים נתיב.
+    correct: true
+    explain: נכון. בלי הגנה, השאילתה רצה עד שנגמר הזיכרון או הזמן.
+  - text: המנוע מזהה ועוצר תמיד.
+    correct: false
+    explain: לא תמיד, ובמנועים רבים אין זיהוי אוטומטי.
+  - text: התוצאה ריקה.
+    correct: false
+    explain: היא לא ריקה, היא אינסופית.
+- id: q3
+  q: איך מחשבים עומק של סוכן בהיררכיה?
+  options:
+  - text: עמודה שמתחילה ב-0 בבסיס וגדלה ב-1 בכל צעד רקורסיבי.
+    correct: true
+    explain: נכון. כך מקבלים רמה לכל שורה.
+  - text: COUNT(*) בלי רקורסיה.
+    correct: false
+    explain: זה לא נותן עומק.
+  - text: DISTINCT.
+    correct: false
+    explain: זה מסיר כפילויות בלבד.

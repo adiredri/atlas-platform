@@ -1,0 +1,38 @@
+lesson: m25-l2
+questions:
+- id: q1
+  q: מה QUALIFY עושה?
+  options:
+  - text: מסנן שורות לפי תוצאה של פונקציית חלון, אחרי חישובה.
+    correct: true
+    explain: נכון. הוא לחלון מה ש-HAVING לצבירה.
+  - text: מחשב צבירה לפני הקיבוץ.
+    correct: false
+    explain: זה תפקיד של GROUP BY.
+  - text: מסנן שורות לפני הקריאה.
+    correct: false
+    explain: סינון לפני הקריאה הוא WHERE.
+- id: q2
+  q: למה אי אפשר לכתוב `WHERE ROW_NUMBER() OVER (...) = 1`?
+  options:
+  - text: כי WHERE רץ לפני חישוב החלונות, ופונקציית חלון לא נתמכת בו.
+    correct: true
+    explain: נכון. לכן מסננים ב-QUALIFY או בשאילתה עוטפת.
+  - text: כי ROW_NUMBER לא קיים.
+    correct: false
+    explain: הוא קיים וגם נתמך בכל המנועים.
+  - text: כי חלון תמיד דורש GROUP BY.
+    correct: false
+    explain: הוא לא דורש.
+- id: q3
+  q: מה חיסרון QUALIFY?
+  options:
+  - text: הוא לא חלק מ-SQL הסטנדרטי, ולכן לא נתמך בכל מנוע.
+    correct: true
+    explain: נכון. בודקים את המנוע ואת הגרסה לפני שמסתמכים עליו.
+  - text: הוא איטי מאוד.
+    correct: false
+    explain: ביצועיו זהים לשאילתה עוטפת.
+  - text: הוא משנה את התוצאה.
+    correct: false
+    explain: התוצאה זהה לשאילתה העוטפת.

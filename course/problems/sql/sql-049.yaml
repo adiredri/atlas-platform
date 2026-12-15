@@ -1,0 +1,60 @@
+id: sql-049
+lang: sql
+title_he: תשלומים עם כמה גרסאות
+difficulty: easy
+topics:
+- data-quality
+- having
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: payments
+prompt: מצאו תשלומים בטבלה payments_raw שיש להם יותר מגרסה אחת. החזירו payment_id ו-versions. מיינו לפי payment_id.
+starter: |
+  SELECT payment_id, COUNT(*) AS versions
+  FROM payments_raw
+  GROUP BY payment_id
+  ORDER BY payment_id;
+hints:
+- בדיקת ייחודיות מחפשת מפתחות עם יותר משורה אחת.
+- 'הצורה: HAVING COUNT(*) > 1.'
+- הוסיפו את ההגבלה אחרי GROUP BY.
+solution: |
+  SELECT payment_id, COUNT(*) AS versions
+  FROM payments_raw
+  GROUP BY payment_id
+  HAVING COUNT(*) > 1
+  ORDER BY payment_id;
+expected:
+  columns:
+  - payment_id
+  - versions
+  rows:
+  - - PAY-2026-11-001
+    - 2
+  - - PAY-2026-11-003
+    - 2
+  - - PAY-2026-11-004
+    - 3
+  - - PAY-2026-11-005
+    - 2
+  - - PAY-2026-11-006
+    - 2
+  - - PAY-2026-11-009
+    - 2
+  - - PAY-2026-11-013
+    - 2
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'זו בדיקת איכות בסיסית: מפתח שאמור להיות ייחודי. כאן הריבוי מכוון (גרסאות), ולכן הבדיקה משמשת לזיהוי
+  הצורך בהסרת כפילויות.'
+interviewer_checks: מחפשים הבנה שבדיקת ייחודיות בשכבה הגולמית אחרת מבדיקה בשכבת Silver.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l4
+verified: '2026-12-15'
+status: ready

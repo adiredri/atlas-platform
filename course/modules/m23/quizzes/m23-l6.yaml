@@ -1,0 +1,38 @@
+lesson: m23-l6
+questions:
+- id: q1
+  q: מהו סימן מים בטעינה מצטברת?
+  options:
+  - text: הערך האחרון שנטען, כמו תאריך עדכון, ומטעינים רק מה שחדש ממנו.
+    correct: true
+    explain: נכון. כך לא קוראים שוב את כל ההיסטוריה בכל ריצה.
+  - text: סימן גרפי על קובץ.
+    correct: false
+    explain: זה לא קשור לנתונים.
+  - text: מספר השורות בטבלה.
+    correct: false
+    explain: ספירה לא מזהה מה חדש או מעודכן.
+- id: q2
+  q: למה סימן מים לפי עמודת עדכון (updated_at) עדיף על עמודת יצירה?
+  options:
+  - text: כי שורה קיימת שמתעדכנת לא תיתפס לפי תאריך יצירה.
+    correct: true
+    explain: נכון. עדכון משנה את updated_at אבל לא את created_at.
+  - text: כי עמודת יצירה לא קיימת.
+    correct: false
+    explain: היא קיימת, אבל לא מזהה עדכונים.
+  - text: כי עדכון מהיר יותר.
+    correct: false
+    explain: אין קשר לביצועים.
+- id: q3
+  q: מה ההבדל בין INSERT, UPDATE ו-SKIP במיזוג?
+  options:
+  - text: חדש נכנס, קיים ושונה מתעדכן, קיים וזהה נשאר כמו שהוא.
+    correct: true
+    explain: נכון. כך ריצה חוזרת על אותו קלט לא משנה את התוצאה.
+  - text: כולם מוסיפים שורה.
+    correct: false
+    explain: רק INSERT מוסיף.
+  - text: SKIP מוחק את השורה.
+    correct: false
+    explain: הוא משאיר אותה כמות שהיא.

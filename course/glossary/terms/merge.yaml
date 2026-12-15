@@ -15,6 +15,8 @@ short: פקודה אחת שמעדכנת, מוחקת ומוסיפה שורות ל
 long: library/merge.md
 lessons:
 - m06-l2
+- m23-l6
+- m25-l6
 see:
 - idempotency
 - delta-lake

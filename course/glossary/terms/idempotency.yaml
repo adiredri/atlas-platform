@@ -14,6 +14,7 @@ long: library/idempotency.md
 lessons:
 - m01-l2
 - m06-l1
+- m23-l7
 see:
 - merge
 - backfill

@@ -1,0 +1,89 @@
+id: sql-072
+lang: sql
+title_he: העסקה הגדולה של כל סוכן עם QUALIFY
+difficulty: medium
+topics:
+- qualify
+- ranking
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: duckdb
+dataset: commissions
+prompt: 'החזירו לכל סוכן את העסקה עם commission_amount הגבוה ביותר: agent_id, transaction_id, commission_amount.
+  בשוויון, transaction_id קטן. ממוינות לפי agent_id. השתמשו ב-QUALIFY, בלי CTE או תת-שאילתה.'
+starter: |
+  SELECT agent_id, transaction_id, commission_amount
+  FROM commission_transactions
+  -- השלימו עם QUALIFY
+  ORDER BY agent_id;
+hints:
+- QUALIFY מסנן אחרי חישוב פונקציית חלון.
+- 'הצורה: ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY ...) = 1'
+- 'הצורה: QUALIFY ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY commission_amount DESC, transaction_id) = 1'
+solution: |
+  SELECT agent_id, transaction_id, commission_amount
+  FROM commission_transactions
+  QUALIFY ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY commission_amount DESC, transaction_id) = 1
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - transaction_id
+  - commission_amount
+  rows:
+  - - AGT001
+    - T0089
+    - 1966.25
+  - - AGT002
+    - T0033
+    - 430.1000061035156
+  - - AGT003
+    - T0092
+    - 4057.199951171875
+  - - AGT004
+    - T0018
+    - 856.6799926757812
+  - - AGT005
+    - T0020
+    - 400.0
+  - - AGT006
+    - T0044
+    - 68.4000015258789
+  - - AGT007
+    - T0043
+    - 684.0
+  - - AGT008
+    - T0012
+    - 670.0
+  - - AGT009
+    - T0086
+    - 589.8800048828125
+  - - AGT010
+    - T0079
+    - 1142.239990234375
+  - - AGT011
+    - T0047
+    - 1118.0400390625
+  - - AGT012
+    - T0045
+    - 634.0399780273438
+  - - AGT013
+    - T0006
+    - 357.7200012207031
+  - - AGT014
+    - T0026
+    - 2699.199951171875
+compare:
+  mode: ordered
+diagnostics: []
+explanation: QUALIFY מסנן לפי תוצאת חלון באותה שאילתה, כמו HAVING לצבירה. הוא חוסך CTE עוטף. הוא אינו חלק מ-SQL
+  הסטנדרטי, ולכן מותר רק במנועים שתומכים בו, כמו DuckDB, Snowflake, BigQuery ו-Databricks SQL.
+interviewer_checks: 'בודקים: איך היית כותב את זה בלי QUALIFY? באילו מנועים הוא נתמך? מה קורה לנייד של השאילתה?'
+spark_note: ב-Databricks SQL יש QUALIFY. ב-Spark בקוד פתוח בדקו את הגרסה שלכם. אחרת עוטפים ב-CTE ומסננים rn = 1.
+lessons:
+- m25-l2
+verified: '2026-12-15'
+status: ready

@@ -16,6 +16,7 @@ short: כל שינוי יוצר שורה חדשה עם תאריכי תוקף, כ
 long: library/scd2.md
 lessons:
 - m05-l3
+- m23-l2
 see:
 - as-of-join
 - surrogate-key

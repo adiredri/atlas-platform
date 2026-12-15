@@ -1,0 +1,84 @@
+id: sql-056
+lang: sql
+title_he: סכום שנגבה נטו לכל פוליסה
+difficulty: hard
+topics:
+- idempotency
+- cte
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: events
+prompt: 'לכל פוליסה בחודש חיוב 2026-11 חשבו את הסכום שנגבה נטו: סכום אירועי CHARGED (אירוע אחד לכל event_id) פחות
+  סכום אירועי REFUNDED. אירועי FAILED לא נספרים. החזירו policy_id ו-net_collected (מעוגל לשתי ספרות) רק לפוליסות
+  שיש להן לפחות אירוע CHARGED או REFUNDED. מיינו לפי policy_id.'
+starter: |
+  SELECT policy_id, SUM(amount) AS net_collected
+  FROM payment_events
+  WHERE billing_period = '2026-11' AND event_type = 'CHARGED'
+  GROUP BY policy_id;
+hints:
+- השאילתה ההתחלתית סופרת גם כפילויות ומתעלמת מהחזרים.
+- קודם מסירים כפילויות לפי event_id, ואז CASE מחליט סימן לכל סוג.
+- 'הצורה: SUM(CASE WHEN event_type = ''CHARGED'' THEN amount WHEN event_type = ''REFUNDED'' THEN -amount ELSE 0
+  END)'
+solution: |
+  WITH ranked AS (
+    SELECT event_id, event_type, policy_id, amount,
+           ROW_NUMBER() OVER (PARTITION BY event_id ORDER BY occurred_at, gateway_reference) AS rn
+    FROM payment_events
+    WHERE billing_period = '2026-11'
+  )
+  SELECT policy_id,
+         ROUND(SUM(CASE WHEN event_type = 'CHARGED' THEN amount
+                        WHEN event_type = 'REFUNDED' THEN -amount
+                        ELSE 0 END), 2) AS net_collected
+  FROM ranked
+  WHERE rn = 1 AND event_type IN ('CHARGED', 'REFUNDED')
+  GROUP BY policy_id
+  ORDER BY policy_id;
+expected:
+  columns:
+  - policy_id
+  - net_collected
+  rows:
+  - - POL0001
+    - 97.5
+  - - POL0002
+    - 209.17
+  - - POL0003
+    - 187.5
+  - - POL0004
+    - 184.17
+  - - POL0005
+    - 236.67
+  - - POL0006
+    - 0.0
+  - - POL0008
+    - 83.33
+  - - POL0009
+    - 195.0
+  - - POL0010
+    - 220.0
+  - - POL0011
+    - 200.83
+  - - POL0012
+    - 0.0
+  - - POL0013
+    - 33.33
+  - - POL0014
+    - 270.83
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'כאן מתחברים שלושה רעיונות: הסרת כפילויות, סימן לפי סוג אירוע, וסינון אירועים שלא נספרים. הסדר הוא
+  dedup קודם.'
+interviewer_checks: מחפשים dedup לפני צבירה, התייחסות ל-FAILED ולהחזרים, ובדיקה שהתוצאה לא משתנה בהרצה חוזרת.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l7
+verified: '2026-12-15'
+status: ready

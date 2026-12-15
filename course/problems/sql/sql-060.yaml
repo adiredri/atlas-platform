@@ -1,0 +1,47 @@
+id: sql-060
+lang: sql
+title_he: סוכנים שהצטרפו ב-2020
+difficulty: easy
+topics:
+- sargable
+- where-clause
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו את agent_id ואת hire_date של סוכנים שהצטרפו בשנת 2020. כתבו כטווח על העמודה, ממוין לפי agent_id.
+starter: |
+  SELECT agent_id, hire_date
+  FROM agents
+  WHERE -- השלימו
+  ORDER BY agent_id;
+hints:
+- שנה שלמה היא טווח.
+- מ-1 בינואר עד לפני 1 בינואר של השנה הבאה.
+- 'הצורה: hire_date >= ''2020-01-01'' AND hire_date < ''2021-01-01'''
+solution: |
+  SELECT agent_id, hire_date
+  FROM agents
+  WHERE hire_date >= '2020-01-01' AND hire_date < '2021-01-01'
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - hire_date
+  rows:
+  - - AGT002
+    - '2020-06-15'
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'אותו עיקרון: טווח במקום פונקציית שנה על העמודה. שאילתה כמו WHERE strftime(''%Y'', hire_date) = ''2020''
+  נכונה אבל לא ניתנת לאינדקס.'
+interviewer_checks: 'בודקים: מה הצורה הלא-sargable? איך זה נראה ב-Spark (year(hire_date) = 2020)? מתי זה לא משנה?'
+spark_note: ב-Spark, year(col) = 2020 על עמודה רגילה לא תגזום קבצים. טווח על col יאפשר pushdown לסטטיסטיקות של Parquet.
+lessons:
+- m24-l2
+verified: '2026-12-15'
+status: ready

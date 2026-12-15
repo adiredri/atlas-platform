@@ -1,0 +1,59 @@
+id: sql-066
+lang: sql
+title_he: 'התפלגות עומס: כמה סוכנים בכל טווח'
+difficulty: medium
+topics:
+- data-skew
+- case-expression
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'חלקו את הסוכנים לפי מספר העסקאות שלהם לדליים: ''1-4'', ''5-9'', ''10+''. החזירו bucket ו-agents (מספר הסוכנים
+  בדלי), רק לדליים שיש בהם סוכנים, ממוינים לפי bucket.'
+starter: |
+  WITH per AS (
+    SELECT agent_id, COUNT(*) AS n FROM commission_transactions GROUP BY agent_id
+  )
+  SELECT -- השלימו
+  FROM per
+  GROUP BY 1
+  ORDER BY bucket;
+hints:
+- CASE מחשב את הדלי לכל סוכן.
+- 'הצורה: WHEN n < 5 THEN ''1-4'' WHEN n < 10 THEN ''5-9'' ELSE ''10+''.'
+- GROUP BY הדלי וספרו סוכנים.
+solution: |
+  WITH per AS (
+    SELECT agent_id, COUNT(*) AS n FROM commission_transactions GROUP BY agent_id
+  )
+  SELECT CASE WHEN n < 5 THEN '1-4' WHEN n < 10 THEN '5-9' ELSE '10+' END AS bucket,
+         COUNT(*) AS agents
+  FROM per
+  GROUP BY 1
+  ORDER BY bucket;
+expected:
+  columns:
+  - bucket
+  - agents
+  rows:
+  - - 1-4
+    - 6
+  - - 10+
+    - 3
+  - - 5-9
+    - 5
+compare:
+  mode: ordered
+diagnostics: []
+explanation: 'התפלגות לפי דליים היא כלי פשוט להבין צורה של נתונים: כמה סוכנים קטנים וכמה גדולים. כך מחליטים אם צריך
+  טיפול בעיוות או שהחלוקה מאוזנת.'
+interviewer_checks: 'בודקים: מה היית עושה אם דלי אחד גדול בהרבה? איך תבחר גבולות דליים? מתי עדיף percentile?'
+spark_note: ב-Spark אפשר percentile_approx כדי לבחור גבולות בלי למיין הכול.
+lessons:
+- m24-l4
+verified: '2026-12-15'
+status: ready

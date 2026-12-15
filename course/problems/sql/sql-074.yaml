@@ -1,0 +1,64 @@
+id: sql-074
+lang: sql
+title_he: 'שלד תאריכים: ימים בלי אירועים'
+difficulty: medium
+topics:
+- date-spine
+- left-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: duckdb
+dataset: events
+prompt: 'הציגו לכל יום בין 2026-11-01 ל-2026-11-07 (כולל) כמה אירועי תשלום (שורות ב-payment_events) קרו בו, כולל
+  ימים בלי אירועים (0). עמודות: day (תאריך) ו-events. ממוינים לפי day. השתמשו ב-generate_series של DuckDB.'
+starter: |
+  SELECT CAST(g.d AS DATE) AS day, COUNT(e.event_id) AS events
+  FROM generate_series(DATE '2026-11-01', DATE '2026-11-07', INTERVAL 1 DAY) AS g(d)
+  -- השלימו
+  GROUP BY 1
+  ORDER BY day;
+hints:
+- צריך את כל הימים בצד השמאלי, גם בלי אירועים.
+- LEFT JOIN מהשלד אל האירועים, לפי תאריך של occurred_at.
+- 'הצורה: LEFT JOIN payment_events e ON CAST(e.occurred_at AS DATE) = CAST(g.d AS DATE)'
+solution: |
+  SELECT CAST(g.d AS DATE) AS day, COUNT(e.event_id) AS events
+  FROM generate_series(DATE '2026-11-01', DATE '2026-11-07', INTERVAL 1 DAY) AS g(d)
+  LEFT JOIN payment_events e ON CAST(e.occurred_at AS DATE) = CAST(g.d AS DATE)
+  GROUP BY 1
+  ORDER BY day;
+expected:
+  columns:
+  - day
+  - events
+  rows:
+  - - '2026-11-01'
+    - 2
+  - - '2026-11-02'
+    - 0
+  - - '2026-11-03'
+    - 1
+  - - '2026-11-04'
+    - 0
+  - - '2026-11-05'
+    - 1
+  - - '2026-11-06'
+    - 0
+  - - '2026-11-07'
+    - 1
+compare:
+  mode: ordered
+diagnostics: []
+explanation: שלד תאריכים (date spine) מבטיח שורה לכל יום, גם כשאין נתונים. בלעדיו GROUP BY מעלים ימים ריקים, והגרף
+  נראה רציף כשהוא לא. COUNT על עמודה מהצד הימני נותן 0 לימים בלי התאמה, בעוד COUNT(*) היה נותן 1.
+interviewer_checks: 'בודקים: למה COUNT(e.event_id) ולא COUNT(*)? איך בונים שלד ב-SQLite או Spark? מה עושים כשהשלד
+  גדול?'
+spark_note: 'ב-Spark: sequence(DATE''2026-11-01'', DATE''2026-11-07'', INTERVAL 1 DAY) עם explode. ב-SQLite משתמשים
+  ב-CTE רקורסיבי.'
+lessons:
+- m25-l3
+verified: '2026-12-15'
+status: ready

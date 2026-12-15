@@ -16,6 +16,7 @@ short: 'מצב שבו מפתח אחד מכיל הרבה יותר שורות מש
 long: null
 lessons:
 - m04-l4
+- m24-l4
 see:
 - shuffle
 - aqe

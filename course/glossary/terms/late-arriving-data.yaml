@@ -16,6 +16,7 @@ long: library/late-arriving-data.md
 lessons:
 - m01-l3
 - m06-l3
+- m23-l7
 see:
 - watermark
 - merge

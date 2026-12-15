@@ -1,0 +1,38 @@
+lesson: m24-l5
+questions:
+- id: q1
+  q: איזו שאילתה מחזירה את העסקה האחרונה של כל סוכן בקריאה אחת של הטבלה?
+  options:
+  - text: ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY date DESC) ואז rn = 1.
+    correct: true
+    explain: נכון. חלון קורא את הטבלה פעם אחת, וסדר מפורש מבטיח תוצאה דטרמיניסטית.
+  - text: צירוף עצמי עם MAX(date).
+    correct: false
+    explain: הוא קורא פעמיים ונשבר כששתי עסקאות באותו יום.
+  - text: ORDER BY date DESC LIMIT 1.
+    correct: false
+    explain: זה מחזיר שורה אחת בלבד לכל הטבלה.
+- id: q2
+  q: למה חלון על מפתח עם מחיצה ענקית אחת בעייתי?
+  options:
+  - text: כל המחיצה מעובדת על מכונה אחת ולכן היא צוואר בקבוק.
+    correct: true
+    explain: נכון. חלון דורש את כל שורות המחיצה יחד.
+  - text: חלונות לא עובדים על מפתחות.
+    correct: false
+    explain: הם עובדים, אבל החלוקה קובעת את המקביליות.
+  - text: חלון תמיד מהיר.
+    correct: false
+    explain: הוא יקר כשיש הרבה נתונים במחיצה.
+- id: q3
+  q: מתי עדיף GROUP BY על חלון?
+  options:
+  - text: כשצריך שורה אחת לקבוצה ולא את כל השורות.
+    correct: true
+    explain: נכון. GROUP BY מצמצם ולכן זול מחלון שמשאיר הכול.
+  - text: כשצריך להשוות כל שורה לממוצע הקבוצה.
+    correct: false
+    explain: זה מקרה של חלון.
+  - text: אף פעם.
+    correct: false
+    explain: הוא הכלי הנכון כשצריך צבירה בלבד.

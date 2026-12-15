@@ -1,0 +1,103 @@
+id: sql-067
+lang: sql
+title_he: העסקה האחרונה של כל סוכן
+difficulty: medium
+topics:
+- window-function
+- ranking
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: 'החזירו לכל סוכן את העסקה האחרונה שלו: agent_id, transaction_id, transaction_date. בשוויון בתאריך בחרו את
+  transaction_id הגדול יותר. ממוינים לפי agent_id. בלי צירוף עצמי.'
+starter: |
+  WITH ranked AS (
+    SELECT agent_id, transaction_id, transaction_date,
+           -- הוסיפו דירוג
+    FROM commission_transactions
+  )
+  SELECT agent_id, transaction_id, transaction_date
+  FROM ranked
+  WHERE rn = 1
+  ORDER BY agent_id;
+hints:
+- ROW_NUMBER לכל סוכן, מהחדש לישן.
+- 'הצורה: OVER (PARTITION BY agent_id ORDER BY transaction_date DESC, transaction_id DESC) AS rn'
+- סננו rn = 1 בשאילתה החיצונית.
+solution: |
+  WITH ranked AS (
+    SELECT agent_id, transaction_id, transaction_date,
+           ROW_NUMBER() OVER (PARTITION BY agent_id ORDER BY transaction_date DESC, transaction_id DESC) AS rn
+    FROM commission_transactions
+  )
+  SELECT agent_id, transaction_id, transaction_date
+  FROM ranked
+  WHERE rn = 1
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - transaction_id
+  - transaction_date
+  rows:
+  - - AGT001
+    - T0089
+    - '2026-11-16'
+  - - AGT002
+    - T0082
+    - '2026-10-27'
+  - - AGT003
+    - T0094
+    - '2026-11-24'
+  - - AGT004
+    - T0091
+    - '2026-11-17'
+  - - AGT005
+    - T0087
+    - '2026-11-13'
+  - - AGT006
+    - T0070
+    - '2026-10-13'
+  - - AGT007
+    - T0085
+    - '2026-10-30'
+  - - AGT008
+    - T0096
+    - '2026-11-25'
+  - - AGT009
+    - T0086
+    - '2026-11-04'
+  - - AGT010
+    - T0079
+    - '2026-10-26'
+  - - AGT011
+    - T0093
+    - '2026-11-24'
+  - - AGT012
+    - T0083
+    - '2026-10-28'
+  - - AGT013
+    - T0095
+    - '2026-11-25'
+  - - AGT014
+    - T0039
+    - '2026-09-21'
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    ne: 14
+  message_he: 'צריכה לחזור שורה אחת לכל סוכן: 14 שורות.'
+explanation: דירוג בחלון קורא את הטבלה פעם אחת. החלופה, צירוף עצמי עם MAX(date), קוראת פעמיים ונשברת בשוויון (שתי
+  עסקאות באותו יום). שבירת שוויון מפורשת הופכת את התוצאה לדטרמיניסטית.
+interviewer_checks: 'בודקים: כמה סריקות כל גישה מבצעת? מה קורה בשוויון? איך החלון מתחלק בין executors?'
+spark_note: ב-Spark החלון דורש shuffle לפי agent_id ומיון בתוך כל מחיצה. עיוות במפתח הופך מחיצה אחת לצוואר בקבוק.
+lessons:
+- m24-l5
+verified: '2026-12-15'
+status: ready

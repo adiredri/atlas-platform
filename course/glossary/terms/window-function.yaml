@@ -19,6 +19,7 @@ long: null
 lessons:
 - m04-l5
 - m22-l4
+- m24-l5
 see:
 - sql
 - deduplication

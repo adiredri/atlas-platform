@@ -14,6 +14,7 @@ short: פיצול טבלה לתיקיות לפי ערך עמודה, כדי שש�
 long: library/partitioning.md
 lessons:
 - m03-l3
+- m24-l4
 see:
 - liquid-clustering
 - small-files-problem

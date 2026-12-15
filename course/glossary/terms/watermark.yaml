@@ -15,6 +15,7 @@ short: הערך האחרון שעובד. בהרצה הבאה קוראים רק �
 long: library/watermark.md
 lessons:
 - m06-l1
+- m23-l6
 see:
 - incremental-load
 - late-arriving-data

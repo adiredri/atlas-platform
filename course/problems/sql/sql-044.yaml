@@ -1,0 +1,89 @@
+id: sql-044
+lang: sql
+title_he: הדרגה של הסוכן בכל עסקה
+difficulty: hard
+topics:
+- as-of-join
+- scd2
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agent_history
+prompt: 'לסוכן AGT009 יש היסטוריית דרגות בטבלה agent_tier_history (עם effective_start_date ו-effective_end_date,
+  כשהדרגה הנוכחית פתוחה). החזירו לכל אחת מעסקאותיו transaction_id, transaction_date ו-tier: הדרגה שהייתה בתוקף ביום
+  העסקה. מיינו לפי transaction_id.'
+starter: |
+  SELECT t.transaction_id, t.transaction_date, h.tier
+  FROM commission_transactions t
+  JOIN agent_tier_history h ON h.agent_id = t.agent_id AND h.is_current = 1
+  WHERE t.agent_id = 'AGT009'
+  ORDER BY t.transaction_id;
+hints:
+- השאילתה ההתחלתית משתמשת בדרגה הנוכחית בלבד, וזו הטעות הקלאסית.
+- צריך צירוף שבו תאריך העסקה נופל בין תחילת התוקף לסוף התוקף.
+- 'הסוף הפתוח (NULL) צריך להיות תאריך רחוק: COALESCE(h.effective_end_date, ''9999-12-31'').'
+solution: |
+  SELECT t.transaction_id, t.transaction_date, h.tier
+  FROM commission_transactions t
+  JOIN agent_tier_history h
+    ON h.agent_id = t.agent_id
+   AND t.transaction_date >= h.effective_start_date
+   AND t.transaction_date <= COALESCE(h.effective_end_date, '9999-12-31')
+  WHERE t.agent_id = 'AGT009'
+  ORDER BY t.transaction_id;
+expected:
+  columns:
+  - transaction_id
+  - transaction_date
+  - tier
+  rows:
+  - - T0008
+    - '2026-08-20'
+    - Gold
+  - - T0024
+    - '2026-09-07'
+    - Gold
+  - - T0027
+    - '2026-09-07'
+    - Gold
+  - - T0029
+    - '2026-09-07'
+    - Gold
+  - - T0031
+    - '2026-09-08'
+    - Gold
+  - - T0040
+    - '2026-09-21'
+    - Gold
+  - - T0067
+    - '2026-10-12'
+    - Gold
+  - - T0072
+    - '2026-10-19'
+    - Silver
+  - - T0081
+    - '2026-10-27'
+    - Silver
+  - - T0086
+    - '2026-11-04'
+    - Silver
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: transaction_id
+    key: T0064
+    col: tier
+    equals: Silver
+  message_he: בחרתם את הדרגה הנוכחית. בתאריך העסקה הסוכן היה בדרגה אחרת.
+explanation: 'זה as-of join: מצרפים לגרסה שהייתה בתוקף בזמן האירוע. תנאי הצירוף הוא טווח, לא שוויון.'
+interviewer_checks: מחפשים טיפול בסוף פתוח, בדיקת חפיפות, והסבר למה is_current שגוי לחישוב היסטורי.
+spark_note: ב-DuckDB יש ASOF JOIN. ב-Spark כותבים את תנאי הטווח כמו כאן.
+lessons:
+- m23-l2
+verified: '2026-12-15'
+status: ready

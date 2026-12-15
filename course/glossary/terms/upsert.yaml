@@ -13,6 +13,7 @@ long: null
 lessons:
 - m03-l4
 - m06-l2
+- m23-l6
 see:
 - merge
 - idempotency

@@ -1,0 +1,74 @@
+id: sql-048
+lang: sql
+title_he: ספירת סטטוסי ההתאמה
+difficulty: hard
+topics:
+- reconciliation
+- group-by
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: recon
+prompt: 'אותה השוואה כמו בבעיה הקודמת, אבל סכמו את כל הצירופים לפי סטטוס: MATCH (שני הצדדים קיימים והפער עד 0.01),
+  BREAK, CALCULATED_BUT_NOT_PAID, PAID_WITHOUT_CALCULATION. החזירו status ו-periods (מספר הצירופים). מיינו לפי status.'
+starter: |
+  SELECT COUNT(*) AS periods
+  FROM agent_commission_summary;
+hints:
+- בנו את הצירוף המלא שוב (LEFT JOIN ו-UNION).
+- הסטטוס MATCH מתווסף לסיווג ה-CASE כ-ELSE.
+- קבצו לפי status בשלב החיצוני.
+solution: |
+  WITH calc AS (
+    SELECT agent_id, pay_period, net_commission FROM agent_commission_summary
+  ),
+  paid AS (
+    SELECT agent_id, pay_period, net_payment_amount FROM payments
+  ),
+  joined AS (
+    SELECT c.agent_id, c.pay_period, c.net_commission, p.net_payment_amount
+    FROM calc c LEFT JOIN paid p ON p.agent_id = c.agent_id AND p.pay_period = c.pay_period
+    UNION
+    SELECT p.agent_id, p.pay_period, c.net_commission, p.net_payment_amount
+    FROM paid p LEFT JOIN calc c ON c.agent_id = p.agent_id AND c.pay_period = p.pay_period
+  ),
+  classified AS (
+    SELECT CASE
+             WHEN net_payment_amount IS NULL THEN 'CALCULATED_BUT_NOT_PAID'
+             WHEN net_commission IS NULL THEN 'PAID_WITHOUT_CALCULATION'
+             WHEN ABS(net_commission - net_payment_amount) > 0.01 THEN 'BREAK'
+             ELSE 'MATCH'
+           END AS status
+    FROM joined
+  )
+  SELECT status, COUNT(*) AS periods
+  FROM classified
+  GROUP BY status
+  ORDER BY status;
+expected:
+  columns:
+  - status
+  - periods
+  rows:
+  - - BREAK
+    - 2
+  - - CALCULATED_BUT_NOT_PAID
+    - 1
+  - - MATCH
+    - 32
+  - - PAID_WITHOUT_CALCULATION
+    - 1
+compare:
+  mode: ordered
+diagnostics: []
+explanation: דוח התאמה טוב תמיד מציג גם את מה שתקין, כדי שאפשר יהיה לראות את יחס השבירות. סכום הסטטוסים חייב להיות
+  שווה למספר הצירופים הכולל.
+interviewer_checks: בודקים שהמועמד מוודא שסכום הקבוצות שווה לכלל הצירופים, ושאינו מאבד שורות בצד אחד.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m23-l3
+verified: '2026-12-15'
+status: ready

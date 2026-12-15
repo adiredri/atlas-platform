@@ -1,0 +1,38 @@
+lesson: m24-l1
+questions:
+- id: q1
+  q: מה מראה EXPLAIN?
+  options:
+  - text: את התוכנית שהמנוע בחר להריץ, בלי להריץ את השאילתה.
+    correct: true
+    explain: נכון. כך רואים סריקה, צירוף ושלבי צבירה לפני שמשלמים על ההרצה.
+  - text: את התוצאה של השאילתה.
+    correct: false
+    explain: התוצאה מופיעה רק בהרצה.
+  - text: את הזמן שלקחה השאילתה בפעם הקודמת.
+    correct: false
+    explain: זמן הרצה הוא מידע של EXPLAIN ANALYZE או של כלי ניטור.
+- id: q2
+  q: מה פירוש שורת `SCAN` בתוכנית SQLite לעומת `SEARCH`?
+  options:
+  - text: SCAN קורא את כל הטבלה, ו-SEARCH משתמש באינדקס כדי להגיע ישר לשורות.
+    correct: true
+    explain: נכון. SCAN על טבלה גדולה בתנאי סינון הוא סימן לבדוק אינדקס או את התנאי.
+  - text: SCAN מהיר יותר מ-SEARCH.
+    correct: false
+    explain: בדרך כלל ההפך כשהטבלה גדולה.
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל גדול בכמות הנתונים הנקראים.
+- id: q3
+  q: איזה שלב ב-Spark בדרך כלל יקר, ורואים אותו כ-Exchange בתוכנית?
+  options:
+  - text: 'shuffle: העברת נתונים בין מכונות לפי מפתח.'
+    correct: true
+    explain: נכון. צירוף, צבירה וחלון עלולים לדרוש shuffle, והוא נוטה להיות השלב היקר.
+  - text: Filter.
+    correct: false
+    explain: סינון הוא זול ורץ מקומית.
+  - text: Project.
+    correct: false
+    explain: בחירת עמודות זולה.
