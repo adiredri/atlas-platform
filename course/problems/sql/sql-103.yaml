@@ -1,0 +1,71 @@
+id: sql-103
+lang: sql
+title_he: חלק כל מוצר מהפרמיה הכוללת
+difficulty: medium
+topics:
+- window-function
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: לכל מוצר החזירו product_id, total (סכום annual_premium, מעוגל ל-2 ספרות) ו-share_pct (האחוז מהסכום הכולל,
+  מעוגל ל-1 ספרה). ממוינים לפי total יורד ואז product_id.
+starter: |
+  SELECT product_id,
+         ROUND(SUM(annual_premium), 2) AS total
+         -- הוסיפו share_pct
+  FROM policies
+  GROUP BY product_id
+  ORDER BY total DESC, product_id;
+hints:
+- אחוז מתוך הסכום הכולל.
+- SUM של SUM עם OVER ריק.
+- 'הצורה: ROUND(100.0 * SUM(annual_premium) / SUM(SUM(annual_premium)) OVER (), 1) AS share_pct'
+solution: |
+  SELECT product_id,
+         ROUND(SUM(annual_premium), 2) AS total,
+         ROUND(100.0 * SUM(annual_premium) / SUM(SUM(annual_premium)) OVER (), 1) AS share_pct
+  FROM policies
+  GROUP BY product_id
+  ORDER BY total DESC, product_id;
+expected:
+  columns:
+  - product_id
+  - total
+  - share_pct
+  rows:
+  - - HLTH
+    - 43330.0
+    - 39.2
+  - - AUTO
+    - 22000.0
+    - 19.9
+  - - HOME
+    - 17890.0
+    - 16.2
+  - - LTERM
+    - 15090.0
+    - 13.6
+  - - LWHOLE
+    - 9860.0
+    - 8.9
+  - - UMB
+    - 1960.0
+    - 1.8
+  - - RENT
+    - 470.0
+    - 0.4
+compare:
+  mode: ordered
+diagnostics: []
+explanation: OVER () ללא חלוקה מחשב את הסכום הכולל בלי צירוף עצמי. בנפח גדול זו מחיצה אחת, ולכן מצמצמים לפני החלון.
+interviewer_checks: בודקים אם המועמד מכיר חלון מעל צבירה.
+spark_note: ב-Spark חלון בלי PARTITION מעביר הכול למכונה אחת, אבל כאן הוא מופעל אחרי צבירה ולכן קטן.
+lessons:
+- m24-l5
+verified: '2026-12-15'
+status: ready

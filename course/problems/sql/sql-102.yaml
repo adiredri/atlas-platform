@@ -1,0 +1,50 @@
+id: sql-102
+lang: sql
+title_he: סוכנים עם החזר, בלי הכפלה
+difficulty: medium
+topics:
+- semi-join
+- subquery
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו agent_id של סוכנים שיש להם לפחות החזר עמלה אחד, פעם אחת כל אחד, ממוינים. השתמשו ב-EXISTS.
+starter: |
+  SELECT a.agent_id
+  FROM agents a
+  WHERE -- השלימו
+  ORDER BY a.agent_id;
+hints:
+- בדיקת קיום ולא ספירה.
+- EXISTS עם תת-שאילתה מתואמת.
+- 'הצורה: EXISTS (SELECT 1 FROM chargebacks c WHERE c.agent_id = a.agent_id)'
+solution: |
+  SELECT a.agent_id
+  FROM agents a
+  WHERE EXISTS (SELECT 1 FROM chargebacks c WHERE c.agent_id = a.agent_id)
+  ORDER BY a.agent_id;
+expected:
+  columns:
+  - agent_id
+  rows:
+  - - AGT004
+  - - AGT005
+  - - AGT007
+  - - AGT009
+  - - AGT011
+  - - AGT012
+  - - AGT014
+compare:
+  mode: ordered
+diagnostics: []
+explanation: EXISTS לא מכפיל סוכן עם כמה החזרים, ולכן אין צורך ב-DISTINCT.
+interviewer_checks: בודקים הבנה של חצי-צירוף.
+spark_note: ב-Spark זה LeftSemi join.
+lessons:
+- m24-l3
+verified: '2026-12-15'
+status: ready

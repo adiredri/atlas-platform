@@ -1,0 +1,135 @@
+id: sql-090
+lang: sql
+title_he: פוליסות מעל ממוצע המוצר שלהן
+difficulty: hard
+topics:
+- subquery
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: policies
+prompt: החזירו policy_id, product_id ו-annual_premium של פוליסות שהפרמיה שלהן גבוהה מהממוצע של אותו מוצר. ממוינות
+  לפי policy_id. השתמשו בתת-שאילתה מתואמת.
+starter: |
+  SELECT p.policy_id, p.product_id, p.annual_premium
+  FROM policies p
+  WHERE -- השלימו
+  ORDER BY p.policy_id;
+hints:
+- השוו לממוצע של אותו מוצר בלבד.
+- תת-שאילתה שמתייחסת לשורה החיצונית.
+- 'הצורה: p.annual_premium > (SELECT AVG(annual_premium) FROM policies q WHERE q.product_id = p.product_id)'
+solution: |
+  SELECT p.policy_id, p.product_id, p.annual_premium
+  FROM policies p
+  WHERE p.annual_premium > (
+    SELECT AVG(q.annual_premium) FROM policies q WHERE q.product_id = p.product_id
+  )
+  ORDER BY p.policy_id;
+expected:
+  columns:
+  - policy_id
+  - product_id
+  - annual_premium
+  rows:
+  - - POL0002
+    - AUTO
+    - 2510.0
+  - - POL0003
+    - LTERM
+    - 2250.0
+  - - POL0004
+    - AUTO
+    - 2210.0
+  - - POL0005
+    - HOME
+    - 2840.0
+  - - POL0006
+    - LTERM
+    - 1950.0
+  - - POL0010
+    - HLTH
+    - 2640.0
+  - - POL0011
+    - HOME
+    - 2410.0
+  - - POL0012
+    - HOME
+    - 2710.0
+  - - POL0013
+    - UMB
+    - 400.0
+  - - POL0014
+    - HLTH
+    - 3250.0
+  - - POL0015
+    - HLTH
+    - 3350.0
+  - - POL0016
+    - UMB
+    - 530.0
+  - - POL0020
+    - HLTH
+    - 3370.0
+  - - POL0030
+    - HLTH
+    - 3420.0
+  - - POL0032
+    - LTERM
+    - 2310.0
+  - - POL0033
+    - HOME
+    - 2010.0
+  - - POL0037
+    - AUTO
+    - 1840.0
+  - - POL0041
+    - HLTH
+    - 3010.0
+  - - POL0042
+    - RENT
+    - 250.0
+  - - POL0043
+    - AUTO
+    - 2300.0
+  - - POL0046
+    - HLTH
+    - 2620.0
+  - - POL0047
+    - AUTO
+    - 2100.0
+  - - POL0048
+    - LTERM
+    - 2360.0
+  - - POL0049
+    - HLTH
+    - 2670.0
+  - - POL0052
+    - LTERM
+    - 2500.0
+  - - POL0053
+    - AUTO
+    - 2530.0
+  - - POL0054
+    - LWHOLE
+    - 5040.0
+  - - POL0056
+    - AUTO
+    - 2090.0
+  - - POL0057
+    - HLTH
+    - 3200.0
+compare:
+  mode: ordered
+diagnostics: []
+explanation: תת-שאילתה מתואמת מתייחסת לשורה החיצונית. חלון (AVG OVER PARTITION BY) נותן אותו דבר בסריקה אחת.
+interviewer_checks: בודקים אם המועמד מכיר חלופה עם חלון.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l1
+verified: '2026-12-15'
+status: ready

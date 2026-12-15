@@ -1,0 +1,40 @@
+id: sql-081
+lang: sql
+title_he: בכמה מדינות יש לנו סוכנים
+difficulty: easy
+topics:
+- distinct
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: 'החזירו עמודה אחת בשם states: מספר ערכי license_state השונים בטבלת הסוכנים.'
+starter: |
+  SELECT -- השלימו
+  FROM agents;
+hints:
+- ספירה של ערכים שונים.
+- COUNT עם DISTINCT.
+- 'הצורה: COUNT(DISTINCT license_state) AS states'
+solution: |
+  SELECT COUNT(DISTINCT license_state) AS states
+  FROM agents;
+expected:
+  columns:
+  - states
+  rows:
+  - - 5
+compare:
+  mode: ordered
+diagnostics: []
+explanation: COUNT(DISTINCT x) סופר ערכים שונים ומתעלם מ-NULL. COUNT(*) סופר שורות.
+interviewer_checks: בודקים שהמועמד מבדיל בין COUNT(*), COUNT(col) ו-COUNT(DISTINCT col).
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l6
+verified: '2026-12-15'
+status: ready

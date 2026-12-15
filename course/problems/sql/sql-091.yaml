@@ -1,0 +1,71 @@
+id: sql-091
+lang: sql
+title_he: סוכנים עם יותר עסקאות מהממוצע
+difficulty: medium
+topics:
+- cte
+- aggregate-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: commissions
+prompt: החזירו agent_id ו-txns של סוכנים שמספר העסקאות שלהם גדול ממספר העסקאות הממוצע לסוכן (בין סוכנים שיש להם
+  עסקאות). ממוינים לפי agent_id. השתמשו ב-CTE.
+starter: |
+  WITH per AS (
+    SELECT agent_id, COUNT(*) AS txns
+    FROM commission_transactions
+    GROUP BY agent_id
+  )
+  SELECT agent_id, txns
+  FROM per
+  WHERE -- השלימו
+  ORDER BY agent_id;
+hints:
+- צריך ממוצע של הספירות.
+- תת-שאילתה על ה-CTE.
+- 'הצורה: txns > (SELECT AVG(txns) FROM per)'
+solution: |
+  WITH per AS (
+    SELECT agent_id, COUNT(*) AS txns
+    FROM commission_transactions
+    GROUP BY agent_id
+  )
+  SELECT agent_id, txns
+  FROM per
+  WHERE txns > (SELECT AVG(txns) FROM per)
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  - txns
+  rows:
+  - - AGT001
+    - 8
+  - - AGT002
+    - 13
+  - - AGT003
+    - 13
+  - - AGT004
+    - 8
+  - - AGT005
+    - 8
+  - - AGT007
+    - 8
+  - - AGT008
+    - 7
+  - - AGT009
+    - 10
+compare:
+  mode: ordered
+diagnostics: []
+explanation: CTE נותן שם לשלב ביניים, ואפשר להשתמש בו כמה פעמים באותה שאילתה.
+interviewer_checks: בודקים קריאות ושלבי ביניים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m22-l2
+verified: '2026-12-15'
+status: ready

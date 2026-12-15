@@ -1,0 +1,74 @@
+id: py-106
+lang: python
+title_he: 'Rate limit בחלון נע: מי עובר ומי נחסם'
+difficulty: medium
+topics:
+- rate-limiting
+- python-list
+- python-function
+interview: false
+roles:
+- engineer
+- platform
+python_prelude: |
+  times_ms = [0, 100, 200, 300, 900, 1000, 1050, 1200, 2100]
+  LIMIT = 3
+  WINDOW_MS = 1000
+starter: |
+  # times_ms = זמני הגעה של בקשות (ממוינים), במילישניות
+  result = []
+prompt: |-
+  מגבלת קצב: **לכל היותר `LIMIT` בקשות מאושרות בחלון נע של `WINDOW_MS` מילישניות**. בקשה שמגיעה בזמן `t` נספרת מול הבקשות **המאושרות** בטווח `(t - WINDOW_MS, t]` (קצה תחתון לא כלול). בקשה שנחסמה לא נספרת מול הבאות.
+
+  החזירו שורה לכל בקשה: `t` ו-`decision` (`"allow"` או `"block"`).
+hints:
+- שמרו רשימה (או `deque`) של זמני הבקשות שאושרו.
+- לפני כל בקשה זרקו מהתחלה זמנים שאינם גדולים מ-`t - WINDOW_MS`.
+- אם נשארו פחות מ-`LIMIT`, אשרו והוסיפו את `t`. אחרת חסמו, בלי להוסיף.
+solution: |
+  from collections import deque
+  allowed = deque()
+  result = []
+  for t in times_ms:
+      while allowed and allowed[0] <= t - WINDOW_MS:
+          allowed.popleft()
+      if len(allowed) < LIMIT:
+          allowed.append(t)
+          result.append({"t": t, "decision": "allow"})
+      else:
+          result.append({"t": t, "decision": "block"})
+expected:
+  columns:
+  - t
+  - decision
+  rows:
+  - - 0
+    - allow
+  - - 100
+    - allow
+  - - 200
+    - allow
+  - - 300
+    - block
+  - - 900
+    - block
+  - - 1000
+    - allow
+  - - 1050
+    - block
+  - - 1200
+    - allow
+  - - 2100
+    - allow
+compare:
+  mode: ordered
+explanation: חלון נע (sliding window) מדויק יותר מחלון קבוע של שנייה, שמאפשר פרץ כפול סביב הגבול. ה-`deque`
+  שומר רק את מה שבתוך החלון, ולכן הזיכרון חסום ל-`LIMIT`. הפרט הקריטי הוא שבקשה חסומה לא נספרת, אחרת לקוח
+  שמתעקש היה נחסם לנצח.
+interviewer_checks: 'בודקים בחירת מבנה נתונים (deque), טיפול בקצוות החלון, ושחסימה לא נצברת. בונוס: token
+  bucket, ו-429 עם `Retry-After`.'
+lessons:
+- m31-l7
+- m32-l6
+verified: '2026-12-15'
+status: ready

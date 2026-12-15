@@ -1,0 +1,79 @@
+id: py-111
+lang: python
+title_he: שני המובילים בכל אזור, כולל תיקו
+difficulty: medium
+topics:
+- pandas
+- ranking
+- window-function
+- group-by
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+  s = pd.DataFrame({
+      "region":   ["north", "north", "north", "north", "south", "south", "south", "center"],
+      "agent_id": ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "C1"],
+      "amount":   [500.0, 400.0, 400.0, 100.0, 300.0, 300.0, 100.0, 50.0],
+  })
+starter: |
+  import pandas as pd
+  # s מוגדר כבר
+  result = s
+prompt: |-
+  בכל אזור מצאו את הסוכנים בדירוג 1 או 2 לפי `amount` יורד. בתיקו כולם מקבלים אותו דירוג (כמו `RANK()`), ולכן ייתכנו יותר משני סוכנים באזור, כל עוד הדירוג שלהם הוא 1 או 2.
+
+  החזירו `region`, `agent_id`, `amount`, `rnk`. ממוינים לפי `region`, ואז `rnk`, ואז `agent_id`.
+hints:
+- '`groupby("region")["amount"].rank(method="min", ascending=False)` נותן דירוג כמו RANK.'
+- שמרו את הדירוג כעמודה `rnk` (מספר שלם) וסננו `<= 2`.
+- '`nlargest(2)` לא מתאים כאן, כי הוא חותך את התיקו.'
+solution: |
+  r = s.assign(rnk=s.groupby("region")["amount"].rank(method="min", ascending=False).astype(int))
+  result = r[r["rnk"] <= 2].sort_values(["region", "rnk", "agent_id"]).reset_index(drop=True)
+expected:
+  columns:
+  - region
+  - agent_id
+  - amount
+  - rnk
+  rows:
+  - - center
+    - C1
+    - 50.0
+    - 1
+  - - north
+    - A1
+    - 500.0
+    - 1
+  - - north
+    - A2
+    - 400.0
+    - 2
+  - - north
+    - A3
+    - 400.0
+    - 2
+  - - south
+    - B1
+    - 300.0
+    - 1
+  - - south
+    - B2
+    - 300.0
+    - 1
+compare:
+  mode: ordered
+explanation: '"Top N בכל קבוצה" הוא אחת משאלות הראיון הנפוצות ביותר. הבחירה בין `RANK`, `DENSE_RANK` ו-`ROW_NUMBER`
+  היא החלטה עסקית על תיקו: כאן שני סוכנים עם 400 שניהם בדירוג 2, ושניהם נכללים. `nlargest` או `head(2)`
+  אחרי מיון היו מחזירים בדיוק שניים ופוגעים בהוגנות.'
+interviewer_checks: 'בודקים שהמועמד שואל איך מתייחסים לתיקו, ומבדיל בין rank, dense_rank ו-row_number.
+  בונוס: `QUALIFY` ב-SQL.'
+spark_note: 'ב-Spark: `F.rank().over(Window.partitionBy("region").orderBy(F.desc("amount")))` ואז `filter("rnk
+  <= 2")`.'
+lessons:
+- m33-l7
+verified: '2026-12-15'
+status: ready

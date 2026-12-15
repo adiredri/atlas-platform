@@ -1,0 +1,77 @@
+id: sql-088
+lang: sql
+title_he: סוכן ושם המנהל שלו
+difficulty: medium
+topics:
+- self-join
+- left-join
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו לכל סוכן את agent_id ואת first_name של המנהל שלו בשם manager_name (NULL כשאין מנהל). ממוינים לפי
+  agent_id.
+starter: |
+  SELECT a.agent_id, -- השלימו
+  FROM agents a
+  -- השלימו
+  ORDER BY a.agent_id;
+hints:
+- אותה טבלה פעמיים, בשני כינויים.
+- LEFT JOIN כדי לא לאבד סוכנים בלי מנהל.
+- LEFT JOIN agents m ON m.agent_id = a.upline_agent_id, ובחירת m.first_name AS manager_name
+solution: |
+  SELECT a.agent_id, m.first_name AS manager_name
+  FROM agents a
+  LEFT JOIN agents m ON m.agent_id = a.upline_agent_id
+  ORDER BY a.agent_id;
+expected:
+  columns:
+  - agent_id
+  - manager_name
+  rows:
+  - - AGT001
+    - null
+  - - AGT002
+    - Noa
+  - - AGT003
+    - null
+  - - AGT004
+    - Maya
+  - - AGT005
+    - Maya
+  - - AGT006
+    - null
+  - - AGT007
+    - Yossi
+  - - AGT008
+    - Daniel
+  - - AGT009
+    - Daniel
+  - - AGT010
+    - Tamar
+  - - AGT011
+    - Lior
+  - - AGT012
+    - Omer
+  - - AGT013
+    - Shira
+  - - AGT014
+    - Amir
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    lt: 14
+  message_he: חסרים סוכנים. סוכנים בלי מנהל צריכים להישאר, עם NULL.
+explanation: צירוף עצמי דורש כינויים. LEFT JOIN שומר את סוכני השורש.
+interviewer_checks: בודקים שסוכנים בלי מנהל לא נעלמים.
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m21-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,84 @@
+id: py-112
+lang: python
+title_he: חלוקת אירועים ל-sessions לפי פער זמן
+difficulty: hard
+topics:
+- pandas
+- window-function
+- datetime-module
+- gaps-and-islands
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- architect
+python_prelude: |
+  import pandas as pd
+  ev = pd.DataFrame({
+      "agent_id": ["A1", "A1", "A1", "A1", "A2", "A2", "A1"],
+      "ts": ["2026-12-01 09:10", "2026-12-01 09:00", "2026-12-01 09:40", "2026-12-01 11:00",
+             "2026-12-01 09:05", "2026-12-01 10:30", "2026-12-01 11:20"],
+  })
+starter: |
+  import pandas as pd
+  # ev מוגדר כבר (לא ממוין)
+  result = ev
+prompt: |-
+  חלקו את האירועים של כל סוכן ל-sessions: אירוע חדש שייך ל-session חדש אם עברו **יותר מ-30 דקות** מהאירוע הקודם של אותו סוכן (פער של בדיוק 30 דקות נשאר באותו session). האירוע הראשון של סוכן פותח session.
+
+  החזירו `agent_id`, `session_no` (מ-1 לכל סוכן), `start`, `end` (טקסט `YYYY-MM-DD HH:MM`) ו-`events`. ממוינים לפי `agent_id`, `session_no`.
+hints:
+- מיינו לפי סוכן וזמן, והמירו ל-datetime.
+- '`groupby("agent_id")["ts"].diff() > pd.Timedelta(minutes=30)` מסמן תחילת session חדש. האירוע הראשון
+  נותן `NaT` ולכן `False`.'
+- '`cumsum` של הסימון בתוך הסוכן נותן מספר session (הוסיפו 1).'
+solution: |
+  e = ev.assign(ts=pd.to_datetime(ev["ts"])).sort_values(["agent_id", "ts"])
+  gap = e.groupby("agent_id")["ts"].diff() > pd.Timedelta(minutes=30)
+  e["session_no"] = gap.groupby(e["agent_id"]).cumsum().astype(int) + 1
+  g = e.groupby(["agent_id", "session_no"]).agg(start=("ts", "min"), end=("ts", "max"), events=("ts", "size")).reset_index()
+  g["start"] = g["start"].dt.strftime("%Y-%m-%d %H:%M")
+  g["end"] = g["end"].dt.strftime("%Y-%m-%d %H:%M")
+  result = g
+expected:
+  columns:
+  - agent_id
+  - session_no
+  - start
+  - end
+  - events
+  rows:
+  - - A1
+    - 1
+    - 2026-12-01 09:00
+    - 2026-12-01 09:40
+    - 3
+  - - A1
+    - 2
+    - 2026-12-01 11:00
+    - 2026-12-01 11:20
+    - 2
+  - - A2
+    - 1
+    - 2026-12-01 09:05
+    - 2026-12-01 09:05
+    - 1
+  - - A2
+    - 2
+    - 2026-12-01 10:30
+    - 2026-12-01 10:30
+    - 1
+compare:
+  mode: ordered
+explanation: 'sessionization הוא תבנית "diff, ואז cumsum": מסמנים את הנקודות שבהן מתחילה קבוצה חדשה, וסכום
+  מצטבר הופך סימונים למספרי קבוצות. אם לא ממיינים קודם, ה-`diff` משווה אירועים בסדר הקלט ויוצר sessions
+  שגויים. הגדרת הגבול (יותר מ-30 לעומת 30 ומעלה) חייבת להיות מפורשת, כי היא משנה תוצאות.'
+interviewer_checks: 'בודקים מיון קודם, שימוש ב-diff ו-cumsum, ובהבהרת הגדרת הגבול. בונוס: איך מתמודדים
+  עם session שחוצה חצות או עם אירועים מאוחרים.'
+spark_note: 'ב-Spark: `lag("ts")` על חלון לפי סוכן, דגל `when(diff > 1800, 1).otherwise(0)`, ו-`sum` מצטבר
+  על אותו חלון נותן session id.'
+lessons:
+- m33-l5
+- m33-l7
+verified: '2026-12-15'
+status: ready

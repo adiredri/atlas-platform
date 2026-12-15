@@ -1,0 +1,50 @@
+id: sql-082
+lang: sql
+title_he: סוכנים בלי מנהל
+difficulty: easy
+topics:
+- 'null'
+- where-clause
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+engine: sqlite
+dataset: agents
+prompt: החזירו את agent_id של סוכנים שאין להם upline_agent_id. ממוינים לפי agent_id.
+starter: |
+  SELECT agent_id
+  FROM agents
+  WHERE -- השלימו
+  ORDER BY agent_id;
+hints:
+- ערך חסר הוא NULL.
+- לא משווים ל-NULL עם סימן שווה.
+- 'הצורה: upline_agent_id IS NULL'
+solution: |
+  SELECT agent_id
+  FROM agents
+  WHERE upline_agent_id IS NULL
+  ORDER BY agent_id;
+expected:
+  columns:
+  - agent_id
+  rows:
+  - - AGT001
+  - - AGT003
+  - - AGT006
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 0
+  message_he: לא חזרו שורות. בדקו אם השתמשתם ב-= NULL במקום IS NULL.
+explanation: השוואה עם NULL נעשית עם IS NULL. upline_agent_id = NULL לא מחזיר שורות אף פעם.
+interviewer_checks: 'מלכודת קלאסית: = NULL.'
+spark_note: אותו קוד רץ כמו שהוא ב-Spark SQL וב-Databricks.
+lessons:
+- m20-l4
+verified: '2026-12-15'
+status: ready
