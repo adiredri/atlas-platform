@@ -44,7 +44,7 @@ def hebrew_strings(obj: Any) -> Iterator[str]:
 
 def org_docs(c: Content):
     """(path, data) of every org/english document, for the bidi lint."""
-    for d in (c.org_divisions, c.org_journey):
+    for d in (c.org_divisions, c.org_journey, c.org_people):
         if d is not None:
             yield d.path, d.data
     for store in (c.org_roles, c.org_meetings, c.org_documents, c.english):
@@ -90,7 +90,9 @@ def _check_cards(c: Content) -> None:
         t = r.get("term")
         if t and c.terms and t not in c.terms:
             c.error("org", d.path, f"term {t!r} is not in the glossary")
-    used = {r.get("division") for r in (d.data for d in c.org_roles.values()) if isinstance(r, dict)}
+    used = {
+        r.get("division") for r in (d.data for d in c.org_roles.values()) if isinstance(r, dict)
+    }
     for dv in divisions:
         if dv not in used:
             c.warn("org", c.org_divisions.path, f"division {dv!r} has no roles")  # type: ignore[union-attr]
@@ -139,6 +141,64 @@ def _check_cards(c: Content) -> None:
         c.error("org", c.root / "org", "roles exist but org/divisions.yaml is missing")
 
 
+def _check_people(c: Content) -> None:
+    """people.yaml: invented characters on the org chart. One tree, every role staffed, one learner."""
+    if c.org_people is None:
+        if c.org_roles:
+            c.warn("org", c.root / "org", "org/people.yaml is missing: the org chart has no people")
+        return
+    d = c.org_people
+    data = d.data
+    if not isinstance(data, list) or not data:
+        c.error("org", d.path, "people.yaml must be a non-empty list")
+        return
+    ids: dict[str, dict] = {}
+    for p in data:
+        if not isinstance(p, dict) or not {"id", "name_he", "role", "reports_to", "bio_he"} <= set(
+            p
+        ):
+            c.error("org", d.path, f"person needs id, name_he, role, reports_to, bio_he: {p!r:.80}")
+            continue
+        if not re.fullmatch(r"[a-z][a-z0-9-]*", str(p["id"])):
+            c.error("org", d.path, f"person id {p['id']!r} must be kebab-case")
+        if p["id"] in ids:
+            c.error("org", d.path, f"duplicate person id {p['id']}")
+        ids[p["id"]] = p
+        if not HEB.search(str(p["name_he"])) or not HEB.search(str(p["bio_he"])):
+            c.error("org", d.path, f"{p['id']}: name_he and bio_he must be Hebrew")
+        if p["role"] not in c.org_roles:
+            c.error("org", d.path, f"{p['id']}: role {p['role']!r} is not a role card")
+        port = p.get("portrait")
+        if port and not (c.repo / "site/public/org/portraits" / str(port)).is_file():
+            c.error(
+                "org", d.path, f"{p['id']}: portrait {port!r} is not in site/public/org/portraits"
+            )
+    roots = [p for p in ids.values() if p["reports_to"] is None]
+    if len(roots) != 1:
+        c.error("org", d.path, f"the chart needs exactly one top person (found {len(roots)})")
+    for p in ids.values():
+        boss = p["reports_to"]
+        if boss is not None and boss not in ids:
+            c.error("org", d.path, f"{p['id']}: reports_to {boss!r} is not a person")
+        for o in p.get("dotted_to") or []:
+            if o not in ids:
+                c.error("org", d.path, f"{p['id']}: dotted_to {o!r} is not a person")
+        # no cycles: walk up at most len(ids) steps
+        seen, cur = set(), p["id"]
+        while cur is not None and cur in ids:
+            if cur in seen:
+                c.error("org", d.path, f"{p['id']}: reporting line has a cycle")
+                break
+            seen.add(cur)
+            cur = ids[cur]["reports_to"]
+    learners = [p for p in ids.values() if p.get("learner")]
+    if len(learners) != 1 or learners[0]["role"] != "ceo":
+        c.error("org", d.path, "exactly one person has `learner: true`, and they are the CEO")
+    for rid in c.org_roles:
+        if not any(p["role"] == rid for p in ids.values()):
+            c.error("org", d.path, f"role {rid!r} has no person on the chart")
+
+
 def _check_templates(c: Content) -> None:
     from .bidi import _source_rules  # local import: bidi imports this module's helpers
 
@@ -164,7 +224,9 @@ def _check_templates(c: Content) -> None:
         if len(t.body.strip()) < 200:
             c.error("org", t.path, "template body is too short to be useful")
         _source_rules(c, c.rel(t.path), t.body)
-        left = unisolated_runs(render_markdown(t.body, RenderContext(term_names=names, repo_root=c.repo)))
+        left = unisolated_runs(
+            render_markdown(t.body, RenderContext(term_names=names, repo_root=c.repo))
+        )
         if left:
             c.error(
                 "org",
@@ -214,14 +276,22 @@ def _check_english(c: Content) -> None:
                     c.error("org", d.path, f"duplicate id {it['id']}")
                 seen.add(it["id"])
                 if it.get("term") and c.terms and it["term"] not in c.terms:
-                    c.error("org", d.path, f"{it['id']}: term {it['term']!r} is not in the glossary")
+                    c.error(
+                        "org", d.path, f"{it['id']}: term {it['term']!r} is not in the glossary"
+                    )
         elif name == "false-friends":
             items = data.get("items") if isinstance(data, dict) else None
             if not isinstance(items, list) or len(items) < 8:
                 c.error("org", d.path, "false-friends.yaml needs `items` (at least 8)")
                 continue
             for it in items:
-                if not isinstance(it, dict) or not {"id", "trap", "en", "meaning", "example"} <= set(it):
+                if not isinstance(it, dict) or not {
+                    "id",
+                    "trap",
+                    "en",
+                    "meaning",
+                    "example",
+                } <= set(it):
                     c.error("org", d.path, f"item needs id, trap, en, meaning, example: {it!r:.80}")
         elif name == "scenarios":
             items = data.get("items") if isinstance(data, dict) else None
@@ -229,7 +299,16 @@ def _check_english(c: Content) -> None:
                 c.error("org", d.path, "scenarios.yaml needs `items` (at least 4)")
                 continue
             for it in items:
-                need = {"id", "title_he", "persona", "setup_he", "opener", "goals", "rubric", "levels"}
+                need = {
+                    "id",
+                    "title_he",
+                    "persona",
+                    "setup_he",
+                    "opener",
+                    "goals",
+                    "rubric",
+                    "levels",
+                }
                 if not isinstance(it, dict) or not need <= set(it):
                     c.error("org", d.path, f"scenario needs {sorted(need)}: {it!r:.80}")
                     continue
@@ -252,5 +331,6 @@ def _check_lesson_english(c: Content) -> None:
 def check(c: Content) -> None:
     _check_cards(c)
     _check_templates(c)
+    _check_people(c)
     _check_english(c)
     _check_lesson_english(c)

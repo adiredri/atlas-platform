@@ -9,6 +9,10 @@ Output (site/public/content/), every file <= 100 KB so the site can fetch() it b
   problems-N.json          arena problems (inline datasets moved out, `dataset: <name>` instead)
   datasets/<name>.json     SQL datasets in the engines' DatasetSpec shape, one file each
   hub-N.json               project hub table cards
+  org-N.json               org map: divisions, roles, people, meetings, document types, the request journey
+                           (item ids are `<kind>:<id>`, e.g. `role:ceo`, `person:adir`, `journey`)
+  templates-N.json         downloadable document templates: raw Markdown plus safe HTML
+  english-N.json           level check, pronunciation list, false friends, tutor role-play scenarios
   search-N.json            search index (one small record per lesson / term / problem / table)
 
 Markdown goes through the safe renderer (render.py) and iso() bidi isolation. [[terms]] become
@@ -188,6 +192,78 @@ def build_glossary(c: Content, sha: str) -> tuple[list[dict], list[dict]]:
     return terms, library
 
 
+def _repo_link(c: Content, ref: Any, sha: str) -> dict | None:
+    """A {path, symbol, line, url} link for a `repo_ref` ({path, symbol}) or None."""
+    if not isinstance(ref, dict) or "path" not in ref:
+        return None
+    res = resolve(c.repo, ref["path"], ref.get("symbol", "@file"))
+    return {**ref, "line": res.line, "url": f"{REPO_URL}/blob/{sha}/{res.path}#L{res.line}"}
+
+
+def build_org(c: Content, sha: str) -> list[dict]:
+    """Org map content as one flat list; `kind` says what an item is, ids are `<kind>:<id>`."""
+    items: list[dict] = []
+    if c.org_divisions is not None:
+        for i, d in enumerate(c.org_divisions.data):
+            items.append(
+                {**d, "id": f"division:{d['id']}", "kind": "division", "slug": d["id"], "order": i}
+            )
+    for rid, d in sorted(c.org_roles.items()):
+        items.append({**d.data, "id": f"role:{rid}", "kind": "role", "slug": rid})
+    if c.org_people is not None:
+        for i, p in enumerate(c.org_people.data):
+            items.append(
+                {**p, "id": f"person:{p['id']}", "kind": "person", "slug": p["id"], "order": i}
+            )
+    for mid, d in sorted(c.org_meetings.items()):
+        items.append(
+            {
+                **d.data,
+                "id": f"meeting:{mid}",
+                "kind": "meeting",
+                "slug": mid,
+                "repo": _repo_link(c, d.data.get("repo_ref"), sha),
+            }
+        )
+    for did, d in sorted(c.org_documents.items()):
+        items.append(
+            {
+                **d.data,
+                "id": f"document:{did}",
+                "kind": "document",
+                "slug": did,
+                "repo": _repo_link(c, d.data.get("repo_ref"), sha),
+            }
+        )
+    if c.org_journey is not None:
+        items.append({**c.org_journey.data, "id": "journey", "kind": "journey", "slug": "journey"})
+    return items
+
+
+def build_templates(c: Content, sha: str) -> list[dict]:
+    items = []
+    for tid, t in sorted(c.templates.items()):
+        ctx = RenderContext(term_names={}, code_refs=[], repo_root=c.repo, sha=sha)
+        items.append(
+            {
+                "id": tid,
+                "title_he": t.front.get("title_he"),
+                "title_en": t.front.get("title_en"),
+                "purpose": t.front.get("purpose"),
+                "document": t.front.get("document"),
+                "md": t.body.lstrip("\n"),
+                "html": render_markdown(t.body, ctx),
+            }
+        )
+    return items
+
+
+def build_english(c: Content) -> list[dict]:
+    return [
+        {**d.data, "id": name} for name, d in sorted(c.english.items()) if isinstance(d.data, dict)
+    ]
+
+
 def build_search(c: Content, lessons: list[dict]) -> list[dict]:
     recs = []
     for les in lessons:
@@ -283,6 +359,9 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
         "problems": write_area(out, "problems", problems),
         "datasets": datasets_entry,
         "hub": write_area(out, "hub", [d.data for _, d in sorted(c.tables.items())]),
+        "org": write_area(out, "org", build_org(c, sha)),
+        "templates": write_area(out, "templates", build_templates(c, sha)),
+        "english": write_area(out, "english", build_english(c)),
         "search": write_area(out, "search", build_search(c, lessons), key="id"),
     }
     manifest = {

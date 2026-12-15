@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"\ncourse_ci: {len(c.modules)} modules, {len(c.lessons)} lessons, {len(c.terms)} terms, "
             f"{len(c.problems)} problems, {len(c.tables)} tables, {len(c.org_roles)} roles, "
-            f"{len(c.org_meetings)} meetings, {len(c.org_documents)} documents, {len(c.templates)} templates; "
+            f"{len(c.org_meetings)} meetings, {len(c.org_documents)} documents, {len(c.templates)} templates, {len(c.org_people.data) if c.org_people else 0} people; "
             f"{errors} error(s), {warns} warning(s)"
         )
         if cov and args.coverage_json:

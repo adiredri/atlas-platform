@@ -127,6 +127,7 @@ class Content:
     # organisation, business and English content (WS-O): course/org, course/templates, course/english
     org_divisions: Doc | None = None
     org_journey: Doc | None = None
+    org_people: Doc | None = None
     org_roles: dict[str, Doc] = field(default_factory=dict)
     org_meetings: dict[str, Doc] = field(default_factory=dict)
     org_documents: dict[str, Doc] = field(default_factory=dict)
@@ -283,7 +284,11 @@ class Content:
 
     def _load_org(self) -> None:
         odir = self.root / "org"
-        for name, attr in (("divisions", "org_divisions"), ("journey", "org_journey")):
+        for name, attr in (
+            ("divisions", "org_divisions"),
+            ("journey", "org_journey"),
+            ("people", "org_people"),
+        ):
             f = odir / f"{name}.yaml"
             if f.is_file():
                 data = self._read_yaml(f, "load")
