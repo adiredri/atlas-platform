@@ -1,3 +1,4 @@
+/* global loadPyodide -- defined by the pyodide.js script loaded with importScripts */
 // Python engine (Pyodide) in a worker. Entry: bundled to engines/python.worker.js.
 //
 // Pyodide's files come from `indexURL`: the pinned jsDelivr path in production (the CSP in
@@ -69,10 +70,8 @@ serve({
     if (py) return { engine: 'python', version: py.version };
     const base = indexURL ?? `${workerBase()}pyodide/`;
     progress({ phase: 'download', label: 'Pyodide' });
-    // eslint-disable-next-line no-undef
     importScripts(`${base}pyodide.js`);
     progress({ phase: 'init', label: 'Pyodide' });
-    // eslint-disable-next-line no-undef
     py = await loadPyodide({
       indexURL: base,
       stdout: (s) => out.push(s),

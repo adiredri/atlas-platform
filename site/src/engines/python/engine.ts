@@ -93,7 +93,7 @@ export class PythonEngine {
             ...(this.onProgress ? { onProgress: this.onProgress } : {}),
           });
         } catch (e) {
-          if (e instanceof EngineTimeoutError) throw new Error('הורדת החבילות לקחה יותר מדי זמן');
+          if (e instanceof EngineTimeoutError) throw new Error('הורדת החבילות לקחה יותר מדי זמן', { cause: e });
           throw e;
         }
         const reply = await this.rpc.call<RunReply>(

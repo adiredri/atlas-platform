@@ -20,6 +20,11 @@ export default tseslint.config(
     },
   },
   {
+    // the engines mix Node build scripts, browser code and Web Workers
+    files: ['src/engines/**/*.{js,mjs,ts}'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser, ...globals.worker } },
+  },
+  {
     files: ['*.config.{js,ts}', 'scripts/**', 'eslint-rules/**', 'tests/**'],
     languageOptions: { globals: { ...globals.node } },
   },
