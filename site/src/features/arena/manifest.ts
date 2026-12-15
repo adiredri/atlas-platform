@@ -2,18 +2,18 @@ import { lazy } from 'react';
 import type { FeatureManifest } from '@/app/features';
 import type { SearchResult } from '@/ui';
 import { rank } from '@/ui';
+import { loadSqlProblems, peekSqlProblems } from './content';
 
 const problemSearch = {
   id: 'arena-problems',
   group: 'זירה',
   order: 30,
-  async search(query: string): Promise<SearchResult[]> {
+  search(query: string): SearchResult[] {
     if (!query.trim()) return [];
-    const { loadSqlProblems } = await import('./content');
-    let problems;
-    try {
-      problems = await loadSqlProblems();
-    } catch {
+    // never make the palette wait for the network: use what is loaded, and start loading for the next keystroke
+    const problems = peekSqlProblems();
+    if (!problems) {
+      void loadSqlProblems().catch(() => undefined);
       return [];
     }
     const items = problems.map((p) => ({

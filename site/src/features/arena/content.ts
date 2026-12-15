@@ -64,12 +64,20 @@ function isSql(p: RawProblem): boolean {
 }
 
 /** Every SQL problem, sorted by number. Python and design problems belong to other pages. */
+let loadedProblems: ArenaProblem[] | null = null;
+
 export async function loadSqlProblems(): Promise<ArenaProblem[]> {
   const raw = await loadAreaItems<RawProblem>('problems');
-  return raw
+  loadedProblems = raw
     .filter(isSql)
     .map(normalizeProblem)
     .sort((a, b) => a.number - b.number);
+  return loadedProblems;
+}
+
+/** Synchronous view of the problems if they are already loaded (the palette must not wait for the network). */
+export function peekSqlProblems(): ArenaProblem[] | null {
+  return loadedProblems;
 }
 
 export async function loadSqlProblem(id: string): Promise<ArenaProblem | null> {
