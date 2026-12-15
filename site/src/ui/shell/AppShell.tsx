@@ -34,6 +34,7 @@ export function AppShell({
   const desktop = device === 'desktop';
   return (
     <div
+      data-shell={desktop ? 'desktop' : 'phone'}
       className={cn(
         'bg-bg text-t1',
         desktop ? 'grid grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]' : 'flex flex-col',

@@ -31,7 +31,7 @@ export default function HomePage() {
   return (
     <div className="grid gap-8 lg:gap-10">
       <section aria-labelledby="home-title" className="grid gap-4 pt-2 lg:pt-6">
-        <Chip tone="warn" dot className="w-fit">
+        <Chip tone="warn" dot className="w-fit max-w-full whitespace-normal">
           נתוני דוגמה: ההתקדמות האמיתית תתחבר בהמשך
         </Chip>
         <h1 id="home-title" className="text-display font-display tracking-display [text-wrap:balance]">
