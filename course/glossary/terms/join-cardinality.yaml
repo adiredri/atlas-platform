@@ -1,0 +1,14 @@
+id: join-cardinality
+en: join cardinality
+he: יחס הקשר ב-join
+kind: term
+domains:
+- processing
+- modeling
+tier: 2
+icon: null
+aliases: []
+short: 'כמה שורות בצד אחד מתאימות לשורה בצד השני: אחד לאחד, אחד לרבים או רבים לרבים. טעות כאן מכפילה שורות ומנפחת סכומים.'
+lessons: []
+see: []
+status: stub

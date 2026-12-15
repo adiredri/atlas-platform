@@ -1,0 +1,76 @@
+id: py-061
+lang: python
+title_he: ימי איחור כשחסר תאריך תשלום
+difficulty: medium
+topics:
+- date-function
+- 'null'
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  invoices = pd.DataFrame({
+      "invoice_id": ["I1", "I2", "I3", "I4"],
+      "due_date": ["2026-12-01", "2026-12-05", "2026-12-10", "2026-12-03"],
+      "paid_date": ["2026-12-04", "2026-12-05", None, "2026-12-01"],
+  })
+  as_of = pd.Timestamp("2026-12-12")
+starter: |
+  # invoices ו-as_of מוגדרים כבר
+  result = invoices
+prompt: 'לכל חשבונית חשבו `days_late`: מספר הימים בין `due_date` לתאריך התשלום (`paid_date`). חשבונית
+  שעדיין לא שולמה (`paid_date` חסר) נבדקת מול `as_of`, כלומר מחשבים כאילו שולמה ב-`as_of`. `late` הוא
+  `True` כש-`days_late` חיובי. החזירו `invoice_id`, `days_late` (מספר שלם) ו-`late`.'
+hints:
+- המירו את שתי עמודות התאריך עם `pd.to_datetime`. חסר הופך ל-NaT.
+- '`paid.fillna(as_of)` ממלא NaT בתאריך הייחוס.'
+- הפרש בין תאריכים הוא timedelta. `.dt.days` נותן ימים שלמים.
+solution: |
+  due = pd.to_datetime(invoices["due_date"])
+  paid = pd.to_datetime(invoices["paid_date"]).fillna(as_of)
+  days_late = (paid - due).dt.days
+  result = pd.DataFrame({
+      "invoice_id": invoices["invoice_id"],
+      "days_late": days_late,
+      "late": days_late > 0,
+  })
+expected:
+  columns:
+  - invoice_id
+  - days_late
+  - late
+  rows:
+  - - I1
+    - 3
+    - true
+  - - I2
+    - 0
+    - false
+  - - I3
+    - 2
+    - true
+  - - I4
+    - -2
+    - false
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: has_nulls
+    col: days_late
+  message_he: חשבונית שלא שולמה נשארה בלי ערך. מלאו את תאריך התשלום החסר ב-as_of לפני חישוב ההפרש.
+explanation: 'פעולות תאריך על ערך חסר מחזירות `NaT`/`NaN` ולא שגיאה, וה-NaN הזה מתפשט בשקט לכל החישוב.
+  לכן מחליטים מראש מה פירוש "חסר" (כאן: עדיין לא שולם, נבדק מול תאריך הייחוס) וממלאים לפני החישוב. תאריך
+  ייחוס מפורש (`as_of`) במקום `datetime.now()` עושה את החישוב דטרמיניסטי ובר-בדיקה, וזה עיקרון חשוב בכל
+  pipeline.'
+interviewer_checks: בודקים שהמועמד מחליט מה משמעות null, ושהוא מזריק תאריך ייחוס במקום להסתמך על השעון.
+spark_note: 'ב-PySpark: `F.datediff(F.coalesce("paid_date", F.lit(as_of)), "due_date")`. `coalesce` הוא
+  המקבילה של `fillna` לעמודה.'
+lessons:
+- m33-l5
+verified: '2026-12-15'
+status: ready

@@ -36,8 +36,13 @@ describe('normalizeProblem', () => {
     expect(p.inlineDataset?.tables.t?.columns[0]?.type).toBe('REAL');
   });
 
-  it('refuses problems that are not SQL', () => {
-    expect(() => normalizeProblem({ ...RAW_17, lang: 'python' })).toThrow(/sql/);
+  it('refuses design problems', () => {
+    expect(() => normalizeProblem({ ...RAW_17, lang: 'design' })).toThrow(/sql and python/);
+  });
+
+  it('keeps the python prelude and epilogue', () => {
+    const p = normalizeProblem({ ...RAW_17, lang: 'python', python_prelude: 'X = 1', python_epilogue: 'result = X' });
+    expect(p).toMatchObject({ lang: 'python', pythonPrelude: 'X = 1', pythonEpilogue: 'result = X' });
   });
 
   it('requires an expected result', () => {

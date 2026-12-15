@@ -1,0 +1,84 @@
+# Round: live SQL. Practice problems live in the arena (course/problems/sql); these are the talk-through questions.
+- id: iq-sql-01
+  round: sql
+  level: 2
+  roles: [analyst, analytics_engineer, engineer, bi_de]
+  q: "יש טבלת תשלומים שבה אותו תשלום מופיע כמה פעמים, בגרסאות שונות. איך מחזירים רק את הגרסה האחרונה של כל תשלום?"
+  model_answer: "משתמשים ב-window function: ROW_NUMBER() מחולק לפי מזהה התשלום וממוין לפי updated_at יורד, ולוקחים את השורות עם דירוג 1. חשוב להגדיר מה קורה כשיש שוויון בזמן העדכון, למשל להוסיף עמודת מיון שנייה כמו שם הקובץ, אחרת התוצאה אינה דטרמיניסטית. בסביבות שתומכות בזה אפשר להשתמש ב-QUALIFY ולחסוך שכבת תת-שאילתה."
+  rubric:
+    - "השתמשתי ב-ROW_NUMBER עם PARTITION BY על המפתח העסקי"
+    - "בחרתי עמודת מיון הגיונית (העדכון האחרון)"
+    - "טיפלתי בשוויון בעמודת המיון, כדי שהתוצאה תהיה דטרמיניסטית"
+    - "הזכרתי חלופה (QUALIFY, או MERGE לפי תנאי)"
+  follow_ups:
+    - "מה ההבדל בין ROW_NUMBER, RANK ו-DENSE_RANK, ומתי זה משנה כאן?"
+  skills: [sql]
+  terms: [window-function, deduplication, ranking, qualify]
+  lessons: []
+  verified: "2026-12-15"
+- id: iq-sql-02
+  round: sql
+  level: 2
+  q: "למה WHERE x = NULL לא מחזיר שום שורה, ואיך בודקים נכון? מה קורה ב-NOT IN כשיש NULL בתת-השאילתה?"
+  model_answer: "ב-SQL יש לוגיקה תלת-ערכית: כל השוואה עם NULL נותנת UNKNOWN ולא TRUE, ולכן WHERE מסנן את השורה. בודקים עם IS NULL או IS NOT NULL, ובהשוואה בין שתי עמודות שעשויות להיות NULL משתמשים בהשוואה בטוחה ל-NULL (IS NOT DISTINCT FROM או האופרטור <=> ב-Spark). מלכודת קלאסית: NOT IN עם NULL בתוך הרשימה לא מחזיר כלום, כי כל השוואה הופכת ל-UNKNOWN. הפתרון הוא NOT EXISTS או סינון NULL מראש."
+  rubric:
+    - "הסברתי לוגיקה תלת-ערכית (UNKNOWN)"
+    - "ידעתי ש-IS NULL היא הדרך הנכונה"
+    - "הזכרתי את מלכודת NOT IN עם NULL"
+    - "הצעתי NOT EXISTS או השוואה בטוחה ל-NULL"
+  skills: [sql]
+  terms: ["null", three-valued-logic, null-safe-equality]
+  verified: "2026-12-15"
+- id: iq-sql-03
+  round: sql
+  level: 3
+  q: "כותבים JOIN בין טבלת עסקאות לטבלת סוכנים, והמספר הכולל של העמלות גדל פתאום. מה הסיבות האפשריות ואיך בודקים?"
+  model_answer: "הסיבה הנפוצה ביותר היא שהמפתח בצד אחד לא ייחודי, ולכן כל שורה מוכפלת. בודקים את ה-grain של כל טבלה (האם הצד הימני ייחודי לפי מפתח ה-join), סופרים שורות לפני ואחרי, ומחפשים מפתחות עם COUNT(*) גדול מ-1. אצלנו זה קורה למשל כש-dim_agent היא SCD2 ויש כמה גרסאות לאותו סוכן, ואז צריך לצרף גם לפי תאריך תוקף. סיבה אחרת היא join על עמודה שיש בה כפילויות אחרי מיזוג מקורות."
+  rubric:
+    - "זיהיתי כפל שורות כסיבה מרכזית"
+    - "דיברתי על grain ועל ייחודיות המפתח"
+    - "נתתי דרך בדיקה (ספירה לפני ואחרי, מפתחות כפולים)"
+    - "קישרתי ל-SCD2 או לכפילויות במקור"
+  skills: [sql, modeling]
+  terms: [join, grain, scd2]
+  adr: ["0001"]
+  verified: "2026-12-15"
+- id: iq-sql-04
+  round: sql
+  level: 3
+  q: "איך מחשבים סכום מצטבר של עמלות לכל סוכן לפי חודש, ואיך מוצאים את החודש שבו הסוכן עבר סכום מסוים?"
+  model_answer: "מסכמים קודם לרמת סוכן וחודש עם GROUP BY, ואז מפעילים SUM() OVER (PARTITION BY agent_id ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). המסגרת המפורשת חשובה, כי ברירת המחדל עם ORDER BY היא RANGE ועלולה לסכם יחד שורות עם אותו ערך מיון. כדי למצוא את החודש שבו עברו את הסף מסננים על הסכום המצטבר ולוקחים את המינימום, או ROW_NUMBER על השורות שעברו את הסף."
+  rubric:
+    - "אגרגציה לרמת סוכן-חודש לפני החלון"
+    - "SUM OVER עם PARTITION ו-ORDER"
+    - "הזכרתי את ההבדל בין ROWS ל-RANGE"
+    - "מצאתי את נקודת החציה עם סינון ודירוג"
+  skills: [sql]
+  terms: [window-function, group-by, cte]
+  verified: "2026-12-15"
+- id: iq-sql-05
+  round: sql
+  level: 4
+  roles: [engineer, architect, bi_de]
+  q: "שאילתה שרצה ארבע שניות על מיליון שורות רצה עכשיו עשר דקות על מאה מיליון. איך ניגשים לבעיה?"
+  model_answer: "קודם מסתכלים על תוכנית הביצוע ולא מנחשים: איפה יש scan מלא, איפה shuffle גדול, איפה join שמכפיל שורות. ואז בודקים שלוש שאלות: האם אפשר לסנן מוקדם יותר (predicate pushdown, partition pruning), האם אפשר לקרוא פחות עמודות, והאם ה-join מיותר או הפוך (טבלה קטנה מול גדולה). ב-Lakehouse בודקים גם data skipping ו-clustering, וקבצים קטנים. רק אחרי זה מתחילים בכוונון של שאילתה בודדת."
+  rubric:
+    - "התחלתי מתוכנית ביצוע ומדידה"
+    - "הזכרתי סינון מוקדם ו-partition pruning"
+    - "דיברתי על סדר ה-join וגודל הטבלאות"
+    - "הזכרתי פריסת קבצים (clustering, קבצים קטנים)"
+  skills: [sql, spark]
+  terms: [predicate-pushdown, data-skipping, partitioning, small-files-problem]
+  verified: "2026-12-15"
+- id: iq-sql-06
+  round: sql
+  level: 3
+  q: "יש לכם שתי טבלאות: שערי מטבע יומיים ועסקאות. איך מצרפים לכל עסקה את השער האחרון שהיה ידוע עד זמן העסקה?"
+  model_answer: "זה as-of join. בסביבות שתומכות יש ASOF JOIN. אחרת עושים join על המטבע עם תנאי rate_date קטן או שווה לתאריך העסקה, ואז ROW_NUMBER לפי rate_date יורד ולוקחים את הראשון. חשוב להחליט מה קורה כשאין שער בכלל, או כשהשער ישן מדי: משאירים NULL ומסמנים, או נופלים לברירת מחדל מתועדת, ולא משתיקים."
+  rubric:
+    - "זיהיתי as-of join"
+    - "נתתי מימוש עם תנאי אי-שוויון ודירוג, או ASOF JOIN"
+    - "התייחסתי למקרה של שער חסר או ישן"
+  skills: [sql, modeling]
+  terms: [as-of-join, window-function, join]
+  verified: "2026-12-15"

@@ -1,0 +1,50 @@
+lesson: m30-l1
+questions:
+- id: q1
+  q: מה יודפס אחרי `x = "5"` ו-`print(x * 2)`?
+  options:
+  - text: '10'
+    correct: false
+    explain: 'כפל טקסט במספר לא מחשב: הוא חוזר על הטקסט.'
+  - text: '55'
+    correct: true
+    explain: נכון. טקסט כפול 2 חוזר על עצמו פעמיים, ולכן 5 ו-5 מתחברים לטקסט.
+  - text: שגיאה
+    correct: false
+    explain: 'אין שגיאה: כפל טקסט במספר שלם הוא פעולה חוקית.'
+- id: q2
+  q: מה הטיפוס של הערך `0.5`?
+  options:
+  - text: int
+    correct: false
+    explain: int הוא מספר שלם. כאן יש נקודה עשרונית.
+  - text: float
+    correct: true
+    explain: נכון. מספר עם נקודה עשרונית הוא float.
+  - text: str
+    correct: false
+    explain: str הוא טקסט, והערך כתוב בלי מירכאות.
+- id: q3
+  q: מה הדרך הנכונה להפוך את `"1,250.50"` למספר?
+  options:
+  - text: float("1,250.50")
+    correct: false
+    explain: 'ייכשל: הפסיק לא חוקי בהמרה, וצריך להסיר אותו קודם.'
+  - text: int("1,250.50")
+    correct: false
+    explain: int לא יקבל גם נקודה עשרונית וגם פסיק.
+  - text: float("1,250.50".replace(",", ""))
+    correct: true
+    explain: נכון. מסירים את הפסיק ואז ממירים, וכך ההמרה מפורשת.
+- id: q4
+  q: מה יוצא מ-`0.1 + 0.2 == 0.3` ב-Python?
+  options:
+  - text: True, כי המתמטיקה מדויקת
+    correct: false
+    explain: float הוא קירוב בינארי, ולכן החישוב לא מדויק.
+  - text: False, כי float מקרב מספרים עשרוניים
+    correct: true
+    explain: נכון. 0.1 + 0.2 הוא 0.30000000000000004. לכסף משתמשים ב-Decimal.
+  - text: שגיאה
+    correct: false
+    explain: 'אין שגיאה: ההשוואה חוקית והיא פשוט נותנת False.'

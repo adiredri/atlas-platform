@@ -1,0 +1,21 @@
+id: immutability
+en: immutability
+he: אי-שינוי
+kind: term
+domains:
+- foundations
+- languages
+tier: 2
+icon: null
+aliases: []
+short: עצם שאי אפשר לשנות אחרי שנוצר (מספר, טקסט, tuple). שינוי יוצר עצם חדש. מונע באגים של שינוי בטעות,
+  ומאפשר שימוש כמפתח במילון.
+long: null
+lessons: []
+see:
+- python-tuple
+- idempotency
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

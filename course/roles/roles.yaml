@@ -1,0 +1,291 @@
+# Role tracks and the skill taxonomy for the Data Atlas progress meters (course/roles/roles.yaml).
+# Schema: course/schema/roles.schema.json. Readiness of a role = how close the learner's skill levels are to what the role needs.
+# Weights: 0 not needed, 1 nice to know, 2 important, 3 core. Module weights come from spec section #structure (the role heatmap).
+# A skill belongs to the module in `module`; sql and python are not module skills, so each role lists them under `extra`.
+
+skills:
+  - {id: foundations, he: יסודות, en: "Foundations", module: m-1}
+  - {id: landscape, he: מפת עולם הדאטה, en: "Data landscape", module: m00}
+  - {id: sources, he: מקורות נתונים, en: "Source systems", module: m01}
+  - {id: ingestion, he: קליטה, en: "Ingestion", module: m02}
+  - {id: lakehouse, he: אחסון ו-Lakehouse, en: "Storage and lakehouse", module: m03}
+  - {id: spark, he: Spark, en: "Spark internals", module: m04}
+  - {id: modeling, he: מידול נתונים, en: "Data modeling", module: m05}
+  - {id: incremental, he: טרנספורמציות אינקרמנטליות, en: "Incremental transformations", module: m06}
+  - {id: data-quality, he: איכות נתונים וחוזים, en: "Data quality and contracts", module: m07}
+  - {id: orchestration, he: תזמור, en: "Orchestration", module: m08}
+  - {id: declarative, he: Pipelines הצהרתיים, en: "Declarative pipelines", module: m09}
+  - {id: governance, he: ממשל ואבטחה, en: "Governance and security", module: m10}
+  - {id: devops, he: DataOps ו-CI/CD, en: "DataOps, CI/CD and IaC", module: m11}
+  - {id: observability, he: ניטור ועלויות, en: "Observability and FinOps", module: m12}
+  - {id: serving, he: הגשה ו-BI, en: "Serving and BI", module: m13}
+  - {id: streaming, he: Streaming ואירועים, en: "Streaming and events", module: m14}
+  - {id: architecture, he: ארכיטקטורה וענן, en: "Architecture and cloud", module: m15}
+  - {id: ml-ai, he: ML ו-AI על הנתונים, en: "ML and AI on data", module: m16}
+  - {id: career, he: קריירה וראיונות, en: "Career and interviews", module: m17}
+  - {id: tech-org, he: עולם ההייטק והארגון, en: "The tech world and organisations", module: m18}
+  - {id: pm-docs, he: "ניהול פרויקטים, פגישות ומסמכים", en: "Project management, meetings and documents", module: m19}
+  - {id: product, he: "ניהול מוצר ומוצרי דאטה", en: "Product and data products", module: m20}
+  - {id: finance, he: "כספים ועסקים לדאטה", en: "Finance and business for data", module: m21}
+  - {id: english, he: אנגלית עסקית, en: "Business English", module: m22}
+  - {id: ai-architect, he: AI Solution Architect, en: "AI solution architecture", module: m23}
+  - {id: sql, he: SQL, en: "SQL", module: null}
+  - {id: python, he: Python, en: "Python", module: null}
+
+roles:
+  - id: bi_de
+    he: "מ-BI ל-Data Engineer"
+    en: "BI to Data Engineer"
+    summary: "המסלול שלך: מתחילים ממה שמוכר (Gold, BI ומידול) והולכים אחורה אל הצנרת, עד שאפשר לבנות ולתפעל pipeline שלם."
+    target: 80
+    modules:
+      "m-1": 2
+      "m00": 3
+      "m01": 2
+      "m02": 3
+      "m03": 2
+      "m04": 2
+      "m05": 3
+      "m06": 3
+      "m07": 3
+      "m08": 2
+      "m09": 2
+      "m10": 2
+      "m11": 2
+      "m12": 1
+      "m13": 3
+      "m14": 1
+      "m15": 1
+      "m16": 1
+      "m17": 3
+      "m18": 1
+      "m19": 1
+      "m20": 1
+      "m21": 1
+      "m22": 3
+      "m23": 2
+    extra: {sql: 3, python: 3}
+  - id: analyst
+    he: "Data Analyst"
+    en: "Data Analyst"
+    summary: "שואל שאלות עסקיות מהנתונים: SQL, דוחות, דשבורדים וסיפור שמוביל להחלטה."
+    target: 80
+    modules:
+      "m-1": 3
+      "m00": 2
+      "m01": 1
+      "m02": 0
+      "m03": 1
+      "m04": 0
+      "m05": 2
+      "m06": 1
+      "m07": 2
+      "m08": 0
+      "m09": 0
+      "m10": 1
+      "m11": 0
+      "m12": 0
+      "m13": 3
+      "m14": 0
+      "m15": 0
+      "m16": 1
+      "m17": 2
+      "m18": 1
+      "m19": 1
+      "m20": 2
+      "m21": 1
+      "m22": 2
+      "m23": 2
+    extra: {sql: 3, python: 1}
+  - id: analytics_engineer
+    he: "Analytics Engineer"
+    en: "Analytics Engineer"
+    summary: "בונה את שכבת המידול וה-Gold שהאנליסטים סומכים עליה: dbt-style, בדיקות, תיעוד ומדדים אחידים."
+    target: 80
+    modules:
+      "m-1": 2
+      "m00": 2
+      "m01": 1
+      "m02": 1
+      "m03": 2
+      "m04": 1
+      "m05": 3
+      "m06": 3
+      "m07": 3
+      "m08": 2
+      "m09": 2
+      "m10": 2
+      "m11": 2
+      "m12": 1
+      "m13": 3
+      "m14": 0
+      "m15": 1
+      "m16": 0
+      "m17": 2
+      "m18": 1
+      "m19": 1
+      "m20": 2
+      "m21": 1
+      "m22": 2
+      "m23": 2
+    extra: {sql: 3, python: 2}
+  - id: engineer
+    he: "Data Engineer"
+    en: "Data Engineer"
+    summary: "בונה ומתפעל pipelines אמינים: קליטה, עיבוד, איכות, תזמור ותשתית, בקנה מידה ובעלות סבירה."
+    target: 80
+    modules:
+      "m-1": 2
+      "m00": 2
+      "m01": 3
+      "m02": 3
+      "m03": 3
+      "m04": 3
+      "m05": 3
+      "m06": 3
+      "m07": 3
+      "m08": 3
+      "m09": 3
+      "m10": 2
+      "m11": 3
+      "m12": 2
+      "m13": 2
+      "m14": 3
+      "m15": 2
+      "m16": 1
+      "m17": 2
+      "m18": 1
+      "m19": 2
+      "m20": 1
+      "m21": 1
+      "m22": 2
+      "m23": 3
+    extra: {sql: 3, python: 3}
+  - id: platform
+    he: "Platform Engineer"
+    en: "Platform Engineer"
+    summary: "בונה את הפלטפורמה שעליה צוותי הדאטה עובדים: תשתית כקוד, CI/CD, אבטחה, ניטור ועלויות."
+    target: 80
+    modules:
+      "m-1": 1
+      "m00": 1
+      "m01": 1
+      "m02": 2
+      "m03": 3
+      "m04": 2
+      "m05": 1
+      "m06": 1
+      "m07": 1
+      "m08": 3
+      "m09": 1
+      "m10": 3
+      "m11": 3
+      "m12": 3
+      "m13": 0
+      "m14": 2
+      "m15": 3
+      "m16": 1
+      "m17": 1
+      "m18": 1
+      "m19": 1
+      "m20": 0
+      "m21": 1
+      "m22": 2
+      "m23": 3
+    extra: {sql: 1, python: 3}
+  - id: architect
+    he: "Data Architect"
+    en: "Data Architect"
+    summary: "מתכנן ארכיטקטורת נתונים מקצה לקצה: מודלים, בחירת טכנולוגיות, trade-offs, ממשל ועלויות."
+    target: 80
+    modules:
+      "m-1": 1
+      "m00": 3
+      "m01": 3
+      "m02": 2
+      "m03": 3
+      "m04": 2
+      "m05": 3
+      "m06": 2
+      "m07": 3
+      "m08": 2
+      "m09": 2
+      "m10": 3
+      "m11": 2
+      "m12": 2
+      "m13": 2
+      "m14": 2
+      "m15": 3
+      "m16": 2
+      "m17": 3
+      "m18": 2
+      "m19": 3
+      "m20": 2
+      "m21": 2
+      "m22": 3
+      "m23": 3
+    extra: {sql: 3, python: 2}
+  - id: head
+    he: "Head of Data"
+    en: "Head of Data"
+    summary: "מוביל את תחום הדאטה בארגון: אסטרטגיה, צוות, תקציב, ממשל, ושפה משותפת עם ההנהלה."
+    target: 80
+    modules:
+      "m-1": 1
+      "m00": 3
+      "m01": 1
+      "m02": 1
+      "m03": 1
+      "m04": 0
+      "m05": 2
+      "m06": 1
+      "m07": 3
+      "m08": 1
+      "m09": 1
+      "m10": 3
+      "m11": 2
+      "m12": 3
+      "m13": 2
+      "m14": 1
+      "m15": 3
+      "m16": 2
+      "m17": 3
+      "m18": 3
+      "m19": 3
+      "m20": 3
+      "m21": 3
+      "m22": 3
+      "m23": 2
+    extra: {sql: 1, python: 1}
+  - id: ai_architect
+    he: "AI Solution Architect"
+    en: "AI Solution Architect"
+    summary: "מתכנן פתרונות AI על גבי הנתונים: RAG, סוכנים, הערכה ובטיחות, ועבודה נכונה עם Claude ו-Claude Code."
+    target: 80
+    modules:
+      "m-1": 1
+      "m00": 2
+      "m01": 1
+      "m02": 1
+      "m03": 1
+      "m04": 0
+      "m05": 1
+      "m06": 1
+      "m07": 2
+      "m08": 1
+      "m09": 0
+      "m10": 2
+      "m11": 3
+      "m12": 2
+      "m13": 1
+      "m14": 1
+      "m15": 3
+      "m16": 3
+      "m17": 2
+      "m18": 2
+      "m19": 3
+      "m20": 2
+      "m21": 2
+      "m22": 3
+      "m23": 3
+    extra: {sql: 1, python: 2}

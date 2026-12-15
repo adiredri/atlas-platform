@@ -1,0 +1,118 @@
+id: py-049
+lang: python
+title_he: ניסיון חוזר עם exponential backoff
+difficulty: hard
+topics:
+- retry
+- exponential-backoff
+interview: true
+roles:
+- analytics_engineer
+- engineer
+- platform
+python_prelude: |
+  class TransientError(Exception):
+      pass
+
+
+  delays = []
+
+
+  def fake_sleep(seconds):
+      delays.append(seconds)
+
+
+  class Flaky:
+      """נכשל זמנית ב-N הקריאות הראשונות ואז מצליח."""
+
+      def __init__(self, failures):
+          self.failures = failures
+          self.calls = 0
+
+      def __call__(self):
+          self.calls += 1
+          if self.calls <= self.failures:
+              raise TransientError(f"try {self.calls}")
+          return "ok"
+starter: |
+  def call_with_retry(fn, attempts=4, base=0.5, sleep=fake_sleep):
+      ...
+python_epilogue: |
+  r1 = call_with_retry(Flaky(2), sleep=fake_sleep)
+  d1 = list(delays)
+  delays.clear()
+
+  try:
+      call_with_retry(Flaky(10), sleep=fake_sleep)
+      r2 = "no error"
+  except TransientError:
+      r2 = "gave up"
+  d2 = list(delays)
+  delays.clear()
+
+
+  def raises_value():
+      raise ValueError("bad data")
+
+
+  try:
+      call_with_retry(raises_value, sleep=fake_sleep)
+      r3 = "no error"
+  except ValueError:
+      r3 = "not retried"
+  d3 = list(delays)
+
+  result = [("recovers", r1, str(d1)), ("gives_up", r2, str(d2)), ("permanent", r3, str(d3))]
+prompt: |-
+  כתבו `call_with_retry(fn, attempts=4, base=0.5, sleep=fake_sleep)` שקוראת ל-`fn()` ומחזירה את התוצאה. כש-`fn` זורקת `TransientError` מחכים (`sleep`) ומנסים שוב: ההמתנה אחרי ניסיון ראשון היא `base`, אחרי שני `base*2`, אחרי שלישי `base*4`, וכן הלאה. אחרי הניסיון האחרון שנכשל **לא** ממתינים אלא זורקים שוב את אותה שגיאה. כל שגיאה אחרת (למשל `ValueError`) אינה זמנית ולכן לא מנסים שוב.
+
+  הקוד שבודק אתכם מקליט את זמני ההמתנה במקום להמתין באמת.
+hints:
+- 'לולאה על מספר הניסיון: `for attempt in range(1, attempts + 1)`, ובתוכה try/except על `TransientError`
+  בלבד.'
+- 'בניסיון האחרון, ב-except, בצעו `raise` בלי להמתין. לפני כן: `sleep(base * 2 ** (attempt - 1))`.'
+- שגיאה מסוג אחר לא נתפסת ב-except הזה, ולכן היא יוצאת מיד. אל תכתבו `except Exception`.
+solution: |
+  def call_with_retry(fn, attempts=4, base=0.5, sleep=fake_sleep):
+      for attempt in range(1, attempts + 1):
+          try:
+              return fn()
+          except TransientError:
+              if attempt == attempts:
+                  raise
+              sleep(base * 2 ** (attempt - 1))
+expected:
+  columns:
+  - case
+  - outcome
+  - delays
+  rows:
+  - - recovers
+    - ok
+    - '[0.5, 1.0]'
+  - - gives_up
+    - gave up
+    - '[0.5, 1.0, 2.0]'
+  - - permanent
+    - not retried
+    - '[]'
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: cell
+    key_col: case
+    key: gives_up
+    col: delays
+    equals: '[0.5, 1.0, 2.0, 4.0]'
+  message_he: ישנתם גם אחרי הניסיון האחרון, לפני שזרקתם את השגיאה. אין טעם להמתין כשכבר מוותרים.
+explanation: 'שלושה כללים בנפרד: מה נחשב זמני (רק `TransientError`, כי ניסיון חוזר על שגיאת נתונים רק
+  מכפיל אותה), מתי מוותרים (אחרי הניסיון האחרון, בלי המתנה מיותרת, ועם אותה חריגה), ואיך ממתינים (מעריכית,
+  כדי לא להציף שירות שכבר מתקשה). בפרודקשן מוסיפים jitter אקראי כדי שמאה לקוחות לא יחזרו באותה שנייה,
+  ומזריקים את `sleep` כדי שאפשר יהיה לבדוק בלי להמתין, כמו שנעשה כאן.'
+interviewer_checks: 'בודקים שהמועמד מבדיל בין שגיאה זמנית לקבועה, לא ממתין אחרי הניסיון האחרון, ומזכיר
+  jitter. בונוס: תקרת המתנה והמשכיות idempotent של הפעולה.'
+lessons:
+- m32-l6
+verified: '2026-12-15'
+status: ready

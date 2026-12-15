@@ -1,0 +1,57 @@
+id: py-063
+lang: python
+title_he: שורות שלא ניתן להמיר למספר
+difficulty: easy
+topics:
+- quarantine
+- casting
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  raw = pd.DataFrame({
+      "payment_id": ["P1", "P2", "P3", "P4"],
+      "amount": ["1200.5", "n/a", "", "75"],
+  })
+starter: |
+  # raw מוגדר כבר
+  result = raw
+prompt: 'העמודה `amount` מגיעה כטקסט, ולא כולו מספר. החזירו לבדיקה (quarantine) את השורות שלא ניתן להמיר
+  למספר: `payment_id` ו-`amount` המקורי (הטקסט).'
+hints:
+- '`pd.to_numeric(raw["amount"], errors="coerce")` הופך כל מה שאינו מספר ל-NaN.'
+- שורה פגומה היא כזו שהתוצאה שלה `isna()`.
+- סננו את `raw` לפי המסכה והחזירו את שתי העמודות.
+solution: |
+  num = pd.to_numeric(raw["amount"], errors="coerce")
+  result = raw[num.isna()][["payment_id", "amount"]]
+expected:
+  columns:
+  - payment_id
+  - amount
+  rows:
+  - - P2
+    - n/a
+  - - P3
+    - ''
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: row_count
+    eq: 4
+  message_he: החזרתם את כל השורות. צריך רק את אלה שההמרה שלהן נכשלה.
+explanation: '`errors="coerce"` הופך כל ערך שאי אפשר להמיר ל-NaN במקום לזרוק שגיאה, וזה מאפשר לבודד את
+  השורות הפגומות. הדפוס הנכון בצנרת נתונים: לא לזרוק אותן בשקט ולא להפיל את כל הריצה, אלא להעביר אותן
+  ל-quarantine עם הערך המקורי כדי שאפשר יהיה לבדוק ולתקן. זה בדיוק מה ש-Bronze/Silver עושה עם `_rescued_data`.'
+interviewer_checks: בודקים שהמועמד לא משתמש ב-coerce כדי להעלים נתונים, אלא כדי לבודד ולדווח עליהם.
+spark_note: 'ב-PySpark: `F.col("amount").cast("double")` מחזיר null לערך שלא ניתן להמרה (ללא שגיאה, אלא
+  אם ANSI mode דולק), ומסננים לפי `isNull()` על התוצאה.'
+lessons:
+- m33-l6
+verified: '2026-12-15'
+status: ready

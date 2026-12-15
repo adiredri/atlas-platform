@@ -3,11 +3,12 @@ import { useSearchParams } from 'react-router';
 import { SearchX, Swords, TriangleAlert } from 'lucide-react';
 import { Button, EmptyState, ProblemCard, ProgressBar, SegmentedControl, SkeletonBlock, AppLink } from '@/ui';
 import { cn } from '@/ui/cn';
-import { loadSqlProblems, loadTermNames } from './content';
+import { loadArenaProblems, loadTermNames } from './content';
+import { prefetchPython } from './pythonHost';
 import { useAsync } from './useAsync';
 import { prefetchEngine } from './engineHost';
 import { applyFilters, DEFAULT_FILTERS, filtersFromParams, filtersToParams, topicCounts, type Filters } from './filters';
-import { DIFFICULTY_LABEL } from './problem';
+import { DIFFICULTY_LABEL, LANG_LABEL } from './problem';
 import { useProgress } from './progress';
 
 function FilterChip({ pressed, onClick, children }: { pressed: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -29,7 +30,7 @@ function FilterChip({ pressed, onClick, children }: { pressed: boolean; onClick:
 
 export default function ArenaPage() {
   const [tick, setTick] = useState(0);
-  const load = useAsync(`list:${tick}`, loadSqlProblems);
+  const load = useAsync(`list:${tick}`, loadArenaProblems);
   const [names, setNames] = useState<Record<string, string>>({});
   const [params, setParams] = useSearchParams();
   const progress = useProgress();
@@ -38,11 +39,12 @@ export default function ArenaPage() {
   useEffect(() => {
     let live = true;
     void loadTermNames().then((n) => live && setNames(n));
-    prefetchEngine('sqlite');
+    if (filters.lang === 'python') prefetchPython();
+    else prefetchEngine('sqlite');
     return () => {
       live = false;
     };
-  }, []);
+  }, [filters.lang]);
 
   const set = (patch: Partial<Filters>) => setParams(filtersToParams({ ...filters, ...patch }), { replace: true });
 
@@ -51,8 +53,10 @@ export default function ArenaPage() {
     return (
       <EmptyState icon={<TriangleAlert />} title="לא הצלחנו לטעון את השאלות" hint="בדקו את החיבור ונסו שוב." action={<Button onClick={() => setTick((n) => n + 1)}>נסה שוב</Button>} />
     );
-  const problems = load.value;
-  if (problems.length === 0) return <EmptyState icon={<Swords />} title="אין עדיין שאלות" hint="השאלות מתווספות עם כל שיעור." />;
+  const all = load.value;
+  const problems = all.filter((p) => p.lang === filters.lang);
+  const isPy = filters.lang === 'python';
+  if (all.length === 0) return <EmptyState icon={<Swords />} title="אין עדיין שאלות" hint="השאלות מתווספות עם כל שיעור." />;
 
   const solvedCount = problems.filter((p) => progress[p.id]?.passed).length;
   const visible = applyFilters(problems, filters, progress, names);
@@ -64,13 +68,26 @@ export default function ArenaPage() {
   return (
     <div className="grid gap-4 pb-6">
       <header className="grid gap-2">
-        <h1 className="text-2xl font-semibold lg:text-3xl">זירת ה-SQL</h1>
-        <p className="max-w-prose text-t2">שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.</p>
+        <h1 className="text-2xl font-semibold lg:text-3xl">{isPy ? 'זירת ה-Python' : 'זירת ה-SQL'}</h1>
+        <p className="max-w-prose text-t2">
+          {isPy
+            ? 'שאלות Python בסגנון ראיון, על נתוני פרויקט העמלות: שפה, pandas וקוד הנדסי. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'
+            : 'שאלות בסגנון ראיון, על הטבלאות של פרויקט העמלות. כל שאלה רצה כאן בדפדפן, עם בדיקה אוטומטית שמסבירה מה לא תואם.'}
+        </p>
+        <SegmentedControl
+          label="שפה"
+          value={filters.lang}
+          onValueChange={(v) => set({ lang: v as Filters['lang'], topic: 'all', module: 'all' })}
+          items={[
+            { value: 'sql', label: 'SQL' },
+            { value: 'python', label: 'Python' },
+          ]}
+        />
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <span className="font-semibold">
             נפתרו {solvedCount} מתוך {problems.length}
           </span>
-          <ProgressBar value={Math.round((solvedCount / problems.length) * 100)} label="התקדמות בזירה" className="w-40" />
+          <ProgressBar value={problems.length ? Math.round((solvedCount / problems.length) * 100) : 0} label="התקדמות בזירה" className="w-40" />
           {nextOpen && (
             <AppLink to={`/arena/${nextOpen.id}`} className="font-semibold">
               {solvedCount === 0 ? 'התחילו משאלה 1' : `המשיכו משאלה ${nextOpen.number}`}
@@ -147,7 +164,7 @@ export default function ArenaPage() {
                 className="w-full"
                 title={`${p.number}. ${p.title}`}
                 difficulty={p.difficulty}
-                lang="SQL"
+                lang={LANG_LABEL[p.lang]}
                 topic={label(p.topics[0] ?? '')}
                 interview={p.interview}
                 solved={Boolean(progress[p.id]?.passed)}

@@ -1,0 +1,50 @@
+lesson: m30-l5
+questions:
+- id: q1
+  q: איזו מהערכים הבאים נחשב שקר בתנאי `if x:`?
+  options:
+  - text: '"0"'
+    correct: false
+    explain: טקסט לא ריק הוא אמת, גם אם הוא "0".
+  - text: '[]'
+    correct: true
+    explain: נכון. רשימה ריקה היא falsy, כמו 0, "", {} ו-None.
+  - text: '[0]'
+    correct: false
+    explain: רשימה עם איבר אחד היא אמת, גם אם האיבר 0.
+- id: q2
+  q: מה עושה `continue` בתוך לולאה?
+  options:
+  - text: עוצר את הלולאה לגמרי
+    correct: false
+    explain: זה מה ש-break עושה.
+  - text: מדלג לאיטרציה הבאה
+    correct: true
+    explain: נכון. שאר הבלוק באיטרציה הנוכחית לא רץ.
+  - text: מחזיר ערך מהפונקציה
+    correct: false
+    explain: החזרת ערך נעשית עם return.
+- id: q3
+  q: למה `if amount:` מסוכן כשבודקים סכום?
+  options:
+  - text: כי הוא איטי
+    correct: false
+    explain: מהירות לא קשורה.
+  - text: כי 0 הוא שקר, ולכן אפס אמיתי ייחשב כחסר
+    correct: true
+    explain: נכון. מבחינים בין None לבין 0 עם `is not None`.
+  - text: כי הוא לא עובד על float
+    correct: false
+    explain: הוא עובד, וזה בדיוק הבעיה עם 0.0.
+- id: q4
+  q: מה עושה `for i, x in enumerate(items, start=1)`?
+  options:
+  - text: נותן לכל איבר גם מספר סידורי שמתחיל ב-1
+    correct: true
+    explain: נכון. enumerate מצמיד אינדקס, ו-start קובע מאיפה לספור.
+  - text: ממיין את items
+    correct: false
+    explain: מיון נעשה עם sorted.
+  - text: מדלג על האיבר הראשון
+    correct: false
+    explain: הוא לא מדלג. רק משנה את המספור.

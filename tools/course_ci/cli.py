@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import anatomy, bidi, code_refs, coverage, org, problems, quizzes, schema_check, terms
+from . import anatomy, bidi, code_refs, coverage, interview, org, problems, quizzes, schema_check, terms
 from .common import ERROR, REPO_ROOT, Content
 
 CHECKS = {
@@ -19,6 +19,7 @@ CHECKS = {
     "bidi": bidi.check,
     "problems": problems.check,
     "org": org.check,
+    "interview": interview.check,
 }
 
 

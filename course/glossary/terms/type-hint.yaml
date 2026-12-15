@@ -1,0 +1,20 @@
+id: type-hint
+en: type hint
+he: רמז טיפוס
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'הערה על טיפוסים בחתימות ובמשתנים (x: int, -> str). Python לא אוכף אותם בזמן ריצה, אבל כלים כמו
+  mypy ו-IDE משתמשים בהם.'
+long: null
+lessons: []
+see:
+- pydantic
+- python
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

@@ -1,0 +1,19 @@
+id: decimal-type
+en: Decimal
+he: עשרוני מדויק (Decimal)
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: טיפוס מספרי עשרוני מדויק בבסיס 10, בניגוד ל-float. מתאים לכסף. יוצרים אותו מטקסט, לא מ-float.
+long: null
+lessons: []
+see:
+- data-type
+- casting
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

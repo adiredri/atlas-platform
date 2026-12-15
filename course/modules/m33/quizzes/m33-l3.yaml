@@ -1,0 +1,38 @@
+lesson: m33-l3
+questions:
+- id: q1
+  q: מה ההבדל בין `count` ל-`size` ב-groupby?
+  options:
+  - text: '`size` סופר עמודות.'
+    correct: false
+    explain: הוא סופר שורות בקבוצה.
+  - text: אין הבדל.
+    correct: false
+    explain: הם נבדלים בטיפול בערכים חסרים.
+  - text: '`count` סופר ערכים שאינם חסרים, ו-`size` סופר שורות.'
+    correct: true
+    explain: נכון. כשיש NaN בעמודה, שתי הספירות נבדלות.
+- id: q2
+  q: מה קורה לשורות עם NaN בעמודת המפתח של groupby כברירת מחדל?
+  options:
+  - text: הן נכנסות לקבוצה בשם NaN.
+    correct: false
+    explain: זה קורה רק עם `dropna=False`.
+  - text: הן נעלמות מהתוצאה.
+    correct: true
+    explain: נכון. לכן סכום הקבוצות יכול להיות קטן מסכום המקור.
+  - text: הקוד זורק שגיאה.
+    correct: false
+    explain: אין שגיאה. זו שגיאה שקטה.
+- id: q3
+  q: למה ב-Gold משתמשים באיחוד מלא בין ברוטו לניכויים?
+  options:
+  - text: כי סוכן יכול לקבל ניכוי בחודש שבו לא היו לו עסקאות, ואיחוד שמאלי היה מאבד אותו.
+    correct: true
+    explain: נכון. זו הערה בקוד ובטסט ייעודי.
+  - text: כי `left` אסור ב-Spark.
+    correct: false
+    explain: הוא מותר. הבעיה היא בעסק, לא בתחביר.
+  - text: כי הוא מהיר יותר.
+    correct: false
+    explain: מהירות אינה הסיבה.

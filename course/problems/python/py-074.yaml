@@ -1,0 +1,97 @@
+id: py-074
+lang: python
+title_he: אימות רשומה עם סיבת דחייה
+difficulty: medium
+topics:
+- pydantic
+- quarantine
+interview: true
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  VALID_CURRENCIES = {"ILS", "USD", "EUR"}
+
+  records = [
+      {"payment_id": "P001", "amount": "1200.50", "currency": "ILS"},
+      {"payment_id": "P002", "amount": "-5", "currency": "ILS"},
+      {"payment_id": "P003", "amount": "abc", "currency": "USD"},
+      {"payment_id": "P004", "amount": "80", "currency": "GBP"},
+      {"payment_id": "", "amount": "10", "currency": "EUR"},
+      {"payment_id": "P006", "amount": "0", "currency": "EUR"},
+  ]
+starter: |
+  def validate(record):
+      ...
+python_epilogue: |
+  result = [(r["payment_id"], *validate(r)) for r in records]
+prompt: |-
+  כתבו `validate(record)` שמחזירה `(True, None)` לרשומה תקינה, או `(False, reason)` עם הסיבה הראשונה שנכשלה, לפי הסדר הזה:
+
+  1. `payment_id` ריק: `"empty payment_id"`.
+  2. `amount` שאינו מספר: `"bad amount"`.
+  3. `amount` אפס או שלילי: `"non-positive amount"`.
+  4. `currency` שאינו ב-`VALID_CURRENCIES`: `"unknown currency"`.
+
+  הקוד שבודק אתכם מריץ את הפונקציה על `records`.
+hints:
+- בדקו את הכללים לפי הסדר ובכל כשל החזירו מיד `(False, reason)`.
+- המרה למספר עם `float(...)` בתוך try/except ValueError.
+- רשומה תקינה מחזירה `(True, None)` רק אחרי שכל ארבעת הכללים עברו.
+solution: |
+  def validate(record):
+      if not record["payment_id"]:
+          return False, "empty payment_id"
+      try:
+          amount = float(record["amount"])
+      except ValueError:
+          return False, "bad amount"
+      if amount <= 0:
+          return False, "non-positive amount"
+      if record["currency"] not in VALID_CURRENCIES:
+          return False, "unknown currency"
+      return True, None
+expected:
+  columns:
+  - payment_id
+  - ok
+  - reason
+  rows:
+  - - P001
+    - true
+    - null
+  - - P002
+    - false
+    - non-positive amount
+  - - P003
+    - false
+    - bad amount
+  - - P004
+    - false
+    - unknown currency
+  - - ''
+    - false
+    - empty payment_id
+  - - P006
+    - false
+    - non-positive amount
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - P006
+    - true
+    - null
+  message_he: אפס אינו סכום חיובי. התנאי הוא `amount <= 0`.
+explanation: 'זה בדיוק מה ש-pydantic עושה בהצהרה (טיפוס לכל שדה, אילוצים ושגיאות עם סיבה), ומי שמבין את
+  העיקרון משתמש בספרייה בביטחון. העקרונות: כללים לפי סדר קבוע (כדי שהסיבה תהיה יציבה), החזרת סיבה במקום
+  `False` עירום (כדי שאפשר לנתח מה נדחה ולמה), ושורה פגומה עוברת ל-quarantine ולא נמחקת. ב-pipeline אמיתי
+  סופרים את הסיבות ומתריעים כשאחוז הדחיות חורג.'
+interviewer_checks: בודקים שהמועמד מחזיר סיבה ולא רק בוליאני, מפריד אימות מטיפול (quarantine), ויודע ש-pydantic
+  קיים לצורך הזה.
+lessons:
+- m35-l2
+verified: '2026-12-15'
+status: ready

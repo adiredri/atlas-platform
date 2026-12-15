@@ -1,0 +1,71 @@
+- id: iq-design-01
+  round: system-design
+  level: 4
+  roles: [architect, head, engineer, platform, ai_architect]
+  q: "תכננו פלטפורמת דאטה לחברת ביטוח עם ארבע מערכות מקור. איך אתם ניגשים לשאלה ומה אתם מציירים?"
+  model_answer: "מתחילים בשאלות: מה ההחלטות העסקיות, מי הצרכנים, מה ה-latency, כמה נתונים, ואילו דרישות רגולציה ו-PII. אחר כך מציירים זרימה: מקורות, קליטה (landing ו-Bronze), עיבוד (Silver עם איכות וחוזים, Gold עם לוגיקה עסקית), הגשה (BI, API, ML), ושכבות רוחביות: ממשל, ניטור, CI/CD ועלות. לכל בחירה אומרים חלופה ומחיר, למשל Jobs מול Pipelines הצהרתיים, ומתעדים כ-ADR. מסיימים בנקודות הכשל ובדרך להתפתחות."
+  rubric:
+    - "התחלתי בדרישות ובשאלות"
+    - "ציירתי זרימה שלמה מקצה לקצה"
+    - "הזכרתי שכבות רוחביות (ממשל, ניטור, CI/CD, עלות)"
+    - "לכל בחירה נתתי חלופה ומחיר"
+    - "סיימתי בנקודות כשל והתפתחות"
+  skills: [architecture]
+  terms: [medallion-architecture, lakehouse, data-governance, adr]
+  adr: ["0001", "0009"]
+  verified: "2026-12-15"
+- id: iq-design-02
+  round: system-design
+  level: 4
+  roles: [architect, head, platform]
+  q: "Jobs מול Lakeflow Declarative Pipelines: מתי כל אחד?"
+  model_answer: "Pipeline הצהרתי מהיר לפיתוח ומגיע עם CDC ו-expectations מובנים, אבל רץ רק ב-Databricks ויש בו פחות שליטה. Job הוא נייד, קל לבדיקה מקומית ונותן שליטה מלאה, במחיר של יותר קוד. בפרויקט שני המסלולים חולקים את אותה לוגיקה עסקית, כדי שלא יתפצלו. הכלל: הצהרתי כשהדפוס סטנדרטי והצוות קטן, ו-Jobs כשצריך ניידות, בדיקות מקומיות או לוגיקה לא שגרתית."
+  rubric:
+    - "השוואה הוגנת עם יתרון וחיסרון לכל צד"
+    - "הזכרתי נעילה לספק מול ניידות"
+    - "אמרתי איך מונעים פיצול לוגיקה"
+  skills: [architecture, declarative]
+  terms: [declarative-pipelines, lakeflow-jobs, auto-cdc, expectations]
+  adr: ["0009"]
+  verified: "2026-12-15"
+- id: iq-design-03
+  round: system-design
+  level: 5
+  roles: [architect, head]
+  q: "Data warehouse, data lake, lakehouse או data mesh: איך בוחרים לארגון?"
+  model_answer: "Warehouse נותן ביצועים ונוחות ל-SQL ו-BI על נתונים מובנים. Data lake זול וגמיש לכל סוג נתונים, אבל בלי משמעת הופך ל-swamp. Lakehouse משלב קבצים זולים עם טבלאות, טרנזקציות ו-governance, ומתאים כשיש גם BI וגם ML. Data mesh אינו טכנולוגיה אלא מודל ארגוני: צוותי domain מחזיקים data products עם בעלים וחוזה, מעל פלטפורמה משותפת. mesh מתאים לארגון גדול עם הרבה domains, ולא לצוות של שלושה."
+  rubric:
+    - "הבחנתי בין ארכיטקטורה טכנית למודל ארגוני"
+    - "קישרתי כל אחד לגודל הארגון ולסוג הנתונים"
+    - "הזכרתי את הסיכון של lake בלי משמעת"
+  skills: [architecture]
+  terms: [data-warehouse, data-lake, lakehouse, data-mesh, data-product]
+  verified: "2026-12-15"
+- id: iq-design-04
+  round: system-design
+  level: 4
+  roles: [architect, head, platform, engineer]
+  q: "איך מתכננים התאוששות מאסון כשריצה רעה הרסה את שכבת Silver?"
+  model_answer: "שלוש שכבות הגנה. הראשונה היא Delta time travel: RESTORE TABLE לגרסה קודמת. השנייה היא בנייה מחדש מ-Bronze עם full refresh, כי Bronze שומר את המקור כמו שהוא. השלישית, למקרה הגרוע, היא טעינה מחדש של קובצי ה-landing. חשוב שכל שכבה נבדקה בפועל ולא רק תוכננה, ושיש הגדרה של RPO ו-RTO שהעסק מקבל."
+  rubric:
+    - "שלוש שכבות הגנה מסודרות"
+    - "הסברתי למה Bronze מאפשר בנייה מחדש"
+    - "הזכרתי בדיקה בפועל, RPO ו-RTO"
+  skills: [architecture, lakehouse]
+  terms: [disaster-recovery, time-travel, bronze-layer]
+  adr: ["0001"]
+  verified: "2026-12-15"
+- id: iq-design-05
+  round: system-design
+  level: 5
+  roles: [architect, head]
+  q: "הוצאות הענן של צוות הדאטה עלו ב-60% ברבעון. מה עושים?"
+  model_answer: "קודם מבינים לפני שחותכים: תיוג חובה לפי domain ולפי job, ודשבורד עלות לפי ריצה. אז מחפשים את הגורמים הגדולים: clusters שרצים תמיד, ריצות מלאות שיכולות להיות אינקרמנטליות, שאילתות סורקות, קבצים קטנים. פעולות: serverless או triggered במקום always-on, עדכון אינקרמנטלי, תחזוקת טבלאות, ו-review רבעוני של jobs יקרים מול הערך שלהם. מדברים עם הצרכנים לפני שמכבים משהו, ומגדירים תקציב והתראה."
+  rubric:
+    - "הבנה לפני חיתוך: תיוג ומדידה"
+    - "זיהוי גורמים עיקריים"
+    - "פעולות קונקרטיות"
+    - "מעורבות הצרכנים ותקציב"
+  skills: [observability, architecture]
+  terms: [finops, cost-optimization, serverless, data-lifecycle]
+  verified: "2026-12-15"

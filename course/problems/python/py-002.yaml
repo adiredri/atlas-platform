@@ -1,0 +1,46 @@
+id: py-002
+lang: python
+title_he: עמלה חודשית מפרמיה שנתית
+difficulty: easy
+topics:
+- python-variable
+- data-type
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  annual_premium = 4800
+  commission_rate = 0.075
+starter: |
+  # annual_premium ו-commission_rate מוגדרים כבר
+  result = {}
+prompt: |-
+  פוליסה עם פרמיה שנתית `annual_premium` מזכה את הסוכן בעמלה בשיעור `commission_rate`. חשבו את העמלה השנתית ואת העמלה החודשית (חלקי 12), עגלו כל אחת לשתי ספרות אחרי הנקודה.
+
+    שמרו ב-`result` מילון עם שני מפתחות: `yearly` ו-`monthly`.
+hints:
+- קודם מחשבים את העמלה השנתית, ואז מחלקים.
+- round(x, 2) מעגל לשתי ספרות.
+- שימו לב לחלק את העמלה השנתית המעוגלת, לא את הפרמיה.
+solution: |
+  yearly = round(annual_premium * commission_rate, 2)
+  monthly = round(yearly / 12, 2)
+  result = {"yearly": yearly, "monthly": monthly}
+expected:
+  columns:
+  - yearly
+  - monthly
+  rows:
+  - - 360.0
+    - 30.0
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: העמלה השנתית היא 360.0 והחודשית 30.0. בקוד אמיתי של כספים כדאי לעבוד עם Decimal ולא עם float
+  (שיעור על כך בהמשך), אבל כאן הערכים מדויקים.
+lessons:
+- m30-l1
+verified: '2026-12-15'
+status: ready

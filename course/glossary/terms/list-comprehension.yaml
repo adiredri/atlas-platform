@@ -1,0 +1,19 @@
+id: list-comprehension
+en: list comprehension
+he: הבנת רשימה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: דרך קצרה לבנות רשימה (או מילון וקבוצה) מאוסף אחר, עם סינון אופציונלי, בשורה אחת.
+long: null
+lessons: []
+see:
+- python-loop
+- python-list
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

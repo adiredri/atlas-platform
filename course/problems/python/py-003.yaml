@@ -1,0 +1,39 @@
+id: py-003
+lang: python
+title_he: נרמול קוד סוכן
+difficulty: easy
+topics:
+- string-function
+- python-variable
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  raw_code = "  a-017 "
+starter: |
+  # raw_code מוגדר כבר
+  result = raw_code
+prompt: 'קודי סוכנים מגיעים ממקורות שונים בצורות שונות: `"  a-017 "`, `"A017"`, `"a-017"`. נרמלו את `raw_code`
+  לצורה אחידה: בלי רווחים בקצוות, באותיות גדולות ובלי מקף. התוצאה בדוגמה היא `"A017"`.'
+hints:
+- 'שיטות של טקסט אפשר לשרשר: text.strip().upper().'
+- strip מסיר רווחים בקצוות, replace מחליף תו.
+- 'הצורה: strip().upper().replace("-", "")'
+solution: |
+  result = raw_code.strip().upper().replace("-", "")
+expected:
+  columns:
+  - code
+  rows:
+  - - A017
+compare:
+  mode: unordered
+explanation: שיטות טקסט מחזירות טקסט חדש (טקסט הוא immutable), ולכן אפשר לשרשר אותן. נרמול כזה הוא הצעד
+  הראשון לפני join בין מערכות, כי "A-017" ו-"a017" לא ייפגשו.
+interviewer_checks: 'בודקים היכרות עם שיטות str ושרשור. בונוס: להסביר למה נרמול קודם ל-join.'
+lessons:
+- m30-l2
+verified: '2026-12-15'
+status: ready

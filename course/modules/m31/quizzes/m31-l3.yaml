@@ -1,0 +1,50 @@
+lesson: m31-l3
+questions:
+- id: q1
+  q: מה עושה `if __name__ == "__main__":`?
+  options:
+  - text: מריץ את הקוד רק כשהקובץ מופעל ישירות, ולא כשמייבאים אותו
+    correct: true
+    explain: נכון. כך קובץ הוא גם ספרייה וגם תוכנית.
+  - text: מריץ את הקוד תמיד
+    correct: false
+    explain: אז לא היה צורך בתנאי.
+  - text: מונע ייבוא של הקובץ
+    correct: false
+    explain: הוא לא מונע ייבוא.
+- id: q2
+  q: מה הסדר המקובל של ייבואים?
+  options:
+  - text: ספרייה סטנדרטית, ספריות חיצוניות, הקוד שלנו
+    correct: true
+    explain: נכון. זה הסדר ש-ruff ו-isort אוכפים.
+  - text: הקוד שלנו קודם
+    correct: false
+    explain: הסדר המקובל הפוך.
+  - text: אלפבתי בלבד
+    correct: false
+    explain: מסדרים לפי קבוצות ואז אלפבתי בתוכן.
+- id: q3
+  q: למה לא כותבים `from x import *`?
+  options:
+  - text: כי זה איטי
+    correct: false
+    explain: המהירות לא הבעיה.
+  - text: כי לא רואים מאיפה מגיע כל שם, והוא עלול לדרוס שמות קיימים
+    correct: true
+    explain: נכון. זה פוגע בקריאות ויוצר באגים קשים.
+  - text: כי זה לא עובד ב-Python 3
+    correct: false
+    explain: זה עובד, אבל לא מומלץ.
+- id: q4
+  q: מה קורה כשקובץ שלכם נקרא `json.py`?
+  options:
+  - text: הוא מחליף את הספרייה הסטנדרטית באותו שם בחלק מהייבואים
+    correct: true
+    explain: נכון. לכן נותנים שמות ייחודיים.
+  - text: שום דבר
+    correct: false
+    explain: הוא עלול להסתיר את הספרייה.
+  - text: Python מתעלם ממנו
+    correct: false
+    explain: Python מחפש קודם בתיקייה הנוכחית.

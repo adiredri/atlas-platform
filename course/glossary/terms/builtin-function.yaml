@@ -1,0 +1,13 @@
+id: builtin-function
+en: built-in function
+he: פונקציה מובנית
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases: []
+short: פונקציה ש-Spark מכיר מבפנים, כמו `regexp_extract` או `from_json`. היא רצה בתוך המנוע, ו-Spark יכול לייעל אותה.
+lessons: []
+see: []
+status: stub

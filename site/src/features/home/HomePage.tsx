@@ -1,80 +1,94 @@
-import { ArrowLeft } from 'lucide-react';
-import { AppLink, Button, Chip, IsoNode, LessonCard, ProgressRing, StatTile, cn } from '@/ui';
+import { useMemo } from 'react';
+import { AppLink, Button, IsoNode, StatTile, cn } from '@/ui';
 import { AREAS } from '@/app/areas';
+import { useAuth } from '@/platform/auth/store';
+import { content } from '@/features/lesson/content';
+import { useAsync } from '@/features/lesson/hooks';
+import { ContinueCard } from '@/features/progress/ContinueCard';
+import { useIndex, useRoleChoice, useRoles } from '@/features/progress/hooks';
+import { useProgressData } from '@/features/progress/lib/data';
+import { roleReadiness } from '@/features/progress/lib/readiness';
+import { dueCards } from '@/features/progress/lib/srs';
+import { SignInNotice } from '@/features/progress/parts';
 import { Reveal } from './Reveal';
 
-/* Placeholder content, clearly marked as sample. WS-K replaces it with real progress. */
-const SAMPLE_STATS = [
-  { value: 5, label: 'ימים ברצף', hint: 'המטרה: 7' },
-  { value: '12/84', label: 'שיעורים שהושלמו' },
-  { value: 31, label: 'בעיות שנפתרו' },
-  { value: '38%', label: 'מוכנות לתפקיד מהנדס נתונים' },
-];
-
-const SAMPLE_COUNTS: Record<string, string> = {
-  path: '84 שיעורים',
-  sql: '40 שיעורים',
-  python: '50 שיעורים',
-  arena: '300 בעיות',
-  hub: '24 טבלאות',
-  library: '600 מונחים',
-  interview: '120 שאלות',
-  progress: '3 מדדים',
-  tutor: 'ניסוי',
-};
+/** What each area holds, from the built content (nothing is shown until the manifest arrives). */
+function useAreaCounts(): Record<string, string> {
+  const res = useAsync(() => content.manifest(), 'manifest');
+  return useMemo(() => {
+    if (res.status !== 'ready') return {};
+    const a = res.data.areas;
+    const n = (area: string) => a[area]?.count ?? 0;
+    const out: Record<string, string> = {};
+    if (n('path')) out.path = `${n('path')} שיעורים`;
+    if (n('problems')) out.arena = `${n('problems')} בעיות`;
+    if (n('glossary')) out.library = `${n('glossary')} מונחים`;
+    if (n('interview')) out.interview = `${n('interview')} שאלות`;
+    return out;
+  }, [res]);
+}
 
 /** Which areas get a large tile in the bento grid (two columns wide on desktop). */
 const WIDE = new Set(['path', 'arena']);
 
 export default function HomePage() {
   const areas = AREAS.filter((a) => a.id !== 'home');
+  const counts = useAreaCounts();
+  const auth = useAuth();
+  const data = useProgressData();
+  const roles = useRoles();
+  const index = useIndex();
+  const [roleId] = useRoleChoice();
+  const now = useMemo(() => new Date(), []);
+
+  const role = roles.status === 'ready' ? (roles.data.roles.find((r) => r.id === roleId) ?? roles.data.roles[0]) : undefined;
+  const readiness = role && roles.status === 'ready' ? roleReadiness(role, roles.data.skills, data.levels).percent : null;
+  const totalLessons = index.status === 'ready' ? index.data.lessons.length : 0;
+  const due = dueCards(data.srs, now).length;
+  const stats = [
+    { value: data.status === 'loading' ? '–' : data.streak, label: 'ימים ברצף', hint: data.streakBest > data.streak ? `השיא: ${data.streakBest}` : undefined },
+    { value: data.status === 'loading' ? '–' : totalLessons ? `${data.lessons}/${totalLessons}` : data.lessons, label: 'שיעורים שהושלמו' },
+    { value: data.status === 'loading' ? '–' : data.problems, label: 'בעיות שנפתרו' },
+    { value: readiness === null ? '–' : `${readiness}%`, label: role ? `מוכנות לתפקיד: ${role.he}` : 'מוכנות לתפקיד' },
+  ];
   return (
     <div className="grid gap-8 lg:gap-10">
       <section aria-labelledby="home-title" className="grid gap-4 pt-2 lg:pt-6">
-        <Chip tone="warn" dot className="w-fit max-w-full whitespace-normal">
-          נתוני דוגמה: ההתקדמות האמיתית תתחבר בהמשך
-        </Chip>
         <h1 id="home-title" className="text-display font-display tracking-display [text-wrap:balance]">
           ממשיכים מ<em className="bg-grad bg-clip-text pe-1 text-transparent not-italic">איפה שעצרת</em>
         </h1>
         <p className="max-w-prose text-md text-t2">
           <IsoNode>אטלס הדאטה מלמד את כל עולם הנתונים על גבי פרויקט אמיתי: עמלות סוכני ביטוח, מהקליטה ועד הדשבורד.</IsoNode>
         </p>
+        {auth.status === 'anon' && <SignInNotice />}
       </section>
 
       <Reveal>
         <section aria-label="המשך מאיפה שעצרת" className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="grid items-center gap-4 rounded-xl border border-bd bg-s1 p-4 sm:grid-cols-[auto_minmax(0,1fr)] lg:p-5">
-            <ProgressRing value={62} label="התקדמות במודול 5: 62%" />
-            <div className="grid gap-2">
-              <span className="text-sm text-t2">מודול 5 · אחסון</span>
-              <h2 className="text-lg font-semibold">
-                <IsoNode>SCD2: לזכור מי היה הסוכן אז, ולא רק מי הוא היום</IsoNode>
-              </h2>
-              <div>
-                <AppLink to="/lesson/m05-l3" className="no-underline">
-                  <Button tabIndex={-1} icon={<ArrowLeft className="size-4" aria-hidden="true" />}>
-                    המשך שיעור
+          <ContinueCard />
+          <div className="grid content-center gap-2 rounded-xl border border-bd bg-s1 p-4 lg:p-5">
+            <h2 className="text-md font-semibold">חזרות מרווחות</h2>
+            {auth.status !== 'authed' ? (
+              <p className="text-sm text-t2">חזרות נשמרות בחשבון: מושגים ושאלות שחוזרים בדיוק כשצריך.</p>
+            ) : due > 0 ? (
+              <>
+                <p className="text-sm text-t2">{due === 1 ? 'חזרה אחת ממתינה' : `${due} חזרות ממתינות`}. כמה דקות עכשיו שומרות את מה שלמדתם.</p>
+                <AppLink to="/progress/review" className="no-underline">
+                  <Button tabIndex={-1} variant="secondary">
+                    התחל חזרה
                   </Button>
                 </AppLink>
-              </div>
-            </div>
+              </>
+            ) : (
+              <p className="text-sm text-t2">אין חזרות ממתינות. שיעור שתסיימו יוסיף קלפים.</p>
+            )}
           </div>
-          <LessonCard
-            title="Merge ו-upsert: איך כותבים רק מה שהשתנה"
-            summary="השיעור הבא במסלול שלך."
-            domain="processing"
-            level={3}
-            minutes={18}
-            status="new"
-            to="/lesson/m06-l1"
-          />
         </section>
       </Reveal>
 
       <Reveal>
         <section aria-label="סיכום" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {SAMPLE_STATS.map((s) => (
+          {stats.map((s) => (
             <StatTile key={s.label} {...s} />
           ))}
         </section>
@@ -103,7 +117,7 @@ export default function HomePage() {
                     <IsoNode>{a.blurb}</IsoNode>
                   </span>
                 </span>
-                <span className="mt-auto text-sm font-semibold text-pri-ink">{SAMPLE_COUNTS[a.id] ?? ''}</span>
+                <span className="mt-auto text-sm font-semibold text-pri-ink">{counts[a.id] ?? ''}</span>
               </AppLink>
             </Reveal>
           ))}

@@ -1,0 +1,78 @@
+id: py-070
+lang: python
+title_he: מילוי קדימה של שיעור עמלה לכל סוכן
+difficulty: hard
+topics:
+- window-function
+- 'null'
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  rates = pd.DataFrame({
+      "agent_id": ["A01", "A01", "A01", "A02", "A02", "A02"],
+      "month": ["2026-10", "2026-11", "2026-12", "2026-10", "2026-11", "2026-12"],
+      "rate": [0.05, None, None, None, 0.04, None],
+  })
+starter: |
+  # rates מוגדר כבר
+  result = rates
+prompt: בטבלת `rates` חסרים שיעורי עמלה בחודשים מסוימים. מלאו כל שיעור חסר בשיעור האחרון הידוע של **אותו
+  סוכן** בחודשים קודמים. אם לסוכן עוד לא היה שיעור, הוא נשאר חסר. החזירו `agent_id`, `month`, `rate_filled`.
+hints:
+- מיינו לפי `agent_id` ו-`month`. מילוי קדימה תלוי בסדר.
+- '`ffill()` על כל העמודה מעביר ערכים בין סוכנים. עשו אותו בתוך `groupby`.'
+- 'הצורה: `df.groupby("agent_id")["rate"].ffill()`.'
+solution: |
+  df = rates.sort_values(["agent_id", "month"]).copy()
+  df["rate_filled"] = df.groupby("agent_id")["rate"].ffill()
+  result = df[["agent_id", "month", "rate_filled"]]
+expected:
+  columns:
+  - agent_id
+  - month
+  - rate_filled
+  rows:
+  - - A01
+    - 2026-10
+    - 0.05
+  - - A01
+    - 2026-11
+    - 0.05
+  - - A01
+    - 2026-12
+    - 0.05
+  - - A02
+    - 2026-10
+    - null
+  - - A02
+    - 2026-11
+    - 0.04
+  - - A02
+    - 2026-12
+    - 0.04
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A02
+    - 2026-10
+    - 0.05
+  message_he: השיעור של A01 דלף אל A02. מילוי קדימה חייב לרוץ בתוך כל סוכן (groupby).
+explanation: '"הערך האחרון הידוע" הוא דפוס נפוץ בנתוני SCD ובשערי מטבע. הסכנה היא דליפה בין קבוצות: `ffill`
+  גלובלי מעתיק ערך של סוכן אחד לסוכן הבא. ב-SQL הפתרון הוא `LAST_VALUE(rate IGNORE NULLS) OVER (PARTITION
+  BY agent_id ORDER BY month)`. שימו לב שעבור A02 בחודש הראשון אין מה למלא, והערך נשאר חסר (במקום להמציא
+  ערך): חסר הוא מידע, וברירת מחדל שרירותית היא טעות שקטה.'
+interviewer_checks: בודקים שהמועמד מזהה סכנת דליפה בין קבוצות, מחבר ל-LAST_VALUE IGNORE NULLS, ולא ממציא
+  ערכים.
+spark_note: 'ב-PySpark: `F.last("rate", ignorenulls=True).over(Window.partitionBy("agent_id").orderBy("month").rowsBetween(Window.unboundedPreceding,
+  0))`. חשוב לציין את המסגרת (frame), אחרת התוצאה עלולה להיות שונה.'
+lessons:
+- m34-l3
+verified: '2026-12-15'
+status: ready

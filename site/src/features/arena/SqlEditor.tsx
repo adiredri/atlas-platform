@@ -1,11 +1,38 @@
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { CodePanel } from '@/ui';
-import { highlight } from '@/ui/highlight';
-import { TOKEN_CLASS } from '@/ui/highlight';
+import { highlight, TOKEN_CLASS, type CodeLang } from '@/ui/highlight';
 import { cn } from '@/ui/cn';
 
 /** Characters that are slow to type on a phone keyboard, in the order SQL needs them. */
 export const SYMBOLS = ['*', ',', '(', ')', "'", '=', '.', ';', '<', '>', '%', '_', '||'] as const;
+
+/** The same row for Python: brackets, quotes, colon, and a one-tap indent. `text` is what gets typed. */
+export const PYTHON_SYMBOLS: ReadonlyArray<{ label: string; text: string }> = [
+  { label: '⇥', text: '    ' },
+  { label: ':', text: ':' },
+  { label: '(', text: '(' },
+  { label: ')', text: ')' },
+  { label: '[', text: '[' },
+  { label: ']', text: ']' },
+  { label: '{', text: '{' },
+  { label: '}', text: '}' },
+  { label: '=', text: '=' },
+  { label: '"', text: '"' },
+  { label: "'", text: "'" },
+  { label: '.', text: '.' },
+  { label: ',', text: ',' },
+  { label: '_', text: '_' },
+  { label: '#', text: '#' },
+];
+const SQL_SYMBOL_ROW = SYMBOLS.map((s) => ({ label: s, text: s }));
+
+/** What Enter should type in Python: a new line with the current indent, one level deeper after a colon. */
+export function pythonNewline(value: string, caret: number): string {
+  const lineStart = caret === 0 ? 0 : value.lastIndexOf('\n', caret - 1) + 1;
+  const before = value.slice(lineStart, caret);
+  const indent = /^[ \t]*/.exec(before)?.[0] ?? '';
+  return '\n' + indent + (/:\s*(#.*)?$/.test(before.trimEnd()) && before.trim() !== '' ? '    ' : '');
+}
 
 /** Types `text` at the caret of a textarea (replacing the selection) and tells React about it. */
 export function insertAtCaret(el: HTMLTextAreaElement, text: string, onChange: (v: string) => void): void {
@@ -25,7 +52,17 @@ export function insertAtCaret(el: HTMLTextAreaElement, text: string, onChange: (
  * The symbol row above the keyboard (spec #arena, phone). The buttons never take focus from the editor,
  * so the on-screen keyboard stays open while you tap them.
  */
-export function SymbolRow({ editor, onChange, className }: { editor: RefObject<HTMLTextAreaElement | null>; onChange: (v: string) => void; className?: string }) {
+export function SymbolRow({
+  editor,
+  onChange,
+  className,
+  symbols = SQL_SYMBOL_ROW,
+}: {
+  editor: RefObject<HTMLTextAreaElement | null>;
+  onChange: (v: string) => void;
+  className?: string;
+  symbols?: ReadonlyArray<{ label: string; text: string }>;
+}) {
   return (
     <div
       dir="ltr"
@@ -33,17 +70,18 @@ export function SymbolRow({ editor, onChange, className }: { editor: RefObject<H
       aria-label="סימנים מהירים"
       className={cn('flex gap-1.5 overflow-x-auto border-t border-code-line bg-code-bg px-2 py-1.5 [scrollbar-width:none]', className)}
     >
-      {SYMBOLS.map((s) => (
+      {symbols.map((s) => (
         <button
-          key={s}
+          key={s.label}
           type="button"
           // keeps the editor focused: the pointer-down default is what moves focus
           onPointerDown={(e) => e.preventDefault()}
           onMouseDown={(e) => e.preventDefault()}
-          onClick={() => editor.current && insertAtCaret(editor.current, s, onChange)}
+          onClick={() => editor.current && insertAtCaret(editor.current, s.text, onChange)}
+          aria-label={s.text.trim() === '' ? 'הזחה' : undefined}
           className="min-h-touch min-w-touch shrink-0 rounded-md border border-code-line bg-transparent font-mono text-base text-code-t hover:bg-code-line"
         >
-          {s}
+          {s.label}
         </button>
       ))}
     </div>
@@ -77,21 +115,32 @@ function SqlTextArea({
   onRun,
   editorRef,
   onFocusChange,
+  language,
+  label,
 }: {
   value: string;
   onChange: (v: string) => void;
   onRun?: () => void;
   editorRef: RefObject<HTMLTextAreaElement | null>;
   onFocusChange: (focused: boolean) => void;
+  language: CodeLang;
+  label: string;
 }) {
-  const tokens = highlight(value, 'sql');
+  const tokens = highlight(value, language);
   const lines = value.split('\n').length;
   const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       onRun?.();
     } else if (e.key === 'Escape') {
+      // Tab types an indent in Python, so Escape is the way out of the editor for keyboard users
       e.currentTarget.blur();
+    } else if (language === 'python' && e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      insertAtCaret(e.currentTarget, '    ', onChange);
+    } else if (language === 'python' && e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      e.preventDefault();
+      insertAtCaret(e.currentTarget, pythonNewline(e.currentTarget.value, e.currentTarget.selectionStart ?? 0), onChange);
     }
   };
   return (
@@ -106,7 +155,7 @@ function SqlTextArea({
       </pre>
       <textarea
         ref={editorRef}
-        aria-label="עורך SQL"
+        aria-label={label}
         spellCheck={false}
         autoCapitalize="off"
         autoCorrect="off"
@@ -135,6 +184,8 @@ export interface SqlEditorProps {
   children?: ReactNode;
   /** show the symbol row (phone, or always) */
   symbols?: boolean;
+  /** `python` also changes the symbol row and makes Tab and Enter indent. Default `sql`. */
+  language?: 'sql' | 'python';
   editorRef?: RefObject<HTMLTextAreaElement | null>;
   className?: string;
 }
@@ -143,7 +194,8 @@ export interface SqlEditorProps {
  * The SQL editor used by the arena and by lesson playgrounds: CodePanel's chrome, our textarea, and on phone a
  * symbol row that rides above the keyboard.
  */
-export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, editorRef, className }: SqlEditorProps) {
+export function SqlEditor({ filename, value, onChange, onRun, running, actions, children, symbols = true, language = 'sql', editorRef, className }: SqlEditorProps) {
+  const symbolList = language === 'python' ? PYTHON_SYMBOLS : SQL_SYMBOL_ROW;
   const own = useRef<HTMLTextAreaElement | null>(null);
   const ref = editorRef ?? own;
   const [focused, setFocused] = useState(false);
@@ -161,15 +213,15 @@ export function SqlEditor({ filename, value, onChange, onRun, running, actions, 
         actions={actions}
         className={className}
         renderEditor={({ value: v, onChange: oc }) => (
-          <SqlTextArea value={v} onChange={oc} onRun={onRun} editorRef={ref} onFocusChange={setFocused} />
+          <SqlTextArea value={v} onChange={oc} onRun={onRun} editorRef={ref} onFocusChange={setFocused} language={language} label={language === 'python' ? 'עורך Python' : 'עורך SQL'} />
         )}
       >
-        {symbols && !floating && <SymbolRow editor={ref} onChange={onChange} />}
+        {symbols && !floating && <SymbolRow editor={ref} onChange={onChange} symbols={symbolList} />}
         {children}
       </CodePanel>
       {floating && (
         <div className="fixed inset-x-0 z-50" style={{ bottom: inset }}>
-          <SymbolRow editor={ref} onChange={onChange} />
+          <SymbolRow editor={ref} onChange={onChange} symbols={symbolList} />
         </div>
       )}
     </>

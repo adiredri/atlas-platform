@@ -1,0 +1,73 @@
+id: py-013
+lang: python
+title_he: מיזוג תצורה עם ברירות מחדל
+difficulty: hard
+topics:
+- python-dict
+- python-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  defaults = {"retries": 3, "log_level": "INFO", "db": {"host": "localhost", "port": 5432, "ssl": False}}
+  override = {"retries": 5, "db": {"host": "prod-db", "ssl": True}}
+starter: |
+  def merge(base, extra):
+      # החזירו מילון חדש
+      ...
+python_epilogue: |
+  m = merge(defaults, override)
+  result = {
+      "retries": m["retries"],
+      "log_level": m["log_level"],
+      "db_host": m["db"]["host"],
+      "db_port": m["db"]["port"],
+      "db_ssl": m["db"]["ssl"],
+      "defaults_untouched": defaults["db"]["host"] == "localhost" and defaults["retries"] == 3,
+  }
+prompt: |-
+  לכל סביבה יש תצורה שמחליפה חלק מברירות המחדל. כתבו פונקציה `merge(base, extra)` שמחזירה מילון חדש: `extra` מנצח, אבל מילונים פנימיים ממוזגים גם הם (עקיפה של `host` לא מוחקת את `port`). הפונקציה לא משנה את `base`.
+
+    הקוד שבודק אתכם ממזג את `defaults` עם `override`, ומציג את הערכים העיקריים ואת השאלה אם `defaults` נשאר שלם.
+hints:
+- מיזוג רדוד עם {**a, **b} מחליף את db שלם. צריך רקורסיה.
+- אם שני הערכים הם מילונים, מזגו אותם רקורסיבית. אחרת הערך מ-extra מנצח.
+- 'התחילו מ-out = dict(base) כדי לא לשנות את המקור. שימו לב: dict(base) הוא עותק רדוד, ולכן מילון פנימי
+  ממוזג ברקורסיה ולא נכתב עליו.'
+solution: |
+  def merge(base, extra):
+      out = dict(base)
+      for k, v in extra.items():
+          if isinstance(v, dict) and isinstance(out.get(k), dict):
+              out[k] = merge(out[k], v)
+          else:
+              out[k] = v
+      return out
+expected:
+  columns:
+  - retries
+  - log_level
+  - db_host
+  - db_port
+  - db_ssl
+  - defaults_untouched
+  rows:
+  - - 5
+    - INFO
+    - prod-db
+    - 5432
+    - true
+    - true
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: 'מיזוג עמוק מבטיח שעקיפה חלקית (רק host) לא תמחק הגדרות אחרות (port). בונים עותק חדש בכל
+  רמה, ולכן defaults נשאר שלם. כך נטענת תצורה של סביבות: ברירות מחדל, ועליהן עקיפה לסביבה.'
+interviewer_checks: 'בודקים רקורסיה, ושלא משנים את הקלט (העתקה). בונוס: הסבר על מיזוג רדוד מול עמוק.'
+lessons:
+- m30-l4
+- m30-l7
+verified: '2026-12-15'
+status: ready

@@ -2,7 +2,7 @@ import { lazy } from 'react';
 import type { FeatureManifest } from '@/app/features';
 import type { SearchResult } from '@/ui';
 import { rank } from '@/ui';
-import { loadSqlProblems, peekSqlProblems } from './content';
+import { loadArenaProblems, peekArenaProblems } from './content';
 
 const problemSearch = {
   id: 'arena-problems',
@@ -11,15 +11,15 @@ const problemSearch = {
   search(query: string): SearchResult[] {
     if (!query.trim()) return [];
     // never make the palette wait for the network: use what is loaded, and start loading for the next keystroke
-    const problems = peekSqlProblems();
+    const problems = peekArenaProblems();
     if (!problems) {
-      void loadSqlProblems().catch(() => undefined);
+      void loadArenaProblems().catch(() => undefined);
       return [];
     }
     const items = problems.map((p) => ({
       id: `problem-${p.id}`,
       title: `${p.number}. ${p.title}`,
-      subtitle: 'שאלת SQL',
+      subtitle: p.lang === 'python' ? 'שאלת Python' : 'שאלת SQL',
       to: `/arena/${p.id}`,
       keywords: [p.id, ...p.topics],
     }));

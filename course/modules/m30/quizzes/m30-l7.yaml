@@ -1,0 +1,50 @@
+lesson: m30-l7
+questions:
+- id: q1
+  q: מה מחזירה פונקציה בלי `return`?
+  options:
+  - text: '`0`'
+    correct: false
+    explain: ל-Python אין ברירת מחדל מספרית.
+  - text: '`None`'
+    correct: true
+    explain: נכון. בלי return הפונקציה מחזירה None.
+  - text: את הפרמטר הראשון
+    correct: false
+    explain: היא לא מחזירה אף אחד מהפרמטרים.
+- id: q2
+  q: למה `def f(x, acc=[])` מסוכן?
+  options:
+  - text: כי רשימה ריקה תמיד זורקת שגיאה
+    correct: false
+    explain: אין שגיאה, וזה בדיוק מה שמסתיר את הבאג.
+  - text: כי הרשימה נוצרת פעם אחת ומשותפת לכל הקריאות
+    correct: true
+    explain: נכון. כל קריאה מוסיפה לאותה רשימה.
+  - text: כי אסור לתת ערך ברירת מחדל
+    correct: false
+    explain: מותר לתת, ורצוי לערכים בלתי ניתנים לשינוי.
+- id: q3
+  q: איך נכתב נכון פרמטר רשימה אופציונלי?
+  options:
+  - text: '`acc=None` ובתוך הפונקציה `if acc is None: acc = []`'
+    correct: true
+    explain: נכון. בכל קריאה נוצרת רשימה חדשה.
+  - text: '`acc=[]`'
+    correct: false
+    explain: זו הטעות עצמה.
+  - text: '`acc=list`'
+    correct: false
+    explain: זה מצביע על הטיפוס ולא על רשימה חדשה.
+- id: q4
+  q: מה זו פונקציה "נקייה"?
+  options:
+  - text: פונקציה בלי הערות
+    correct: false
+    explain: הערות לא קשורות.
+  - text: פונקציה שלא משנה את הקלט ומחזירה ערך חדש
+    correct: true
+    explain: נכון. כך קל לבדוק אותה ולהבין מה היא עושה.
+  - text: פונקציה שמדפיסה במקום להחזיר
+    correct: false
+    explain: דווקא הדפסה היא תופעת לוואי.

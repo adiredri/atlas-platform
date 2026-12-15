@@ -62,7 +62,9 @@ export function SolutionPanel({
   locked,
   onReveal,
   onCopy,
+  lang = 'sql',
 }: {
+  lang?: 'sql' | 'python';
   solution: string;
   explanation: string;
   interviewerChecks: string | null;
@@ -113,9 +115,9 @@ export function SolutionPanel({
   return (
     <div className="grid gap-3">
       <CodePanel
-        filename="solution.sql"
+        filename={lang === 'python' ? 'solution.py' : 'solution.sql'}
         value={solution}
-        lang="sql"
+        lang={lang}
         readOnly
         actions={
           <Button size="sm" variant="secondary" onClick={() => onCopy(solution)} icon={<Copy className="size-3.5" aria-hidden="true" />}>

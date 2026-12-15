@@ -1,0 +1,38 @@
+lesson: m33-l7
+questions:
+- id: q1
+  q: מה ההבדל בין `rank(method='min')` ל-`rank(method='dense')` בתיקו?
+  options:
+  - text: '`min` משאיר חור בדירוג אחרי התיקו, ו-`dense` לא.'
+    correct: true
+    explain: נכון. 1, 1, 3 לעומת 1, 1, 2.
+  - text: '`dense` מחזיר מספרים עשרוניים.'
+    correct: false
+    explain: שתי השיטות מחזירות דירוגים.
+  - text: אין הבדל.
+    correct: false
+    explain: בתיקו התוצאות שונות.
+- id: q2
+  q: למה ממיינים לפני `shift(1)`?
+  options:
+  - text: כי `shift` לא עובד על עמודות שלא ממוינות.
+    correct: false
+    explain: הוא עובד, אבל לא נכון.
+  - text: כי `shift` ממיין בעצמו.
+    correct: false
+    explain: הוא לא ממיין.
+  - text: כי הוא מזיז לפי מיקום בטבלה, וסדר שרירותי נותן 'קודם' שרירותי.
+    correct: true
+    explain: נכון. אחרי מיון לפי חודש, הערך הקודם הוא באמת החודש הקודם.
+- id: q3
+  q: מה `rolling(3).mean()` מחזיר בשתי השורות הראשונות?
+  options:
+  - text: את הממוצע של מה שיש.
+    correct: false
+    explain: זה קורה רק עם `min_periods` קטן יותר.
+  - text: NaN, כי אין מספיק שורות לחלון מלא.
+    correct: true
+    explain: נכון. אפשר לשנות עם `min_periods`.
+  - text: אפס.
+    correct: false
+    explain: אפס הוא ערך אמיתי ולא תחליף לחסר.

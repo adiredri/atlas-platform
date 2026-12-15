@@ -1,0 +1,75 @@
+id: py-064
+lang: python
+title_he: RANK ו-DENSE_RANK ב-pandas
+difficulty: medium
+topics:
+- ranking
+- window-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  sales = pd.DataFrame({
+      "agent_id": ["A01", "A02", "A03", "A04", "A05"],
+      "total": [900.0, 700.0, 900.0, 500.0, 700.0],
+  })
+starter: |
+  # sales מוגדר כבר
+  result = sales
+prompt: 'לכל סוכן הוסיפו שני דירוגים לפי `total` (הגבוה ביותר מקבל 1): `rank_min`, שבו שוויון נותן אותו
+  מקום ומדלג על הבאים (כמו `RANK()` ב-SQL), ו-`rank_dense`, שבו שוויון לא יוצר דילוג (כמו `DENSE_RANK()`).
+  החזירו `agent_id`, `rank_min`, `rank_dense` כמספרים שלמים.'
+hints:
+- '`Series.rank()` מקבל `method` ו-`ascending`.'
+- '`method="min"` נותן את המקום הנמוך לכל השווים, ו-`method="dense"` לא מדלג.'
+- הדירוג חוזר כ-float. המירו עם `.astype(int)`.
+solution: |
+  df = sales.copy()
+  df["rank_min"] = df["total"].rank(method="min", ascending=False).astype(int)
+  df["rank_dense"] = df["total"].rank(method="dense", ascending=False).astype(int)
+  result = df[["agent_id", "rank_min", "rank_dense"]]
+expected:
+  columns:
+  - agent_id
+  - rank_min
+  - rank_dense
+  rows:
+  - - A01
+    - 1
+    - 1
+  - - A02
+    - 3
+    - 2
+  - - A03
+    - 1
+    - 1
+  - - A04
+    - 5
+    - 3
+  - - A05
+    - 3
+    - 2
+compare:
+  mode: unordered
+diagnostics:
+- when:
+    type: contains_row
+    row:
+    - A02
+    - 2
+    - 2
+  message_he: A02 ו-A05 תיקו, ולכן ב-RANK שניהם במקום 2 והבא אחריהם במקום 4. בדקו את `method`.
+explanation: '`rank` ב-pandas ממפה ישירות לפונקציות הדירוג של SQL: `method="min"` הוא `RANK()` (שוויון,
+  ואז דילוג), `method="dense"` הוא `DENSE_RANK()`, ו-`method="first"` הוא `ROW_NUMBER()`. ברירת המחדל,
+  `"average"`, נותנת מקומות עשרוניים כמו 2.5 ונדירה בעבודה אמיתית. הבחירה בין השלושה היא עניין של הגדרה
+  עסקית ("עשרת הסוכנים המובילים" אומר מה בשוויון?).'
+interviewer_checks: בודקים שהמועמד מבדיל בין שלושת סוגי הדירוג ומחבר אותם לפונקציות ה-SQL.
+spark_note: 'ב-PySpark: `F.rank()`, `F.dense_rank()` ו-`F.row_number()` על `Window.orderBy(F.desc("total"))`.'
+lessons:
+- m33-l7
+verified: '2026-12-15'
+status: ready

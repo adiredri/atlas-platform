@@ -1,0 +1,47 @@
+id: py-016
+lang: python
+title_he: סכום מצטבר
+difficulty: medium
+topics:
+- python-loop
+- python-list
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  amounts = [100.0, 250.5, 49.5, 600.0]
+starter: |
+  # amounts מוגדר כבר
+  result = []
+prompt: חשבו סכום מצטבר (running total) של הסכומים ב-`amounts`. החזירו רשימה באותו אורך שבה כל איבר הוא
+  הסכום של כל הסכומים עד אליו (כולל). עגלו לשתי ספרות.
+hints:
+- צריך משתנה שזוכר את הסכום עד כה.
+- בכל צעד מוסיפים את הערך ושומרים עותק ברשימה.
+- total += a ואז append(round(total, 2)).
+solution: |
+  total = 0
+  result = []
+  for a in amounts:
+      total += a
+      result.append(round(total, 2))
+expected:
+  columns:
+  - running_total
+  rows:
+  - - 100.0
+  - - 350.5
+  - - 400.0
+  - - 1000.0
+compare:
+  mode: ordered
+explanation: 'זה הכללה של פונקציית חלון: cumulative sum. ב-SQL זה SUM(...) OVER (ORDER BY ...), ב-pandas
+  זה cumsum, ובספרייה הסטנדרטית itertools.accumulate.'
+spark_note: 'ב-Spark: F.sum("amount").over(Window.orderBy("ts").rowsBetween(Window.unboundedPreceding,
+  0)).'
+lessons:
+- m30-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,38 @@
+lesson: m32-l6
+questions:
+- id: q1
+  q: איזו תשובה מומלץ לנסות שוב?
+  options:
+  - text: 404, כי אולי הדף יופיע.
+    correct: false
+    explain: 404 אומרת שהמשאב לא קיים. ניסיון נוסף לא יועיל.
+  - text: 429, כי השרת אומר שיש עומס זמני.
+    correct: true
+    explain: נכון. 429 ו-5xx הן שגיאות זמניות, וכדאי לחכות ולנסות שוב.
+  - text: 400, כי הבקשה שגויה.
+    correct: false
+    explain: בקשה שגויה תישאר שגויה גם בניסיון הבא.
+- id: q2
+  q: למה ההשהיה בין ניסיונות כוללת רכיב אקראי?
+  options:
+  - text: כי `time.sleep` דורש מספר אקראי.
+    correct: false
+    explain: אין דרישה כזו.
+  - text: כדי שהקוד יראה מורכב פחות.
+    correct: false
+    explain: הרכיב האקראי נועד למנוע בעיה, לא לייפות.
+  - text: כדי שמשימות רבות שנכשלו יחד לא ינסו שוב באותו רגע ויעמיסו על השרת.
+    correct: true
+    explain: נכון. זה מה ש-jitter עושה.
+- id: q3
+  q: למה `with_retries` מקבלת את `sleep` כפרמטר?
+  options:
+  - text: כדי שהטסט יחליף אותה בפונקציה שלא ממתינה, והמבחן ירוץ מהר.
+    correct: true
+    explain: נכון. הזרקת התלות הופכת קוד עם זמן להמתנה לקוד שאפשר לבדוק.
+  - text: כי `time` אינו זמין ב-Databricks.
+    correct: false
+    explain: המודול זמין. זו החלטת תכנון.
+  - text: כדי לחסוך זיכרון.
+    correct: false
+    explain: אין קשר לזיכרון.

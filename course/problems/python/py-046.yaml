@@ -1,0 +1,53 @@
+id: py-046
+lang: python
+title_he: מזהי פוליסות מטקסט חופשי עם regex
+difficulty: easy
+topics:
+- regex
+- string-function
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  import re
+
+  note = (
+      "Policies POL-004512 and POL-004513 were merged; ignore POL-12 and XPOL-004999. "
+      "Also see pol-004600 and POL-7788991. Final owner of POL-004512 is A01."
+  )
+starter: |
+  # note מוגדר כבר
+  result = []
+prompt: בהערה `note` מוזכרות פוליסות בצורה `POL-` ואחריה בדיוק שש ספרות, באותיות גדולות. החזירו את מזהי
+  הפוליסות הייחודיים, לפי סדר ההופעה הראשונה. מחרוזות שדומות למזהה אבל אינן מזהה שלם (קידומת צמודה, יותר
+  מדי ספרות, אותיות קטנות) לא נחשבות.
+hints:
+- '`re.findall(pattern, text)` מחזיר את כל ההתאמות.'
+- הדפוס `POL-\d{6}` תופס גם חלק ממזהה ארוך יותר. הוסיפו גבולות מילה `\b` משני הצדדים.
+- 'להסרת כפילויות עם שמירת סדר: `list(dict.fromkeys(matches))`.'
+solution: |
+  result = list(dict.fromkeys(re.findall(r"\bPOL-\d{6}\b", note)))
+expected:
+  columns:
+  - policy_id
+  rows:
+  - - POL-004512
+  - - POL-004513
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: row_count
+    gt: 2
+  message_he: נכנסו מזהים שאינם שלמים או כפולים. הוסיפו `\b` בשני הצדדים והסירו כפילויות.
+explanation: '`\d{6}` בלי גבולות תופס שש ספרות מתוך מזהה ארוך יותר (`POL-7788991`), ו-`POL-` בלי `\b`
+  בהתחלה תופס גם `XPOL-004999`. גבולות המילה `\b` הופכים את הדפוס לבדיקה של "מזהה שלם". זה הלקח הכללי
+  של regex בנתונים: הדפוס צריך לתאר גם מה **לא** נחשב התאמה.'
+interviewer_checks: בודקים שהמועמד חושב על גבולות, ושאלה שבה regex תופס יותר מדי היא הסיכון, לא רק שהוא
+  תופס פחות.
+lessons:
+- m32-l5
+verified: '2026-12-15'
+status: ready

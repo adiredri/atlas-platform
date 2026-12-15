@@ -132,6 +132,8 @@ export function saveDraft(id: string, code: string, starter: string): void {
     if (code === starter) delete all[id];
     else all[id] = code.slice(0, 20_000);
     localStorage.setItem(CODE_KEY, JSON.stringify(all));
+    // the progress feature copies the draft to the account (features/progress/lib/resume.ts)
+    window.dispatchEvent(new CustomEvent('atlas:draft', { detail: { id } }));
   } catch {
     /* ignore */
   }

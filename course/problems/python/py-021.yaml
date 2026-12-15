@@ -1,0 +1,53 @@
+id: py-021
+lang: python
+title_he: סכום שמתעלם מערכים חסרים
+difficulty: medium
+topics:
+- python-function
+- python-tuple
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+starter: |
+  def total(*values):
+      # החזירו את הסכום בלי None
+      ...
+python_epilogue: |
+  result = [
+      ("mixed", total(100, None, 50.5)),
+      ("empty", total()),
+      ("only_none", total(None, None)),
+      ("with_zero", total(0, 7)),
+  ]
+prompt: כתבו פונקציה `total(*values)` שמקבלת כמה מספרים (כל מספר בארגומנט נפרד), מתעלמת מ-`None` ומחזירה
+  את הסכום. אם אין אף ערך תקף היא מחזירה `0`.
+hints:
+- כוכבית בחתימה אוספת את כל הארגומנטים לתוך tuple.
+- אפשר לסנן עם תנאי בתוך generator expression.
+- sum של רצף ריק הוא 0.
+solution: |
+  def total(*values):
+      return sum(v for v in values if v is not None)
+expected:
+  columns:
+  - case
+  - value
+  rows:
+  - - mixed
+    - 150.5
+  - - empty
+    - 0
+  - - only_none
+    - 0
+  - - with_zero
+    - 7
+compare:
+  mode: ordered
+explanation: '*values אוסף ארגומנטים למספר לא ידוע ל-tuple. sum על רצף ריק מחזיר 0, ולכן אין צורך בטיפול
+  מיוחד. בדיקה `is not None` ולא `if v` כדי לא להשמיט אפסים אמיתיים.'
+lessons:
+- m30-l7
+verified: '2026-12-15'
+status: ready

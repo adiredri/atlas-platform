@@ -1,0 +1,50 @@
+lesson: m30-l2
+questions:
+- id: q1
+  q: 'מה יודפס: `x = 1234.5` ואז `print(f"{x:,.2f}")`?'
+  options:
+  - text: '1234.5'
+    correct: false
+    explain: העיצוב .2f מוסיף שתי ספרות אחרי הנקודה, ולכן הפלט שונה.
+  - text: 1,234.50
+    correct: true
+    explain: נכון. הפסיק הוא מפריד אלפים ו-.2f נותן שתי ספרות.
+  - text: 1.234,50
+    correct: false
+    explain: הפורמט הזה אינו ברירת המחדל של Python.
+- id: q2
+  q: למה `name.upper()` לא משנה את `name`?
+  options:
+  - text: כי upper מחזירה טקסט חדש, וטקסט הוא immutable
+    correct: true
+    explain: נכון. כל שיטה כזו מחזירה עותק, ואם רוצים לשמור צריך להשים אותו למשתנה.
+  - text: כי upper עובדת רק על מספרים
+    correct: false
+    explain: upper היא שיטה של טקסט בלבד.
+  - text: כי צריך לקרוא לה פעמיים
+    correct: false
+    explain: קריאה אחת מספיקה, אבל התוצאה צריכה להישמר.
+- id: q3
+  q: מה מחזיר `"a|b|c".split("|")`?
+  options:
+  - text: '"abc"'
+    correct: false
+    explain: זה מה ש-join עושה, בערך. split מפרקת.
+  - text: '["a", "b", "c"]'
+    correct: true
+    explain: נכון. split מחזירה רשימה של החלקים.
+  - text: ("a", "b", "c")
+    correct: false
+    explain: התוצאה היא רשימה ולא tuple.
+- id: q4
+  q: איזה קוד בונה נתיב בטוח מבחינת לוכסנים?
+  options:
+  - text: landing + "/" + folder
+    correct: false
+    explain: אם landing מסתיים בלוכסן, יתקבל לוכסן כפול.
+  - text: f"{landing.rstrip('/')}/{folder}"
+    correct: true
+    explain: נכון. מסירים לוכסן מיותר ואז מחברים בדיוק אחד.
+  - text: landing.join(folder)
+    correct: false
+    explain: join מחברת אוסף טקסטים ולא שני חלקי נתיב.

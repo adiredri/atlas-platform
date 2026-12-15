@@ -1,0 +1,20 @@
+id: f-string
+en: f-string
+he: מחרוזת מעוצבת
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: טקסט שמתחיל ב-f ומכניס ערכים וביטויים לתוכו בסוגריים מסולסלים, עם אפשרות עיצוב כמו {x:,.2f}. הדרך
+  הרגילה לבנות הודעות ונתיבים.
+long: null
+lessons: []
+see:
+- string-function
+- python
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

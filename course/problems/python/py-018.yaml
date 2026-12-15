@@ -1,0 +1,41 @@
+id: py-018
+lang: python
+title_he: עמלה לכל סוכן עם dict comprehension
+difficulty: medium
+topics:
+- list-comprehension
+- python-dict
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  totals = {"A01": 2180.0, "A02": 600.5, "A03": 2910.25, "A04": 999.99}
+starter: |
+  # totals מוגדר כבר
+  result = {}
+prompt: 'המילון `totals` מכיל סכום תשלומים לכל סוכן. בנו מילון חדש עם dict comprehension: הסוכנים שהסכום
+  שלהם לפחות 1000, והערך הוא עמלה של 10% מעוגלת לשתי ספרות.'
+hints:
+- 'dict comprehension: {מפתח: ערך for ... in ... if ...}.'
+- items() נותן זוגות של מפתח וערך.
+- 'הצורה: {a: round(t * 0.10, 2) for a, t in totals.items() if t >= 1000}'
+solution: |
+  result = {a: round(t * 0.10, 2) for a, t in totals.items() if t >= 1000}
+expected:
+  columns:
+  - A01
+  - A03
+  rows:
+  - - 218.0
+    - 291.03
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: אותו רעיון של comprehension עובד גם על מילונים וקבוצות. הסינון נעשה לפני החישוב, ולכן הסוכנים
+  מתחת לסף לא נכנסים כלל.
+lessons:
+- m30-l6
+verified: '2026-12-15'
+status: ready

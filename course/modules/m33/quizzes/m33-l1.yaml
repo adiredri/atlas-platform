@@ -1,0 +1,38 @@
+lesson: m33-l1
+questions:
+- id: q1
+  q: מה ההבדל בין `df['x']` ל-`df[['x']]`?
+  options:
+  - text: הראשון מחזיר רשימה, והשני מילון.
+    correct: false
+    explain: אף אחד מהם לא מחזיר טיפוס של פייתון רגיל.
+  - text: אין הבדל.
+    correct: false
+    explain: יש הבדל בטיפוס שמתקבל.
+  - text: הראשון מחזיר Series, והשני DataFrame עם עמודה אחת.
+    correct: true
+    explain: נכון. סוגריים כפולים הם רשימה של עמודות, והתוצאה נשארת טבלה.
+- id: q2
+  q: למה `read_csv(dtype=str)` חשוב לעמודת מזהה?
+  options:
+  - text: כי `str` תומך בעברית.
+    correct: false
+    explain: קידוד הקובץ הוא עניין אחר.
+  - text: כי כך הקובץ נקרא מהר יותר.
+    correct: false
+    explain: המהירות אינה הסיבה.
+  - text: כדי שמזהה כמו `007` לא יהפוך למספר 7.
+    correct: true
+    explain: נכון. pandas מנחש טיפוסים, ואפסים מובילים הולכים לאיבוד.
+- id: q3
+  q: מה יקרה כשמחברים שתי Series עם אינדקסים שונים?
+  options:
+  - text: pandas יזרוק שגיאה.
+    correct: false
+    explain: אין שגיאה. התוצאה פשוט מלאה בערכים חסרים.
+  - text: pandas יחבר לפי המיקום.
+    correct: false
+    explain: הוא מיישר לפי האינדקס, לא לפי המיקום.
+  - text: pandas ייישר לפי האינדקס ויחזיר NaN איפה שאין תווית תואמת.
+    correct: true
+    explain: נכון. זה מקור לתוצאות מפתיעות כשהאינדקס לא נקי.

@@ -1,0 +1,13 @@
+id: immutable-object
+en: immutable object
+he: אובייקט בלתי ניתן לשינוי
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: אובייקט שאי אפשר לשנות אחרי שנוצר. מונע שינוי בטעות, ומאפשר לשמור אותו בבטחה ולהשתמש בו כמפתח.
+lessons: []
+see: []
+status: stub

@@ -1,0 +1,54 @@
+- id: iq-mgmt-01
+  round: management
+  level: 5
+  roles: [head, architect]
+  q: "איך תבנו צוות דאטה לארגון כזה?"
+  model_answer: "הייתי מתחיל ב-platform קטן, שניים או שלושה מהנדסים, שמספק תשתית משותפת: קליטה, CI/CD, governance ו-observability. סביבו צוותי domain שמחזיקים data products, כמו עמלות, פוליסות וכספים. לכל data product יש בעלים, חוזה ו-SLA. בפרויקט שלי החוזים ו-pipeline_health הם הזרע של המודל הזה. מתחילים קטן, ומודדים לפני שמגדילים."
+  rubric:
+    - "פלטפורמה משותפת וצוותי domain"
+    - "בעלים, חוזה ו-SLA לכל data product"
+    - "התחלה קטנה ומדידה"
+  skills: [tech-org, architecture]
+  terms: [data-product, data-mesh, platform-engineer, head-of-data]
+  verified: "2026-12-15"
+- id: iq-mgmt-02
+  round: management
+  level: 5
+  roles: [head]
+  q: "איך מודדים צוות דאטה?"
+  model_answer: "ארבעה צירים. אמינות: אחוז הריצות שעמדו ב-SLA וכמה תקלות הגיעו לצרכנים לפני שגילינו אותן. איכות: מספר פערי התאמה לא מוסברים לתקופה. עלות: עלות לריצה ולנפח, עם תגיות לכל domain. ערך: החלטות עסקיות שנשענו על הנתונים, למשל איתור סוכנים בסיכון chargeback. נמנעים ממדדי פעילות כמו מספר pipelines, כי הם מעודדים כמות במקום תועלת."
+  rubric:
+    - "אמינות, איכות, עלות וערך"
+    - "דוגמה למדד ערך"
+    - "הזהרה ממדדי פעילות"
+  skills: [tech-org, observability]
+  terms: [sla, finops, unit-economics]
+  verified: "2026-12-15"
+- id: iq-mgmt-03
+  round: management
+  level: 5
+  roles: [head, architect]
+  q: "Build או buy: איך מחליטים?"
+  model_answer: "קונים את מה שאינו יתרון תחרותי: קליטה מ-SaaS, תזמור, קטלוג. בונים את מה שהוא ליבה, כמו לוגיקת העמלות וההתאמה הכספית. שוקלים עלות כוללת (TCO) ולא רק מחיר רישיון: זמן הטמעה, תחזוקה, נעילה לספק ויכולת להחליף. בפרויקט DQ התחלנו בפריימוורק קטן משלנו, עם תנאי ברור למתי לעבור לכלי מוכן, וזה מתועד ב-ADR."
+  rubric:
+    - "קריטריון ליבה מול סטנדרט"
+    - "TCO ונעילה"
+    - "תנאי למעבר, מתועד"
+  skills: [tech-org, finance]
+  terms: [build-vs-buy, adr, unit-economics]
+  adr: ["0002"]
+  verified: "2026-12-15"
+- id: iq-mgmt-04
+  round: management
+  level: 5
+  roles: [head]
+  q: "איך מיישמים governance בלי להאט את כולם?"
+  model_answer: "Governance as code. כל מה שאפשר לאכוף אוטומטית נאכף אוטומטית: מהנדס שמוסיף עמודה מסמן pii בחוזה וזה כל מה שנדרש ממנו, והמיסוך נוצר לבד. מה שידני נשכח. מגדירים מעט כללים ברורים, בעלים לכל data product, ותהליך חריגים קצר. מודדים את זמן הפיתוח, לא רק את ההתאמה לכללים."
+  rubric:
+    - "אוטומציה במקום תהליך ידני"
+    - "מעט כללים ובעלים"
+    - "מדד שמראה שלא האטנו"
+  skills: [tech-org, governance]
+  terms: [data-governance, pii, data-contract]
+  adr: ["0010"]
+  verified: "2026-12-15"

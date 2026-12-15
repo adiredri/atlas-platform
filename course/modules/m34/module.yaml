@@ -1,0 +1,21 @@
+id: m34
+order: 114
+stage: processing
+coverage: part
+title_he: PySpark לצד pandas
+title_en: PySpark alongside pandas
+summary: 'אותם רעיונות בקנה מידה גדול: SparkSession, חישוב עצל, חלונות, join ו-broadcast, UDF מול פונקציות מובנות, וקריאה של קוד Spark אמיתי מהפרויקט. PySpark לא רץ בדפדפן, ולכן בכל שיעור יש גם שקילות ב-pandas ותרגיל על הריפו.'
+lessons:
+- m34-l1
+- m34-l2
+- m34-l3
+- m34-l4
+- m34-l5
+- m34-l6
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 2
+  architect: 2
+  head: 1

@@ -1,0 +1,14 @@
+id: argparse
+en: argparse
+he: מודול ארגומנטים משורת הפקודה
+kind: tool
+domains:
+- languages
+- devops
+tier: 2
+icon: null
+aliases: []
+short: מודול בספרייה הסטנדרטית של פייתון שמגדיר אילו פרמטרים תוכנית מקבלת משורת הפקודה, ומפענח אותם.
+lessons: []
+see: []
+status: stub

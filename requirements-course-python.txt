@@ -1,0 +1,4 @@
+# Only the Python problem checker (tools/course_ci/problems.py) needs pandas, in the same
+# version as the Pyodide runtime in the browser. Kept apart so jobs that install
+# requirements-dev.txt (pandas 2.x for the pipeline) are not upgraded.
+pandas==3.1.2

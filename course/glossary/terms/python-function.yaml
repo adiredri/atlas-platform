@@ -1,0 +1,19 @@
+id: python-function
+en: function
+he: פונקציה
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: בלוק קוד עם שם שמקבל פרמטרים ומחזיר ערך. מגדירים עם def, ואפשר לתת ברירות מחדל לפרמטרים.
+long: null
+lessons: []
+see:
+- lambda-function
+- python
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

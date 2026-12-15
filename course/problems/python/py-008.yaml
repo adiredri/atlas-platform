@@ -1,0 +1,57 @@
+id: py-008
+lang: python
+title_he: הסרת כפילויות ושמירת סדר
+difficulty: medium
+topics:
+- python-list
+- python-set
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  ids = ["P3", "P1", "P3", "P2", "P1", "P4"]
+starter: |
+  # ids מוגדר כבר
+  result = []
+prompt: |-
+  ברשימה `ids` מזהי פוליסות, חלקם חוזרים. החזירו רשימה בלי כפילויות, כשכל מזהה מופיע בפעם הראשונה שבה נראה, ובאותו סדר.
+
+    לא מספיק `set(ids)`: קבוצה לא שומרת סדר.
+hints:
+- אפשר לעבור על הרשימה ולזכור מה כבר ראינו.
+- 'קבוצה בודקת חברות במהירות: x in seen.'
+- הוסיפו לתוצאה רק אם לא ראיתם, וסמנו שראיתם.
+solution: |
+  seen = set()
+  result = []
+  for x in ids:
+      if x not in seen:
+          seen.add(x)
+          result.append(x)
+expected:
+  columns:
+  - policy_id
+  rows:
+  - - P3
+  - - P1
+  - - P2
+  - - P4
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: order_only
+  message_he: התוצאה נכונה אבל הסדר השתנה. הסדר של הופעה ראשונה חייב להישמר.
+explanation: 'זה הדפוס הקלאסי של dedupe עם שמירת סדר: קבוצה לבדיקה מהירה ורשימה לסדר. (בגרסאות מודרניות
+  של Python גם `list(dict.fromkeys(ids))` עושה את זה.) אותו רעיון מופיע ב-Spark כ-dropDuplicates ובחלון
+  עם row_number.'
+interviewer_checks: 'בודקים שהמועמד מבין ש-set לא שומר סדר (בחוזה), ומכיר את הדפוס seen. בונוס: dict.fromkeys.'
+spark_note: 'ב-Spark: df.dropDuplicates(["policy_id"]) לא מבטיח איזו שורה תישאר. כדי לשמור "ראשונה" משתמשים
+  ב-row_number מעל חלון עם מיון מפורש.'
+lessons:
+- m30-l3
+- m30-l5
+verified: '2026-12-15'
+status: ready

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roles.schema.json",
+  "title": "Role tracks and skills (course/roles/roles.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skills",
+    "roles"
+  ],
+  "properties": {
+    "skills": {
+      "description": "The skill taxonomy. Progress events carry one of these ids in `skill`. A skill with a `module` is that module's skill; the others (sql, python) take their weight from each role's `extra`.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "he",
+          "en"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/skillId"
+          },
+          "he": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "en": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "module": {
+            "oneOf": [
+              {
+                "$ref": "common.schema.json#/$defs/moduleId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "he",
+          "en",
+          "summary",
+          "modules"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,30}$"
+          },
+          "he": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "en": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "summary": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          },
+          "target": {
+            "description": "Readiness percent that counts as interview ready (default 80).",
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100
+          },
+          "modules": {
+            "description": "Weight 0 (not needed) to 3 (core) per module id.",
+            "type": "object",
+            "propertyNames": {
+              "$ref": "common.schema.json#/$defs/moduleId"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "extra": {
+            "description": "Weights of the skills that are not tied to a module (sql, python).",
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/skillId"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "skillId": {
+      "description": "Matches the progress-event rule for `skill` (lowercase slug, at most 48 characters).",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.:-]{0,47}$"
+    }
+  }
+}

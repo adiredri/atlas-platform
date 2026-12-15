@@ -1,0 +1,14 @@
+id: spark-session
+en: SparkSession
+he: הכניסה ל-Spark
+kind: tool
+domains:
+- processing
+- languages
+tier: 2
+icon: null
+aliases: []
+short: האובייקט שדרכו קוראים נתונים ומריצים שאילתות ב-Spark. נקרא בדרך כלל `spark`. בענן הוא כבר קיים, ומקומית בונים אותו.
+lessons: []
+see: []
+status: stub

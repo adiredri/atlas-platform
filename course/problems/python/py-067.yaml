@@ -1,0 +1,69 @@
+id: py-067
+lang: python
+title_he: העשרה מטבלת מימד קטנה בלי join
+difficulty: easy
+topics:
+- broadcast-join
+- join
+interview: false
+roles:
+- analytics_engineer
+- engineer
+python_prelude: |
+  import pandas as pd
+
+  payments = pd.DataFrame({
+      "payment_id": ["P1", "P2", "P3", "P4"],
+      "agent_id": ["A01", "A02", "A01", "A99"],
+      "amount": [100.0, 200.0, 50.0, 75.0],
+  })
+  region_of = {"A01": "North", "A02": "South", "A03": "Center"}
+starter: |
+  # payments ו-region_of מוגדרים כבר
+  result = payments
+prompt: לכל תשלום הוסיפו את האזור (`region`) של הסוכן מתוך המילון `region_of`. סוכן שאין לו אזור במילון
+  מקבל `"UNKNOWN"`. החזירו `payment_id`, `region`, `amount`. הטבלה הקטנה נכנסת לזיכרון, ולכן אין צורך
+  ב-merge.
+hints:
+- '`Series.map(dict)` מחליף כל ערך לפי המילון, וערך שאינו במילון הופך ל-NaN.'
+- מלאו את החסרים עם `.fillna("UNKNOWN")`.
+- הוסיפו את העמודה עם `assign` ובחרו את העמודות בסדר המבוקש.
+solution: |
+  region = payments["agent_id"].map(region_of).fillna("UNKNOWN")
+  result = payments.assign(region=region)[["payment_id", "region", "amount"]]
+expected:
+  columns:
+  - payment_id
+  - region
+  - amount
+  rows:
+  - - P1
+    - North
+    - 100.0
+  - - P2
+    - South
+    - 200.0
+  - - P3
+    - North
+    - 50.0
+  - - P4
+    - UNKNOWN
+    - 75.0
+compare:
+  mode: ordered
+diagnostics:
+- when:
+    type: has_nulls
+    col: region
+  message_he: סוכן A99 לא במילון ונשאר בלי אזור. מלאו ב-"UNKNOWN".
+explanation: 'כשצד אחד של ה-join קטן (מילון, עשרות או אלפי שורות) אפשר להחזיק אותו בזיכרון ולחפש בו ישירות,
+  בלי לערבב את הטבלה הגדולה. זה בדיוק הרעיון של broadcast join ב-Spark: הטבלה הקטנה נשלחת לכל executor,
+  וכך הטבלה הגדולה לא עוברת shuffle. ערך שחסר במילון חייב טיפול מפורש, אחרת הוא נהפך ל-NaN שמתפשט הלאה.'
+interviewer_checks: בודקים שהמועמד מבין למה broadcast חוסך shuffle ומה הסיכון (טבלה שאינה קטנה באמת מפילה
+  את ה-driver).
+spark_note: 'ב-PySpark: `payments.join(F.broadcast(dim), "agent_id", "left")`. Spark מחליט לבד על broadcast
+  מתחת ל-`spark.sql.autoBroadcastJoinThreshold` (ברירת מחדל 10MB), ו-`broadcast()` הוא רמז מפורש.'
+lessons:
+- m34-l4
+verified: '2026-12-15'
+status: ready

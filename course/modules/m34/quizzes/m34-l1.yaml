@@ -1,0 +1,38 @@
+lesson: m34-l1
+questions:
+- id: q1
+  q: מה `get_spark` עושה כשהקוד רץ ב-Databricks?
+  options:
+  - text: מתקינה את pyspark.
+    correct: false
+    explain: ההתקנה בענן מזיקה, והפונקציה לא עושה אותה.
+  - text: בונה session חדש עם `local[*]`.
+    correct: false
+    explain: זו התנהגות מקומית. בענן אסור לבנות session חדש.
+  - text: מחזירה את ה-session הקיים של הפלטפורמה.
+    correct: true
+    explain: נכון. הפלטפורמה שולטת בתצורה, והקוד לא משנה אותה.
+- id: q2
+  q: למה `df.collect()` על טבלה גדולה מסוכן?
+  options:
+  - text: כי `collect` לא עובד ב-Spark Connect.
+    correct: false
+    explain: הוא עובד, אבל מחזיר הכול ללקוח.
+  - text: כי הוא מוחק את הטבלה.
+    correct: false
+    explain: הוא לא משנה את הטבלה.
+  - text: כי הוא מושך את כל השורות לזיכרון של ה-driver.
+    correct: true
+    explain: נכון. אצל מחשב אחד הזיכרון מוגבל, והתהליך עלול לקרוס.
+- id: q3
+  q: מה נכון על DataFrame ב-Spark?
+  options:
+  - text: הוא ניתן לשינוי במקום, כמו רשימה.
+    correct: false
+    explain: הוא בלתי ניתן לשינוי.
+  - text: כל טרנספורמציה מחזירה DataFrame חדש, והמקור נשאר כמו שהוא.
+    correct: true
+    explain: נכון. כך Spark יכול לתכנן ולייעל את החישוב.
+  - text: הוא מחזיק את הנתונים כולם בזיכרון המקומי.
+    correct: false
+    explain: הנתונים מבוזרים בין executors.

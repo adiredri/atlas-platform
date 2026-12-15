@@ -1,0 +1,14 @@
+id: separation-of-concerns
+en: separation of concerns
+he: הפרדת אחריויות
+kind: term
+domains:
+- architecture
+- devops
+tier: 2
+icon: null
+aliases: []
+short: עיקרון תכנון שבו כל חלק בקוד אחראי על דבר אחד (קליטה, המרה, בדיקה, כתיבה), כך ששינוי באחד לא שובר את האחרים.
+lessons: []
+see: []
+status: stub

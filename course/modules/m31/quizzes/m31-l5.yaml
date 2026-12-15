@@ -1,0 +1,50 @@
+lesson: m31-l5
+questions:
+- id: q1
+  q: למה `@cache` מתאים ל-`load_contract`?
+  options:
+  - text: 'כי הפונקציה טהורה: אותו שם נותן תמיד אותו חוזה'
+    correct: true
+    explain: נכון. מטמון בטוח רק כשהתוצאה לא משתנה.
+  - text: כי הוא מהיר מכל פונקציה אחרת
+    correct: false
+    explain: המהירות של הפונקציה אינה הסיבה למטמון.
+  - text: כי הוא מוחק את הקובץ אחרי הקריאה
+    correct: false
+    explain: הוא לא נוגע בקבצים.
+- id: q2
+  q: מה `@f` מעל `def g` שקול לו?
+  options:
+  - text: '`g()`'
+    correct: false
+    explain: זו קריאה לפונקציה, ולא החלפה שלה בגרסה עטופה.
+  - text: '`g = f(g)`'
+    correct: true
+    explain: נכון. הדקורטור מקבל את הפונקציה ומחזיר פונקציה חדשה במקומה.
+  - text: '`f = g(f)`'
+    correct: false
+    explain: 'הסדר הפוך: הפונקציה היא הארגומנט של הדקורטור.'
+- id: q3
+  q: למה משתמשים ב-`functools.wraps`?
+  options:
+  - text: כדי להאיץ
+    correct: false
+    explain: אין קשר למהירות.
+  - text: כי חובה בכל דקורטור
+    correct: false
+    explain: לא חובה, אבל מומלץ מאוד.
+  - text: כדי לשמור את השם והתיעוד של הפונקציה המקורית
+    correct: true
+    explain: נכון. בלעדיו כל הפונקציות המקושטות נקראות `wrapper`.
+- id: q4
+  q: מה הבעיה ב-`@cache` על פונקציה שקוראת את השעון?
+  options:
+  - text: התוצאה הראשונה תוחזר לנצח
+    correct: true
+    explain: נכון. המטמון לא יודע שהעולם השתנה.
+  - text: היא תיפול
+    correct: false
+    explain: היא רצה בלי שגיאה.
+  - text: אין בעיה
+    correct: false
+    explain: 'יש: הנתון נעשה ישן.'

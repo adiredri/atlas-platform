@@ -1,0 +1,50 @@
+lesson: m30-l9
+questions:
+- id: q1
+  q: מה ההבדל בין `xs.sort()` ל-`sorted(xs)`?
+  options:
+  - text: אין הבדל
+    correct: false
+    explain: 'יש: אחד משנה במקום והשני מחזיר רשימה חדשה.'
+  - text: '`sort` משנה את הרשימה ומחזיר None, ו-`sorted` מחזיר רשימה חדשה'
+    correct: true
+    explain: נכון. לכן `xs = xs.sort()` מוחקת את הרשימה.
+  - text: '`sorted` עובד רק על מספרים'
+    correct: false
+    explain: הוא עובד על כל אוסף עם מפתח מתאים.
+- id: q2
+  q: איך ממיינים מהגבוה לנמוך ובתיקו לפי מזהה?
+  options:
+  - text: '`key=lambda p: (-p["amount"], p["id"])`'
+    correct: true
+    explain: נכון. tuple משווה שדה אחרי שדה, והמינוס הופך את הכיוון המספרי.
+  - text: '`key=lambda p: p["amount"], p["id"]`'
+    correct: false
+    explain: זה בעצם שני ארגומנטים ולא מפתח אחד.
+  - text: '`key=p["amount"]`'
+    correct: false
+    explain: המפתח חייב להיות פונקציה.
+- id: q3
+  q: מה עושה `max([], key=len, default=None)`?
+  options:
+  - text: זורק `ValueError`
+    correct: false
+    explain: זה קורה בלי `default`.
+  - text: מחזיר `None`
+    correct: true
+    explain: נכון. `default` מגן מפני רצף ריק.
+  - text: מחזיר רשימה ריקה
+    correct: false
+    explain: ברירת המחדל שנתנו היא `None`.
+- id: q4
+  q: מתי עדיף `def` על `lambda`?
+  options:
+  - text: כשהלוגיקה ארוכה או שצריך להשתמש בה כמה פעמים
+    correct: true
+    explain: נכון. שם ותיעוד עוזרים לקרוא ולבדוק.
+  - text: אף פעם
+    correct: false
+    explain: מקרים ארוכים מצדיקים שם.
+  - text: רק בקבצים גדולים
+    correct: false
+    explain: גודל הקובץ לא קובע.
