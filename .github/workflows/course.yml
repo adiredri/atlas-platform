@@ -1,13 +1,13 @@
 name: Course
 
-# The Data Atlas learning site: content (course/), the content pipeline (tools/course_ci) and the
-# static site (site/). Kept apart from ci.yml and cd-databricks.yml, which ignore these paths.
+# The Data Atlas course content (course/) and its pipeline (tools/course_ci): validators, the
+# validators' own tests, and the content build. The site (site/) is checked by site.yml, the
+# backend by backend.yml. Kept apart from ci.yml and cd-databricks.yml, which ignore these paths.
 on:
   pull_request:
     branches: [main]
     paths:
       - "course/**"
-      - "site/**"
       - "tools/course_ci/**"
       - "requirements-course.txt"
       - ".github/workflows/course.yml"
@@ -15,7 +15,6 @@ on:
     branches: [main]
     paths:
       - "course/**"
-      - "site/**"
       - "tools/course_ci/**"
       - "requirements-course.txt"
       - ".github/workflows/course.yml"
@@ -52,55 +51,4 @@ jobs:
           path: |
             site/public/content
             coverage-report.json
-          retention-days: 7
-
-  site:
-    name: site (typecheck, lint, unit, build, visual and a11y)
-    needs: content
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: site
-    steps:
-      - uses: actions/checkout@v4
-      # Starts to matter when WS-A lands site/package.json; every later step is skipped before that.
-      - name: Detect the site
-        id: detect
-        working-directory: ${{ github.workspace }}
-        run: |
-          echo "present=$([ -f site/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          echo "playwright=$(ls site/playwright.config.* >/dev/null 2>&1 && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
-        if: steps.detect.outputs.present == 'true'
-        with:
-          name: course-content
-          path: ${{ github.workspace }}
-      - uses: actions/setup-node@v4
-        if: steps.detect.outputs.present == 'true'
-        with:
-          node-version: lts/*
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      - run: npm ci
-        if: steps.detect.outputs.present == 'true'
-      # Scripts the site defines in package.json. `--if-present` keeps this valid while one is missing.
-      - run: npm run typecheck --if-present
-        if: steps.detect.outputs.present == 'true'
-      - run: npm run lint --if-present
-        if: steps.detect.outputs.present == 'true'
-      - run: npm test --if-present
-        if: steps.detect.outputs.present == 'true'
-      - run: npm run build --if-present
-        if: steps.detect.outputs.present == 'true'
-      - name: Install Playwright browsers
-        if: steps.detect.outputs.playwright == 'true'
-        run: npx playwright install --with-deps chromium
-      - name: Visual snapshots (360/768/1280, light and dark) and axe
-        if: steps.detect.outputs.playwright == 'true'
-        run: npm run test:e2e --if-present
-      - uses: actions/upload-artifact@v4
-        if: failure() && steps.detect.outputs.playwright == 'true'
-        with:
-          name: playwright-report
-          path: site/playwright-report
           retention-days: 7
