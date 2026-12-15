@@ -1,0 +1,38 @@
+lesson: m41-l3
+questions:
+- id: q1
+  q: למה DORA מגדיר היום חמישה מדדים?
+  options:
+  - text: כי הוסיפו מדד שנייה לצד ארבעת המדדים הקלאסיים, שנקרא שיעור עבודה חוזרת, והחליפו שם למדד ההתאוששות.
+    correct: true
+    explain: נכון. מחקר DORA מ-2024 הוסיף deployment rework rate, וזמן התאוששות נקרא היום failed deployment recovery time.
+  - text: כי נוספו חמישה צוותים.
+    correct: false
+    explain: מספר המדדים לא קשור למספר הצוותים.
+  - text: כי DORA מודד גם איכות קוד.
+    correct: false
+    explain: DORA מודד מסירה ויציבות, לא איכות קוד.
+- id: q2
+  q: מה ההבדל בין SLI ל-SLO?
+  options:
+  - text: SLI הוא היעד, SLO הוא המדד.
+    correct: false
+    explain: 'ההגדרה הפוכה: SLI הוא המדד שנמדד ו-SLO הוא היעד שנקבע לו.'
+  - text: SLI הוא המדד האמיתי שנמדד, ו-SLO הוא היעד שנקבע לו.
+    correct: true
+    explain: נכון. למשל שיעור ימים טריים (SLI) מול 99 אחוזים (SLO).
+  - text: אין הבדל.
+    correct: false
+    explain: 'יש הבדל חשוב: אי אפשר להתריע בלי להבחין בין מדידה ליעד.'
+- id: q3
+  q: למה כדאי להסתייע ב-feature flag?
+  options:
+  - text: כדי לדלג על בדיקות.
+    correct: false
+    explain: בדיקות נשארות חובה.
+  - text: כדי להדליק או לכבות יכולת בלי פריסה, וכך לשחרר בהדרגה ולחזור מהר.
+    correct: true
+    explain: נכון. זה מקטין סיכון בשחרור.
+  - text: כדי להסתיר באגים מהמשתמשים לתמיד.
+    correct: false
+    explain: זה לא פתרון, אלא כלי לניהול שחרור.

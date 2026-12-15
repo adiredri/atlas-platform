@@ -1,0 +1,33 @@
+id: platform-engineer
+division: data
+en: Platform / DataOps Engineer
+he: מהנדס/ת פלטפורמה ו-DataOps
+summary: 'בונה ומתחזק את פלטפורמת הדאטה: סביבות, הרשאות, CI/CD, עלויות ויכולות משותפות לכל הצוותים.'
+day:
+- ניהול workspace והרשאות.
+- אוטומציית Terraform ו-CI/CD.
+- מעקב עלויות.
+- תמיכה בצוותי הדאטה.
+tools:
+- Terraform
+- Databricks
+- GitHub Actions
+- Unity Catalog
+works_with:
+- data-engineer
+- devops-sre
+- security-engineer
+- finops
+- data-architect
+data_meets: אחראי שכל מי שבונה בדאטה מקבל סביבה בטוחה ומהירה. הוא גם זה שרואה ראשון את חשבון הענן.
+conflicts:
+- צוותים שרוצים חופש מלא מול צורך בשליטה.
+- עלות שנוצרת בלי בעלים.
+questions:
+- q: מה עושה צוות פלטפורמה שונה מצוות דאטה רגיל?
+  hint: מספק יכולות משותפות כמוצר פנימי.
+- q: איך מונעים עלויות פתאומיות?
+  hint: תגיות, תקציבים והתראות.
+term: platform-engineer
+repo_hint: 'בפרויקט: `infra/terraform` ו-`databricks.yml`.'
+status: ready

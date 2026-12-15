@@ -9,6 +9,10 @@ Output (site/public/content/), every file <= 100 KB so the site can fetch() it b
   problems-N.json          arena problems (inline datasets moved out, `dataset: <name>` instead)
   datasets/<name>.json     SQL datasets in the engines' DatasetSpec shape, one file each
   hub-N.json               project hub table cards
+  org-N.json               org map: divisions, roles, people, meetings, document types, the request journey
+                           (item ids are `<kind>:<id>`, e.g. `role:ceo`, `person:adir`, `journey`)
+  templates-N.json         downloadable document templates: raw Markdown plus safe HTML
+  english-N.json           level check, pronunciation list, false friends, tutor role-play scenarios
   interview-N.json         interview question bank (course/interview/questions)
   interview-meta-N.json    two items: {id: rounds} and {id: stories} (pitch, STAR stories, known limits)
   progress-index-N.json    one item per module {id: idx-<module>, lessons}: per lesson module, terms, repo files, quiz size (for the progress meters)
@@ -192,6 +196,78 @@ def build_glossary(c: Content, sha: str) -> tuple[list[dict], list[dict]]:
     return terms, library
 
 
+def _repo_link(c: Content, ref: Any, sha: str) -> dict | None:
+    """A {path, symbol, line, url} link for a `repo_ref` ({path, symbol}) or None."""
+    if not isinstance(ref, dict) or "path" not in ref:
+        return None
+    res = resolve(c.repo, ref["path"], ref.get("symbol", "@file"))
+    return {**ref, "line": res.line, "url": f"{REPO_URL}/blob/{sha}/{res.path}#L{res.line}"}
+
+
+def build_org(c: Content, sha: str) -> list[dict]:
+    """Org map content as one flat list; `kind` says what an item is, ids are `<kind>:<id>`."""
+    items: list[dict] = []
+    if c.org_divisions is not None:
+        for i, d in enumerate(c.org_divisions.data):
+            items.append(
+                {**d, "id": f"division:{d['id']}", "kind": "division", "slug": d["id"], "order": i}
+            )
+    for rid, d in sorted(c.org_roles.items()):
+        items.append({**d.data, "id": f"role:{rid}", "kind": "role", "slug": rid})
+    if c.org_people is not None:
+        for i, p in enumerate(c.org_people.data):
+            items.append(
+                {**p, "id": f"person:{p['id']}", "kind": "person", "slug": p["id"], "order": i}
+            )
+    for mid, d in sorted(c.org_meetings.items()):
+        items.append(
+            {
+                **d.data,
+                "id": f"meeting:{mid}",
+                "kind": "meeting",
+                "slug": mid,
+                "repo": _repo_link(c, d.data.get("repo_ref"), sha),
+            }
+        )
+    for did, d in sorted(c.org_documents.items()):
+        items.append(
+            {
+                **d.data,
+                "id": f"document:{did}",
+                "kind": "document",
+                "slug": did,
+                "repo": _repo_link(c, d.data.get("repo_ref"), sha),
+            }
+        )
+    if c.org_journey is not None:
+        items.append({**c.org_journey.data, "id": "journey", "kind": "journey", "slug": "journey"})
+    return items
+
+
+def build_templates(c: Content, sha: str) -> list[dict]:
+    items = []
+    for tid, t in sorted(c.templates.items()):
+        ctx = RenderContext(term_names={}, code_refs=[], repo_root=c.repo, sha=sha)
+        items.append(
+            {
+                "id": tid,
+                "title_he": t.front.get("title_he"),
+                "title_en": t.front.get("title_en"),
+                "purpose": t.front.get("purpose"),
+                "document": t.front.get("document"),
+                "md": t.body.lstrip("\n"),
+                "html": render_markdown(t.body, ctx),
+            }
+        )
+    return items
+
+
+def build_english(c: Content) -> list[dict]:
+    return [
+        {**d.data, "id": name} for name, d in sorted(c.english.items()) if isinstance(d.data, dict)
+    ]
+
+
 def build_interview(c: Content, sha: str = "main") -> tuple[list[dict], list[dict], list[dict]]:
     """(questions, meta items, roles items). One question per item, sorted by round then id.
     `meta` holds {id: rounds} and {id: stories}; `roles` holds one {id: roles} item with roles and skills."""
@@ -342,6 +418,9 @@ def build(c: Content, out: Path, sha: str | None = None) -> dict:
         "problems": write_area(out, "problems", problems),
         "datasets": datasets_entry,
         "hub": write_area(out, "hub", [d.data for _, d in sorted(c.tables.items())]),
+        "org": write_area(out, "org", build_org(c, sha)),
+        "templates": write_area(out, "templates", build_templates(c, sha)),
+        "english": write_area(out, "english", build_english(c)),
         "interview": write_area(out, "interview", iv_questions),
         "interview-meta": write_area(out, "interview-meta", iv_meta),
         "roles": write_area(out, "roles", iv_roles),

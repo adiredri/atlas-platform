@@ -13,7 +13,8 @@ aliases:
 short: המרת טקסט או תמונה לוקטור מספרים כך שפריטים דומים במשמעות יהיו קרובים זה לזה. הבסיס לחיפוש סמנטי
   ול-RAG.
 long: null
-lessons: []
+lessons:
+- m16-l3
 see:
 - vector-database
 - rag

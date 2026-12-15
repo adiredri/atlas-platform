@@ -1,0 +1,29 @@
+id: backlog-refinement
+en: Backlog refinement
+he: ליטוש backlog
+purpose: הבהרת סיפורים, פירוק ואומדן לפני שנכנסים לספרינט.
+participants: הצוות, ה-PM
+minutes: 45 עד 60 דק'
+bring:
+- סיפורים עם תיאור קצר וקריטריוני קבלה.
+- שאלות פתוחות על נתונים.
+- תלויות ידועות.
+how_to_run:
+- עוברים סיפור אחד בכל פעם.
+- 'שואלים: מה הערך, מי הצרכן, מה אפשר לוותר.'
+- מאמדים כטווח או בגודל חולצה, לא במספר מדויק.
+- רושמים שאלות פתוחות עם בעלים.
+phrases:
+- phrase: What does done look like for this story?
+  he: איך נראה "גמור" לסיפור הזה?
+- phrase: Who is the consumer?
+  he: מי הצרכן?
+- phrase: Can we break this down?
+  he: אפשר לפרק את זה?
+- phrase: I need more information on the source data.
+  he: אני צריך עוד מידע על נתוני המקור.
+pitfalls:
+- סיפורים שנכנסים לספרינט בלי הגדרה ברורה.
+- אומדן מדויק מדי שיוצר ציפייה שאי אפשר לעמוד בה.
+data_angle: 'שואלים על הנתונים: האם המקור קיים, מי הבעלים, איזו איכות, ומה קורה כשיש חוסרים.'
+status: ready

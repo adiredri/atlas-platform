@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "org-role.schema.json",
+  "title": "Org map role card (course/org/roles/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "division",
+    "en",
+    "he",
+    "summary",
+    "day",
+    "tools",
+    "works_with",
+    "data_meets",
+    "conflicts",
+    "questions",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/termId"
+    },
+    "division": {
+      "description": "id from course/org/divisions.yaml",
+      "$ref": "common.schema.json#/$defs/termId"
+    },
+    "en": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+    "he": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "summary": {
+      "description": "One or two sentences: what the role is accountable for.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "day": {
+      "description": "A day at work, 3 to 6 short items.",
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      },
+      "maxItems": 6
+    },
+    "tools": {
+      "description": "Tools the role uses (proper names, Latin).",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/nonEmptyString"
+      }
+    },
+    "works_with": {
+      "description": "Role ids this role works with (each must exist).",
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/termId"
+      }
+    },
+    "data_meets": {
+      "description": "How and when the data team meets this role.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "conflicts": {
+      "description": "Typical friction with the data team.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      },
+      "maxItems": 4
+    },
+    "questions": {
+      "description": "Interview questions about working with this role.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "q",
+          "hint"
+        ],
+        "properties": {
+          "q": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          },
+          "hint": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          }
+        }
+      },
+      "maxItems": 3
+    },
+    "term": {
+      "description": "Glossary term id of this role (kind: role), when it has one.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "insurance": {
+      "description": "Optional: what the role looks like in an insurance company.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "repo_hint": {
+      "description": "Optional: where this role shows up in the project.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "draft"
+      ]
+    }
+  }
+}

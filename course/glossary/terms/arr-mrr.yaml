@@ -1,0 +1,19 @@
+id: arr-mrr
+en: ARR / MRR
+he: הכנסה שנתית וחודשית חוזרת
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- ARR
+- MRR
+short: סכום ההכנסות החוזרות ממנויים. המדד המרכזי של חברות SaaS.
+long: null
+lessons:
+- m40-l4
+see: []
+in_project: false
+used_by_site: false
+status: stub

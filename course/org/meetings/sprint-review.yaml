@@ -1,0 +1,29 @@
+id: sprint-review
+en: Sprint review / demo
+he: סקירת ספרינט והדגמה
+purpose: הצגת התוצרים לבעלי עניין וקבלת משוב.
+participants: הצוות, בעלי עניין
+minutes: 30 עד 45 דק'
+bring:
+- הדגמה חיה על נתונים אמיתיים.
+- 'מדד הצלחה: מה השתנה לעסק.'
+- רשימת דברים שלא הושלמו ולמה.
+how_to_run:
+- מדגימים מה שעובד ולא שקופיות.
+- מתחילים מהבעיה העסקית, ורק אחרי כן מראים.
+- אוספים משוב ורושמים אותו.
+- אומרים בכנות מה לא נכנס.
+phrases:
+- phrase: Here is what changed for the business.
+  he: זה מה ששונה עבור העסק.
+- phrase: Let me show you the new report.
+  he: תנו לי להראות לכם את הדוח החדש.
+- phrase: We did not finish X, and here is why.
+  he: לא סיימנו את X, והנה הסיבה.
+- phrase: I'd love your feedback on this.
+  he: אשמח למשוב שלכם על זה.
+pitfalls:
+- הדגמה טכנית מדי למי שלא צריך לדעת איך זה עובד.
+- הסתרת דברים שלא הושלמו.
+data_angle: מראים את הטבלה או הדוח עם נתונים אמיתיים, ומספרים מה אפשר לסמוך עליו ומה עוד לא.
+status: ready

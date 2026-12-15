@@ -1,0 +1,17 @@
+id: enterprise
+en: enterprise
+he: ארגון גדול ובוגר
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: חברה גדולה עם תהליכים, רגולציה ומערכות ותיקות. הדאטה שם צריך ממשל וציות.
+long: null
+lessons:
+- m40-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

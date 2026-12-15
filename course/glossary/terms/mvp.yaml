@@ -10,7 +10,8 @@ aliases:
 - minimum viable product
 short: הגרסה הקטנה ביותר של מוצר שמספיקה כדי ללמוד אם הרעיון עובד אצל משתמשים אמיתיים.
 long: null
-lessons: []
+lessons:
+- m40-l5
 see:
 - roadmap
 - prioritization

@@ -11,7 +11,8 @@ aliases:
 - בקלוג
 short: הרשימה המסודרת של כל מה שרוצים לעשות, מהחשוב אל הפחות חשוב. מתעדכנת כל הזמן.
 long: null
-lessons: []
+lessons:
+- m41-l4
 see:
 - product-owner
 - prioritization

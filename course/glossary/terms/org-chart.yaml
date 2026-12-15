@@ -11,7 +11,8 @@ aliases:
 - מבנה ארגוני
 short: תרשים של היררכיית התפקידים והדיווח. מראה מי מדווח למי, ועוזר להבין למי פונים בכל נושא.
 long: null
-lessons: []
+lessons:
+- m40-l1
 see:
 - reporting-line
 - matrix-organization

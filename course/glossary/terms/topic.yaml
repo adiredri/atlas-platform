@@ -10,7 +10,8 @@ aliases:
 - kafka topic
 short: ערוץ בעל שם שאליו נכתבות הודעות ומתוכו נקראות, למשל payment-events. ב-Kafka הוא מחולק למחיצות.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - message-broker
 - partition-key

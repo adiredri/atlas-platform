@@ -14,7 +14,8 @@ aliases:
 short: מקום שבו נשמרות הודעות שלא ניתן היה לעבד, כדי לבדוק אותן אחר כך ולא לעצור את הזרם. המקבילה בפרויקט
   היא quarantine.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - quarantine
 - stream-processing

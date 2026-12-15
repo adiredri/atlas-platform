@@ -13,7 +13,8 @@ aliases:
 - תחקיר אירוע
 short: 'מסמך שנכתב אחרי תקלה: מה קרה, למה, מה למדנו ומה משנים. ללא האשמה של אדם, כדי שאנשים ידווחו בכנות.'
 long: null
-lessons: []
+lessons:
+- m42-l4
 see:
 - root-cause-analysis
 - runbook

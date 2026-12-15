@@ -9,7 +9,8 @@ tier: 1
 icon: null
 aliases: []
 short: תהליך של הבהרת דרישות, הערכת קיבולת, זרימת נתונים, מקרי קצה וחלופות עם מחיר. שיחה על החלטות, לא ציור של קוביות.
-lessons: []
+lessons:
+- m15-l5
 see:
 - adr
 - capacity-estimation

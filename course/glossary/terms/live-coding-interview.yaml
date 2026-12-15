@@ -8,7 +8,8 @@ tier: 1
 icon: null
 aliases: []
 short: סבב ראיון שבו פותרים בעיה בזמן אמת, בדרך כלל SQL או Python. נבדקים התהליך, מקרי הקצה והתקשורת, לא רק התשובה.
-lessons: []
+lessons:
+- m17-l3
 see:
 - behavioral-interview
 status: stub

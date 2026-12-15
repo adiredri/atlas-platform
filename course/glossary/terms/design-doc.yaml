@@ -12,7 +12,8 @@ aliases:
 - rfc
 short: 'מסמך שמתאר פתרון טכני לפני שבונים: הבעיה, חלופות, ההחלטה והסיכונים. הבסיס לדיון בצוות ול-ADR.'
 long: null
-lessons: []
+lessons:
+- m42-l1
 see:
 - adr
 - prd

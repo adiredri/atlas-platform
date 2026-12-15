@@ -1,0 +1,17 @@
+id: incident
+en: incident
+he: אירוע תקלה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: אירוע שפוגע בשירות או בנתונים ודורש טיפול מיידי. מסווגים לפי חומרה ותמיד מסתיימים בתחקיר.
+long: null
+lessons:
+- m41-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

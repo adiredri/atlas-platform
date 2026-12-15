@@ -1,0 +1,38 @@
+lesson: m44-l1
+questions:
+- id: q1
+  q: איזה משפט הוא עדכון טוב בסטנד-אפ?
+  options:
+  - text: I did stuff.
+    correct: false
+    explain: מעורפל ולא נותן מידע.
+  - text: Yesterday I fixed the retry for the FX task, and today I'll add a test.
+    correct: true
+    explain: נכון. פעולה קונקרטית, ותוכנית להיום.
+  - text: Everything is fine.
+    correct: false
+    explain: לא אומר מה נעשה ומה הצפוי.
+- id: q2
+  q: מה אומרים כשלא שמעתם מה שנאמר?
+  options:
+  - text: Nothing, and guess.
+    correct: false
+    explain: ניחוש יוצר טעויות.
+  - text: Sorry, could you repeat that last part?
+    correct: true
+    explain: נכון. נימוסי, ומונע אי הבנה.
+  - text: What?
+    correct: false
+    explain: קצר מדי וחסר נימוס.
+- id: q3
+  q: איזה ביטוי מציין חסם?
+  options:
+  - text: I'm blocked by...
+    correct: true
+    explain: נכון. אומר מה עוצר, ומאפשר לאחרים לעזור.
+  - text: I'm free from...
+    correct: false
+    explain: אין לזה משמעות כזו.
+  - text: I'm done with...
+    correct: false
+    explain: זה אומר שהסתיים, לא חסם.

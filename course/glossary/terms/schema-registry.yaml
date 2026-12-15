@@ -12,7 +12,8 @@ aliases:
 - schema_registry
 short: שירות מרכזי ששומר גרסאות של סכמות להודעות, כך שיצרנים וצרכנים מסכימים על המבנה ובודקים תאימות.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - apache-avro
 - apache-kafka

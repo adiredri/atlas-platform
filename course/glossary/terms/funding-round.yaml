@@ -1,0 +1,20 @@
+id: funding-round
+en: funding round
+he: סבב גיוס הון
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- Seed
+- Series A
+- Series B
+short: הזרמת כסף מהמשקיעים בתמורה למניות. סבבים נקראים Seed ואחר כך Series A, B ו-C.
+long: null
+lessons:
+- m40-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

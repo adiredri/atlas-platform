@@ -1,0 +1,29 @@
+id: one-on-one
+en: '1:1'
+he: שיחה אישית (1:1)
+purpose: שיחה בין מנהל לעובד, או בין עמיתים, על חסמים, פיתוח וקריירה.
+participants: שניים
+minutes: 30 דק'
+bring:
+- נושאים לשיחה, רשומים מראש.
+- משוב על דברים ספציפיים.
+- שאלות על קריירה ולמידה.
+how_to_run:
+- הפגישה היא של העובד, והוא קובע את סדר היום.
+- שואלים על חסמים לפני שמדברים על משימות.
+- נותנים משוב ספציפי ובזמן.
+- רושמים סיכום והחלטות.
+phrases:
+- phrase: I'd like feedback on how I handled the incident.
+  he: אשמח למשוב על האופן שבו טיפלתי באירוע.
+- phrase: What is blocking you right now?
+  he: מה חוסם אותך עכשיו?
+- phrase: Where do you want to grow?
+  he: איפה אתה רוצה לצמוח?
+- phrase: Can we agree on next steps?
+  he: אפשר להסכים על הצעדים הבאים?
+pitfalls:
+- לדלג על הפגישה בגלל עומס.
+- להפוך אותה לדוח סטטוס.
+data_angle: 'מנהל דאטה משתמש בה גם לתכנון כוננות והכשרה: מי יודע לטפל במה.'
+status: ready

@@ -1,0 +1,16 @@
+id: controller
+en: Controller
+he: חשב/ת (Controller)
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: אחראי על ספרים, סגירת חודש, דיווח כספי ובקרות פנימיות.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

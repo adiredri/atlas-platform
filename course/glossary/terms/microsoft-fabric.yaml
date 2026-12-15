@@ -13,7 +13,8 @@ aliases:
 - microsoft_fabric
 short: פלטפורמת SaaS של Microsoft שמאחדת Lakehouse, מחסן, Data Factory ו-Power BI.
 long: library/microsoft-fabric.md
-lessons: []
+lessons:
+- m15-l3
 see:
 - power-bi
 - azure-data-factory

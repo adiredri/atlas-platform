@@ -1,0 +1,31 @@
+id: infosec-analyst
+division: it
+en: InfoSec Analyst
+he: אנליסט/ית אבטחת מידע
+summary: מנטר אירועי אבטחה, בודק התראות ומגיב לאירועים.
+day:
+- מעקב התראות.
+- חקירת אירועים.
+- סריקות חולשות.
+- עדכון נהלים.
+tools:
+- SIEM
+- EDR
+- Splunk
+- Wireshark
+works_with:
+- ciso
+- security-engineer
+- it-manager
+- helpdesk
+data_meets: הוא צרכן של לוגים מהפלטפורמה, והלוג שלה חייב להיות שלם ובזמן. לפעמים מבקש גישה לנתוני ביקורת.
+conflicts:
+- לוגים שאינם מגיעים ל-SIEM.
+- התראות רבות מדי.
+questions:
+- q: אילו לוגים של פלטפורמת דאטה חשובים לאבטחה?
+  hint: גישה לנתונים, שינויי הרשאות וכניסות.
+- q: איך מפחיתים רעש בהתראות?
+  hint: כללים מדויקים ותעדוף לפי סיכון.
+status: ready
+term: infosec-analyst

@@ -10,7 +10,8 @@ aliases:
 - kafka offset
 short: מספר שמסמן מיקום של הודעה בתוך מחיצה. הצרכן שומר את ה-offset האחרון שעיבד, וכך יודע מאיפה להמשיך.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - checkpoint
 - consumer-group

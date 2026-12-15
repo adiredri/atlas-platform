@@ -8,7 +8,8 @@ tier: 1
 icon: null
 aliases: []
 short: הפתרון הפשוט, לרוב כלל עסקי קיים, שמודל חייב לנצח כדי להצדיק את הסיבוך.
-lessons: []
+lessons:
+- m16-l4
 see:
 - precision-recall
 status: stub

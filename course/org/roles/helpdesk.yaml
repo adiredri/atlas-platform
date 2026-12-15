@@ -1,0 +1,29 @@
+id: helpdesk
+division: it
+en: Helpdesk
+he: מוקד תמיכה פנימי
+summary: 'מטפל בפניות עובדים: חשבונות, סיסמאות, התקנות ותקלות.'
+day:
+- טיפול בפניות.
+- איפוס סיסמאות.
+- התקנת תוכנות.
+- העברת תקלות לטיפול גבוה.
+tools:
+- ServiceNow
+- Jira Service Management
+- Microsoft 365
+works_with:
+- it-manager
+- infosec-analyst
+- data-analyst
+data_meets: מקור לנתוני פניות שניתן לנתח, ומקום ראשון שבו עובדים מבקשים גישה לדוחות.
+conflicts:
+- בקשות גישה שאין להן בעלים.
+- פניות בלי קטגוריה ברורה.
+questions:
+- q: איך מנתחים נתוני פניות?
+  hint: קטגוריות אחידות, זמני טיפול והיסטוריה.
+- q: מה עושים כשעובד לא מוצא דוח?
+  hint: קטלוג עם חיפוש ובעלים לכל דוח.
+status: ready
+term: helpdesk

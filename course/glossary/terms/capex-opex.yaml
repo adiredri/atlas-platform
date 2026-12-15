@@ -12,7 +12,8 @@ aliases:
 - opex
 short: CapEx היא השקעה ברכוש לאורך שנים, כמו שרתים. OpEx היא הוצאה שוטפת, כמו מנוי ענן. מעבר לענן מעביר מ-CapEx ל-OpEx.
 long: null
-lessons: []
+lessons:
+- m43-l4
 see:
 - budget
 - cloud-computing

@@ -11,7 +11,8 @@ aliases:
 short: מצב שבו הצרכן איטי מהיצרן, והמערכת צריכה להאט את המקור או לאגור. עיצוב נכון מונע קריסה או אובדן
   נתונים.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - stream-processing
 - throughput

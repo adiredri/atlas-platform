@@ -1,0 +1,18 @@
+id: qbr
+en: QBR
+he: סקירה עסקית רבעונית
+kind: term
+domains:
+- business
+tier: 3
+icon: null
+aliases:
+- quarterly business review
+short: סקירה של תוצאות הרבעון מול יעדים ותכנית לרבעון הבא.
+long: null
+lessons:
+- m41-l6
+see: []
+in_project: false
+used_by_site: false
+status: stub

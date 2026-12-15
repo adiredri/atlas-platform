@@ -1,0 +1,16 @@
+id: infosec-analyst
+en: InfoSec Analyst
+he: אנליסט/ית אבטחת מידע
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: מנטר אירועי אבטחה, בודק התראות ומגיב לאירועים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

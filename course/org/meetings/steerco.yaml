@@ -1,0 +1,31 @@
+id: steerco
+en: SteerCo
+he: ועדת היגוי
+purpose: 'החלטות ותקציב ברמת הנהלה: סטטוס, סיכונים והחלטות שנדרשות.'
+participants: הנהלה, מנהל הפרויקט
+minutes: 45 דק'
+bring:
+- סטטוס בעמוד אחד.
+- שלושת הסיכונים הגדולים.
+- החלטה אחת או שתיים שנדרשות.
+how_to_run:
+- מתחילים מהחלטה שנדרשת, לא מסטטוס.
+- נשארים בעמוד אחד.
+- מציגים אפשרויות והמלצה.
+- מסכמים החלטות בכתב מיד אחרי.
+phrases:
+- phrase: We need a decision on X by Friday.
+  he: אנחנו צריכים החלטה על X עד יום שישי.
+- phrase: We are amber on schedule.
+  he: אנחנו בצהוב בלוח הזמנים.
+- phrase: My recommendation is option B.
+  he: ההמלצה שלי היא אפשרות ב'.
+- phrase: If we do nothing, the risk grows.
+  he: אם לא נעשה כלום, הסיכון גדל.
+pitfalls:
+- סטטוס ארוך בלי החלטה.
+- הפתעות שהנהלה שומעת לראשונה בישיבה.
+data_angle: מציגים מדדים שמעידים על התקדמות, כמו אחוז מקורות שנקלטו, ולא רק אחוז משימות.
+documents:
+- status-report
+status: ready

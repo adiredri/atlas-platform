@@ -1,0 +1,18 @@
+id: rice-scoring
+en: RICE scoring
+he: ניקוד RICE
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- RICE
+short: 'שיטת תעדוף: (Reach כפול Impact כפול Confidence) לחלק ל-Effort. מדד גס, אבל מחייב להסביר כל מרכיב.'
+long: null
+lessons:
+- m43-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

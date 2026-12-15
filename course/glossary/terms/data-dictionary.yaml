@@ -12,7 +12,8 @@ aliases:
 - מילון מונחים עסקי
 short: 'תיעוד של כל טבלה ועמודה: שם, משמעות, סוג, בעלים ומקור. בלעדיו כל אחד מנחש.'
 long: null
-lessons: []
+lessons:
+- m42-l1
 see:
 - metadata-management
 - catalog

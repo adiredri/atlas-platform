@@ -1,0 +1,18 @@
+id: nrr
+en: NRR
+he: הכנסה נטו מלקוחות קיימים
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- net revenue retention
+short: 'Net Revenue Retention: כמה הכנסה מלקוחות שהיו לפני שנה, אחרי נטישה והרחבות.'
+long: null
+lessons:
+- m40-l4
+see: []
+in_project: false
+used_by_site: false
+status: stub

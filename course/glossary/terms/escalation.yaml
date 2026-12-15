@@ -1,0 +1,17 @@
+id: escalation
+en: escalation
+he: הסלמה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: העברת בעיה לגורם בכיר או לצוות אחר כשאי אפשר לפתור אותה ברמה הנוכחית. צריך להגדיר מראש מתי ולמי.
+long: null
+lessons:
+- m41-l6
+see: []
+in_project: false
+used_by_site: false
+status: stub

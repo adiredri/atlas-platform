@@ -1,0 +1,19 @@
+id: dora-metrics
+en: DORA metrics
+he: מדדי DORA
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- four keys
+- DORA
+short: 'מדדים שמודדים ביצועי מסירת תוכנה: תדירות פריסה, זמן עד שחרור, שיעור כשלים בשינויים, זמן התאוששות מפריסה כושלת, ושיעור עבודה חוזרת.'
+long: null
+lessons:
+- m41-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

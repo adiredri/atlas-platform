@@ -1,0 +1,31 @@
+id: engineering-manager
+division: rnd
+en: Engineering Manager
+he: מנהל/ת הנדסה
+summary: 'מנהל אנשים וביצוע: גיוס, 1:1, תכנון sprint, איכות ותהליכים. פחות קוד, יותר הסרת חסמים.'
+day:
+- 1:1 עם חברי הצוות.
+- sprint planning וישיבות עם ה-PM.
+- ביצוע performance review.
+- טיפול בתקלות ובהסלמות.
+tools:
+- Jira
+- GitHub
+- Slack
+- גיליון תקציב
+works_with:
+- product-manager
+- cto
+- tech-lead
+- hr-talent
+data_meets: הדאטה נפגש איתו כשצוות הנדסה משנה שירות או סכמה. הוא זה שמתעדף את העבודה של צוות המקור.
+conflicts:
+- שינוי סכמה שנדחה כי ל-backend יש תעדוף אחר.
+- שאלה "למה הדאטה לא מוכן" כשהמקור לא עבר שינוי.
+questions:
+- q: איך משיגים שיתוף פעולה מצוות הנדסה שיש לו תעדוף אחר?
+  hint: להסביר את המחיר העסקי, להציע data contract ולהגיע להסכמה על תהליך.
+- q: איך בונים יחסי עבודה עם צוותי המקור?
+  hint: בעלות ברורה על המקור והודעה מראש על שינויים.
+status: ready
+term: engineering-manager

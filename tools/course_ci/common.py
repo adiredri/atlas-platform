@@ -124,6 +124,15 @@ class Content:
     problems: dict[str, Doc] = field(default_factory=dict)
     datasets: dict[str, Doc] = field(default_factory=dict)
     tables: dict[str, Doc] = field(default_factory=dict)
+    # organisation, business and English content (WS-O): course/org, course/templates, course/english
+    org_divisions: Doc | None = None
+    org_journey: Doc | None = None
+    org_people: Doc | None = None
+    org_roles: dict[str, Doc] = field(default_factory=dict)
+    org_meetings: dict[str, Doc] = field(default_factory=dict)
+    org_documents: dict[str, Doc] = field(default_factory=dict)
+    templates: dict[str, LessonDoc] = field(default_factory=dict)  # front matter + Markdown body
+    english: dict[str, Doc] = field(default_factory=dict)  # file stem -> doc
     roles_doc: Doc | None = None  # course/roles/roles.yaml
     rounds_doc: Doc | None = None  # course/interview/rounds.yaml
     stories_doc: Doc | None = None  # course/interview/stories.yaml
@@ -169,6 +178,7 @@ class Content:
         self._load_problems()
         self._load_datasets()
         self._load_tables()
+        self._load_org()
         self._load_interview_and_roles()
         return self
 
@@ -277,6 +287,49 @@ class Content:
                 continue
             tid = str(data.get("id", tf.stem)) if isinstance(data, dict) else tf.stem
             self.tables[tid] = Doc(tf, data)
+
+    def _load_org(self) -> None:
+        odir = self.root / "org"
+        for name, attr in (
+            ("divisions", "org_divisions"),
+            ("journey", "org_journey"),
+            ("people", "org_people"),
+        ):
+            f = odir / f"{name}.yaml"
+            if f.is_file():
+                data = self._read_yaml(f, "load")
+                if data is not None:
+                    setattr(self, attr, Doc(f, data))
+        for sub, store in (
+            ("roles", self.org_roles),
+            ("meetings", self.org_meetings),
+            ("documents", self.org_documents),
+        ):
+            for f in sorted((odir / sub).glob("*.y*ml")) if (odir / sub).is_dir() else []:
+                data = self._read_yaml(f, "load")
+                if data is None:
+                    continue
+                oid = str(data.get("id", f.stem)) if isinstance(data, dict) else f.stem
+                if oid in store:
+                    self.error("load", f, f"duplicate {sub[:-1]} id {oid}")
+                    continue
+                store[oid] = Doc(f, data)
+        tdir = self.root / "templates"
+        for f in sorted(tdir.glob("*.md")) if tdir.is_dir() else []:
+            try:
+                front, body, line = split_front_matter(f.read_text(encoding="utf8"))
+            except yaml.YAMLError as e:
+                self.error("load", f, f"invalid front matter YAML: {str(e).splitlines()[0]}")
+                continue
+            if not isinstance(front, dict):
+                self.error("load", f, "template has no YAML front matter (--- ... ---)")
+                continue
+            self.templates[str(front.get("id", f.stem))] = LessonDoc(f, front, body, line)
+        edir = self.root / "english"
+        for f in sorted(edir.glob("*.y*ml")) if edir.is_dir() else []:
+            data = self._read_yaml(f, "load")
+            if data is not None:
+                self.english[f.stem] = Doc(f, data)
 
     def _load_interview_and_roles(self) -> None:
         rf = self.root / "roles" / "roles.yaml"

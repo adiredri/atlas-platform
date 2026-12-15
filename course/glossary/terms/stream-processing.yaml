@@ -14,7 +14,8 @@ aliases:
 - stream_processing
 short: עיבוד אירועים תוך כדי שהם מגיעים, בהשהיה של שניות או פחות, במקום לחכות לקבוצה שלמה.
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - batch-processing
 - apache-kafka

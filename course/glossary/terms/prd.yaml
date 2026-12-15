@@ -10,7 +10,8 @@ aliases:
 - product requirements document
 short: 'מסמך שמתאר מה בונים ולמה: הבעיה, המשתמשים, הדרישות והמדדים. בלי הפרטים הטכניים של איך.'
 long: null
-lessons: []
+lessons:
+- m42-l1
 see:
 - design-doc
 - user-story

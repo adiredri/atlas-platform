@@ -11,7 +11,8 @@ aliases:
 - החזר השקעה
 short: היחס בין הרווח מהשקעה לעלותה. מהנדס נתונים שמבקש תקציב צריך לנסח את ההשקעה במונחים כאלה.
 long: null
-lessons: []
+lessons:
+- m43-l4
 see:
 - business-case
 - tco

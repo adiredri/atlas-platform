@@ -9,7 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: עיקרון ב-data mesh. האחריות על נתונים אנליטיים עוברת לצוותים העסקיים שמכירים אותם, ולא לצוות מרכזי.
-lessons: []
+lessons:
+- m15-l2
 see:
 - data-mesh
 - data-product

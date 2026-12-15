@@ -12,7 +12,8 @@ aliases:
 - kafka_connect
 short: רכיב שמעביר נתונים בין Kafka למערכות אחרות בלי קוד, כולל CDC ממסדי נתונים (Debezium).
 long: null
-lessons: []
+lessons:
+- m14-l3
 see:
 - apache-kafka
 - debezium

@@ -1,0 +1,18 @@
+id: sla-doc
+en: SLA / SLO document
+he: מסמך התחייבות שירות
+what: מגדיר מדדים ויעדים של איכות שירות, ומה קורה כשלא עומדים בהם.
+author: בעל המוצר
+contents:
+- מדד (SLI) ויעד (SLO).
+- דרך מדידה.
+- מה נכלל ומה לא.
+- פיצוי או הסלמה.
+when: לפני שמבטיחים לצרכן
+mistakes:
+- התחייבות שאי אפשר למדוד.
+- יעד גבוה מכפי שאפשר לתחזק.
+repo_ref:
+  path: src/commissions_pipeline/contracts/commission_transactions.yaml
+  symbol: freshness_sla_hours
+status: ready

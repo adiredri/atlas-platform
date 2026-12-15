@@ -1,0 +1,17 @@
+id: decision-log
+en: decision log
+he: יומן החלטות
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: רשימה של החלטות שהתקבלו, מתי, על ידי מי ולמה. מונע לחזור לאותו ויכוח כמה פעמים.
+long: null
+lessons:
+- m42-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

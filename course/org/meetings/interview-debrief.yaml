@@ -1,0 +1,29 @@
+id: interview-debrief
+en: Interview loop / debrief
+he: סבב ראיונות וסיכום
+purpose: 'לאחר ראיונות מועמד: איסוף איתותים והחלטה.'
+participants: המראיינים ומנהל הגיוס
+minutes: 45 דק' ראיון ועוד 30 דק' סיכום
+bring:
+- מחוון ציונים מוסכם.
+- הערות לפי קריטריונים.
+- דוגמאות להתנהגות.
+how_to_run:
+- כותבים הערות לפני שמשוחחים.
+- מדברים לפי קריטריונים ולא לפי רושם כללי.
+- מפרידים עובדות מדעות.
+- מסיימים בהחלטה ובנימוק.
+phrases:
+- phrase: My signal on system design was strong.
+  he: האיתות שלי על תכנון מערכות היה חזק.
+- phrase: I have a concern about ownership.
+  he: יש לי חשש לגבי לקיחת אחריות.
+- phrase: The candidate gave a concrete example.
+  he: המועמד נתן דוגמה קונקרטית.
+- phrase: I would hire with reservations.
+  he: הייתי מגייס עם הסתייגויות.
+pitfalls:
+- החלטה לפי כימיה.
+- להשפיע על הדעה של אחרים לפני שהם כתבו.
+data_angle: 'ראש דאטה מגדיר מחוון לתפקידי דאטה: SQL, מידול, ארכיטקטורה ותקשורת.'
+status: ready

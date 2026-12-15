@@ -1,0 +1,17 @@
+id: active-listening
+en: active listening
+he: הקשבה פעילה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: חזרה על מה ששמעת בניסוח שלך, ושאלות הבהרה. בשיחה בשפה שנייה היא מונעת אי הבנות.
+long: null
+lessons:
+- m44-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

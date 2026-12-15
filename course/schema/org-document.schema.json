@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "org-document.schema.json",
+  "title": "Document type (course/org/documents/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "en",
+    "he",
+    "what",
+    "author",
+    "contents",
+    "when",
+    "mistakes",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/termId"
+    },
+    "en": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+    "he": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "what": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "author": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "contents": {
+      "description": "What goes into it.",
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      },
+      "maxItems": 8
+    },
+    "when": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "mistakes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      },
+      "maxItems": 4
+    },
+    "template": {
+      "description": "Template id in course/templates/, or null.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "repo_ref": {
+      "$ref": "common.schema.json#/$defs/codeRef",
+      "description": "Optional: the repo file that is a real example of this document."
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "draft"
+      ]
+    }
+  }
+}

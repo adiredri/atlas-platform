@@ -1,0 +1,34 @@
+id: data-product-manager
+division: product
+en: Data Product Manager
+he: מנהל/ת מוצר דאטה
+summary: 'מנהל מוצרי דאטה כמו מוצר: טבלאות, דשבורדים, API ומודלים. מגדיר מי הצרכנים, מה ה-SLA ואיך מודדים אימוץ.'
+day:
+- ראיונות עם צרכני דאטה.
+- כתיבת PRD ו-spec למוצר דאטה.
+- תעדוף backlog ותיאום שחרורים.
+- מדידת אימוץ ואיסוף משוב.
+tools:
+- Jira
+- Confluence
+- Amplitude
+- קטלוג נתונים
+- BI
+works_with:
+- head-of-data
+- data-architect
+- data-engineer
+- data-analyst
+- product-manager
+data_meets: הוא הגשר היומיומי בין הצרכנים לצוות הדאטה. בצוותים בוגרים הוא זה שמחליט מה נכנס ל-backlog של הדאטה.
+conflicts:
+- צרכנים שמבקשים כל דבר, והצוות נהפך לשירות בקשות.
+- SLA שמובטח לפני שיש בעלים וניטור.
+questions:
+- q: מה ההבדל בין פרויקט דאטה למוצר דאטה?
+  hint: למוצר יש צרכנים, בעלים, גרסאות, SLA ותהליך הוצאה משירות.
+- q: איך מודדים אם טבלת Gold מצליחה?
+  hint: צרכנים פעילים, שאילתות, זמן מענה ואמון.
+repo_hint: 'טבלאות ה-Gold בפרויקט הן מוצרים: לכל אחת צרכנים, grain והגדרה.'
+status: ready
+term: data-product-manager

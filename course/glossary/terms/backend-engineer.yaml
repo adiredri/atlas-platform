@@ -1,0 +1,16 @@
+id: backend-engineer
+en: Backend Engineer
+he: מפתח/ת Backend
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: בונה שירותים ומסדי נתונים תפעוליים.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

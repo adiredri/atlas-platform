@@ -1,0 +1,33 @@
+id: devops-sre
+division: rnd
+en: DevOps / SRE
+he: מהנדס/ת תשתיות ואמינות
+summary: אחראי על CI/CD, ניטור, אמינות ו-on-call. מגדיר SLO ומוביל postmortems.
+day:
+- ניטור והתראות.
+- שיפור pipeline פריסה.
+- טיפול בתקלות.
+- תכנון קיבולת ו-Terraform.
+tools:
+- Terraform
+- Kubernetes
+- Datadog
+- GitHub Actions
+- Grafana
+works_with:
+- cto
+- platform-engineer
+- backend-engineer
+- security-engineer
+data_meets: הדאטה שותף איתו בתשתית, ב-CI/CD ובהתראות. בארגונים קטנים אותו אדם עושה גם מה שעושה Platform Engineer.
+conflicts:
+- התראות רועשות שמולידות עייפות מהתראות.
+- אחריות לא ברורה על תקלה בין תשתית לדאטה.
+questions:
+- q: איך מגדירים SLO לצינור נתונים?
+  hint: לבחור מדד שמשקף חוויית צרכן, כמו טריות, ולקבוע יעד ריאלי.
+- q: איך מנהלים תקלה בצינור בלילה?
+  hint: התראה אחת, runbook, הסלמה ברורה ו-postmortem ללא האשמה.
+repo_hint: 'בפרויקט: `.github/workflows/ci.yml` ו-Terraform תחת `infra/terraform`.'
+status: ready
+term: devops-sre

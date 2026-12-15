@@ -12,7 +12,8 @@ aliases:
 - label leakage
 short: כשמידע מהעתיד או מהתשובה עצמה חדר לנתוני האימון, והמודל נראה מצוין באימון וגרוע בייצור.
 long: null
-lessons: []
+lessons:
+- m16-l1
 see:
 - train-test-split
 - point-in-time

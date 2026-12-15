@@ -88,6 +88,23 @@
         "real_fix": { "description": "Optional: path#symbol of the real fix in the repo, when the bug really happened.", "type": "string" }
       }
     },
+    "english": {
+      "description": "Optional English corner (spec #english): up to eight professional phrases from the lesson's topic, each with its Hebrew meaning and an example sentence, ideally from this project. The site shows them at the end of the lesson and feeds them to the spaced-repetition queue.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phrase", "he", "example"],
+        "properties": {
+          "phrase": { "description": "The English phrase, e.g. 'root cause'.", "type": "string", "minLength": 2, "pattern": "^[^\\u05D0-\\u05EA]+$" },
+          "he": { "description": "What it means, in Hebrew.", "$ref": "common.schema.json#/$defs/hebrewText" },
+          "example": { "description": "An English example sentence, in context.", "type": "string", "minLength": 8, "pattern": "^[^\\u05D0-\\u05EA]+$" },
+          "repo_ref": { "description": "Optional path#symbol of the repo place the example is about.", "type": "string", "pattern": "^[^#\\s]+#[^\\s]+$" }
+        }
+      }
+    },
     "verified": {
       "description": "Date every claim about an external tool (version, feature, default) was checked by web search.",
       "$ref": "common.schema.json#/$defs/date"

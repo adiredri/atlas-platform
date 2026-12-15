@@ -1,0 +1,17 @@
+id: moscow
+en: MoSCoW
+he: תעדוף MoSCoW
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: חלוקה של דרישות ל-Must, Should, Could ו-Won't (this time). מתאימה לקביעת תכולה לגרסה.
+long: null
+lessons:
+- m43-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

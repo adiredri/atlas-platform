@@ -12,7 +12,8 @@ aliases:
 - נוהל תפעול
 short: מסמך שמתאר צעד אחר צעד איך מטפלים בתקלה או במשימה חוזרת, כך שגם מי שלא כתב אותו יוכל לפעול.
 long: null
-lessons: []
+lessons:
+- m42-l4
 see:
 - postmortem
 - alerting

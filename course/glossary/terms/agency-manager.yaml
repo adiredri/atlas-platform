@@ -1,0 +1,16 @@
+id: agency-manager
+en: Agency / Distribution Manager
+he: מנהל/ת סוכנויות
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מנהל את הקשר עם סוכני ביטוח וסוכנויות: גיוס, ביצועים ותמריצים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

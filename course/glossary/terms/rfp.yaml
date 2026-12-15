@@ -1,0 +1,18 @@
+id: rfp
+en: RFP
+he: בקשה להצעות
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- request for proposal
+short: מסמך שהארגון שולח לכמה ספקים כדי לקבל הצעות להשוואה לפי אותן דרישות.
+long: null
+lessons:
+- m40-l6
+see: []
+in_project: false
+used_by_site: false
+status: stub

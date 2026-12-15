@@ -1,0 +1,17 @@
+id: register
+en: register
+he: רמת לשון
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: מידת הרשמיות של הניסוח. הודעה לצוות ב-Slack שונה ממייל להנהלה, וגם ההגייה והדקדוק משתנים.
+long: null
+lessons:
+- m44-l2
+see: []
+in_project: false
+used_by_site: false
+status: stub

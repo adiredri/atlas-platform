@@ -8,7 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: 'אחת המחלקות נדירה מאוד, ולכן דיוק כללי מטעה: מודל שלא מתריע אף פעם מקבל ציון גבוה.'
-lessons: []
+lessons:
+- m16-l4
 see:
 - precision-recall
 status: stub

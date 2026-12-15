@@ -8,7 +8,8 @@ tier: 1
 icon: null
 aliases: []
 short: התשובה שרוצים לחזות, למשל האם בשלושת החודשים הבאים הסוכן יעבור את סף הסיכון. מחושבת מחלון אחרי נקודת החיתוך של ה-features.
-lessons: []
+lessons:
+- m16-l1
 see:
 - feature
 - data-leakage

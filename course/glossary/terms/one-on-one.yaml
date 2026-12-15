@@ -11,7 +11,8 @@ aliases:
 - 1on1
 short: פגישה קבועה בין עובד למנהלו, שבה מדברים על התקדמות, חסמים וצמיחה, ולא רק על סטטוס משימות.
 long: null
-lessons: []
+lessons:
+- m41-l6
 see:
 - engineering-manager
 - performance-review

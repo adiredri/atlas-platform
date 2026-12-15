@@ -1,0 +1,17 @@
+id: waterfall
+en: waterfall
+he: מפל
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: 'שיטת עבודה בשלבים עוקבים: דרישות, תכנון, בנייה, בדיקות ושחרור. מתאימה כשהדרישות קבועות וברורות.'
+long: null
+lessons:
+- m41-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

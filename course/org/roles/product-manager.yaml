@@ -1,0 +1,33 @@
+id: product-manager
+division: product
+en: Product Manager
+he: מנהל/ת מוצר
+summary: 'מחליט מה בונים ולמה: חזון, roadmap, תעדוף ומדדי הצלחה למוצר. נמצא בין לקוחות, הנדסה והעסק.'
+day:
+- 'Discovery: שיחות עם לקוחות ולימוד נתונים.'
+- כתיבת PRD ותיאום עם עיצוב והנדסה.
+- grooming וישיבות roadmap.
+- בדיקת מדדים אחרי שחרור.
+tools:
+- Jira
+- Productboard
+- Figma
+- Amplitude
+- SQL בסיסי
+works_with:
+- cpo
+- engineering-manager
+- product-designer
+- data-product-manager
+- data-analyst
+data_meets: מגיע לדאטה כשצריך מדד, ניסוי או ניתוח שימוש. פוגש אנליסטים ומהנדסי אנליטיקה סביב הגדרות והשלכות של אירועי מוצר.
+conflicts:
+- מבקש "דשבורד" בלי להגדיר איזו החלטה הוא אמור לשרת.
+- משנה אירוע באפליקציה בלי להודיע, והדוחות נשברים.
+questions:
+- q: איך מבררים מה הצורך האמיתי מאחורי בקשת דוח?
+  hint: שואלים איזו החלטה תתקבל ומה ישתנה אחרי שיראו את המספר.
+- q: איך מנהלים ציפיות כשהנתונים לא קיימים?
+  hint: discovery קצר על זמינות ואיכות, ואז אומדן כטווח.
+status: ready
+term: product-manager

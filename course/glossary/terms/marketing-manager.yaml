@@ -1,0 +1,16 @@
+id: marketing-manager
+en: Marketing Manager
+he: מנהל/ת שיווק
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'אחראי על קידום המוצר והמותג: קמפיינים, תקציב פרסום ומדידת תוצאות.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

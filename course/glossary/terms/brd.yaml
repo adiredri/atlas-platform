@@ -1,0 +1,18 @@
+id: brd
+en: BRD (business requirements document)
+he: מסמך דרישות עסקיות
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- business requirements document
+short: מסמך שמתאר את הצורך העסקי ואת התועלת הצפויה, בדרך כלל לפני שנקבע פתרון. נפוץ בארגונים גדולים וברגולציה.
+long: null
+lessons:
+- m42-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

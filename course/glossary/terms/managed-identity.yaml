@@ -9,7 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: זהות של משאב בענן שהפלטפורמה מנהלת, בלי סיסמה ובלי מפתח להעתיק. מקצים לה תפקיד על משאבים אחרים.
-lessons: []
+lessons:
+- m15-l3
 see:
 - least-privilege
 - azure-key-vault

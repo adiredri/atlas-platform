@@ -1,0 +1,31 @@
+id: analytics-engineer
+division: data
+en: Analytics Engineer
+he: מהנדס/ת אנליטיקה
+summary: הופך נתונים גולמיים למודלים נקיים ומתועדים בשכבת Gold, שאנליסטים וכלי BI משתמשים בהם.
+day:
+- כתיבת מודלי SQL ובדיקות.
+- תיעוד מדדים והגדרות.
+- ישיבות עם אנליסטים על הגדרות.
+- ביצוע code review לעמיתים.
+tools:
+- dbt
+- SQL
+- Git
+- semantic layer
+works_with:
+- data-engineer
+- data-analyst
+- bi-developer
+- finops
+data_meets: 'הוא הנקודה בה העסק פוגש את המודל: איך מחשבים "עמלה נטו", מי הבעלים של ההגדרה, ואיפה היא כתובה.'
+conflicts:
+- אנליסטים שמחשבים אותו מדד אחרת באקסל.
+- בקשות לשינוי הגדרה אחרי שדוחות כבר פורסמו.
+questions:
+- q: איך מונעים שני מספרים שונים לאותו מדד?
+  hint: הגדרה אחת בשכבה סמנטית, בדיקות והבעלים רשום.
+- q: איך מתעדים מדד?
+  hint: שם, הגדרה מילולית, נוסחה, מקור, בעלים וגרסה.
+term: analytics-engineer
+status: ready

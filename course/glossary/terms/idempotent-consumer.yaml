@@ -9,7 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: צרכן שמזהה אירועים לפי מפתח יציב, וקבלה חוזרת של אותו אירוע לא משנה את התוצאה. כך משיגים אפקט exactly-once מעל מסירה לפחות פעם אחת.
-lessons: []
+lessons:
+- m14-l2
 see:
 - idempotency
 - exactly-once

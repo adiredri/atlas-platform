@@ -1,0 +1,18 @@
+id: sli
+en: SLI
+he: מדד רמת שירות
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- service level indicator
+short: המדד האמיתי שנמדד, למשל שיעור הריצות שהסתיימו בזמן. ה-SLO הוא היעד שלו.
+long: null
+lessons:
+- m41-l3
+see: []
+in_project: false
+used_by_site: false
+status: stub

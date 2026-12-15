@@ -1,0 +1,94 @@
+/* The org tree. Two layouts share one markup: `.org-chart` (top-down boxes with connectors) and `.org-list` (indented rows).
+   Connectors use logical properties only, so the chart is the same mirrored in RTL and LTR. */
+.org-tree,
+.org-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.org-tree li:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.org-tree li:focus-visible > .org-card {
+  box-shadow: var(--ring);
+}
+
+/* ---- top-down chart ---- */
+.org-chart,
+.org-chart ul {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.org-chart ul {
+  padding-block-start: calc(var(--spacing) * 5);
+}
+.org-chart li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block-start: calc(var(--spacing) * 5);
+  padding-inline: calc(var(--spacing) * 1.5);
+}
+.org-chart > li {
+  padding-block-start: 0;
+  padding-inline: 0;
+}
+.org-chart > li::before,
+.org-chart > li::after {
+  display: none;
+}
+.org-chart li::before,
+.org-chart li::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 50%;
+  block-size: calc(var(--spacing) * 5);
+  border-block-start: var(--spacing-hair) solid var(--bd);
+}
+.org-chart li::before {
+  inset-inline-end: 50%;
+}
+.org-chart li::after {
+  inset-inline-start: 50%;
+  border-inline-start: var(--spacing-hair) solid var(--bd);
+}
+.org-chart li:first-child::before,
+.org-chart li:last-child::after {
+  border: 0 none;
+}
+.org-chart li:last-child::before {
+  border-inline-end: var(--spacing-hair) solid var(--bd);
+  border-start-end-radius: var(--radius-sm);
+}
+.org-chart li:first-child::after {
+  border-start-start-radius: var(--radius-sm);
+}
+.org-chart li:only-child {
+  padding-block-start: 0;
+}
+.org-chart li:only-child::before,
+.org-chart li:only-child::after {
+  display: none;
+}
+.org-chart ul::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  block-size: calc(var(--spacing) * 5);
+  border-inline-start: var(--spacing-hair) solid var(--bd);
+}
+
+/* ---- indented list (phone default) ---- */
+.org-list ul {
+  margin-inline-start: calc(var(--spacing) * 4);
+  padding-inline-start: calc(var(--spacing) * 3);
+  border-inline-start: var(--spacing-hair) solid var(--bd);
+}
+.org-list li {
+  padding-block: calc(var(--spacing) * 1);
+}

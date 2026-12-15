@@ -1,0 +1,38 @@
+lesson: m43-l5
+questions:
+- id: q1
+  q: מה ההבדל בין showback ל-chargeback?
+  options:
+  - text: showback מציג לצוות את העלות שלו, chargeback מחייב את תקציבו.
+    correct: true
+    explain: נכון. מתחילים בהצגה ועוברים לחיוב כשיש בגרות ותיוג אמין.
+  - text: אין הבדל.
+    correct: false
+    explain: הם שונים בהשלכה.
+  - text: chargeback רק בענן.
+    correct: false
+    explain: זה לא קשור לענן.
+- id: q2
+  q: למה מתייגים משאבים בענן?
+  options:
+  - text: כדי שאפשר יהיה לייחס עלות לצוות או למוצר.
+    correct: true
+    explain: נכון. בלי תיוג חשבון הענן הוא סכום אחד שאי אפשר לפרק.
+  - text: כדי להאיץ שאילתות.
+    correct: false
+    explain: תיוג לא משפיע על מהירות.
+  - text: רק למטרות אבטחה.
+    correct: false
+    explain: אבטחה היא שימוש משני.
+- id: q3
+  q: מה הדרך הטובה להציג עלויות לסמנכ"ל כספים?
+  options:
+  - text: סכום כללי חודשי.
+    correct: false
+    explain: סכום לא מסביר מגמה ולא יחידה.
+  - text: עלות ליחידה, מגמה ותחזית מול תקציב, עם הסבר לחריגות.
+    correct: true
+    explain: נכון. כך אפשר להחליט ולא רק לדעת.
+  - text: שאילתה גולמית.
+    correct: false
+    explain: שאילתה גולמית לא מועילה למנהל.

@@ -1,0 +1,173 @@
+title_he: מבחן רמה באנגלית עסקית
+intro_he: 'שתים עשרה שאלות בקריאה, אוצר מילים, האזנה וכתיבה. אין ציון נכשל. התוצאה קובעת באיזו רמת תרגול מתחילים: פשוט, רגיל או מתקדם.'
+levels:
+  simple: עד 5 תשובות נכונות
+  normal: 6 עד 8
+  advanced: 9 ומעלה
+questions:
+- id: r1
+  skill: reading
+  cefr: A2
+  q: 'קראו את ההודעה וענו: מה הבעיה?'
+  passage: Hi team, the nightly run failed because the CRM file did not arrive. Finance reports will be late this morning. Next update at 8:30.
+  options:
+  - text: הקובץ מה-CRM לא הגיע, ולכן הדוחות יאחרו.
+    correct: true
+    explain: נכון. ההודעה אומרת במפורש שהקובץ לא הגיע ושהדוחות יאחרו.
+  - text: הדוחות מוכנים אבל לא נשלחו.
+    correct: false
+    explain: ההודעה אומרת שהדוחות יאחרו, לא שהם מוכנים.
+  - text: אין בעיה, זו הודעה שגרתית.
+    correct: false
+    explain: ההודעה מדווחת על כשל בריצה.
+- id: r2
+  skill: reading
+  cefr: B1
+  q: מה ההחלטה שהתקבלה בפסקה?
+  passage: We considered failing the whole run on any bad row. That is safe, but one broken row would block every report. We decided to quarantine bad rows and continue while the failure ratio stays below a limit.
+  options:
+  - text: לבודד שורות פגומות ולהמשיך כל עוד היחס מתחת לסף.
+    correct: true
+    explain: נכון. זו ההחלטה שמופיעה במשפט האחרון.
+  - text: להפיל את כל הריצה בכל שורה פגומה.
+    correct: false
+    explain: זו החלופה שנדחתה.
+  - text: למחוק את כל השורות הפגומות בלי תיעוד.
+    correct: false
+    explain: הטקסט מדבר על בידוד ולא על מחיקה.
+- id: r3
+  skill: reading
+  cefr: B2
+  q: איזה משפט מסכם נכון את הפסקה?
+  passage: Although the new loader is faster, it hides schema changes until the next morning. We would rather accept a slower run than learn about a broken column from a finance manager.
+  options:
+  - text: הצוות מעדיף ריצה איטית יותר כדי לגלות שינויי סכמה מוקדם.
+    correct: true
+    explain: נכון. זו המשמעות של 'would rather accept a slower run'.
+  - text: הצוות בחר במהירות על חשבון הכול.
+    correct: false
+    explain: הטקסט אומר את ההפך.
+  - text: אין שינויי סכמה בכלל.
+    correct: false
+    explain: הטקסט מדבר על שינויי סכמה שמוסתרים.
+- id: v1
+  skill: vocabulary
+  cefr: A2
+  q: מה פירוש blocker?
+  options:
+  - text: דבר שעוצר אותך מלהתקדם.
+    correct: true
+    explain: נכון. blocker הוא חסם.
+  - text: מנהל בכיר.
+    correct: false
+    explain: זה לא מה שהמילה אומרת.
+  - text: סוג של בדיקה.
+    correct: false
+    explain: בדיקה היא test.
+- id: v2
+  skill: vocabulary
+  cefr: B1
+  q: 'איזו מילה מתאימה: We need to ___ the issue to the data owner.'
+  options:
+  - text: escalate
+    correct: true
+    explain: נכון. escalate אומר להעביר לגורם בכיר או אחראי.
+  - text: decorate
+    correct: false
+    explain: זו מילה אחרת לגמרי.
+  - text: calculate
+    correct: false
+    explain: calculate הוא לחשב, ולא מתאים למשפט.
+- id: v3
+  skill: vocabulary
+  cefr: B2
+  q: מה פירוש the root cause?
+  options:
+  - text: הגורם היסודי שגרם לבעיה.
+    correct: true
+    explain: נכון. זו סיבת שורש.
+  - text: הפתרון הזמני.
+    correct: false
+    explain: הפתרון הזמני הוא workaround.
+  - text: האדם האחראי.
+    correct: false
+    explain: תחקיר ללא האשמה לא מחפש אדם אלא גורם.
+- id: l1
+  skill: listening
+  cefr: A2
+  q: 'לחצו על ההשמעה וענו: מתי העדכון הבא?'
+  say: We are investigating the issue. Next update at eight thirty.
+  options:
+  - text: בשמונה וחצי.
+    correct: true
+    explain: נכון. eight thirty הוא 08:30.
+  - text: בשמונה.
+    correct: false
+    explain: שמעו את המילה thirty.
+  - text: בתשע וחצי.
+    correct: false
+    explain: המספר שנאמר הוא eight.
+- id: l2
+  skill: listening
+  cefr: B1
+  q: מה מבקש הדובר?
+  say: Could you review my pull request before the stand-up? It is a small change to the retry logic.
+  options:
+  - text: שיבדקו את ה-pull request לפני הסטנד-אפ.
+    correct: true
+    explain: נכון. review לפני ה-stand-up.
+  - text: לדחות את הסטנד-אפ.
+    correct: false
+    explain: הוא לא ביקש לדחות.
+  - text: למחוק את הלוגיקה של retry.
+    correct: false
+    explain: מדובר על שינוי קטן ולא על מחיקה.
+- id: l3
+  skill: listening
+  cefr: B2
+  q: מה הסיכון שהדובר מציין?
+  say: I understand why this field matters, but adding it the day before release would put the whole release at risk, because we have not tested it.
+  options:
+  - text: הוספה ביום לפני השחרור, בלי בדיקות, מסכנת את השחרור.
+    correct: true
+    explain: נכון. זה המשפט האחרון.
+  - text: השדה לא חשוב.
+    correct: false
+    explain: הדובר אומר שהוא מבין למה הוא חשוב.
+  - text: אין סיכון.
+    correct: false
+    explain: הדובר מדבר דווקא על סיכון.
+- id: v4
+  skill: vocabulary
+  cefr: B1
+  q: מה פירוש out of scope?
+  options:
+  - text: מחוץ לתכולה שהוסכמה.
+    correct: true
+    explain: נכון. scope הוא תכולה.
+  - text: מחוץ לתחום הגיאוגרפי.
+    correct: false
+    explain: זה לא משמעות המונח בפרויקטים.
+  - text: בלי תקציב.
+    correct: false
+    explain: תקציב הוא budget.
+- id: w1
+  skill: writing
+  cefr: B1
+  q: 'כתבו הודעה קצרה (2-4 משפטים) באנגלית: ריצת הלילה נכשלה, הדוחות יאחרו, והעדכון הבא בתשע.'
+  prompt: 'Write 2-4 sentences: the nightly run failed, reports will be late, next update at nine.'
+  rubric:
+  - מצוין מה קרה.
+  - מצוינת ההשפעה.
+  - מצוין זמן העדכון הבא.
+  - אין האשמה ואין שגיאות שמונעות הבנה.
+- id: w2
+  skill: writing
+  cefr: B2
+  q: 'כתבו תשובה באנגלית (3-5 משפטים) לבקשה: "Can you add one more field before tomorrow''s release?" סרבו בנימוס והציעו חלופה.'
+  prompt: 'Reply politely: acknowledge, explain the risk, offer an alternative with a date.'
+  rubric:
+  - הכרה בצורך.
+  - הסבר סיכון.
+  - חלופה עם תאריך.
+  - טון מקצועי ומנומס.

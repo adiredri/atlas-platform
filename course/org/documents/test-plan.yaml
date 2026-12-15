@@ -1,0 +1,18 @@
+id: test-plan
+en: Test plan / UAT
+he: תכנית בדיקות וקבלה
+what: מגדיר תרחישים, נתוני בדיקה ותנאי יציאה לפני שחרור.
+author: QA או אנליסט עסקי
+contents:
+- תרחישים.
+- נתוני בדיקה.
+- קריטריוני קבלה.
+- מי חותם.
+when: לפני שחרור
+mistakes:
+- בדיקות על נתונים מומצאים.
+- אין תנאי יציאה מוגדר.
+repo_ref:
+  path: tests/unit/test_contracts.py
+  symbol: test_every_source_table_has_a_contract
+status: ready

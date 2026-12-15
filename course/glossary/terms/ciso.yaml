@@ -1,0 +1,16 @@
+id: ciso
+en: CISO
+he: מנהל/ת אבטחת מידע
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'אחראי על אבטחת המידע של החברה: מדיניות, הגנה על נתונים, ניהול סיכוני סייבר ותגובה לאירועים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

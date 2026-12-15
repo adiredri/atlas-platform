@@ -14,7 +14,8 @@ aliases:
 short: Lambda מריצה נתיב batch ונתיב streaming במקביל. Kappa מבוססת על נתיב streaming אחד שאפשר להריץ
   שוב על ההיסטוריה.
 long: null
-lessons: []
+lessons:
+- m14-l4
 see:
 - stream-processing
 - batch-processing

@@ -12,7 +12,8 @@ aliases:
 - apache_iceberg
 short: פורמט טבלאות פתוח שנתמך בהרבה מנועים (Spark, Trino, Snowflake, Flink). המתחרה העיקרי של Delta.
 long: library/apache-iceberg.md
-lessons: []
+lessons:
+- m15-l1
 see:
 - delta-lake
 - apache-hudi

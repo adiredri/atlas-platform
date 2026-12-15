@@ -12,7 +12,8 @@ aliases:
 - as of
 short: שימוש רק במידע שהיה ידוע בזמן ההחלטה. בלי זה נוצרת דליפה. הכלי הטבעי הוא as-of join.
 long: null
-lessons: []
+lessons:
+- m16-l1
 see:
 - as-of-join
 - data-leakage

@@ -1,0 +1,16 @@
+id: product-designer
+en: Product Designer (UX/UI)
+he: מעצב/ת מוצר
+kind: role
+domains:
+- roles
+tier: 3
+icon: null
+aliases: []
+short: 'מעצב את חוויית המשתמש והממשק: זרימות, מסכים ורכיבים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

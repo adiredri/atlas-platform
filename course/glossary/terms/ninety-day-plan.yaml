@@ -8,7 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: 'תוכנית לשלושת החודשים הראשונים בתפקיד חדש: להקשיב ולהבין, לייצב, ואז לבנות. נועדה להרוויח אמון לפני שינוי גדול.'
-lessons: []
+lessons:
+- m17-l4
 see:
 - head-of-data
 status: stub

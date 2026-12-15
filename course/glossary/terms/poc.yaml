@@ -1,0 +1,20 @@
+id: poc
+en: POC
+he: הוכחת היתכנות
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- proof of concept
+- pilot
+- פיילוט
+short: ניסוי קטן שמוכיח שהפתרון עובד לצורך שלנו לפני השקעה גדולה. פיילוט הוא גרסה ארוכה וקרובה יותר לשימוש אמיתי.
+long: null
+lessons:
+- m40-l6
+see: []
+in_project: false
+used_by_site: false
+status: stub

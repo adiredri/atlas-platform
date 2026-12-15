@@ -10,7 +10,8 @@ aliases:
 - consumer groups
 short: כמה מופעים של אותו צרכן שמתחלקים במחיצות של נושא, כך שכל הודעה מטופלת פעם אחת בקבוצה.
 long: null
-lessons: []
+lessons:
+- m14-l1
 see:
 - topic
 - partition-key

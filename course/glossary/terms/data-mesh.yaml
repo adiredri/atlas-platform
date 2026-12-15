@@ -14,7 +14,8 @@ aliases:
 short: גישה ארגונית שבה כל תחום עסקי אחראי על מוצרי הנתונים שלו, על גבי פלטפורמה משותפת. מתאים לארגונים
   גדולים.
 long: library/data-mesh.md
-lessons: []
+lessons:
+- m15-l2
 see:
 - data-product
 - data-fabric

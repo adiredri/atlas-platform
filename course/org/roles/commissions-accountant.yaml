@@ -1,0 +1,33 @@
+id: commissions-accountant
+division: finance
+en: Finance Operations / Commissions Accountant
+he: חשב/ת עמלות
+summary: מבצע את תשלומי העמלות ומוודא שהסכום ששולם תואם למה שחושב.
+day:
+- הפעלת ריצת תשלומים.
+- בדיקת התאמה בין חישוב לתשלום.
+- טיפול בחריגים ובתיקונים.
+- דיווח לכספים.
+tools:
+- ERP
+- Excel
+- מערכת עמלות
+- דוח התאמה
+works_with:
+- controller
+- agency-manager
+- business-analyst
+- data-engineer
+data_meets: הצרכן של דוח ההתאמה בפרויקט. הוא מחכה לו מוכן בבוקר, ומתחיל לעבוד לפיו.
+conflicts:
+- תיקונים מאוחרים שמשנים סכומים אחרי שכבר שולמו.
+- פערי עיגול ששורפים זמן.
+questions:
+- q: איזה מידע חשוב לך בדוח התאמה?
+  hint: פער לכל סוכן, סיבה אפשרית וקישור למקור.
+- q: איך מטפלים בתיקון מאוחר?
+  hint: רושמים אותו בנפרד עם התייחסות לתקופה המקורית.
+insurance: בביטוח טעות בעמלה פוגעת ישירות באמון הסוכנים וגם בציות.
+repo_hint: 'בפרויקט: `aggregations/reconciliation_report.py`.'
+status: ready
+term: commissions-accountant

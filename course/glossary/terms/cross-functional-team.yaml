@@ -1,0 +1,17 @@
+id: cross-functional-team
+en: cross-functional team
+he: צוות רב-תחומי
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases: []
+short: צוות שמחבר תפקידים מכמה תחומים סביב מטרה אחת, למשל מוצר, הנדסה, דאטה ועיצוב.
+long: null
+lessons:
+- m40-l1
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "org-meeting.schema.json",
+  "title": "Meeting type (course/org/meetings/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "en",
+    "he",
+    "purpose",
+    "participants",
+    "minutes",
+    "bring",
+    "how_to_run",
+    "phrases",
+    "pitfalls",
+    "data_angle",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/termId"
+    },
+    "en": {
+      "$ref": "common.schema.json#/$defs/nonEmptyString"
+    },
+    "he": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "purpose": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "participants": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "minutes": {
+      "description": "Typical length, free text in Hebrew, e.g. 15 דק'.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "bring": {
+      "description": "What to prepare or bring.",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      },
+      "maxItems": 6
+    },
+    "how_to_run": {
+      "description": "Steps for running or attending it well.",
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      },
+      "maxItems": 7
+    },
+    "phrases": {
+      "description": "English phrases for this meeting.",
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "phrase",
+          "he"
+        ],
+        "properties": {
+          "phrase": {
+            "$ref": "common.schema.json#/$defs/nonEmptyString"
+          },
+          "he": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          }
+        }
+      },
+      "maxItems": 6
+    },
+    "pitfalls": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      },
+      "maxItems": 4
+    },
+    "data_angle": {
+      "description": "What a data person specifically does or says here.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "documents": {
+      "description": "Document ids this meeting uses or produces.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/termId"
+      }
+    },
+    "repo_ref": {
+      "$ref": "common.schema.json#/$defs/codeRef",
+      "description": "Optional: a place in the repo that is an example of this meeting's output."
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "draft"
+      ]
+    }
+  }
+}
