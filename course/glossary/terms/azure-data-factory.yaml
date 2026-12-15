@@ -13,7 +13,8 @@ aliases:
 - azure_data_factory
 short: שירות מנוהל להעתקת נתונים ותזמור, עם ממשק גרפי. נפוץ מאוד בארגונים על Azure.
 long: library/azure-data-factory.md
-lessons: []
+lessons:
+- m15-l3
 see:
 - microsoft-azure
 - orchestration

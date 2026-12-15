@@ -8,8 +8,10 @@ tier: 2
 icon: null
 aliases: []
 short: עומק בתחום אחד ורוחב בתחומים סמוכים. מאפשר לעבור בין תפקידים קרובים בלי להתחיל מאפס.
-lessons: []
+lessons:
+- m17-l1
 see:
 - data-engineer
 - data-architect
-status: stub
+status: ready
+verified: '2026-12-15'

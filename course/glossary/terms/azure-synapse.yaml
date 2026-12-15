@@ -14,7 +14,8 @@ aliases:
 short: שירות אנליטיקה של Azure שכולל מחסן SQL, Spark ו-pipelines. Microsoft מכוונת היום את לקוחותיה לעבור
   ל-Fabric.
 long: null
-lessons: []
+lessons:
+- m15-l3
 see:
 - microsoft-fabric
 - microsoft-azure

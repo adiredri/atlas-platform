@@ -12,7 +12,8 @@ aliases:
 - אוריינות דאטה
 short: היכולת של כלל העובדים לקרוא נתונים, להבין מגבלותיהם ולהחליט על פיהם. מטרה של הרבה תוכניות בארגונים.
 long: null
-lessons: []
+lessons:
+- m17-l4
 see:
 - business-intelligence
 - change-management

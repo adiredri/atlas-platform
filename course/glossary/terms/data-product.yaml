@@ -13,7 +13,8 @@ aliases:
 short: 'ערכת נתונים שמטופלת כמוצר: יש לה בעלים, חוזה, SLA ותיעוד, ויש לה צרכנים שסומכים עליה. מושג מרכזי
   ב-Data Mesh.'
 long: null
-lessons: []
+lessons:
+- m15-l2
 see:
 - data-mesh
 - data-contract

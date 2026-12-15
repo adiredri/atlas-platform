@@ -10,7 +10,8 @@ aliases:
 - retrieval augmented generation
 short: מודל שפה שמקבל לפני התשובה מסמכים רלוונטיים מתוך מאגר, כדי לענות לפי הנתונים של הארגון.
 long: library/rag.md
-lessons: []
+lessons:
+- m16-l3
 see:
 - llm
 - vector-database

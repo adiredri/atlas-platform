@@ -13,7 +13,8 @@ aliases:
 - azure_key_vault
 short: שירות לאחסון סודות, מפתחות ותעודות בצורה מאובטחת עם בקרת גישה ויומן ביקורת. במקום סיסמאות בקוד.
 long: null
-lessons: []
+lessons:
+- m15-l3
 see:
 - secrets-management
 - microsoft-azure

@@ -9,8 +9,10 @@ tier: 2
 icon: null
 aliases: []
 short: שולחים בלי לחכות לאישור. כשל גורם לאיבוד אירוע, אבל אף פעם לא לכפילות.
-lessons: []
+lessons:
+- m14-l2
 see:
 - at-least-once-delivery
 - exactly-once
-status: stub
+status: ready
+verified: '2026-12-15'

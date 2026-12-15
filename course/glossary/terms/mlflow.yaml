@@ -10,7 +10,8 @@ aliases:
 - mlflow
 short: רישום ניסויים, גרסאות מודלים ופריסה. מובנה ב-Databricks.
 long: null
-lessons: []
+lessons:
+- m16-l2
 see:
 - mlops
 - machine-learning

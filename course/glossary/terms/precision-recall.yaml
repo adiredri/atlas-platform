@@ -12,7 +12,8 @@ aliases:
 - f1
 short: 'דיוק: מתוך מה שסימנו, כמה נכון. שליפה: מתוך מה שהיה נכון, כמה מצאנו. בין השניים יש תמיד מחיר.'
 long: null
-lessons: []
+lessons:
+- m16-l4
 see:
 - anomaly-detection
 - overfitting

@@ -9,8 +9,10 @@ tier: 2
 icon: null
 aliases: []
 short: פלטפורמה שמאפשרת לצוות דומיין לפרסם מוצר נתונים בלי להיות מומחה תשתית.
-lessons: []
+lessons:
+- m15-l2
 see:
 - data-mesh
 - platform-engineer
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -10,7 +10,8 @@ aliases:
 - ingestion time
 short: הזמן שבו המערכת עיבדה את האירוע, בניגוד ל-event time שהוא הזמן שבו האירוע קרה בפועל.
 long: null
-lessons: []
+lessons:
+- m14-l4
 see:
 - event-time
 - watermark

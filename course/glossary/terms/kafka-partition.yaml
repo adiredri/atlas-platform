@@ -8,8 +8,10 @@ tier: 1
 icon: null
 aliases: []
 short: חלק מ-topic שהוא יומן עם סדר קבוע. הסדר מובטח רק בתוך מחיצה, והמקביליות מוגבלת על ידי מספרן.
-lessons: []
+lessons:
+- m14-l1
 see:
 - topic
 - offset
-status: stub
+status: ready
+verified: '2026-12-15'

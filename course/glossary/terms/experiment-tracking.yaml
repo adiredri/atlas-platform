@@ -8,8 +8,10 @@ tier: 2
 icon: null
 aliases: []
 short: רישום פרמטרים, מדדים, גרסת קוד וזהות הנתונים לכל הרצת אימון, כדי לשחזר ולהשוות.
-lessons: []
+lessons:
+- m16-l2
 see:
 - mlflow
 - model-registry
-status: stub
+status: ready
+verified: '2026-12-15'

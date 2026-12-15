@@ -9,8 +9,10 @@ tier: 2
 icon: null
 aliases: []
 short: כללים גלובליים, כמו הצפנה ומיסוך, נאכפים בקוד, והדומיינים מחליטים בתוך הגבולות.
-lessons: []
+lessons:
+- m15-l2
 see:
 - data-mesh
 - data-governance
-status: stub
+status: ready
+verified: '2026-12-15'

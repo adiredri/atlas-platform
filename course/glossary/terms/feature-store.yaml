@@ -11,7 +11,8 @@ aliases:
 - feature_store
 short: טבלאות של משתנים מוכנים למודלים, עם היסטוריה, כדי שהאימון וההרצה ישתמשו באותם ערכים.
 long: null
-lessons: []
+lessons:
+- m16-l1
 see:
 - feature
 - mlflow

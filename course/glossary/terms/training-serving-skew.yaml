@@ -8,8 +8,10 @@ tier: 2
 icon: null
 aliases: []
 short: 'אותו feature מחושב בשני קודים נפרדים, באימון ובהגשה, ומתנהג אחרת בייצור. פתרון: קוד אחד או feature store.'
-lessons: []
+lessons:
+- m16-l1
 see:
 - feature-store
 - mlops
-status: stub
+status: ready
+verified: '2026-12-15'

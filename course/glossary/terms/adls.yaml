@@ -14,7 +14,8 @@ aliases:
 short: אחסון האובייקטים של Azure לאגמי נתונים, עם מרחב שמות היררכי והרשאות לתיקיות. בפרויקט Terraform
   מגדיר אותו.
 long: library/adls.md
-lessons: []
+lessons:
+- m15-l3
 see:
 - object-storage
 - microsoft-azure

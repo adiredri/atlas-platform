@@ -9,8 +9,10 @@ tier: 2
 icon: null
 aliases: []
 short: חיוב על העברת נתונים החוצה מאזור או מענן. ארכיטקטורה שמשכפלת נתונים בין ענן לענן עלולה להפתיע בעלות הזו.
-lessons: []
+lessons:
+- m15-l4
 see:
 - finops
 - cost-optimization
-status: stub
+status: ready
+verified: '2026-12-15'
