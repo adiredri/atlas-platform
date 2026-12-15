@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lesson.schema.json",
+  "title": "Lesson front matter (course/modules/<module>/<lesson-id>.md). The body is validated separately against anatomy.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "module", "order", "title_he", "title_en", "minutes", "level",
+    "terms", "prereq_terms", "code_refs", "adr", "roles",
+    "quiz", "exercise", "interview", "bug_hunt", "verified", "status"
+  ],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/lessonId" },
+    "module": { "$ref": "common.schema.json#/$defs/moduleId" },
+    "order": { "description": "Position inside the module, starting at 1.", "type": "integer", "minimum": 1 },
+    "title_he": { "$ref": "common.schema.json#/$defs/hebrewText" },
+    "title_en": { "$ref": "common.schema.json#/$defs/nonEmptyString" },
+    "minutes": { "type": "integer", "minimum": 5, "maximum": 90 },
+    "level": { "description": "1 absolute beginner ... 5 architect.", "type": "integer", "minimum": 1, "maximum": 5 },
+    "terms": {
+      "description": "Terms this lesson introduces (explains for the first time on the path). Used in the body as [[term-id]].",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/termId" }
+    },
+    "prereq_terms": {
+      "description": "Terms the lesson assumes. Shown in 'before you start' and expanded inline in beginner mode, so they may be taught later or earlier on the path.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "common.schema.json#/$defs/termId" }
+    },
+    "code_refs": {
+      "description": "Every claim about the repo points to one of these. CI resolves path and symbol.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/codeRef" }
+    },
+    "adr": { "type": "array", "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/adrId" } },
+    "roles": { "$ref": "common.schema.json#/$defs/roles" },
+    "widget": {
+      "description": "Optional id of the interactive widget for the 'play with it' section.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "quiz": {
+      "description": "Path of the quiz file, relative to this lesson file.",
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_./-]+\\.ya?ml$"
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "run", "check"],
+      "properties": {
+        "kind": { "enum": ["repo", "sql", "python"] },
+        "run": {
+          "description": "repo: the command to run (must be a pytest command on an existing test file). sql/python: the id of an arena problem.",
+          "type": "string",
+          "minLength": 1
+        },
+        "check": { "description": "What a passing run means, in Hebrew.", "$ref": "common.schema.json#/$defs/hebrewText" }
+      }
+    },
+    "interview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["q", "model_answer", "rubric"],
+      "properties": {
+        "q": { "$ref": "common.schema.json#/$defs/hebrewText" },
+        "model_answer": { "$ref": "common.schema.json#/$defs/hebrewText" },
+        "rubric": {
+          "description": "Self-check statements: what a good answer mentions.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": { "$ref": "common.schema.json#/$defs/hebrewText" }
+        }
+      }
+    },
+    "bug_hunt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language", "code", "culprit_lines", "explanation"],
+      "properties": {
+        "language": { "enum": ["python", "sql", "yaml"] },
+        "code": { "type": "string", "minLength": 1 },
+        "culprit_lines": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1 } },
+        "explanation": { "$ref": "common.schema.json#/$defs/hebrewText" },
+        "real_fix": { "description": "Optional: path#symbol of the real fix in the repo, when the bug really happened.", "type": "string" }
+      }
+    },
+    "verified": {
+      "description": "Date every claim about an external tool (version, feature, default) was checked by web search.",
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "status": { "enum": ["draft", "ready"] }
+  }
+}

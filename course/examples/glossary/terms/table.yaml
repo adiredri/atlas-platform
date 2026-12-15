@@ -1,0 +1,20 @@
+id: table
+en: table
+he: טבלה
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- tables
+- טבלאות
+short: אוסף של שורות, כל שורה היא פריט אחד, וכל עמודה היא תכונה שלו. כמו גיליון אקסל.
+long: null
+lessons: []
+see:
+- primary-key
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

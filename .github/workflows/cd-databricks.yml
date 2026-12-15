@@ -13,6 +13,8 @@ on:
       - "site/**"
       - "tools/course_ci/**"
       - "backend/**"
+      - "requirements-course.txt"
+      - ".github/workflows/course.yml"
     tags: ["v*"]
   workflow_dispatch:
     inputs:

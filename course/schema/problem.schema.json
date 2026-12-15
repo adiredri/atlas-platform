@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "problem.schema.json",
+  "title": "Arena problem (course/problems/<lang>/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "lang",
+    "title_he",
+    "difficulty",
+    "topics",
+    "interview",
+    "prompt",
+    "hints",
+    "solution",
+    "explanation",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/problemId"
+    },
+    "lang": {
+      "enum": [
+        "sql",
+        "python",
+        "design"
+      ]
+    },
+    "title_he": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/termId"
+      }
+    },
+    "interview": {
+      "description": "True when it is a common interview question.",
+      "type": "boolean"
+    },
+    "roles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "analyst",
+          "analytics_engineer",
+          "engineer",
+          "platform",
+          "architect",
+          "head"
+        ]
+      }
+    },
+    "prompt": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "setup": {
+      "description": "sql: tables created before the learner's query runs. python: files / variables made available.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "columns",
+              "rows"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "columns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    },
+                    "type": {
+                      "enum": [
+                        "INTEGER",
+                        "BIGINT",
+                        "DOUBLE",
+                        "DECIMAL(12,2)",
+                        "VARCHAR",
+                        "DATE",
+                        "TIMESTAMP",
+                        "BOOLEAN"
+                      ]
+                    }
+                  }
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "python_prelude": {
+          "description": "Python run before the learner's code (defines input data).",
+          "type": "string"
+        }
+      }
+    },
+    "starter": {
+      "description": "Starting code in the editor.",
+      "type": "string"
+    },
+    "hints": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      }
+    },
+    "solution": {
+      "description": "sql: a query. python: code that sets a variable named `result`.",
+      "type": "string",
+      "minLength": 1
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "columns",
+        "rows",
+        "compare"
+      ],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array"
+          }
+        },
+        "compare": {
+          "enum": [
+            "ordered",
+            "unordered",
+            "tolerance"
+          ]
+        },
+        "tolerance": {
+          "description": "Absolute tolerance for numeric cells when compare is 'tolerance' (rows are compared in order).",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "compare": {
+                "const": "tolerance"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tolerance"
+            ]
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "description": "Known wrong answers mapped to a Hebrew hint (the spec's 2400/980 messages).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "when",
+          "message_he"
+        ],
+        "properties": {
+          "when": {
+            "description": "How the checker recognises the wrong answer.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "row_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "column_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "cell": {
+                "description": "A cell equals this value: {key: <first column value>, column: <name>, equals: <value>}.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "column",
+                  "equals"
+                ],
+                "properties": {
+                  "key": {},
+                  "column": {
+                    "type": "string"
+                  },
+                  "equals": {}
+                }
+              }
+            },
+            "minProperties": 1
+          },
+          "message_he": {
+            "$ref": "common.schema.json#/$defs/hebrewText"
+          }
+        }
+      }
+    },
+    "explanation": {
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "interviewer_checks": {
+      "description": "What the interviewer looks for.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "spark_note": {
+      "description": "How it differs on Spark / Databricks.",
+      "$ref": "common.schema.json#/$defs/hebrewText"
+    },
+    "lessons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/lessonId"
+      }
+    },
+    "verified": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "ready"
+      ]
+    },
+    "rubric": {
+      "description": "design cases only: what a good answer covers (self-check).",
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "common.schema.json#/$defs/hebrewText"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "Runnable problems (sql, python) need an expected result and a verified date; design cases are rubric-graded instead.",
+      "if": {
+        "properties": {
+          "lang": {
+            "enum": [
+              "sql",
+              "python"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "expected",
+          "starter"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ready"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verified"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "design"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "rubric"
+        ]
+      }
+    }
+  ]
+}
