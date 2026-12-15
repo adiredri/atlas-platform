@@ -1,0 +1,14 @@
+id: workload-identity-federation
+en: "workload identity federation (OIDC)"
+he: "פדרציית זהות לעומסים (OIDC)"
+kind: term
+domains:
+- security
+- devops
+tier: 2
+icon: null
+aliases: []
+short: "השירות מקבל אסימון קצר מועד מספק הזהות (למשל GitHub), במקום סוד קבוע ששמור בכספת. אין סוד שאפשר לדלוף."
+lessons: []
+see: []
+status: stub

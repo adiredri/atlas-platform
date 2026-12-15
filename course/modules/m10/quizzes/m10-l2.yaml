@@ -1,0 +1,38 @@
+lesson: m10-l2
+questions:
+- id: q1
+  q: למה בפרויקט לא הוצמדו מסכות ישירות לטבלאות Silver?
+  options:
+  - text: כי מסכות איטיות מדי ל-Silver.
+    correct: false
+    explain: הסיבה היא תאימות לצינור, לא מהירות.
+  - text: כי Unity Catalog לא תומך במסכות.
+    correct: false
+    explain: הוא תומך, והן ברירת המחדל המודרנית.
+  - text: כי לפי התיעוד טבלה מוגנת לא תומכת ב-API של Delta Lake וב-time travel, והצינור צריך אותם.
+    correct: true
+    explain: נכון. לכן ADR 0010 בחר בתצוגות.
+- id: q2
+  q: מה התנאי לכך שתצוגה מאובטחת באמת מגינה?
+  options:
+  - text: שלאנליסטים אין הרשאה לקרוא ישירות מהטבלאות הפיזיות.
+    correct: true
+    explain: נכון. אחרת הם יעקפו את התצוגה.
+  - text: שהתצוגה תהיה ממומשת.
+    correct: false
+    explain: אין קשר בין זה לבין ההגנה.
+  - text: שכל העמודות יהיו מסוכות.
+    correct: false
+    explain: מסווים רק עמודות מידע אישי, והשאר עוברות.
+- id: q3
+  q: למה מספר לקוח מסווה ב-sha2 ולא בכוכביות?
+  options:
+  - text: כדי שיישאר ניתן לצירוף בין טבלאות אבל לא הפיך.
+    correct: true
+    explain: נכון. זו פסאודונימיזציה.
+  - text: כי כוכביות אסורות ב-Unity Catalog.
+    correct: false
+    explain: אין איסור כזה.
+  - text: כי sha2 מצפין בצורה הפיכה.
+    correct: false
+    explain: גיבוב אינו הפיך.

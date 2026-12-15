@@ -1,0 +1,13 @@
+id: file-manifest
+en: "file manifest"
+he: "מניפסט קבצים"
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: "טבלה שרושמת אילו קבצים כבר נקלטו (שם, כמות שורות, זמן), כדי שהרצה חוזרת לא תקלוט אותם פעם שנייה."
+lessons: []
+see: []
+status: stub

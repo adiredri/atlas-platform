@@ -1,0 +1,22 @@
+id: m11
+order: 12
+stage: processing
+coverage: full
+title_he: DataOps, CI/CD ותשתית כקוד
+title_en: DataOps, CI/CD and infrastructure as code
+summary: >-
+  איך משנים צינור נתונים בלי לשבור אותו. בדיקות אוטומטיות לפני מיזוג, שער איכות, פריסה מוגדרת בקוד עם Databricks Asset Bundles, אימות ללא סוד קבוע, תשתית ב-Terraform, והתקלה האמיתית של התנגשות תלויות.
+lessons:
+  - m11-l1
+  - m11-l2
+  - m11-l3
+  - m11-l4
+  - m11-l5
+  - m11-l6
+roles:
+  analyst: 0
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 3

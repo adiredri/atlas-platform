@@ -1,0 +1,38 @@
+lesson: m11-l4
+questions:
+- id: q1
+  q: מה היתרון המרכזי של פדרציית זהות על פני טוקן אישי?
+  options:
+  - text: היא מהירה יותר לפריסה.
+    correct: false
+    explain: המהירות לא משתנה, אבל ההגדרה הראשונית מורכבת יותר.
+  - text: היא לא דורשת הרשאות בענן.
+    correct: false
+    explain: היא דורשת הגדרת אמון בין הענן ל-GitHub.
+  - text: אין סוד ארוך טווח לדלוף, כי האסימון קצר ונוצר לכל ריצה.
+    correct: true
+    explain: נכון. זו הסיבה שמצפים לה בסביבה משותפת.
+- id: q2
+  q: מתי פריסה לייצור רצה בפרויקט?
+  options:
+  - text: כל לילה בשעה קבועה.
+    correct: false
+    explain: אין פריסה מתוזמנת לייצור.
+  - text: על כל דחיפה ל-main.
+    correct: false
+    explain: זה רק מה שקורה ב-dev.
+  - text: רק על תגית גרסה, אחרי אישור של אדם ב-Environment.
+    correct: true
+    explain: נכון. כך מיזוג ל-main לא שולח שינוי לייצור לבד.
+- id: q3
+  q: למה concurrency מוגדר עם cancel-in-progress כ-false?
+  options:
+  - text: כי אי אפשר לבטל workflow ב-GitHub.
+    correct: false
+    explain: אפשר, וכאן בחרנו שלא לעשות זאת.
+  - text: כי פריסה שבוטלה באמצע עלולה להשאיר מצב חצי גמור, שגרוע מפריסה שהסתיימה.
+    correct: true
+    explain: נכון. מעדיפים שפריסה תחכה.
+  - text: כדי לחסוך בעלויות.
+    correct: false
+    explain: ההחלטה היא על בטיחות, לא על עלות.

@@ -1,0 +1,20 @@
+id: m10
+order: 11
+stage: processing
+coverage: full
+title_he: ממשל נתונים ואבטחה
+title_en: Governance and security
+summary: >-
+  מי רואה מה ואיך מוכיחים שמידע אישי מוגן. מידע אישי כהצהרה בחוזה, תצוגות מאובטחות, הרשאות שורה כנתונים, וזכות להישכח, כולל הפער הידוע ב-Bronze.
+lessons:
+  - m10-l1
+  - m10-l2
+  - m10-l3
+  - m10-l4
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 3

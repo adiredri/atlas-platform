@@ -1,0 +1,14 @@
+id: derived-pii
+en: "derived PII"
+he: "מידע אישי נגזר"
+kind: term
+domains:
+- governance
+- security
+tier: 2
+icon: null
+aliases: []
+short: "עמודה שנוצרה מחישוב על מידע אישי, כמו agent_name שנבנה משם פרטי ומשפחה. שוכחים למסך אותה כי היא לא מופיעה בחוזה."
+lessons: []
+see: []
+status: stub

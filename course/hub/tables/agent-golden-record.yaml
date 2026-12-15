@@ -1,0 +1,74 @@
+id: agent-golden-record
+name: agent_golden_record
+layer: gold
+summary: רשומת זהב לכל סוכן משתי מערכות (AMS ו-CRM). לכל שדה נקבע מראש איזו מערכת קובעת (survivorship),
+  ולא סתם האחרונה שהגיעה.
+grain: שורה אחת לכל סוכן.
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: first_name
+  type: string
+  nullable: true
+  description: שם פרטי. מידע אישי, מוסתר בתצוגות המוגנות.
+  pii: true
+- name: last_name
+  type: string
+  nullable: true
+  description: שם משפחה. מידע אישי, מוסתר בתצוגות המוגנות.
+  pii: true
+- name: email
+  type: string
+  nullable: true
+  description: כתובת דוא"ל. מידע אישי.
+  pii: true
+- name: phone
+  type: string
+  nullable: true
+  description: טלפון. מידע אישי.
+  pii: true
+- name: agent_status
+  type: string
+  nullable: true
+  description: סטטוס הסוכן (למשל פעיל או לא פעיל).
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: tier
+  type: string
+  nullable: true
+  description: דרגת הסוכן. הדרגה קובעת את שיעור העמלה.
+- name: hire_date
+  type: date
+  nullable: true
+  description: תאריך הצטרפות הסוכן.
+- name: license_state
+  type: string
+  nullable: true
+  description: המדינה שבה הסוכן מורשה לפעול.
+- name: sources
+  type: string
+  nullable: true
+  description: 'מאילו מערכות הרשומה נבנתה: AMS בלבד, AMS ו-CRM, או AMS כשה-CRM מחק את הסוכן.'
+- name: crm_updated_at
+  type: timestamp
+  nullable: true
+  description: מתי ה-CRM עדכן את הסוכן לאחרונה.
+keys:
+  primary:
+  - agent_id
+writer:
+  path: src/commissions_pipeline/aggregations/agent_master_data.py
+  symbol: run
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_agent
+  - silver.dim_agent_crm
+  downstream:
+  - serving.agent_golden_record
+lessons: []

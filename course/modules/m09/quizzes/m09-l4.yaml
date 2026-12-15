@@ -1,0 +1,38 @@
+lesson: m09-l4
+questions:
+- id: q1
+  q: מה המחיר הראשי של מעבר לצינור הצהרתי?
+  options:
+  - text: הוא לא תומך ב-Delta.
+    correct: false
+    explain: הוא בנוי על Delta.
+  - text: הוא איטי יותר מכל Job.
+    correct: false
+    explain: אין הבטחה כזו, והמהירות תלויה בעומס ובתצורה.
+  - text: 'ניידות נמוכה: הקוד רץ רק ב-Databricks, ולא ניתן להריץ אותו מקומית.'
+    correct: true
+    explain: נכון. זה גם מקשה על בדיקות יחידה אמיתיות.
+- id: q2
+  q: למה agent_leaderboard נשאר Job בלבד?
+  options:
+  - text: כי אין לו חוזה.
+    correct: false
+    explain: אין קשר לחוזה.
+  - text: כי הוא גדול מדי.
+    correct: false
+    explain: הגודל אינו הסיבה.
+  - text: כי הוא משתמש ב-collect, שלא מתאים להגדרת טבלה בצינור הצהרתי.
+    correct: true
+    explain: נכון. פונקציית טבלה צריכה להחזיר DataFrame עצל.
+- id: q3
+  q: מה בודקת בדיקת ההגדרה של הצינור ב-CI?
+  options:
+  - text: שהקובץ נטען והטבלאות הוצהרו עם הסוגים והמפתחות הנכונים, בלי להריץ אותן.
+    correct: true
+    explain: נכון. שגיאות ריצה יתגלו רק בסביבת Databricks.
+  - text: שהצינור רץ מקצה לקצה על נתוני ייצור.
+    correct: false
+    explain: היא לא מריצה כלום, אלא רק מתעדת הצהרות ב-stub.
+  - text: שהתוצאות זהות לגרסת ה-Job.
+    correct: false
+    explain: השוואת תוצאות היא בדיקה נפרדת שצריך להריץ בסביבה.

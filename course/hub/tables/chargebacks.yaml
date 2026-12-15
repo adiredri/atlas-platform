@@ -1,0 +1,52 @@
+id: chargebacks
+name: chargebacks
+layer: bronze
+summary: החזרי עמלה (chargebacks) כשפוליסה בוטלה בתוך חלון הביטול. נקלטת באותו אופן כמו שאר הטבלאות, כמחרוזות.
+grain: שורה אחת לכל chargeback בכל קובץ שהגיע.
+columns:
+- name: chargeback_id
+  type: string
+  nullable: true
+  description: מזהה ה-chargeback.
+- name: original_transaction_id
+  type: string
+  nullable: true
+  description: אירוע העמלה המקורי שה-chargeback מבטל.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: chargeback_date
+  type: string
+  nullable: true
+  description: תאריך ה-chargeback.
+- name: chargeback_reason
+  type: string
+  nullable: true
+  description: סיבת ה-chargeback.
+- name: chargeback_amount
+  type: string
+  nullable: true
+  description: סכום ההחזר בדולר, שלילי.
+keys:
+  primary:
+  - chargeback_id
+writer:
+  path: src/commissions_pipeline/ingestion/bronze_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/fact_chargebacks.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.fact_chargebacks
+lessons: []

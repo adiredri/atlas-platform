@@ -1,0 +1,38 @@
+lesson: m13-l4
+questions:
+- id: q1
+  q: מה ההבדל בין rank ל-row_number כששני סוכנים שווים?
+  options:
+  - text: אין הבדל.
+    correct: false
+    explain: יש, בדיוק בשוויון.
+  - text: row_number נותן להם אותו מקום.
+    correct: false
+    explain: row_number תמיד שונה, ולכן הסדר בשוויון אקראי.
+  - text: rank נותן להם אותו מקום ומדלג על המספר הבא, ו-row_number נותן מקום שונה לכל אחד.
+    correct: true
+    explain: נכון. לכן לדירוג עסקי מתאים rank.
+- id: q2
+  q: מה המשמעות של חלון בלי partitionBy?
+  options:
+  - text: כל השורות עוברות למחיצה אחת כדי למיין אותן יחד.
+    correct: true
+    explain: נכון. בנפח גדול זה צוואר בקבוק.
+  - text: החלון נחשב לא חוקי ונכשל.
+    correct: false
+    explain: הוא חוקי, ורק מוציא אזהרה.
+  - text: Spark מחלק את הדירוג אוטומטית לפי עמודת המפתח.
+    correct: false
+    explain: בלי חלוקה, Spark לא מחלק לבד.
+- id: q3
+  q: למה agent_leaderboard נשארה ב-Job ולא עברה לצינור ההצהרתי?
+  options:
+  - text: כי היא חסרה חוזה.
+    correct: false
+    explain: אין קשר לחוזה.
+  - text: כי היא משתמשת ב-collect כדי למצוא את התקופה האחרונה.
+    correct: true
+    explain: נכון. פונקציית טבלה בצינור הצהרתי לא אמורה לאסוף נתונים לדרייבר.
+  - text: כי היא גדולה מדי.
+    correct: false
+    explain: הגודל אינו הסיבה.

@@ -1,0 +1,90 @@
+# Hebrew titles and summaries for the ADRs (the ADRs themselves are in English, docs/adr/).
+# `tables` lists the catalog tables an ADR is about, as layer.name; `scope: course` marks decisions
+# about the learning site rather than the commissions pipeline.
+adrs:
+  "0001":
+    title: ארכיטקטורת מדליון על Delta Lake
+    summary: שלוש שכבות. Bronze נוחתת כמו שהיא, Silver מנקה ובודקת איכות, ו-Gold בונה מארטים עסקיים מ-Silver בלבד. כך אפשר לבנות מחדש כל שכבה מהקודמת כשמוצאים באג, בלי לפנות שוב למקורות.
+    tags: [medallion, Delta Lake, ארכיטקטורה]
+    tables: [bronze.policies, silver.dim_policy, gold.agent_commission_summary]
+  "0002":
+    title: מסגרת בדיקות איכות קלה, כתובה בבית
+    summary: כל בדיקה היא פונקציה עם שם, חומרה וסף סובלנות. error עוצרת את הריצה ו-warn רק מתעדת, וכל התוצאות נרשמות לטבלת dq_log. אותה מסגרת רצה אותו דבר על המחשב, ב-CI וב-Databricks.
+    tags: [data quality, בדיקות]
+    tables: [silver.dq_log]
+  "0003":
+    title: שורות פגומות עוברות להסגר, וריצה נכשלת רק מעל סף
+    summary: שורה שנכשלה בבדיקה לא נמחקת ולא מתוקנת בשקט. היא נכתבת לטבלת quarantine, והריצה נעצרת רק אם שיעור הפגומות עולה על 2 אחוז. הסף נבחר לפי שיעור השגיאות שנצפה במקור.
+    tags: [quarantine, data quality]
+    tables: [silver.quarantine_dim_policy, silver.quarantine_fact_commission_transactions]
+  "0004":
+    title: Databricks Free Edition כיעד הענן הראשון
+    summary: הפרויקט עבר לרוץ על compute משרת (serverless) וטבלאות Unity Catalog, נפרס מ-GitHub Actions. קוד ה-Terraform ל-Azure נשאר כמסמך הדרך לסביבה בתשלום.
+    tags: [Databricks, serverless, Unity Catalog]
+  "0005":
+    title: איך ה-CI/CD מזדהה מול Databricks
+    summary: בסביבת dev, אסימון אישי (PAT) עם תפוגה של 90 יום, מוגבל ל-GitHub Environment בשם dev. בסביבת prod יעבדו ה-jobs כ-service principal, והפריסה תעבור ל-OIDC כשיהיה workspace בתשלום.
+    tags: [CI/CD, אבטחה, OIDC]
+  "0006":
+    title: קליטה אינקרמנטלית ו-Silver אידמפוטנטי
+    summary: Bronze זוכרת אילו קבצים נקלטו ומוסיפה רק חדשים. Silver קוראת רק שורות חדשות לפי watermark, מסירה כפילויות לפי מפתח ועושה MERGE שדורס רק גרסה חדשה יותר. כך הרצה חוזרת לא משנה כלום.
+    tags: [incremental, idempotency, MERGE, watermark]
+    tables: [bronze.ingest_log, silver.fact_commission_transactions, silver.dim_policy]
+  "0007":
+    title: Bronze שומרת מחרוזות, Silver מקלידה לפי חוזה נתונים
+    summary: Bronze שומרת כל עמודה כמחרוזת, עותק נאמן למה שהמקור שלח. לכל מקור יש חוזה נתונים (YAML) עם בעלים, מפתח, רעננות ועמודות, ו-Silver מקלידה מולו. עמודה נדרשת שחסרה עוצרת, ועמודה חדשה רק מתריעה.
+    tags: [data contract, schema drift]
+    tables: [bronze.agents, silver.dim_agent]
+  "0008":
+    title: עמלה שמגיעה באיחור הופכת להתאמה ולא לשכתוב העבר
+    summary: עסקה מיוני שהגיעה באוגוסט לא נכנסה לתשלום של יוני, והתשלום ההוא כבר היסטוריה. לכן היא נרשמת בטבלת late_adjustments ומשולמת בתקופה הפתוחה הבאה, ובקרת ההתאמה מסמנת אותה כ-LATE_ARRIVAL.
+    tags: [late data, reconciliation]
+    tables: [gold.late_adjustments, gold.reconciliation_report]
+  "0009":
+    title: ה-job הכתוב ביד נשאר הראשי, ולצידו צינור הצהרתי
+    summary: הצינור ההצהרתי (Lakeflow Declarative Pipeline) מפרסם את אותו מודל לסכמה נפרדת להשוואה. ה-job נשאר הנתיב הנבדק, כי הוא נבדק מקומית עם Spark ואפשר להסביר כל מנגנון שלו.
+    tags: [Lakeflow, orchestration]
+  "0010":
+    title: מידע אישי והרשאות שורה דרך תצוגות מוגנות
+    summary: לכל טבלה שמתפרסמת נוצרת תצוגה בסכמת serving, שנגזרת מחוזי הנתונים. עמודות אישיות מוסתרות לכל מי שאינו ב-pii_readers, ושורות מסוננות לפי סוכנות. אנליסטים מקבלים הרשאה לסכמה הזו בלבד.
+    tags: [governance, PII, Unity Catalog]
+    tables: [serving.agent_commission_summary]
+  "0011":
+    title: בלי גבולות תחתונים לספריות שהסביבה מספקת
+    summary: ספריות מקומפלות שה-runtime מספק (numpy, pandas, pyarrow) נכנסות ל-wheel בלי גבולות גרסה. בנוסף, כל פריסה מקבלת גרסת wheel ייחודית, כי serverless שומר סביבה במטמון לפי מפרט התלויות.
+    tags: [dependencies, serverless]
+  "0012":
+    title: ארבע מערכות מקור, ארבעה דפוסי מסירה, שכבת חוזים אחת
+    summary: כל מסירה היא תיקייה ליום שנגמרת בקובץ _SUCCESS. אירועים ו-CDC נקלטים עם Auto Loader כטקסט גולמי, אירועים הם immutable ולכן MERGE שמוסיף בלבד, ו-CDC נבנה ל-SCD2 לפי lsn. שתי מערכות שמתארות סוכן נפגשות ב-Gold לפי כללי survivorship.
+    tags: [multi-source, Auto Loader, CDC, MDM]
+    tables: [bronze.payment_events, bronze.crm_agent_cdc, silver.fact_premium_collections, silver.dim_agent_crm, gold.agent_golden_record, gold.premium_collection_recon]
+  "0013":
+    title: תזמור עם sensor, תנאי, פיצול ושעון ישראל
+    summary: שני jobs מתוזמנים לפי Asia/Jerusalem, כדי ששעון הקיץ יטופל לבד. משימת sensor נכשלת אם מקור קריטי חסר ומנסה שוב, משימת תנאי מדלגת על ה-CRM אם לא הגיע, וארבע הקליטות רצות במקביל ומתאחדות ל-Silver.
+    tags: [orchestration, Lakeflow Jobs, retries]
+    tables: [bronze.source_deliveries]
+  "0014":
+    title: שערי מטבע משני ספקים, as-of join ונכשלים על שער ישן
+    summary: ספק הגזברות הוא הרשמי וה-API של הבנק האירופי הוא גיבוי עם backoff. כל אירוע מומר בשער האחרון עד יום האירוע, והשער נשמר בשורה כדי שהתוצאה תהיה ניתנת לשחזור. שער ישן מ-5 ימים מכשיל את הקליטה.
+    tags: [FX, as-of join, resilience]
+    tables: [bronze.fx_rates, silver.fx_rates_daily]
+  "0015":
+    title: סביבת ההרצה של הקורס, SQL ו-Python בדפדפן
+    summary: תרגילי SQL ו-Python רצים בדפדפן עצמו, ופונקציית שרת קטנה מפעילה את המורה. ההחלטה נוגעת לאתר הלימוד ולא לצינור העמלות.
+    scope: course
+    tags: [אתר הלימוד]
+  "0016-accounts-and-backend":
+    title: חשבונות משתמשים ו־backend ב־Supabase
+    summary: כניסה עם שם משתמש וסיסמה בלבד, בלי אימייל, מעל Supabase. קוד הזמנה לכל משתמש חדש, קוד שחזור חד־פעמי, ושרת קטן שמנעל חשבון אחרי ניסיונות כושלים. ההחלטה נוגעת לאתר הלימוד ולא לצינור העמלות.
+    scope: course
+    tags: [אתר הלימוד, אבטחה]
+  "0016-site-shell-and-design-system":
+    title: מעטפת האתר ומערכת העיצוב
+    summary: אפליקציית React עם נתיבים רגילים, מערכת עיצוב מבוססת tokens ואירוח ב-Vercel. ההחלטה נוגעת לאתר הלימוד ולא לצינור העמלות.
+    scope: course
+    tags: [אתר הלימוד]
+  "0019":
+    title: מרכז הפרויקט נוצר מהקוד, עם הסברים בעברית שנכתבו ביד
+    summary: המבנה (טבלאות, חיצים, משימות) נקרא מהקוד ומהרצה אמיתית של הצינור על נתונים קטנים, וההסברים נכתבים ביד. בדיקה אוטומטית נכשלת כשטבלה או משימה חדשה נשארה בלי הסבר, כך שהמרכז לא יכול להתיישן בשקט. ההחלטה נוגעת לאתר הלימוד.
+    scope: course
+    tags: [אתר הלימוד]

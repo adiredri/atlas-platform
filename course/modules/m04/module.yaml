@@ -1,0 +1,21 @@
+id: m04
+order: 5
+stage: processing
+coverage: part
+title_he: Spark מבפנים
+title_en: Spark internals
+summary: >-
+  איך Spark באמת עובד: driver ו-executors, הערכה עצלה ו-DAG, shuffle ו-broadcast, skew ו-AQE, ופונקציות חלון. הכול דרך קוד הפרויקט, כולל המקומות שבהם הוא לא אופטימלי.
+lessons:
+  - m04-l1
+  - m04-l2
+  - m04-l3
+  - m04-l4
+  - m04-l5
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 1

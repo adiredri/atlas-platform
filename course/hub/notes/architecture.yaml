@@ -1,0 +1,132 @@
+# The nodes of the architecture diagram. Tables must exist in the catalog and code paths must exist in
+# the repo (the generator fails otherwise). Edges between layers are drawn by the page, from the
+# generated lineage, so they cannot disagree with the code.
+# `icon` is a Simple Icons slug; the page falls back to the node's initials when there is none.
+columns:
+  - {id: sources, title: מקורות, note: ארבע מערכות, כל אחת עם דפוס מסירה אחר}
+  - {id: bronze, title: Bronze, note: גולמי, מחרוזות, ניתן לשחזור}
+  - {id: silver, title: Silver, note: מוקלד, נקי, עובר בדיקות איכות}
+  - {id: gold, title: Gold, note: מארטים עסקיים}
+  - {id: serving, title: הגשה, note: תצוגות מוגנות ודשבורדים}
+nodes:
+  - id: policy-admin
+    column: sources
+    title: מערכת הפוליסות
+    sub: CSV יומי
+    icon: null
+    text: מערכת הפוליסות והכספים מוסרת כל יום קובצי CSV של פוליסות, עסקאות, chargebacks, תשלומים וטבלאות ייחוס. פוליסה נשלחת שוב כשהיא משתנה.
+    code:
+      - {label: הסימולטור, path: src/commissions_pipeline/sources/simulator.py}
+      - {label: מבנה האזור, path: src/commissions_pipeline/sources/layout.py}
+    adrs: ["0012"]
+  - id: gateway
+    column: sources
+    title: סליקה
+    sub: אירועי JSON
+    icon: null
+    text: ספק הסליקה שולח אירוע לכל חיוב, כישלון וזיכוי. אותו אירוע יכול להגיע פעמיים, באיחור, או קטוע.
+    code:
+      - {label: הסימולטור, path: src/commissions_pipeline/sources/simulator.py}
+    adrs: ["0012"]
+  - id: crm
+    column: sources
+    title: CRM
+    sub: CDC בסגנון Debezium
+    icon: null
+    text: פיד שינויים של פרטי הקשר של הסוכנים, עם lsn, אירועים כפולים ומחיקות לפי בקשת הזכות להישכח.
+    code:
+      - {label: בניית ה-SCD2, path: src/commissions_pipeline/transformations/dim_agent_crm.py}
+    adrs: ["0012"]
+  - id: fx
+    column: sources
+    title: שערי מטבע
+    sub: קובץ גזברות ו-API
+    icon: null
+    text: קובץ של הגזברות בימי עסקים, וה-API של הבנק האירופי כגיבוי.
+    code:
+      - {label: קליטת השערים, path: src/commissions_pipeline/ingestion/fx_rates.py}
+    adrs: ["0014"]
+  - id: bronze
+    column: bronze
+    title: Bronze
+    sub: Delta, מחרוזות
+    icon: delta
+    text: כל מה שהתקבל, בלי ניקוי, עם עמודות lineage. קובצי CSV נקלטים עם יומן קבצים, ואירועים עם Auto Loader.
+    tables: [bronze.policies, bronze.payment_events, bronze.crm_agent_cdc, bronze.fx_rates]
+    code:
+      - {label: קליטת CSV, path: src/commissions_pipeline/ingestion/bronze_ingest.py}
+      - {label: קליטת אירועים, path: src/commissions_pipeline/ingestion/stream_ingest.py}
+    adrs: ["0001", "0006", "0007"]
+  - id: silver
+    column: silver
+    title: Silver
+    sub: חוזים ובדיקות איכות
+    icon: apachespark
+    text: הקלדה מול חוזי הנתונים, הסרת כפילויות, SCD2, הסגר לשורות פגומות ושער איכות. כאן נבנית האמון.
+    tables: [silver.dim_agent, silver.fact_commission_transactions, silver.fact_premium_collections, silver.dq_log]
+    code:
+      - {label: הרצת Silver, path: src/commissions_pipeline/transformations/run_silver.py}
+      - {label: מסגרת האיכות, path: src/commissions_pipeline/dq/expectations.py}
+    adrs: ["0002", "0003", "0007"]
+  - id: gold
+    column: gold
+    title: Gold
+    sub: מארטים
+    icon: databricks
+    text: לוגיקה עסקית בלבד, בלי ניקוי נוסף. עמלות לפי סוכן, התאמה מול הכספים, חשיפה ל-chargebacks, דירוג ורשומת זהב.
+    tables: [gold.agent_commission_summary, gold.reconciliation_report, gold.premium_collection_recon, gold.agent_golden_record]
+    code:
+      - {label: הרצת Gold, path: src/commissions_pipeline/aggregations/run_gold.py}
+    adrs: ["0008", "0012"]
+  - id: serving
+    column: serving
+    title: תצוגות מוגנות
+    sub: Unity Catalog
+    icon: databricks
+    text: לכל טבלה שמתפרסמת יש תצוגה שבה מידע אישי מוסתר ושורות מסוננות לפי סוכנות. אנליסטים רואים רק אותה.
+    code:
+      - {label: הממשל, path: src/commissions_pipeline/governance/policies.py}
+    adrs: ["0010"]
+  - id: dashboard
+    column: serving
+    title: דשבורד
+    sub: Databricks SQL
+    icon: databricks
+    text: חמש שאילתות שמזינות את הדשבורד, מסקירת שכר ועד תפעול יומי.
+    code:
+      - {label: שאילתות הדשבורד, path: sql/dashboard/01_payroll_overview.sql}
+rails:
+  - id: orchestration
+    title: תזמור
+    sub: Lakeflow Jobs
+    icon: databricks
+    text: "ארבעה jobs: שניים מתוזמנים ב-19:30 וב-20:00 שעון ישראל, ושניים לפי דרישה (טעינה ראשונית ושחזור ימים). ה-DAG והניסיונות החוזרים כתובים בקוד."
+    code:
+      - {label: הגדרת ה-jobs, path: resources/commissions_job.yml}
+    adrs: ["0013"]
+  - id: cicd
+    title: CI/CD
+    sub: GitHub Actions ו-Asset Bundles
+    icon: githubactions
+    text: בדיקות, lint ופריסה אוטומטית ל-Databricks מכל מיזוג ל-main.
+    code:
+      - {label: ה-CI, path: .github/workflows/ci.yml}
+      - {label: הפריסה, path: .github/workflows/cd-databricks.yml}
+      - {label: ה-bundle, path: databricks.yml}
+    adrs: ["0004", "0005"]
+  - id: infra
+    title: תשתית
+    sub: Terraform ל-Azure
+    icon: terraform
+    text: תשתית Azure מוגדרת בקוד אבל עוד לא הופעלה. היא הדרך לסביבה בתשלום.
+    code:
+      - {label: Terraform, path: infra/terraform/main.tf}
+    adrs: ["0004"]
+  - id: ldp
+    title: צינור הצהרתי
+    sub: Lakeflow Declarative Pipelines
+    icon: databricks
+    text: אותו מודל, מוצהר ולא מתוזמר, כדי להשוות. לא רץ מדי יום.
+    code:
+      - {label: הגדרת הצינור, path: pipelines/commissions_ldp.py}
+    adrs: ["0009"]

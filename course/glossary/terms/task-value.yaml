@@ -1,0 +1,13 @@
+id: task-value
+en: "task value"
+he: "ערך משימה"
+kind: term
+domains:
+- orchestration
+tier: 2
+icon: null
+aliases: []
+short: "ערך קטן שמשימה אחת בצינור מפרסמת כדי שמשימות אחריה יוכלו להסתעף לפיו, למשל האם מקור מסוים הגיע."
+lessons: []
+see: []
+status: stub

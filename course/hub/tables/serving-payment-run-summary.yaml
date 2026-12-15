@@ -1,0 +1,64 @@
+id: serving-payment-run-summary
+name: payment_run_summary
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה payment_run_summary לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל סוכנות לכל תקופת תשלום.
+columns:
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: agency_name
+  type: string
+  nullable: true
+  description: שם הסוכנות.
+- name: region
+  type: string
+  nullable: true
+  description: אזור גיאוגרפי של הסוכנות.
+- name: num_payments
+  type: bigint
+  nullable: true
+  description: מספר התשלומים בריצה.
+- name: total_gross_commission
+  type: double
+  nullable: true
+  description: סך העמלה ברוטו ששולמה.
+- name: total_chargeback_deductions
+  type: double
+  nullable: true
+  description: סך ניכויי ה-chargebacks.
+- name: total_net_paid
+  type: double
+  nullable: true
+  description: סך הסכום נטו ששולם.
+- name: num_held
+  type: bigint
+  nullable: true
+  description: מספר התשלומים שנעצרו.
+- name: num_failed
+  type: bigint
+  nullable: true
+  description: מספר התשלומים שנכשלו.
+keys:
+  primary:
+  - pay_period
+  - agency_id
+  foreign:
+  - columns:
+    - agency_id
+    references: dim_agency.agency_id
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - gold.payment_run_summary
+  downstream: []
+lessons: []

@@ -1,0 +1,20 @@
+id: m09
+order: 10
+stage: processing
+coverage: full
+title_he: Pipelines הצהרתיים
+title_en: Declarative pipelines
+summary: >-
+  Lakeflow Declarative Pipelines: מגדירים טבלאות ובדיקות איכות במקום לכתוב כל מנגנון ביד. Auto CDC, expectations מובנות, materialized views, וההשוואה לגרסה שכתבנו ביד, כולל מתי לא כדאי להשתמש בהם.
+lessons:
+  - m09-l1
+  - m09-l2
+  - m09-l3
+  - m09-l4
+roles:
+  analyst: 0
+  analytics_engineer: 3
+  engineer: 3
+  platform: 2
+  architect: 3
+  head: 1

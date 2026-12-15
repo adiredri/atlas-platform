@@ -1,0 +1,52 @@
+id: commission-plans
+name: commission_plans
+layer: bronze
+summary: טבלת שיעורי העמלה לפי מוצר, דרגת סוכן וסוג עסקה לאורך זמן, כפי שנשלחה ממנוע העמלות.
+grain: שורה אחת לכל תוכנית עמלה לכל תקופת תוקף בכל קובץ שהגיע.
+columns:
+- name: plan_id
+  type: string
+  nullable: true
+  description: מזהה תוכנית העמלה.
+- name: product_id
+  type: string
+  nullable: true
+  description: מזהה מוצר הביטוח.
+- name: agent_tier
+  type: string
+  nullable: true
+  description: דרגת הסוכן שעליה חלה תוכנית העמלה.
+- name: transaction_type
+  type: string
+  nullable: true
+  description: 'סוג העסקה: עסקה חדשה, חידוש או override.'
+- name: commission_rate
+  type: string
+  nullable: true
+  description: שיעור העמלה שהוחל.
+- name: effective_start_date
+  type: string
+  nullable: true
+  description: תחילת התקופה שבה השורה בתוקף.
+- name: effective_end_date
+  type: string
+  nullable: true
+  description: סוף התקופה שבה השורה בתוקף. ריק לגרסה הנוכחית.
+keys:
+  primary:
+  - plan_id
+writer:
+  path: src/commissions_pipeline/ingestion/bronze_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/dim_product.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.dim_commission_plan
+lessons: []

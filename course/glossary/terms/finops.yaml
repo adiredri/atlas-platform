@@ -1,0 +1,14 @@
+id: finops
+en: "FinOps"
+he: "FinOps (ניהול עלויות ענן)"
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: "ניהול עלויות ענן כמשמעת עבודה: תיוג, שיוך עלות לצוות או לצינור, מדידה לאורך זמן ואופטימיזציה."
+lessons: []
+see: []
+status: stub

@@ -1,0 +1,38 @@
+lesson: m04-l4
+questions:
+- id: q1
+  q: איך מזהים data skew ב-Spark UI?
+  options:
+  - text: שלב שבו משימה אחת רצה הרבה יותר מכל השאר.
+    correct: true
+    explain: נכון. הזמן של השלב נקבע לפי המשימה האיטית ביותר, ולכן משימה חריגה מצביעה על מפתח כבד.
+  - text: חסרות משימות בשלב.
+    correct: false
+    explain: אין קשר בין skew לחוסר משימות.
+  - text: כל המשימות מסתיימות בבת אחת.
+    correct: false
+    explain: זה הפוך מ-skew. פיזור אחיד נראה כך.
+- id: q2
+  q: מה הבעיה בחלון עם orderBy אבל בלי partitionBy?
+  options:
+  - text: כל השורות עוברות למחיצה אחת, ולכן הפעולה נעשית במחשב אחד.
+    correct: true
+    explain: נכון. בנפח קטן זה לא מורגש, ובנפח גדול זה צוואר בקבוק או שגיאת זיכרון.
+  - text: החלון לא יחשב דירוג בכלל.
+    correct: false
+    explain: הוא יחשב, אבל בצורה לא מבוזרת.
+  - text: Spark מפצל אותו אוטומטית לחלונות קטנים.
+    correct: false
+    explain: Spark לא יכול לפצל, כי הדירוג גלובלי מטבעו.
+- id: q3
+  q: מה AQE יכול לעשות בזמן ריצה?
+  options:
+  - text: למחוק מפתחות כבדים מהנתונים.
+    correct: false
+    explain: הוא לא משנה נתונים. הוא משנה אופן חלוקת העבודה.
+  - text: לאחד מחיצות קטנות, להחליף join ב-broadcast, ולפצל מחיצות מוטות.
+    correct: true
+    explain: נכון. אלה שלוש יכולות עיקריות, והוא פעיל כברירת מחדל מ-Spark 3.2.
+  - text: לשכתב את קוד ה-Python של המשתמש.
+    correct: false
+    explain: הוא פועל על תוכנית הביצוע ולא על הקוד עצמו.

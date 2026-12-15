@@ -1,0 +1,45 @@
+id: dim-product
+name: dim_product
+layer: silver
+summary: מוצרי הביטוח ושיעור העמלה הבסיסי, מנוקים ומוקלדים.
+grain: שורה אחת לכל מוצר.
+columns:
+- name: product_id
+  type: string
+  nullable: true
+  description: מזהה מוצר הביטוח.
+- name: product_name
+  type: string
+  nullable: true
+  description: שם המוצר.
+- name: line_of_business
+  type: string
+  nullable: true
+  description: ענף הביטוח (חיים, בריאות ועוד).
+- name: base_commission_rate
+  type: double
+  nullable: true
+  description: שיעור העמלה הבסיסי של המוצר.
+- name: premium_low
+  type: double
+  nullable: true
+  description: תחתית טווח הפרמיה של המוצר.
+- name: premium_high
+  type: double
+  nullable: true
+  description: תקרת טווח הפרמיה של המוצר.
+keys:
+  primary:
+  - product_id
+writer:
+  path: src/commissions_pipeline/transformations/dim_product.py
+  symbol: run
+readers: []
+dq_rules:
+- product_id_not_null
+- product_id_unique
+lineage:
+  upstream:
+  - bronze.products
+  downstream: []
+lessons: []

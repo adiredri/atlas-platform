@@ -1,0 +1,29 @@
+id: crm-agent-cdc
+name: crm_agent_cdc
+layer: bronze
+summary: פיד השינויים (CDC) של מערכת ה-CRM על פרטי הקשר של הסוכנים, כשורות JSON גולמיות. הסדר האמיתי נקבע
+  ב-Silver לפי ה-lsn.
+grain: שורה אחת לכל שורת טקסט בקובץ שינויים. אירוע יכול להגיע כפול או לא לפי הסדר.
+columns:
+- name: raw
+  type: string
+  nullable: true
+  description: שורת ה-JSON של אירוע השינוי, כפי שהתקבלה.
+keys:
+  primary:
+  - raw
+writer:
+  path: src/commissions_pipeline/ingestion/stream_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/dim_agent_crm.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.dim_agent_crm
+lessons: []

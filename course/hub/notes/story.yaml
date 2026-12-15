@@ -1,0 +1,82 @@
+# The business story and the reading guides. Hebrew, hand-written.
+# Every table named here must exist in the catalog, every ADR in docs/adr (the generator checks).
+story:
+  title: מסלול של שקל עמלה
+  intro: חברת ביטוח משלמת עמלות לסוכנים שמוכרים לה פוליסות. נלך אחרי שקל אחד של עמלה, מהרגע שלקוח חותם ועד הרגע שהוא מופיע בדוח של הכספים, ונראה בכל תחנה איזו טבלה נוגעת בו ולמה היא קיימת.
+  rules:
+    - {label: חלון ה-chargeback, value: 90 יום, text: פוליסה שמבוטלת בתוך 90 יום מההנפקה מחזירה את העמלה שהסוכן קיבל עליה.}
+    - {label: חידוש, value: 50 אחוז, text: עמלת חידוש משולמת בחצי משיעור השנה הראשונה.}
+    - {label: override, value: 10 אחוז, text: הסוכן העליון בהיררכיה מקבל 10 אחוז מהעמלה של הסוכנים שמתחתיו.}
+    - {label: תשלום שנעצר, value: "-500 דולר", text: סוכן שהעמלה נטו שלו שלילית מתחת לסף הזה לא מקבל תשלום, והתשלום נעצר.}
+  code: {path: src/commissions_pipeline/config.py, symbol: "@file"}
+  steps:
+    - id: sale
+      title: לקוח חותם על פוליסה
+      body: סוכן מוכר פוליסה, ומערכת ניהול הפוליסות רושמת אותה עם מוצר, פרמיה שנתית ותאריך התחלה. כשהפוליסה משתנה, למשל מתבטלת, המערכת שולחת אותה שוב עם סטטוס חדש. כך אותה פוליסה מגיעה אלינו כמה פעמים.
+      tables: [bronze.policies, silver.dim_policy]
+      adrs: ["0006"]
+    - id: commission
+      title: נולדת עמלה
+      body: מנוע העמלות מחשב עמלה לפי המוצר, סוג העסקה והדרגה של הסוכן. הדרגה היא הנקודה הדקה, כי סוכן יכול לעלות דרגה באמצע השנה, ולכן ממד הסוכנים שומר כל תקופת דרגה (SCD2) ומחשבים לפי הדרגה שהייתה בתוקף ביום העסקה.
+      tables: [silver.fact_commission_transactions, silver.dim_agent, silver.dim_commission_plan]
+      adrs: ["0001"]
+    - id: clean
+      title: הנתונים עוברים ניקוי
+      body: מערכת המקור מבלבלת. שורות כפולות, סימן הפוך בסכום, פרמיה חסרה. Bronze שומרת הכול כמו שהגיע, ו-Silver מקלידה מול חוזה, מסירה כפילויות ושולחת שורות פגומות להסגר, במקום למחוק אותן או לתקן אותן בשקט.
+      tables: [bronze.commission_transactions, silver.quarantine_fact_commission_transactions, silver.dq_log]
+      adrs: ["0003", "0007"]
+    - id: collection
+      title: הכסף נגבה מהלקוח
+      body: ספק הסליקה שולח אירוע לכל חיוב, והלקוחות משלמים בכמה מטבעות. כל אירוע מומר לדולר לפי השער האחרון שפורסם עד יום האירוע, והשער נשמר בשורה. אותו אירוע יכול להגיע פעמיים, וכפילות לא יכולה להפוך לשקל נוסף.
+      tables: [bronze.payment_events, silver.fact_premium_collections, silver.fx_rates_daily]
+      adrs: ["0012", "0014"]
+    - id: summary
+      title: העמלה נסכמת לסוכן
+      body: מארט העמלות מחבר עמלות חדשות, חידושים ו-override, מנכה chargebacks, ומקבל את מה שמגיע לסוכן בחודש. החיבור עם ה-chargebacks הוא FULL OUTER, כי סוכן יכול לקבל החזר בחודש שבו לא מכר כלום.
+      tables: [gold.agent_commission_summary, gold.agent_leaderboard]
+    - id: chargeback
+      title: הפוליסה מתבטלת
+      body: אם הפוליסה מתבטלת בתוך חלון ה-chargeback, העמלה חוזרת כסכום שלילי. טבלת החשיפה מסמנת סוכנים ששיעור ה-chargebacks שלהם גבוה, סימן מוקדם לבעיה.
+      tables: [silver.fact_chargebacks, gold.chargeback_exposure]
+    - id: payment
+      title: הכספים משלמים
+      body: מערכת הכספים מחשבת בעצמה ומשלמת. בקרת ההתאמה משווה בין מה שחושב אצלנו למה ששולם, ומסבירה כל פער. עמלה שהגיעה אחרי שהחודש שלה שולם לא משכתבת את העבר, אלא הופכת להתאמה לחודש הבא.
+      tables: [silver.fact_payments, gold.reconciliation_report, gold.late_adjustments, gold.payment_run_summary]
+      adrs: ["0008"]
+    - id: who-sees
+      title: מי רשאי לראות
+      body: אנליסטים לא רואים שמות ומספרי רישיון. לכל טבלה שמתפרסמת יש תצוגה שבה מידע אישי מוסתר ושורות מסוננות לפי סוכנות.
+      tables: [serving.agent_commission_summary]
+      adrs: ["0010"]
+    - id: trust
+      title: האם אפשר לסמוך על המספרים
+      body: בכל ערב רצה בדיקה שהמקורות הגיעו, ובסוף הריצה נבנית טבלת בריאות. אם מקור קריטי לא מסר, הריצה נעצרת לפני שמפרסמים מספרים חלקיים.
+      tables: [gold.pipeline_health, bronze.source_deliveries]
+      adrs: ["0013"]
+guides:
+  - id: analyst-hour
+    title: שעה אחת, לאנליסט BI
+    audience: מגיעים מ-BI ורוצים להבין מאיפה המספרים בדשבורד מגיעים.
+    steps:
+      - {label: הסיפור העסקי, to: /hub/story}
+      - {label: מארט העמלות המרכזי, to: /hub/table/agent-commission-summary}
+      - {label: בקרת ההתאמה, to: /hub/table/reconciliation-report}
+      - {label: מאיפה כל טבלה מגיעה, to: /hub/lineage}
+      - {label: יום בחיי הצינור, to: /hub/day}
+  - id: engineer
+    title: איך הצינור בנוי, למהנדס נתונים
+    audience: רוצים לקרוא את הקוד כמו מי שבנה אותו.
+    steps:
+      - {label: הארכיטקטורה, to: /hub/architecture}
+      - {label: ה-jobs וה-DAG, to: /hub/jobs}
+      - {label: ממד הסוכנים (SCD2), to: /hub/table/dim-agent}
+      - {label: אירועי הגבייה, to: /hub/table/fact-premium-collections}
+      - {label: בדיקות האיכות, to: /hub/table/dq-log}
+  - id: architect
+    title: ההחלטות, לארכיטקט
+    audience: מכינים ראיון ורוצים להסביר למה, לא רק מה.
+    steps:
+      - {label: כל ה-ADRs, to: /hub/adrs}
+      - {label: איך המערכת התפתחה, to: /hub/history}
+      - {label: הארכיטקטורה, to: /hub/architecture}
+      - {label: מה קורה כשמשהו נכשל, to: /hub/day}

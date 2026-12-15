@@ -1,22 +1,14 @@
 id: ranking
-en: Ranking functions
-he: פונקציות דירוג
+en: "ranking (rank vs row_number)"
+he: "דירוג (rank מול row_number)"
 kind: term
 domains:
-- languages
-tier: 1
+- processing
+- serving-bi
+tier: 2
 icon: null
-aliases:
-- row_number
-- rank
-- dense_rank
-- top n
-short: 'פונקציות חלון שנותנות מקום בתוך קבוצה: ROW_NUMBER, RANK ו-DENSE_RANK. הן נבדלות בהתנהגות בשוויון.'
-long: null
+aliases: []
+short: "rank נותן אותו מקום לשוויון ומדלג על המספר הבא, row_number נותן מקום שונה לכל שורה. הבחירה קובעת מה קורה כששני סוכנים שווים."
 lessons: []
-see:
-- window-function
-in_project: false
-used_by_site: false
+see: []
 status: stub
-verified: '2026-12-15'

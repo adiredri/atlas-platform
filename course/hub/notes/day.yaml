@@ -1,0 +1,65 @@
+# A day in the life of the pipeline. `job` and `task` must exist in resources/commissions_job.yml:
+# the generator fails when a step names something that is not there.
+day:
+  - time: "19:30"
+    job: source_systems_daily
+    task: deliver
+    title: ארבע המערכות מוסרות את היום
+    body: מערכת הפוליסות, הסליקה, ה-CRM וספק המטבע כותבות קבצים לאזור הנחיתה. כל מסירה נגמרת בקובץ _SUCCESS שנכתב אחרון, כך שאף אחד לא קורא חצי קובץ.
+  - time: "20:00"
+    job: commissions_pipeline
+    task: check_sources
+    title: ה-sensor בודק מי הגיע
+    body: לכל מקור נבדק אם יש קובץ _SUCCESS לתאריך הריצה. מקור קריטי שחסר מכשיל את המשימה, והיא מנסה שוב עד שלוש פעמים בהפרשים של עשר דקות. מקור אופציונלי שחסר רק נרשם.
+  - time: "20:00"
+    job: commissions_pipeline
+    task: crm_delivered
+    title: "תנאי: האם ה-CRM מסר"
+    body: אם כן, קליטת ה-CRM רצה. אם לא, היא מדולגת והריצה ממשיכה, והשינויים ייקלטו מחר.
+  - time: "אחר כך"
+    job: commissions_pipeline
+    task: ingest_policy_admin
+    title: ארבע קליטות במקביל
+    body: מערכת הפוליסות, הסליקה, ה-CRM והשערים נקלטים ל-Bronze יחד, כי אין ביניהם תלות. לכל קליטה יש ניסיונות חוזרים וזמן מקסימלי משלה.
+  - time: "אחר כך"
+    job: commissions_pipeline
+    task: silver_transform
+    title: איחוד ובניית Silver
+    body: כשכל הקליטות הסתיימו, Silver מקלידה מול החוזים, מסירה כפילויות, שולחת שורות פגומות להסגר ורושמת כל בדיקה ל-dq_log.
+  - time: "אחר כך"
+    job: commissions_pipeline
+    task: gold_aggregate
+    title: בניית Gold
+    body: המארטים העסקיים נבנים מ-Silver, במקביל לשער האיכות ולדוח הבריאות.
+  - time: "אחר כך"
+    job: commissions_pipeline
+    task: dq_gate
+    title: שער האיכות
+    body: אם נכשלה בדיקה מסוג error בריצה הזו, המשימה נכשלת, והממשל לא מוחל על נתונים שלא עברו.
+  - time: "אחר כך"
+    job: commissions_pipeline
+    task: apply_governance
+    title: ממשל
+    body: מיסוך מידע אישי, סינון שורות לפי סוכנות והרשאות מוחלים על התצוגות שאנליסטים רואים.
+  - time: "אחר כך"
+    job: commissions_pipeline
+    task: pipeline_health
+    title: דוח בריאות
+    body: רץ תמיד, גם כשמשהו נכשל. לכל מקור הוא מציג אם הנתונים רעננים, כמה נקלט ומה תוצאת בדיקות האיכות.
+failures:
+  - task: check_sources
+    when: מקור קריטי לא מסר
+    why: הסליקה או מערכת הפוליסות עדיין לא כתבו את _SUCCESS. הריצה נעצרת לפני שמפרסמים מספרים חלקיים.
+    what: בודקים ב-bronze.source_deliveries מי חסר. אחרי שהמקור מוסר, מריצים שוב עם אותו run_date.
+  - task: ingest_fx_rates
+    when: אין שער מעודכן ב-5 הימים האחרונים
+    why: גם הקובץ של הגזברות וגם ה-API לא סיפקו שער. ממירים רק לפי שער שאפשר לסמוך עליו.
+    what: בודקים את מסירת הספק. לא עוקפים את הבדיקה.
+  - task: silver_transform
+    when: בדיקת איכות מסוג error נכשלה
+    why: שיעור השורות הפגומות עבר את הסף, או שחסרה עמודה נדרשת בחוזה.
+    what: ב-silver.dq_log רואים איזו בדיקה. השורות הפגומות נמצאות בטבלאות quarantine.
+  - task: dq_gate
+    when: כמו silver_transform
+    why: השער קורא את אותו dq_log ומכשיל את הריצה באופן גלוי.
+    what: אותו טיפול כמו ב-silver_transform.

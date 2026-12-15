@@ -1,0 +1,67 @@
+id: policies
+name: policies
+layer: bronze
+summary: הפוליסות שהסוכנים מכרו. פוליסה נשלחת שוב כשהיא משתנה (למשל Active ואז Cancelled), ולכן אותה פוליסה
+  מופיעה כמה פעמים.
+grain: שורה אחת לכל גרסה של פוליסה בכל קובץ שהגיע.
+columns:
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: policy_number
+  type: string
+  nullable: true
+  description: מספר הפוליסה כפי שהלקוח רואה אותו.
+- name: customer_id
+  type: string
+  nullable: true
+  description: מזהה הלקוח. נחשב מידע אישי ומוסתר (מגובב) בתצוגות המוגנות.
+  pii: true
+- name: product_id
+  type: string
+  nullable: true
+  description: מזהה מוצר הביטוח.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: issue_date
+  type: string
+  nullable: true
+  description: תאריך הנפקת הפוליסה.
+- name: policy_start_date
+  type: string
+  nullable: true
+  description: תאריך תחילת הפוליסה. הוא קובע את יום החיוב החודשי.
+- name: cancel_date
+  type: string
+  nullable: true
+  description: תאריך ביטול הפוליסה. ריק לפוליסה שלא בוטלה.
+- name: annual_premium
+  type: string
+  nullable: true
+  description: פרמיה שנתית בדולר.
+- name: policy_status
+  type: string
+  nullable: true
+  description: סטטוס הפוליסה (פעילה, פגה, בוטלה, חודשה).
+keys:
+  primary:
+  - policy_id
+writer:
+  path: src/commissions_pipeline/ingestion/bronze_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/dim_policy.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.dim_policy
+  - silver.quarantine_dim_policy
+lessons: []

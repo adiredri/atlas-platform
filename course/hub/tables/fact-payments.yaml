@@ -1,0 +1,71 @@
+id: fact-payments
+name: fact_payments
+layer: silver
+summary: תשלומי העמלות בפועל ממערכת הכספים, אחרי ניקוי ובדיקת סטטוס.
+grain: שורה אחת לכל תשלום לסוכן בתקופת תשלום.
+columns:
+- name: payment_id
+  type: string
+  nullable: true
+  description: מזהה התשלום לסוכן.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: payment_date
+  type: date
+  nullable: true
+  description: תאריך התשלום.
+- name: gross_commission
+  type: double
+  nullable: true
+  description: עמלה ברוטו לפני ניכוי chargebacks.
+- name: chargeback_deductions
+  type: double
+  nullable: true
+  description: סך ה-chargebacks שנוכו בתקופה, שלילי.
+- name: net_payment_amount
+  type: double
+  nullable: true
+  description: הסכום ששולם בפועל לסוכן.
+- name: payment_status
+  type: string
+  nullable: true
+  description: סטטוס התשלום (Paid, Held, Scheduled, Failed).
+- name: payment_method
+  type: string
+  nullable: true
+  description: אמצעי התשלום.
+keys:
+  primary:
+  - payment_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+writer:
+  path: src/commissions_pipeline/transformations/fact_payments.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/payment_run_summary.py
+  symbol: '@file'
+- path: src/commissions_pipeline/aggregations/reconciliation_report.py
+  symbol: '@file'
+dq_rules:
+- payment_id_not_null
+- payment_id_unique
+- payment_status_valid
+- schema_required_columns_present
+- schema_no_unexpected_columns
+lineage:
+  upstream:
+  - bronze.payments
+  downstream:
+  - gold.payment_run_summary
+  - gold.reconciliation_report
+  - serving.fact_payments
+lessons: []
