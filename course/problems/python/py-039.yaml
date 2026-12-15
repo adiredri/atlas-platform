@@ -1,0 +1,57 @@
+id: py-039
+lang: python
+title_he: סכום חודשי מתאריכי ISO
+difficulty: medium
+topics:
+- datetime-module
+- python-dict
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"id": "P1", "amount": 100.0, "paid_at": "2026-10-31T23:59:59"},
+      {"id": "P2", "amount": 40.0,  "paid_at": "2026-11-01T00:00:00"},
+      {"id": "P3", "amount": 60.5,  "paid_at": "2026-11-15T12:30:00"},
+      {"id": "P4", "amount": 10.0,  "paid_at": "2026-12-02T08:00:00"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = []
+prompt: 'לכל תשלום ב-`payments` יש `paid_at` בפורמט ISO. חשבו את הסכום לכל חודש (בפורמט `YYYY-MM`) והחזירו
+  רשימה של מילונים עם `month` ו-`total`, ממוינת לפי חודש. שימו לב: תשלום בחצות בין חודשים שייך לחודש לפי
+  התאריך עצמו.'
+hints:
+- datetime.fromisoformat מפרק טקסט ISO לאובייקט תאריך.
+- strftime("%Y-%m") נותן את החודש כטקסט.
+- אחר כך זה אותו קיבוץ ממילון כמו בתרגיל py-010.
+solution: |
+  from datetime import datetime
+
+  totals = {}
+  for p in payments:
+      month = datetime.fromisoformat(p["paid_at"]).strftime("%Y-%m")
+      totals[month] = totals.get(month, 0) + p["amount"]
+  result = [{"month": m, "total": t} for m, t in sorted(totals.items())]
+expected:
+  columns:
+  - month
+  - total
+  rows:
+  - - 2026-10
+    - 100.0
+  - - 2026-11
+    - 100.5
+  - - 2026-12
+    - 10.0
+compare:
+  mode: ordered
+explanation: 'המרה לאובייקט datetime מונעת טעויות של חיתוך טקסט ידני, ו-strftime נותן פורמט אחיד. כשיש
+  אזורי זמן, צריך להחליט באיזו זמן מחלקים לחודשים: זה ההבדל בין דוח מדויק לדוח שמזיז תשלומים בין חודשים.'
+interviewer_checks: 'בודקים שימוש ב-datetime ולא בחיתוך מחרוזת. בונוס: אזורי זמן ו-UTC.'
+lessons:
+- m31-l8
+verified: '2026-12-15'
+status: ready

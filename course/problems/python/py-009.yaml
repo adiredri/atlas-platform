@@ -1,0 +1,39 @@
+id: py-009
+lang: python
+title_he: הסוכן עם התשלום הגבוה ביותר
+difficulty: medium
+topics:
+- python-tuple
+- sorting-key
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  pairs = [("A02", 450.5), ("A01", 2300.0), ("A03", 2300.0), ("A04", 150.0)]
+starter: |
+  # pairs מוגדר כבר
+  result = ""
+prompt: הרשימה `pairs` מכילה זוגות של (סוכן, סכום). החזירו את קוד הסוכן עם הסכום הגבוה ביותר. אם יש תיקו,
+  החזירו את הקוד הקטן יותר לפי סדר אלפביתי.
+hints:
+- 'max ו-min מקבלים key: פונקציה שמחזירה מה להשוות.'
+- 'מפתח יכול להיות tuple: משווים לפי האיבר הראשון ואז השני.'
+- 'כדי ש"הגבוה ביותר" יהיה הראשון ב-min, הפכו את הסימן: (-סכום, קוד).'
+solution: |
+  result = min(pairs, key=lambda p: (-p[1], p[0]))[0]
+expected:
+  columns:
+  - agent_id
+  rows:
+  - - A01
+compare:
+  mode: unordered
+explanation: 'מפתח שהוא tuple מאפשר מיון מורכב: קודם לפי הסכום ואז שובר שוויון לפי הקוד. הפיכת הסימן של
+  הסכום הופכת "הגדול ביותר" ל"הקטן ביותר". זה אותו רעיון כמו ORDER BY amount DESC, agent_id.'
+interviewer_checks: בודקים שימוש ב-key ו-tuple לשבירת תיקו, ולא מיון ידני עם לולאה.
+lessons:
+- m30-l9
+verified: '2026-12-15'
+status: ready

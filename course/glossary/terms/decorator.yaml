@@ -1,0 +1,20 @@
+id: decorator
+en: decorator
+he: דקורטור
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'פונקציה שעוטפת פונקציה אחרת ומוסיפה לה התנהגות, עם @ מעל ההגדרה. דוגמאות: @property, @dataclass,
+  @cache.'
+long: null
+lessons: []
+see:
+- python-function
+- dataclass
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

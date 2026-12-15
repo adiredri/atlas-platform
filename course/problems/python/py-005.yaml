@@ -1,0 +1,45 @@
+id: py-005
+lang: python
+title_he: פירוק שורת מערכת
+difficulty: medium
+topics:
+- string-function
+- python-dict
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  line = "POL-77|A03|1850.40"
+starter: |
+  # line מוגדר כבר
+  result = {}
+prompt: 'שורה ממערכת הפוליסות מגיעה בצורה `policy_id|agent_id|premium`, למשל `"POL-77|A03|1850.40"`. פרקו
+  אותה למילון עם שלושה מפתחות: `policy_id`, `agent_id` ו-`premium` (המספר צריך להיות float, לא טקסט).'
+hints:
+- split("|") מחזירה רשימה של חלקים.
+- אפשר לפרק רשימה לשלושה משתנים בשורה אחת (unpacking).
+- אל תשכחו להפוך את premium ל-float.
+solution: |
+  policy_id, agent_id, premium = line.split("|")
+  result = {"policy_id": policy_id, "agent_id": agent_id, "premium": float(premium)}
+expected:
+  columns:
+  - policy_id
+  - agent_id
+  - premium
+  rows:
+  - - POL-77
+    - A03
+    - 1850.4
+compare:
+  mode: unordered
+  ignore_column_order: true
+explanation: 'split ו-unpacking הם הדרך הרגילה לקרוא פורמט עם מפריד. ההמרה ל-float היא חלק מהחוזה: מספר
+  צריך להיות מספר ולא טקסט, אחרת סכומים יתנהגו כמו חיבור טקסטים.'
+lessons:
+- m30-l2
+- m30-l4
+verified: '2026-12-15'
+status: ready

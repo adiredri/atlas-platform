@@ -1,0 +1,38 @@
+id: py-006
+lang: python
+title_he: סכום שלושת התשלומים האחרונים
+difficulty: easy
+topics:
+- python-list
+- slicing
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  amounts = [1200.0, 450.5, 980.0, 2300.0, 150.0, 610.25]
+starter: |
+  # amounts מוגדר כבר
+  result = 0
+prompt: ברשימה `amounts` הסכומים מסודרים מהישן לחדש. חשבו את הסכום של שלושת התשלומים האחרונים.
+hints:
+- 'אינדקס שלילי סופר מהסוף: amounts[-1] הוא האחרון.'
+- חיתוך amounts[a:b] מחזיר רשימה חדשה.
+- amounts[-3:] הוא שלושת האחרונים, ו-sum מסכם.
+solution: |
+  result = sum(amounts[-3:])
+expected:
+  columns:
+  - total
+  rows:
+  - - 3060.25
+compare:
+  mode: tolerance
+  tolerance: 0.001
+explanation: חיתוך עם אינדקס שלילי הוא הדרך הקצרה לקחת "N אחרונים". חיתוך לא נכשל גם אם יש פחות מ-N איברים,
+  והוא מחזיר רשימה חדשה בלי לשנות את המקור.
+lessons:
+- m30-l3
+verified: '2026-12-15'
+status: ready

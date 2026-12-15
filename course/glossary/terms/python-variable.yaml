@@ -1,0 +1,21 @@
+id: python-variable
+en: variable (Python)
+he: משתנה
+kind: term
+domains:
+- foundations
+- languages
+tier: 2
+icon: null
+aliases: []
+short: 'שם שמצביע על ערך בזיכרון. ב-Python אין הצהרת טיפוס: הטיפוס שייך לערך, והשם יכול להצביע מחר על
+  ערך מטיפוס אחר.'
+long: null
+lessons: []
+see:
+- data-type
+- python
+in_project: true
+used_by_site: false
+status: stub
+verified: '2026-12-15'

@@ -1,0 +1,55 @@
+id: py-038
+lang: python
+title_he: דקורטור שסופר קריאות
+difficulty: medium
+topics:
+- decorator
+- python-function
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  stats = {"calls": 0}
+starter: |
+  def count_calls(fn):
+      # החזירו פונקציה עוטפת
+      ...
+python_epilogue: |
+  @count_calls
+  def double(x):
+      return x * 2
+
+  values = [double(2), double(5), double(x=7)]
+  result = [(v, stats["calls"]) for v in [values[-1]]]
+prompt: כתבו דקורטור `count_calls` שעוטף פונקציה ושומר ב-`stats["calls"]` כמה פעמים נקראה. הפונקציה העטופה
+  צריכה להחזיר את אותו ערך כמו המקורית ולקבל כל ארגומנטים.
+hints:
+- דקורטור הוא פונקציה שמקבלת פונקציה ומחזירה פונקציה.
+- העוטפת מקבלת *args, **kwargs ומעבירה אותם הלאה.
+- העלו את המונה, ואז החזירו את fn(*args, **kwargs).
+solution: |
+  def count_calls(fn):
+      def wrapper(*args, **kwargs):
+          stats["calls"] += 1
+          return fn(*args, **kwargs)
+      return wrapper
+expected:
+  columns:
+  - value
+  - calls
+  rows:
+  - - 14
+    - 3
+compare:
+  mode: ordered
+explanation: '@count_calls לפני הגדרת פונקציה שקול ל-f = count_calls(f). *args ו-**kwargs מאפשרים לעטוף
+  כל חתימה. בקוד אמיתי מוסיפים functools.wraps כדי לשמור שם ותיעוד. דקורטורים בפרויקטי נתונים משמשים ל-retry,
+  לוגים ומדידת זמן.'
+interviewer_checks: 'בודקים הבנה של פונקציה מחזירה פונקציה, *args/**kwargs ו-wraps. בונוס: דקורטור עם
+  פרמטרים.'
+lessons:
+- m31-l5
+verified: '2026-12-15'
+status: ready

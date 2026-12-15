@@ -1,0 +1,49 @@
+id: py-015
+lang: python
+title_he: התשלום הראשון שחוצה סף
+difficulty: medium
+topics:
+- python-loop
+- python-conditional
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  payments = [
+      {"payment_id": "P001", "agent_id": "A01", "amount": 1200.0, "status": "PAID"},
+      {"payment_id": "P002", "agent_id": "A02", "amount": 450.5,  "status": "PAID"},
+      {"payment_id": "P003", "agent_id": "A01", "amount": 980.0,  "status": "PENDING"},
+      {"payment_id": "P004", "agent_id": "A03", "amount": 2300.0, "status": "PAID"},
+      {"payment_id": "P005", "agent_id": "A02", "amount": 150.0,  "status": "REVERSED"},
+      {"payment_id": "P006", "agent_id": "A03", "amount": 610.25, "status": "PAID"},
+  ]
+starter: |
+  # payments מוגדר כבר
+  result = None
+prompt: חפשו ב-`payments` (לפי הסדר) את התשלום הראשון שסכומו גדול מ-1000 וגם בסטטוס `PAID`. החזירו את
+  ה-`payment_id` שלו, או `None` אם אין כזה.
+hints:
+- לולאה שעוצרת בהתאמה הראשונה משתמשת ב-break.
+- התנאי כולל שני חלקים עם and.
+- אם הלולאה נגמרת בלי break, result נשאר None.
+solution: |
+  result = None
+  for p in payments:
+      if p["status"] == "PAID" and p["amount"] > 1000:
+          result = p["payment_id"]
+          break
+expected:
+  columns:
+  - payment_id
+  rows:
+  - - P001
+compare:
+  mode: unordered
+explanation: break עוצר את הלולאה ברגע שמצאנו, ולא ממשיכים לעבור על הכול. הערך ההתחלתי None מייצג "לא
+  נמצא". אותו רעיון קיים בפונקציה next(...) עם ברירת מחדל.
+lessons:
+- m30-l5
+verified: '2026-12-15'
+status: ready

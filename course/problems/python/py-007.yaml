@@ -1,0 +1,40 @@
+id: py-007
+lang: python
+title_he: סוכנים שמכרו בינואר אבל לא בפברואר
+difficulty: easy
+topics:
+- python-set
+interview: true
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  jan = ["A01", "A02", "A03", "A02", "A05"]
+  feb = ["A02", "A04", "A05", "A05"]
+starter: |
+  # jan ו-feb מוגדרים כבר
+  result = []
+prompt: בשתי הרשימות יש את קודי הסוכנים שמכרו פוליסה בינואר ובפברואר (סוכן יכול להופיע כמה פעמים). החזירו
+  רשימה ממוינת של הסוכנים שמכרו בינואר ולא מכרו בפברואר.
+hints:
+- קבוצה (set) מסירה כפילויות ותומכת בחיסור.
+- set(jan) - set(feb) הם האיברים שב-jan בלבד.
+- sorted(...) מחזיר רשימה ממוינת.
+solution: |
+  result = sorted(set(jan) - set(feb))
+expected:
+  columns:
+  - agent_id
+  rows:
+  - - A01
+  - - A03
+compare:
+  mode: ordered
+explanation: פעולות קבוצות (חיסור, חיתוך, איחוד) עונות על שאלות "מי נמצא בזה ולא בזה" בלי לולאות. זה המקביל
+  ל-anti-join ב-SQL. קבוצה אינה ממוינת, ולכן ממיינים כדי שהתוצאה תהיה יציבה.
+interviewer_checks: 'בודקים שהמועמד מכיר set ומקשר ל-anti-join. בונוס: סיבוכיות O(1) לחברות בקבוצה.'
+lessons:
+- m30-l3
+verified: '2026-12-15'
+status: ready

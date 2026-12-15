@@ -4,6 +4,13 @@ import { getEngine, onEngineProgress } from './engineHost';
 
 export type RunnerPhase = 'loading' | 'ready' | 'failed';
 
+/** A run's output as the problem page shows it. SQL fills the first part, Python adds what it printed. */
+export interface RunOutput extends SqlResult {
+  stdout?: string;
+  /** Python only: repr of the last expression */
+  lastValue?: string;
+}
+
 export interface RunnerState {
   phase: RunnerPhase;
   progress: EngineProgress | null;
@@ -15,7 +22,7 @@ export interface RunnerState {
  * Loads a dataset into the shared engine of the given kind and runs queries on it.
  * `getDataset` must be stable for one problem (wrap it in useCallback or pass a module-level function).
  */
-export function useSqlRunner(kind: SqlEngineKind, key: string, getDataset: () => Promise<DatasetSpec>) {
+export function useSqlRunner(kind: SqlEngineKind, key: string, getDataset: () => Promise<DatasetSpec>, enabled = true) {
   const [retryTick, setRetryTick] = useState(0);
   const runKey = `${kind}|${key}|${retryTick}`;
   const [settled, setSettled] = useState<{ key: string; error: string | null; dataset: DatasetSpec | null } | null>(null);
@@ -23,6 +30,7 @@ export function useSqlRunner(kind: SqlEngineKind, key: string, getDataset: () =>
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
+    if (!enabled) return;
     let live = true;
     const off = onEngineProgress(kind, (p) => live && setProgress({ key: runKey, p }));
     (async () => {
@@ -38,7 +46,7 @@ export function useSqlRunner(kind: SqlEngineKind, key: string, getDataset: () =>
       live = false;
       off();
     };
-  }, [kind, runKey, getDataset]);
+  }, [kind, runKey, getDataset, enabled]);
 
   const current = settled?.key === runKey ? settled : null;
   const state: RunnerState = {
@@ -65,7 +73,12 @@ export function useSqlRunner(kind: SqlEngineKind, key: string, getDataset: () =>
   return { ...state, running, run, reset, retry };
 }
 
-export function verdict(spec: CheckSpec, result: SqlResult): CheckOutcome {
-  if (result.error_he) return { ok: false, kind: 'no_result', message_he: 'השאילתה נכשלה, ולכן אין מה לבדוק. תקנו את השגיאה ונסו שוב.' };
+export function verdict(spec: CheckSpec, result: SqlResult, lang: 'sql' | 'python' = 'sql'): CheckOutcome {
+  if (result.error_he)
+    return {
+      ok: false,
+      kind: 'no_result',
+      message_he: lang === 'python' ? 'הקוד נכשל, ולכן אין מה לבדוק. תקנו את השגיאה ונסו שוב.' : 'השאילתה נכשלה, ולכן אין מה לבדוק. תקנו את השגיאה ונסו שוב.',
+    };
   return check(spec, result);
 }

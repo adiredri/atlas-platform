@@ -152,7 +152,7 @@
       }
     },
     "python_prelude": {
-      "description": "python: code run before the learner's code (defines the input data).",
+      "description": "python: code run before the learner's code (defines the input data and imports). The learner never sees it, so the prompt must show the data.",
       "type": "string"
     },
     "expected": {
@@ -227,6 +227,10 @@
           }
         }
       }
+    },
+    "python_epilogue": {
+      "description": "python: code run after the learner's code, in the same namespace. It calls what the learner defined and sets `result` (for function-writing problems).",
+      "type": "string"
     }
   },
   "allOf": [

@@ -1,0 +1,42 @@
+id: py-001
+lang: python
+title_he: מחרוזת סכום למספר
+difficulty: easy
+topics:
+- python-variable
+- data-type
+interview: false
+roles:
+- analyst
+- analytics_engineer
+- engineer
+python_prelude: |
+  raw_amount = "1,250.50"
+starter: |
+  # raw_amount מוגדר כבר
+  result = None
+prompt: |-
+  בקובץ שהגיע ממערכת הפוליסות הסכום מגיע כטקסט עם פסיק של אלפים, למשל `"1,250.50"`. הפכו אותו למספר עשרוני ושמרו ב-`result`.
+
+    רמז לעצמכם: `float("1,250.50")` נכשל. צריך קודם להסיר את הפסיק.
+hints:
+- הטיפוס של raw_amount הוא טקסט. אפשר לבדוק עם type(raw_amount).
+- לטקסט יש שיטה replace שמחליפה תו אחד באחר.
+- הסירו את הפסיק עם replace(",", ""), ואז עטפו ב-float().
+solution: |
+  result = float(raw_amount.replace(",", ""))
+expected:
+  columns:
+  - amount
+  rows:
+  - - 1250.5
+compare:
+  mode: unordered
+explanation: 'המרה בין טיפוסים היא פעולה מפורשת: float() מקבל טקסט שנראה כמו מספר בלבד, ולכן מנקים קודם
+  את הפסיק. במקור שמגיע מקובץ ה-CSV של מערכת הפוליסות זו בדיוק הסיבה ש-Bronze שומר הכול כטקסט וה-Silver
+  ממיר.'
+interviewer_checks: בודקים שהמועמד מבין שהטיפוס הוא str ושההמרה היא צעד מפורש, ולא מנסים float ישירות.
+lessons:
+- m30-l1
+verified: '2026-12-15'
+status: ready

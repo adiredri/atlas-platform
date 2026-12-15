@@ -1,0 +1,50 @@
+lesson: m31-l1
+questions:
+- id: q1
+  q: מה ההבדל המרכזי בין רשימה למחולל?
+  options:
+  - text: מחולל מייצר ערכים לפי דרישה ולא מחזיק את כולם
+    correct: true
+    explain: נכון. לכן הזיכרון קטן וקבוע.
+  - text: מחולל תמיד מהיר יותר
+    correct: false
+    explain: לא בהכרח. הוא חוסך זיכרון, לא תמיד זמן.
+  - text: מחולל אפשר לשנות
+    correct: false
+    explain: מחולל לא ניתן לשינוי ולא ניתן לאינדוקס.
+- id: q2
+  q: מה מחזיר `list(g)` בפעם השנייה על אותו מחולל `g`?
+  options:
+  - text: את אותה רשימה
+    correct: false
+    explain: מחולל נצרך בריצה הראשונה.
+  - text: רשימה ריקה
+    correct: true
+    explain: נכון. המחולל כבר סיים, ואין שגיאה שמסמנת את זה.
+  - text: שגיאה
+    correct: false
+    explain: אין שגיאה. הוא פשוט ריק.
+- id: q3
+  q: מה עושה `yield`?
+  options:
+  - text: מסיים את הפונקציה
+    correct: false
+    explain: זה `return`.
+  - text: מחזיר ערך ועוצר, והריצה ממשיכה משם בבקשה הבאה
+    correct: true
+    explain: נכון. כך הפונקציה הופכת למחולל.
+  - text: זורק חריגה
+    correct: false
+    explain: חריגה נזרקת עם `raise`.
+- id: q4
+  q: איזו שורה לא יוצרת רשימה בזיכרון?
+  options:
+  - text: '`[x for x in xs]`'
+    correct: false
+    explain: סוגריים מרובעים בונים רשימה.
+  - text: '`sum(x for x in xs)`'
+    correct: true
+    explain: נכון. הבנה בלי סוגריים בתוך `sum` מייצרת ערכים אחד אחד.
+  - text: '`list(range(10))`'
+    correct: false
+    explain: '`list` יוצר רשימה.'

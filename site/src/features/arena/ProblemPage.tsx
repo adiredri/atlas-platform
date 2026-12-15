@@ -4,7 +4,9 @@ import {
   AppLink,
   Badge,
   Button,
+  Callout,
   Chip,
+  CodePanel,
   EmptyState,
   IsoNode,
   ProgressBar,
@@ -16,7 +18,9 @@ import {
   useDevice,
 } from '@/ui';
 import type { Params } from '@/app/router';
-import { loadProblemDataset, loadSqlProblems, loadTermNames } from './content';
+import { loadArenaProblems, loadProblemDataset, loadTermNames } from './content';
+import { pythonProgressLabel } from './pythonHost';
+import { usePythonRunner } from './usePythonRunner';
 import { useAsync } from './useAsync';
 import { progressLabel } from './engineHost';
 import { DIFFICULTY_LABEL, INTERVIEW_MINUTES, type ArenaProblem } from './problem';
@@ -25,15 +29,15 @@ import { loadDraft, recordAttempt, recordHint, recordInterview, saveDraft, usePr
 import { RichText } from './RichText';
 import { SchemaPanel } from './SchemaPanel';
 import { SqlEditor } from './SqlEditor';
-import { useSqlRunner, verdict } from './useSqlRunner';
-import type { CheckOutcome, SqlResult } from '@/engines';
+import { useSqlRunner, verdict, type RunOutput } from './useSqlRunner';
+import type { CheckOutcome } from '@/engines';
 
 const TONE = { easy: 'ok', medium: 'warn', hard: 'bad' } as const;
 
 export default function ProblemPage({ params }: { params: Params }) {
   const id = params.id ?? '';
   const [tick, setTick] = useState(0);
-  const data = useAsync(`${id}:${tick}`, loadSqlProblems);
+  const data = useAsync(`${id}:${tick}`, loadArenaProblems);
   const retry = () => setTick((n) => n + 1);
 
   if (data.status === 'loading') return <SkeletonBlock lines={5} className="py-6" onRetry={retry} />;
@@ -63,10 +67,13 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const meta = useMemo(() => ({ difficulty: problem.difficulty, ...(problem.topics[0] ? { topic: problem.topics[0] } : {}) }), [problem]);
 
   const getDataset = useCallback(() => loadProblemDataset(problem), [problem]);
-  const runner = useSqlRunner(problem.engine, problem.id, getDataset);
+  const isPy = problem.lang === 'python';
+  const sqlRunner = useSqlRunner(problem.engine, problem.id, getDataset, !isPy);
+  const pyRunner = usePythonRunner(problem, isPy);
+  const runner = isPy ? pyRunner : sqlRunner;
 
   const [code, setCode] = useState(() => loadDraft(problem.id) ?? problem.starter);
-  const [lastRun, setLastRun] = useState<SqlResult | null>(null);
+  const [lastRun, setLastRun] = useState<RunOutput | null>(null);
   const [outcome, setOutcome] = useState<CheckOutcome | null>(null);
   const [tab, setTab] = useState('question');
   const [view, setView] = useState<'question' | 'code'>('question');
@@ -91,9 +98,10 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   useEffect(() => saveDraft(problem.id, code, problem.starter), [problem.id, problem.starter, code]);
 
   const solved = Boolean(rec?.passed);
-  const idx = list.findIndex((p) => p.id === problem.id);
-  const prev = idx > 0 ? list[idx - 1] : undefined;
-  const next = idx >= 0 ? list[idx + 1] : undefined;
+  const sameLang = useMemo(() => list.filter((p) => p.lang === problem.lang), [list, problem.lang]);
+  const idx = sameLang.findIndex((p) => p.id === problem.id);
+  const prev = idx > 0 ? sameLang[idx - 1] : undefined;
+  const next = idx >= 0 ? sameLang[idx + 1] : undefined;
 
   const finishInterview = useCallback(
     (reason: InterviewResult['reason'], passed: boolean) => {
@@ -119,7 +127,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
     if (runner.phase !== 'ready') return;
     const r = await runner.run(code);
     setLastRun(r);
-    const o = verdict(problem.check, r);
+    const o = verdict(problem.check, r, problem.lang);
     setOutcome(o);
     if (!r.error_he) {
       recordAttempt(problem.id, meta, o.ok, elapsed(), revealed);
@@ -180,10 +188,32 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
     >
       <TabPanel value="question" className="grid grid-cols-[minmax(0,1fr)] gap-4 pt-4">
         <RichText text={problem.prompt} className="text-base leading-relaxed" />
-        <section aria-label="הטבלאות">
-          <h2 className="mb-2 text-md font-semibold">הטבלאות</h2>
-          <SchemaPanel dataset={runner.dataset} />
-        </section>
+        {isPy ? (
+          <>
+            {problem.pythonPrelude && (
+              <section aria-label="הנתונים" className="grid gap-2">
+                <h2 className="text-md font-semibold">הנתונים</h2>
+                <p className="text-sm text-t2">הקוד הזה רץ לפני הקוד שלכם, והמשתנים שבו כבר מוגדרים:</p>
+                <CodePanel filename="data.py" value={problem.pythonPrelude} lang="python" readOnly />
+              </section>
+            )}
+            {problem.pythonEpilogue && (
+              <section aria-label="הבדיקה" className="grid gap-2">
+                <h2 className="text-md font-semibold">איך הקוד שלכם נבדק</h2>
+                <p className="text-sm text-t2">אחרי הקוד שלכם ירוץ הקוד הזה, והוא קורא למה שהגדרתם:</p>
+                <CodePanel filename="check.py" value={problem.pythonEpilogue} lang="python" readOnly />
+              </section>
+            )}
+            <Callout kind="tip" title="איך בודקים">
+              התשובה שלכם צריכה להישמר במשתנה בשם <code>result</code>. אפשר להדפיס עם print כדי לבדוק את עצמכם, אבל רק <code>result</code> נבדק.
+            </Callout>
+          </>
+        ) : (
+          <section aria-label="הטבלאות">
+            <h2 className="mb-2 text-md font-semibold">הטבלאות</h2>
+            <SchemaPanel dataset={runner.dataset} />
+          </section>
+        )}
         {problem.lessons.length > 0 && (
           <p className="text-sm text-t2">
             רוצים להבין לפני שמנסים? השיעורים הקשורים:{' '}
@@ -209,6 +239,7 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
       </TabPanel>
       <TabPanel value="solution" className="pt-4">
         <SolutionPanel
+          lang={problem.lang}
           solution={problem.solution}
           explanation={problem.explanation}
           interviewerChecks={problem.interviewerChecks}
@@ -229,14 +260,14 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
   const loadingLine =
     runner.phase === 'loading' ? (
       <div role="status" className="grid gap-1.5 rounded-md border border-bd bg-s2 p-2.5 text-sm text-t2">
-        <span>{progressLabel(problem.engine, runner.progress)}</span>
+        <span>{isPy ? pythonProgressLabel(runner.progress) : progressLabel(problem.engine, runner.progress)}</span>
         {runner.progress?.phase === 'download' && runner.progress.total ? (
           <ProgressBar value={Math.round(((runner.progress.loaded ?? 0) / runner.progress.total) * 100)} label="הורדת המנוע" />
         ) : null}
       </div>
     ) : runner.phase === 'failed' ? (
       <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-bad bg-bad-s p-2.5 text-sm text-bad-ink">
-        <span>המנוע או הטבלאות לא נטענו. {runner.error}</span>
+        <span>{isPy ? 'המנוע של Python לא נטען.' : 'המנוע או הטבלאות לא נטענו.'} {runner.error}</span>
         <Button size="sm" variant="secondary" onClick={runner.retry}>
           נסה שוב
         </Button>
@@ -247,7 +278,8 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
     <section aria-label="עורך ותוצאה" className="grid min-w-0 content-start gap-3">
       {loadingLine}
       <SqlEditor
-        filename="query.sql"
+        filename={isPy ? 'solution.py' : 'query.sql'}
+        language={problem.lang}
         value={code}
         onChange={setCode}
         onRun={() => void run()}
@@ -268,9 +300,14 @@ function ProblemView({ problem, list }: { problem: ArenaProblem; list: ArenaProb
           {...(outcome ? { check: { ok: outcome.ok, messageHe: outcome.message_he } } : {})}
           loading={runner.running}
         />
+        {lastRun?.stdout && (
+          <pre dir="ltr" aria-label="פלט ההדפסות" className="m-0 max-h-48 overflow-auto whitespace-pre-wrap border-t border-code-line bg-code-bg p-3 text-sm text-code-t" tabIndex={0}>
+            {lastRun.stdout}
+          </pre>
+        )}
         {!lastRun && !runner.running && (
           <p className="border-t border-code-line bg-s1 p-3 text-sm text-t2" dir="rtl">
-            כתבו שאילתה והריצו (Ctrl+Enter), ואז לחצו "בדוק תשובה".
+            {isPy ? 'כתבו קוד והריצו (Ctrl+Enter), ואז לחצו "בדוק תשובה".' : 'כתבו שאילתה והריצו (Ctrl+Enter), ואז לחצו "בדוק תשובה".'}
           </p>
         )}
       </SqlEditor>
