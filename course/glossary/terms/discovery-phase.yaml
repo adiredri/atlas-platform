@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: שלב קצר בתחילת פרויקט שבודק זמינות ואיכות נתונים, ומה באמת קיים. בפרויקטי דאטה הוא מצמצם את הסיכון הגדול ביותר.
 long: null
-lessons: []
+lessons:
+- m41-l1
 see: []
 in_project: false
 used_by_site: false

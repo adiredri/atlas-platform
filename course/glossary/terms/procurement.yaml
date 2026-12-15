@@ -1,16 +1,21 @@
 id: procurement
 en: Procurement
 he: רכש
-kind: role
+kind: term
 domains:
-- roles
-tier: 3
+- business
+tier: 2
 icon: null
-aliases: []
-short: 'מנהל את רכישת הכלים והשירותים: מכרזים, חוזים, מו"מ ובדיקת ספקים.'
+aliases:
+- vendor selection
+- פרוקיורמנט
+short: 'התהליך שבו הארגון בוחר וקונה כלים ושירותים: הצעות מחיר, אבטחה ומשפט. בארגון גדול קונים כך כלי נתונים.'
 long: null
 lessons: []
-see: []
+see:
+- vendor-lock-in
+- tco
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

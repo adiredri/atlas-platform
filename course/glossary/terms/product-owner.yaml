@@ -1,0 +1,23 @@
+id: product-owner
+en: Product owner
+he: בעל מוצר
+kind: role
+domains:
+- business
+- product-management
+- roles
+tier: 2
+icon: null
+aliases:
+- po
+- scrum product owner
+short: התפקיד ב-Scrum שאחראי על ה-backlog וקובע סדר עדיפויות. לעיתים אותו אדם כמו מנהל המוצר.
+long: null
+lessons: []
+see:
+- product-manager
+- backlog
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

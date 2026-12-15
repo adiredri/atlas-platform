@@ -1,0 +1,22 @@
+id: semi-structured-data
+en: Semi-structured data
+he: נתונים מובנים למחצה
+kind: term
+domains:
+- foundations
+- storage
+tier: 1
+icon: null
+aliases:
+- json xml
+- schema on read
+short: נתונים עם מבנה גמיש כמו JSON, XML או Avro, שאינם דורשים סכמה קבועה מראש וקרובים יותר לטבלה מאשר טקסט חופשי.
+long: null
+lessons: []
+see:
+- json
+- schema-inference
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

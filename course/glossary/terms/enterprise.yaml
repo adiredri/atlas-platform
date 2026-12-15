@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: חברה גדולה עם תהליכים, רגולציה ומערכות ותיקות. הדאטה שם צריך ממשל וציות.
 long: null
-lessons: []
+lessons:
+- m40-l3
 see: []
 in_project: false
 used_by_site: false

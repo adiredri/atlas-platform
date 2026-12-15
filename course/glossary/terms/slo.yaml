@@ -10,7 +10,8 @@ aliases:
 - service level objective
 short: יעד פנימי למדד של שירות, למשל 99.9 אחוזים מהריצות מסתיימות עד 08:00. נגזר ממדד אמיתי (SLI) ומשמש בסיס להתראות.
 long: null
-lessons: []
+lessons:
+- m41-l3
 see: []
 in_project: false
 used_by_site: false

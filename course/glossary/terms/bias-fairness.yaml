@@ -1,0 +1,22 @@
+id: bias-fairness
+en: Bias and fairness
+he: הטיה והוגנות
+kind: term
+domains:
+- ml-ai
+- governance
+tier: 2
+icon: null
+aliases:
+- algorithmic bias
+- fairness
+short: מודל שמפלה קבוצות באופן לא מוצדק, בגלל נתוני אימון או הגדרת היעד. בביטוח ובאשראי זה גם עניין רגולטורי.
+long: null
+lessons: []
+see:
+- ai-governance
+- data-drift
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

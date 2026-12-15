@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: גישה שבה אפשר להוסיף טיפוסים לקוד בהדרגה, מקום אחרי מקום. קוד בלי טיפוסים ממשיך לעבוד.
-lessons: []
+lessons:
+- m35-l4
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

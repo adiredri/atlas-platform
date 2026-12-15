@@ -1,17 +1,21 @@
 id: mvp
 en: MVP
-he: מוצר מינימלי ראשון
+he: מוצר מינימלי בר-קיימא
 kind: term
 domains:
-- business
+- product-management
 tier: 1
 icon: null
 aliases:
 - minimum viable product
-short: 'הגרסה הקטנה ביותר שאפשר לשחרר כדי ללמוד אם יש צורך. בדאטה: טבלה אחת מתועדת במקום פלטפורמה שלמה.'
+short: הגרסה הקטנה ביותר של מוצר שמספיקה כדי ללמוד אם הרעיון עובד אצל משתמשים אמיתיים.
 long: null
-lessons: []
-see: []
+lessons:
+- m40-l5
+see:
+- roadmap
+- prioritization
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

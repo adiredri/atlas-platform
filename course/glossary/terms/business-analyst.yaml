@@ -1,16 +1,22 @@
 id: business-analyst
-en: Business Analyst
-he: אנליסט/ית עסקי
+en: Business analyst
+he: אנליסט עסקי
 kind: role
 domains:
+- business
 - roles
-tier: 3
+tier: 1
 icon: null
-aliases: []
-short: מתרגם צורך עסקי לדרישות ברורות ומתעד תהליכים.
+aliases:
+- ba
+- אנליסט תהליכים
+short: מתרגם צורך עסקי לדרישות מדויקות, בודק תהליכים ומבקש נתונים. לעיתים הלקוח הפנימי הראשון של צוות נתונים.
 long: null
 lessons: []
-see: []
+see:
+- data-analyst
+- acceptance-criteria
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: feature-engineering
+en: Feature engineering
+he: הנדסת מאפיינים
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- features
+- feature creation
+short: יצירת עמודות חדשות מהנתונים הגולמיים שהמודל יכול ללמוד מהן, כמו סכום עמלות ב-30 הימים האחרונים.
+long: null
+lessons: []
+see:
+- feature-store
+- machine-learning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

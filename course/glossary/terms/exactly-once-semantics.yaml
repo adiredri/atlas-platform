@@ -1,0 +1,21 @@
+id: exactly-once-semantics
+en: Exactly-once vs at-least-once vs at-most-once
+he: הבטחות מסירה
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases:
+- delivery semantics
+- at most once
+short: 'שלוש רמות הבטחה: לכל היותר פעם אחת (עלול לאבד), לפחות פעם אחת (עלול לכפול), בדיוק פעם אחת (דורש תיאום ואידמפוטנטיות).'
+long: null
+lessons: []
+see:
+- exactly-once
+- at-least-once-delivery
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

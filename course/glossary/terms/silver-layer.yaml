@@ -14,7 +14,8 @@ aliases:
 short: 'שכבה מנוקה: טיפוסים נכונים, כפילויות הוסרו, שורות פסולות בהסגר, ומפתחות מעוגנים. כאן נבנים הממדים
   והעובדות.'
 long: null
-lessons: []
+lessons:
+- m00-l1
 see:
 - bronze-layer
 - gold-layer

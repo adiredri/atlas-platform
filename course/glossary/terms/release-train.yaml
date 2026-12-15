@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: שחרורים בימים ושעות קבועים, בלי קשר למה שמוכן. כך הצרכנים יודעים מתי לצפות לשינוי.
 long: null
-lessons: []
+lessons:
+- m41-l3
 see: []
 in_project: false
 used_by_site: false

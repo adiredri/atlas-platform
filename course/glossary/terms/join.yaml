@@ -14,7 +14,10 @@ aliases:
 - צירוף
 short: חיבור שורות משתי טבלאות לפי עמודה משותפת. INNER מחזיר רק התאמות, LEFT שומר את כל השורות מצד שמאל.
 long: null
-lessons: []
+lessons:
+- m-1-l5
+- m04-l3
+- m21-l3
 see:
 - foreign-key
 - broadcast-join

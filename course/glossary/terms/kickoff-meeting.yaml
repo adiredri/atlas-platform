@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: פגישה בתחילת פרויקט שמיישרת קו על מטרה, תכולה, תפקידים וסיכונים.
 long: null
-lessons: []
+lessons:
+- m41-l6
 see: []
 in_project: false
 used_by_site: false

@@ -16,7 +16,8 @@ aliases:
 short: at-most-once (עלול לאבד), at-least-once (עלול לשכפל), exactly-once (בדיוק פעם אחת). בפועל בונים
   at-least-once ועושים עיבוד אידמפוטנטי.
 long: null
-lessons: []
+lessons:
+- m02-l4
 see:
 - idempotency
 - apache-kafka

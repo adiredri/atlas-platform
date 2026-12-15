@@ -10,14 +10,16 @@ aliases:
 - fan-out ratio
 - one-to-many
 - קרדינאליות
-short: מספר הערכים השונים בעמודה, או מספר השורות שתוצאה מחזירה. היחס בין טבלאות (אחד לרבים) קובע אם צירוף מכפיל
-  שורות.
+- ייחודיות
+- high cardinality
+short: מספר הערכים השונים בעמודה, או מספר השורות שתוצאה מחזירה. היחס בין טבלאות (אחד לרבים) קובע אם צירוף מכפיל שורות.
 long: null
-lessons: []
+lessons:
+- m24-l3
 see:
 - fan-out
 - join
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

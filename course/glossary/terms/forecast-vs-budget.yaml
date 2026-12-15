@@ -10,7 +10,8 @@ aliases:
 - variance
 short: תקציב הוא התחייבות שנקבעה מראש. תחזית מתעדכנת לפי מה שקורה. סטיית תקציב היא ההפרש ביניהם, ועליה מדברים עם הכספים.
 long: null
-lessons: []
+lessons:
+- m43-l5
 see: []
 in_project: false
 used_by_site: false

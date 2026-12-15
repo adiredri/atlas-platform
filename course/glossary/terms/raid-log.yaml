@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: רשימה של Risks, Assumptions, Issues ו-Dependencies. לכל פריט בעלים, השפעה ותאריך בדיקה.
 long: null
-lessons: []
+lessons:
+- m41-l2
 see: []
 in_project: false
 used_by_site: false

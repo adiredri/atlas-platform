@@ -13,7 +13,9 @@ aliases:
 short: מבנה שמתאר משימות ואת התלויות ביניהן, בלי שאף משימה תלויה בעצמה בעקיפין. כך מגדירים pipeline בכלי
   תזמור, וכך Spark מתכנן חישוב.
 long: null
-lessons: []
+lessons:
+- m04-l2
+- m08-l1
 see:
 - orchestration
 - lazy-evaluation

@@ -1,0 +1,22 @@
+id: bash-scripting
+en: Bash scripting
+he: סקריפטים ב-Bash
+kind: term
+domains:
+- devops
+- languages
+tier: 1
+icon: null
+aliases:
+- shell script
+- sh
+short: כתיבת קבצי פקודות שמריצים שלבים ב-terminal. כלי בסיסי לאוטומציה, ל-CI ולתחזוקה.
+long: null
+lessons: []
+see:
+- bash
+- command-line
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

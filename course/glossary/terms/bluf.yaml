@@ -10,7 +10,8 @@ aliases:
 - bottom line up front
 short: כתיבה שמציבה את המסקנה או הבקשה בשורה הראשונה, ורק אחריה את ההסבר. קיצור של Bottom Line Up Front.
 long: null
-lessons: []
+lessons:
+- m42-l2
 see: []
 in_project: false
 used_by_site: false

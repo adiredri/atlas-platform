@@ -1,0 +1,21 @@
+id: data-versioning
+en: Data versioning
+he: גרסאות של נתונים
+kind: term
+domains:
+- storage
+- quality
+tier: 2
+icon: null
+aliases:
+- dataset versioning
+short: שמירת גרסאות של נתונים כמו שמורים גרסאות של קוד, כדי לשחזר תוצאה או לחזור למצב קודם.
+long: null
+lessons: []
+see:
+- time-travel
+- delta-lake
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

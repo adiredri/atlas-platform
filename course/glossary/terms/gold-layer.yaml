@@ -13,7 +13,8 @@ aliases:
 - gold_layer
 short: 'שכבה מוכנה לעסק: אגרגציות ומדדים לפי שאלות כמו עמלות לסוכן או התאמת גבייה. משרתת דוחות ודשבורדים.'
 long: null
-lessons: []
+lessons:
+- m00-l1
 see:
 - silver-layer
 - data-mart

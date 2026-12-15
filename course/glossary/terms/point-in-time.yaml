@@ -1,0 +1,22 @@
+id: point-in-time
+en: Point-in-time correctness
+he: נכונות בנקודת זמן
+kind: term
+domains:
+- ml-ai
+- modeling
+tier: 3
+icon: null
+aliases:
+- point in time join
+- as of
+short: שימוש רק במידע שהיה ידוע בזמן ההחלטה. בלי זה נוצרת דליפה. הכלי הטבעי הוא as-of join.
+long: null
+lessons: []
+see:
+- as-of-join
+- data-leakage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

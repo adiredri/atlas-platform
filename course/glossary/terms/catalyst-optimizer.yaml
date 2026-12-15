@@ -14,7 +14,8 @@ aliases:
 short: 'הרכיב ב-Spark שמתרגם שאילתה לתוכנית הרצה יעילה: סדר פעולות, בחירת סוג join ודילוג על עמודות שלא
   נחוצות.'
 long: null
-lessons: []
+lessons:
+- m04-l2
 see:
 - lazy-evaluation
 - aqe

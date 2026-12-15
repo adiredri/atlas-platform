@@ -10,7 +10,8 @@ aliases:
 - user acceptance testing
 short: שלב שבו נציגי העסק בודקים את המוצר על תרחישים אמיתיים ומאשרים או דוחים. קיצור של User Acceptance Testing.
 long: null
-lessons: []
+lessons:
+- m40-l2
 see: []
 in_project: false
 used_by_site: false

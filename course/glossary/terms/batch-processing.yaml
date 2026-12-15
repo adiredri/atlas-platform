@@ -14,7 +14,8 @@ aliases:
 - batch_processing
 short: עיבוד נתונים בקבוצות בזמנים קבועים, למשל פעם ביום ב-20:00. פשוט, זול ומתאים כשלא צריך תוצאות בשניות.
 long: null
-lessons: []
+lessons:
+- m01-l1
 see:
 - stream-processing
 - orchestration

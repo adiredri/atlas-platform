@@ -1,18 +1,23 @@
 id: design-doc
-en: design doc
-he: מסמך תכנון
+en: Design doc
+he: מסמך עיצוב טכני
 kind: term
 domains:
-- business
+- product-management
+- architecture
 tier: 1
 icon: null
 aliases:
-- technical design document
-- TDD
-short: 'מסמך שמתאר איך בונים: חלופות, החלטה, סיכונים ותוכנית בדיקה. נכתב לפני הקוד ונסקר בפגישה.'
+- technical design
+- rfc
+short: 'מסמך שמתאר פתרון טכני לפני שבונים: הבעיה, חלופות, ההחלטה והסיכונים. הבסיס לדיון בצוות ול-ADR.'
 long: null
-lessons: []
-see: []
+lessons:
+- m42-l1
+see:
+- adr
+- prd
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

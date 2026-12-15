@@ -10,7 +10,8 @@ aliases:
 - quarterly business review
 short: סקירה של תוצאות הרבעון מול יעדים ותכנית לרבעון הבא.
 long: null
-lessons: []
+lessons:
+- m41-l6
 see: []
 in_project: false
 used_by_site: false

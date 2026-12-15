@@ -14,7 +14,8 @@ aliases:
 short: טבלה שמתעדת אירועים או מדידות (תשלום, עמלה, מכירה), עם מפתחות לממדים ומדדים מספריים. גדולה ומתעדכנת
   הרבה.
 long: null
-lessons: []
+lessons:
+- m05-l1
 see:
 - dimension
 - star-schema

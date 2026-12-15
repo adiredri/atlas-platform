@@ -1,14 +1,23 @@
 id: materialized-view
-en: "materialized view"
-he: "תצוגה ממומשת"
+en: materialized view
+he: תצוגה ממומשת
 kind: term
 domains:
 - processing
 - serving-bi
 tier: 2
 icon: null
-aliases: []
-short: "תוצאה של שאילתה שנשמרת כטבלה ומתעדכנת אוטומטית. ב-Lakeflow משתמשים בה לטרנספורמציות ולטבלאות Gold שמחושבות מחדש לפי הצורך."
-lessons: []
-see: []
-status: stub
+aliases:
+- mv
+- materialised view
+short: תוצאה של שאילתה שנשמרת כטבלה ומתעדכנת אוטומטית. ב-Lakeflow משתמשים בה לטרנספורמציות ולטבלאות Gold שמחושבות מחדש לפי הצורך.
+lessons:
+- m09-l1
+see:
+- declarative-pipelines
+- streaming-table
+- table
+status: ready
+in_project: true
+verified: '2026-12-15'
+used_by_site: false

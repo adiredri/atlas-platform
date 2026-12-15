@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: צוות שמחבר תפקידים מכמה תחומים סביב מטרה אחת, למשל מוצר, הנדסה, דאטה ועיצוב.
 long: null
-lessons: []
+lessons:
+- m40-l1
 see: []
 in_project: false
 used_by_site: false

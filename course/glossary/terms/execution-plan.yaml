@@ -13,11 +13,13 @@ aliases:
 - תוכנית שאילתה
 short: 'התיאור שהמנוע בונה לפני שהוא מריץ שאילתה: באיזה סדר לסרוק, לסנן, לצרף ולצבור. מציגים אותה עם EXPLAIN.'
 long: null
-lessons: []
+lessons:
+- m24-l1
+- m34-l2
 see:
 - catalyst-optimizer
 - aqe
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

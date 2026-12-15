@@ -1,0 +1,21 @@
+id: key-management
+en: Key management
+he: ניהול מפתחות
+kind: term
+domains:
+- security
+tier: 2
+icon: null
+aliases:
+- kms
+- customer managed keys
+short: יצירה, שמירה, החלפה וביטול של מפתחות הצפנה. מפתח שדלף מבטל את ההגנה, ולכן מנהלים אותו בשירות ייעודי.
+long: null
+lessons: []
+see:
+- encryption
+- azure-key-vault
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: aws-lambda
+en: AWS Lambda
+he: AWS Lambda
+kind: tool
+domains:
+- cloud
+- processing
+tier: 2
+icon: null
+aliases:
+- lambda
+short: פונקציה ללא שרת ב-AWS שרצה בתגובה לאירוע, כמו הגעת קובץ ל-S3. משלמים לפי הרצה.
+long: null
+lessons: []
+see:
+- serverless-function
+- amazon-s3
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

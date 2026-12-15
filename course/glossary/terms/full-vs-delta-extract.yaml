@@ -1,0 +1,21 @@
+id: full-vs-delta-extract
+en: Full extract vs delta extract
+he: שליפה מלאה מול שליפת שינויים
+kind: term
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- delta extract
+- incremental extract
+short: שליפה מלאה מעתיקה את כל הטבלה בכל פעם. שליפת שינויים לוקחת רק מה שהשתנה מאז הפעם הקודמת.
+long: null
+lessons: []
+see:
+- full-load
+- incremental-load
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

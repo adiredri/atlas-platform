@@ -9,11 +9,12 @@ icon: null
 aliases: []
 short: 'פונקציה קצרה בלי שם, בשורה אחת: lambda x: x * 2. משמשת בעיקר כ-key למיון או כקריאה חוזרת.'
 long: null
-lessons: []
+lessons:
+- m30-l9
 see:
 - sorting-key
 - python-function
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

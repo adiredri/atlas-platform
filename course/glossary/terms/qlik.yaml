@@ -1,0 +1,21 @@
+id: qlik
+en: Qlik
+he: Qlik
+kind: tool
+domains:
+- serving-bi
+tier: 3
+icon: qlik
+aliases:
+- qlik sense
+- qlikview
+short: פלטפורמת BI עם מנוע אסוציאטיבי בזיכרון, נפוצה בארגונים גדולים.
+long: null
+lessons: []
+see:
+- business-intelligence
+- power-bi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

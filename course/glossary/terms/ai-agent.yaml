@@ -13,7 +13,7 @@ aliases:
 - ai_agent
 short: מערכת שבה מודל שפה מחליט אילו כלים להפעיל (שאילתה, API, קוד) כדי להשלים משימה, בלולאה. דורש ממשל
   והרשאות מדויקים על הנתונים.
-long: null
+long: library/ai-agent.md
 lessons: []
 see:
 - llm

@@ -14,7 +14,8 @@ aliases:
 - data_warehouse
 short: 'מסד נתונים אנליטי עם מבנה קבוע, מותאם לשאילתות ולדוחות. דוגמאות: Snowflake, BigQuery, Synapse.'
 long: null
-lessons: []
+lessons:
+- m00-l3
 see:
 - lakehouse
 - data-lake

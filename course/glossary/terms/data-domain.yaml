@@ -1,0 +1,22 @@
+id: data-domain
+en: Data domain
+he: תחום נתונים
+kind: term
+domains:
+- architecture
+- governance
+tier: 2
+icon: null
+aliases:
+- domain
+- דומיין
+short: תחום עסקי עם נתונים משלו ובעלים ברור, כמו ביטוח חיים או גבייה. ב-data mesh כל תחום אחראי על מוצרי הנתונים שלו.
+long: null
+lessons: []
+see:
+- data-mesh
+- data-product
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

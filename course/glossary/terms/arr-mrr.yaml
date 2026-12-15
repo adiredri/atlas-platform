@@ -11,7 +11,8 @@ aliases:
 - MRR
 short: סכום ההכנסות החוזרות ממנויים. המדד המרכזי של חברות SaaS.
 long: null
-lessons: []
+lessons:
+- m40-l4
 see: []
 in_project: false
 used_by_site: false

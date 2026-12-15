@@ -1,0 +1,22 @@
+id: standup
+en: Daily standup
+he: ישיבת עמידה יומית
+kind: term
+domains:
+- product-management
+tier: 1
+icon: null
+aliases:
+- daily
+- stand up
+- דיילי
+short: 'פגישה קצרה יומית של הצוות: מה עשיתי, מה אעשה, מה חוסם. שומרת על סנכרון בלי ישיבות ארוכות.'
+long: null
+lessons: []
+see:
+- sprint
+- retrospective
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

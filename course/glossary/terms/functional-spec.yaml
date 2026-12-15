@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'תיאור מפורט של מה המערכת עושה: תהליכים, שדות, כללי חישוב ומקרי קצה. הוא הגשר בין הצורך העסקי לבין הפיתוח.'
 long: null
-lessons: []
+lessons:
+- m42-l1
 see: []
 in_project: false
 used_by_site: false

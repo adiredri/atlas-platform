@@ -1,0 +1,20 @@
+id: ssis
+en: SQL Server Integration Services
+he: SQL Server Integration Services
+kind: tool
+domains:
+- ingestion
+tier: 2
+icon: null
+aliases:
+- ssis
+short: כלי ה-ETL של Microsoft בתוך SQL Server, נפוץ בארגונים שעובדים עם שרתי Windows ו-Microsoft.
+long: null
+lessons: []
+see:
+- etl
+- sql-server
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,16 +1,22 @@
 id: engineering-manager
-en: Engineering Manager
-he: מנהל/ת הנדסה
+en: Engineering manager
+he: מנהל צוות הנדסה
 kind: role
 domains:
+- business
 - roles
-tier: 3
+tier: 2
 icon: null
-aliases: []
-short: 'מנהל אנשים וביצוע: גיוס, 1:1, תכנון sprint, איכות ותהליכים.'
+aliases:
+- em
+- מנהל צוות
+short: מנהל את האנשים, הקצב והמסירה של צוות הנדסה. פחות כותב קוד, יותר מסיר חסמים ומפתח אנשים.
 long: null
 lessons: []
-see: []
+see:
+- tech-lead
+- head-of-data
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

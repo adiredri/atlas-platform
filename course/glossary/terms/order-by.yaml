@@ -12,10 +12,13 @@ aliases:
 - מיון
 short: הסעיף שמסדר את שורות התוצאה לפי עמודה אחת או יותר. בלעדיו אין שום הבטחה לסדר.
 long: null
-lessons: []
+lessons:
+- m20-l3
 see:
 - limit
+- select
+- window-function
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

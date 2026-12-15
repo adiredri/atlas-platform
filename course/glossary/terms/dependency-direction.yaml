@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: הכלל לגבי מי רשאי לייבא את מי. שכבות גבוהות תלויות בנמוכות, ולא להפך, ובלי מעגלים.
-lessons: []
+lessons:
+- m35-l6
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

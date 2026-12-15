@@ -14,7 +14,8 @@ aliases:
 short: OLTP הן מערכות תפעוליות שכותבות שורה אחת מהר (מערכת פוליסות). OLAP הן מערכות שקוראות מיליוני שורות
   לדוח.
 long: null
-lessons: []
+lessons:
+- m00-l3
 see:
 - data-warehouse
 - relational-database

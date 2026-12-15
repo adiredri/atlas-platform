@@ -11,7 +11,8 @@ aliases:
 short: נתונים מסודרים בשורות ובעמודות. כל שורה היא רשומה אחת, וכל עמודה היא תכונה אחת שלה, כמו payment_id
   או amount.
 long: null
-lessons: []
+lessons:
+- m-1-l1
 see:
 - row
 - column

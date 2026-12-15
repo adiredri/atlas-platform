@@ -1,16 +1,22 @@
 id: user-story
-en: user story
+en: User story
 he: סיפור משתמש
 kind: term
 domains:
-- business
+- product-management
 tier: 1
 icon: null
-aliases: []
-short: 'תיאור קצר של צורך מנקודת מבט של משתמש: מי, מה הוא רוצה ולמה.'
+aliases:
+- user stories
+- story
+short: 'תיאור קצר של צורך מנקודת מבט משתמש: כמשתמש אני רוצה כדי ש. נקודת פתיחה לדיון, לא מפרט מלא.'
 long: null
-lessons: []
-see: []
+lessons:
+- m41-l4
+see:
+- backlog
+- acceptance-criteria
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

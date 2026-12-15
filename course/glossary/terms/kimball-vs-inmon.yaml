@@ -1,0 +1,23 @@
+id: kimball-vs-inmon
+en: Kimball vs Inmon
+he: קימבול מול אינמון
+kind: term
+domains:
+- modeling
+- architecture
+tier: 2
+icon: null
+aliases:
+- kimball
+- inmon
+- bottom-up top-down
+short: שתי גישות לבניית מחסן נתונים. קימבול בונה data marts מימדיים ומחבר ביניהם. אינמון בונה קודם מחסן מנורמל מרכזי ומפיק ממנו marts.
+long: null
+lessons: []
+see:
+- star-schema
+- data-warehouse
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

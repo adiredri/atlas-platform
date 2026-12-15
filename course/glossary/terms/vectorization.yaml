@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: ביצוע פעולה על עמודה שלמה בבת אחת במקום לולאה על שורות. מהיר בסדרי גודל כי הלולאה רצה בקוד מהודר.
-lessons: []
+lessons:
+- m33-l8
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

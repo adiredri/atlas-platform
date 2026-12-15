@@ -1,0 +1,22 @@
+id: right-to-be-forgotten
+en: Right to be forgotten
+he: הזכות להישכח
+kind: term
+domains:
+- governance
+tier: 2
+icon: null
+aliases:
+- erasure
+- data subject request
+- dsar
+short: זכותו של אדם לדרוש מחיקת המידע האישי שלו. מהנדסי נתונים צריכים ליישם מחיקה גם בגיבויים ובנתונים נגזרים.
+long: null
+lessons: []
+see:
+- gdpr
+- crypto-shredding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

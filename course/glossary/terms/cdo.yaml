@@ -1,0 +1,22 @@
+id: cdo
+en: CDO
+he: מנהל נתונים ראשי
+kind: role
+domains:
+- business
+- roles
+tier: 1
+icon: null
+aliases:
+- chief data officer
+- chief data and analytics officer
+short: אחראי ברמת הנהלה על אסטרטגיית הנתונים, הממשל והערך מהם. תפקיד שיעד קריירה אפשרי מ-Head of Data.
+long: null
+lessons: []
+see:
+- head-of-data
+- data-governance
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

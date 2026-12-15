@@ -1,0 +1,19 @@
+id: mariadb
+en: MariaDB
+he: MariaDB
+kind: tool
+domains:
+- storage
+tier: 3
+icon: mariadb
+aliases: []
+short: מסד יחסי בקוד פתוח שפוצל מ-MySQL ותואם לו ברובו.
+long: null
+lessons: []
+see:
+- mysql
+- relational-database
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

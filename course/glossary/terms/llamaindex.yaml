@@ -1,0 +1,20 @@
+id: llamaindex
+en: LlamaIndex
+he: LlamaIndex
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 3
+icon: null
+aliases: []
+short: מסגרת לחיבור מודלי שפה למקורות נתונים ולאינדוקס שלהם, בעיקר ל-RAG.
+long: null
+lessons: []
+see:
+- rag
+- llm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

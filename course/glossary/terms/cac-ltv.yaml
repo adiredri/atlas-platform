@@ -12,7 +12,8 @@ aliases:
 - CLV
 short: CAC היא עלות הרכישה, LTV הערך לאורך חיי הלקוח. היחס ביניהם קובע כמה כדאי להשקיע בשיווק.
 long: null
-lessons: []
+lessons:
+- m40-l4
 see: []
 in_project: false
 used_by_site: false

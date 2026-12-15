@@ -1,16 +1,22 @@
 id: reporting-line
-en: reporting line
+en: Reporting line
 he: קו דיווח
 kind: term
 domains:
 - business
 tier: 2
 icon: null
-aliases: []
-short: 'למי עובד מדווח. שאלה חשובה בדאטה: האם הצוות כפוף ל-CTO, ל-CFO או למנכ"ל, כי זה משפיע על תעדוף ותקציב.'
+aliases:
+- line manager
+- direct report
+short: מי מנהל מי. קו ישיר מגדיר מי מעריך ביצועים ומאשר חופשות, ואילו קו מקצועי עשוי להיות במקום אחר.
 long: null
-lessons: []
-see: []
+lessons:
+- m40-l1
+see:
+- org-chart
+- matrix-organization
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

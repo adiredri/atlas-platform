@@ -1,0 +1,21 @@
+id: unstructured-data
+en: Unstructured data
+he: נתונים לא מובנים
+kind: term
+domains:
+- foundations
+tier: 1
+icon: null
+aliases:
+- לא מובנה
+- documents images
+short: מסמכים, תמונות, אודיו וטקסט חופשי. אין להם סכמת טבלה, ולכן צריך לעבד אותם לפני שמנתחים.
+long: null
+lessons: []
+see:
+- semi-structured-data
+- embedding
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

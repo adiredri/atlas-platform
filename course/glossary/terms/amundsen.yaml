@@ -1,0 +1,19 @@
+id: amundsen
+en: Amundsen
+he: Amundsen
+kind: tool
+domains:
+- governance
+tier: 3
+icon: null
+aliases: []
+short: מנוע קטלוג נתונים בקוד פתוח לגילוי טבלאות, שנוצר ב-Lyft.
+long: null
+lessons: []
+see:
+- data-catalog-tool
+- datahub
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -13,7 +13,8 @@ aliases:
 - star_schema
 short: טבלת עובדות במרכז, מוקפת בטבלאות ממד. המבנה הנפוץ ביותר ל-BI. אתה מכיר אותו מ-Power BI.
 long: library/star-schema.md
-lessons: []
+lessons:
+- m05-l1
 see:
 - snowflake-schema
 - fact-table

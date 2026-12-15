@@ -1,0 +1,20 @@
+id: integration-test
+en: Integration test
+he: בדיקת אינטגרציה
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases:
+- integration testing
+short: בדיקה שמריצה כמה רכיבים יחד, למשל קריאה מקובץ אמיתי וכתיבה לטבלה, כדי לגלות בעיות שבדיקות יחידה לא רואות.
+long: null
+lessons: []
+see:
+- test-pyramid
+- smoke-test
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

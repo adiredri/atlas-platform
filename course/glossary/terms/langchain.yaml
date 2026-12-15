@@ -1,0 +1,20 @@
+id: langchain
+en: LangChain
+he: LangChain
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: langchain
+aliases: []
+short: ספריית קוד פתוח לחיבור מודלי שפה לכלים, זיכרון ונתונים. נפוצה בבניית יישומי LLM, וגם ביקורת על מורכבותה.
+long: null
+lessons: []
+see:
+- llm
+- ai-agent
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

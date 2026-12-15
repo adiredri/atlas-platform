@@ -1,0 +1,20 @@
+id: session-window
+en: Session window
+he: חלון סשן
+kind: term
+domains:
+- streaming
+tier: 3
+icon: null
+aliases:
+- session
+short: חלון שנסגר אחרי תקופת חוסר פעילות. מתאים לקיבוץ פעולות של משתמש אחד לביקור אחד.
+long: null
+lessons: []
+see:
+- tumbling-window
+- watermark
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

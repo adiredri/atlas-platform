@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: פעולה קונקרטית שנבחרה בפגישה, עם בעלים ותאריך. בלי בעלים היא לא נעשית.
 long: null
-lessons: []
+lessons:
+- m41-l5
 see: []
 in_project: false
 used_by_site: false

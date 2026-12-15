@@ -1,0 +1,21 @@
+id: forecast
+en: Forecast
+he: תחזית
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- forecasting
+- תחזית כספית
+short: הערכה של מספרים עתידיים, כמו עלות ענן או הכנסות, על בסיס מגמות ותוכניות.
+long: null
+lessons: []
+see:
+- budget
+- kpi
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

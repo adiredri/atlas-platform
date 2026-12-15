@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: כלי של פייתסט שמחליף ערך, פונקציה או משתנה סביבה לתקופת בדיקה אחת, ומחזיר אותם למצב המקורי בסופה.
-lessons: []
+lessons:
+- m35-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

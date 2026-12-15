@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: רישום שבו כל הודעה היא רשומה עם שדות (למשל JSON) ולא משפט חופשי, כדי שאפשר יהיה לסנן ולחפש לפי שדה.
-lessons: []
+lessons:
+- m32-l7
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: etl
+en: ETL
+he: חילוץ, המרה וטעינה
+kind: term
+domains:
+- ingestion
+- processing
+tier: 1
+icon: null
+aliases:
+- extract transform load
+- אי טי אל
+short: גישה שבה מחלצים נתונים, מתמירים אותם מחוץ ליעד וטוענים אותם. ב-ELT טוענים קודם וממירים ביעד.
+long: null
+lessons: []
+see:
+- elt
+- data-transformation
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

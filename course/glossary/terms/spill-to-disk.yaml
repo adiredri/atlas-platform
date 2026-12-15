@@ -1,0 +1,20 @@
+id: spill-to-disk
+en: Spill to disk
+he: גלישה לדיסק
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- spill
+short: כשהזיכרון לא מספיק למיון או לצירוף, המנוע כותב נתוני ביניים לדיסק. השאילתה ממשיכה אבל איטית בהרבה.
+long: null
+lessons: []
+see:
+- shuffle
+- data-skew
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

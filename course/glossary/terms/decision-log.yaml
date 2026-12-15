@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: רשימה של החלטות שהתקבלו, מתי, על ידי מי ולמה. מונע לחזור לאותו ויכוח כמה פעמים.
 long: null
-lessons: []
+lessons:
+- m42-l2
 see: []
 in_project: false
 used_by_site: false

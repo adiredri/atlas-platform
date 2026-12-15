@@ -1,16 +1,22 @@
 id: raci
 en: RACI
-he: טבלת אחריות
+he: מטריצת אחריות RACI
 kind: term
 domains:
 - business
-tier: 1
+- product-management
+tier: 2
 icon: null
-aliases: []
-short: מי אחראי לביצוע (R), מי מאשר (A), מי מתייעץ (C) ומי מיודע (I) לכל משימה. בכל שורה מאשר אחד בלבד.
+aliases:
+- responsible accountable consulted informed
+short: טבלה שמגדירה לכל משימה מי מבצע (R), מי אחראי סופית (A), מי מתייעצים איתו (C) ומי מעודכן (I).
 long: null
-lessons: []
-see: []
+lessons:
+- m41-l2
+see:
+- stakeholder
+- decision-rights
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

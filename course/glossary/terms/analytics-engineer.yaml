@@ -13,7 +13,8 @@ aliases:
 short: 'בין Data Engineer ל-Data Analyst: ממדל ומנקה נתונים בשכבת ה-Gold, בעיקר ב-SQL וב-dbt. לרוב הצעד
   הטבעי מ-BI.'
 long: null
-lessons: []
+lessons:
+- m00-l2
 see:
 - data-engineer
 - dbt

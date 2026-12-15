@@ -1,16 +1,22 @@
 id: data-product-canvas
-en: data product canvas
-he: קנבס מוצר דאטה
+en: Data product canvas
+he: קנבס מוצר נתונים
 kind: term
 domains:
-- business
-tier: 2
+- product-management
+- architecture
+tier: 3
 icon: null
-aliases: []
-short: 'דף אחד שמתאר מוצר דאטה: צרכנים, בעיה, מקורות, מדדים, בעלים, SLA ופרטיות. מאפשר לשוחח על מוצר לפני שבונים אותו.'
+aliases:
+- canvas
+short: 'תבנית עמוד אחד שמגדירה מוצר נתונים: למי הוא, איזה צורך הוא פותר, מקורות, מדדי הצלחה ובעלים.'
 long: null
-lessons: []
-see: []
+lessons:
+- m43-l1
+see:
+- data-product
+- product-manager
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

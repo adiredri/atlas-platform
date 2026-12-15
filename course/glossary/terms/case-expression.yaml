@@ -11,10 +11,13 @@ aliases:
 - if else
 short: ביטוי שמחזיר ערך לפי תנאים, כמו if-else בתוך שאילתה.
 long: null
-lessons: []
+lessons:
+- m20-l7
 see:
+- coalesce
+- 'null'
 - select
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

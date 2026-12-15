@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: אחוז הצרכנים הצפויים שבאמת משתמשים במוצר הנתונים בתדירות שהוגדרה. מוצר בלי אימוץ לא הצליח, גם אם הוא נכון טכנית.
 long: null
-lessons: []
+lessons:
+- m43-l1
 see: []
 in_project: false
 used_by_site: false

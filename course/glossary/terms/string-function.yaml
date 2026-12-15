@@ -11,12 +11,16 @@ aliases:
 - upper
 - lower
 - concat
+- substring
 short: פונקציה שפועלת על טקסט, למשל חיתוך, חיבור, החלפה או שינוי אותיות. השמות משתנים מעט בין מנועים.
 long: null
-lessons: []
+lessons:
+- m20-l5
 see:
+- casting
 - like-operator
+- regex
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

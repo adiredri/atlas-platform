@@ -1,0 +1,21 @@
+id: sales-funnel
+en: Sales funnel
+he: משפך מכירות
+kind: term
+domains:
+- business
+tier: 2
+icon: null
+aliases:
+- funnel
+- conversion funnel
+short: שלבי התהליך מליד ועד לקוח משלם, עם נשירה בכל שלב. מנתחים אותו כדי לדעת איפה מאבדים לקוחות.
+long: null
+lessons: []
+see:
+- conversion-rate
+- churn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

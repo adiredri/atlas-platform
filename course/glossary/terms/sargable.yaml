@@ -12,11 +12,12 @@ aliases:
 - index-friendly
 short: תנאי סינון שמנוע יכול להשתמש בו כדי לדלג על נתונים, כי העמודה מופיעה בו חשופה, בלי פונקציה סביבה.
 long: null
-lessons: []
+lessons:
+- m24-l2
 see:
 - index
 - predicate-pushdown
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

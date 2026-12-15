@@ -16,7 +16,10 @@ aliases:
 short: 'פונקציית SQL שמחשבת על קבוצת שורות קשורות בלי לצמצם אותן: ROW_NUMBER, LAG, SUM OVER. בסיס לדדופליקציה
   ולמגמות.'
 long: null
-lessons: []
+lessons:
+- m04-l5
+- m22-l4
+- m24-l5
 see:
 - sql
 - deduplication

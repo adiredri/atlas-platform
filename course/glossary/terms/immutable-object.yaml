@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: אובייקט שאי אפשר לשנות אחרי שנוצר. מונע שינוי בטעות, ומאפשר לשמור אותו בבטחה ולהשתמש בו כמפתח.
-lessons: []
+lessons:
+- m35-l2
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: בדיקה שהנתונים שהתקבלו תואמים לצורה המצופה, בזמן שהקוד רץ. טיפוסים בקוד לא מבטיחים זאת, כי פייתון לא אוכף אותם.
-lessons: []
+lessons:
+- m35-l2
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

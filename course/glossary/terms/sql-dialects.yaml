@@ -1,0 +1,23 @@
+id: sql-dialects
+en: SQL dialects
+he: דיאלקטים של SQL
+kind: term
+domains:
+- languages
+tier: 1
+icon: null
+aliases:
+- tsql
+- plpgsql
+- spark sql
+- ansi sql
+short: SQL הוא תקן, אך כל מנוע מוסיף תחביר ופונקציות משלו. מעבר בין T-SQL, Spark SQL ו-PostgreSQL דורש התאמות.
+long: null
+lessons: []
+see:
+- sql
+- portability
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

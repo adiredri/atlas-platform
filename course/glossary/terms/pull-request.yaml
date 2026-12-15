@@ -1,0 +1,21 @@
+id: pull-request
+en: Pull request
+he: בקשת מיזוג
+kind: term
+domains:
+- devops
+tier: 1
+icon: null
+aliases:
+- pr
+- merge request
+short: הצעה למזג שינויים מענף לענף, שמאפשרת לאחרים לבדוק את הקוד, להריץ בדיקות ולהגיב לפני המיזוג.
+long: null
+lessons: []
+see:
+- git-branch
+- code-review
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

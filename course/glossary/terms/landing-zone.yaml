@@ -13,7 +13,8 @@ aliases:
 - landing_zone
 short: תיקייה באחסון שאליה מערכות המקור מניחות קבצים כמו שהם, לפני כל עיבוד. נשמרת כארכיון ומקור לשחזור.
 long: null
-lessons: []
+lessons:
+- m01-l1
 see:
 - ingestion
 - bronze-layer

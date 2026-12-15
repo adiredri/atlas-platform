@@ -1,0 +1,20 @@
+id: node-js
+en: Node.js
+he: Node.js
+kind: tool
+domains:
+- languages
+tier: 2
+icon: nodedotjs
+aliases:
+- nodejs
+short: סביבת הרצה של ג'אווה סקריפט מחוץ לדפדפן, נפוצה בשרתים ובכלי פיתוח.
+long: null
+lessons: []
+see:
+- javascript
+- npm
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

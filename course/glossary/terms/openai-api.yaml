@@ -1,0 +1,20 @@
+id: openai-api
+en: OpenAI API
+he: OpenAI API
+kind: tool
+domains:
+- ai-architecture
+- ml-ai
+tier: 2
+icon: null
+aliases: []
+short: ממשק לשימוש במודלי OpenAI. נתפס כתקן דה פקטו בקריאות למודלי שפה, וכמה ספקים מציעים ממשק תואם.
+long: null
+lessons: []
+see:
+- llm
+- rest-api
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

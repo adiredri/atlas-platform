@@ -1,16 +1,22 @@
 id: tech-lead
-en: Tech Lead / Staff Engineer
-he: ראש/ת צוות טכני
+en: Tech lead
+he: ראש צוות טכני
 kind: role
 domains:
+- business
 - roles
-tier: 3
+tier: 2
 icon: null
-aliases: []
-short: 'מוביל טכנית צוות או תחום: ארכיטקטורה, איכות קוד והחלטות טכניות.'
+aliases:
+- technical lead
+- team lead
+short: מוביל את ההחלטות הטכניות של צוות, מכוון את הארכיטקטורה ועדיין כותב קוד, בלי להיות מנהל אנשים.
 long: null
 lessons: []
-see: []
+see:
+- engineering-manager
+- data-architect
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

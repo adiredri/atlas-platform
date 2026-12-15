@@ -1,0 +1,22 @@
+id: golden-record
+en: Golden record
+he: רשומת זהב
+kind: term
+domains:
+- governance
+- modeling
+tier: 2
+icon: null
+aliases:
+- single source of truth
+- רשומה מועדפת
+short: הרשומה המאוחדת והמהימנה ביותר על ישות אחת, אחרי שמאחדים נתונים מכמה מקורות.
+long: null
+lessons: []
+see:
+- master-data-management
+- entity-resolution
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

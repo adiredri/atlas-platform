@@ -1,16 +1,22 @@
 id: backlog
-en: backlog
-he: רשימת עבודה מתועדפת
+en: Backlog
+he: רשימת משימות
 kind: term
 domains:
-- business
+- product-management
 tier: 1
 icon: null
-aliases: []
-short: הרשימה המתועדפת של כל מה שצריך לעשות. נקראת גם product backlog.
+aliases:
+- product backlog
+- בקלוג
+short: הרשימה המסודרת של כל מה שרוצים לעשות, מהחשוב אל הפחות חשוב. מתעדכנת כל הזמן.
 long: null
-lessons: []
-see: []
+lessons:
+- m41-l4
+see:
+- product-owner
+- prioritization
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

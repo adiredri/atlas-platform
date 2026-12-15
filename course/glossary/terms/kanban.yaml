@@ -3,14 +3,20 @@ en: Kanban
 he: קנבן
 kind: term
 domains:
-- business
-tier: 1
+- product-management
+tier: 2
 icon: null
-aliases: []
-short: ניהול עבודה בזרימה רציפה על לוח, עם הגבלת כמות העבודה שנמצאת בתהליך בו-זמנית. מתאים לעבודה שבה משימות מגיעות בלי הפסקה, כמו תפעול.
+aliases:
+- kanban board
+- לוח קנבן
+short: שיטה שמציגה משימות בלוח עם עמודות ומגבילה כמה עבודה פתוחה בו זמנית, במקום ספרינטים קבועים.
 long: null
-lessons: []
-see: []
+lessons:
+- m41-l1
+see:
+- scrum
+- wip-limit
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -4,14 +4,20 @@ he: תוכנה כשירות
 kind: term
 domains:
 - business
+- cloud
 tier: 1
 icon: null
 aliases:
 - software as a service
-short: תוכנה שמוכרים במנוי ולא ברישיון חד-פעמי. המדדים שלה הם הכנסה חוזרת ונטישה.
+- iaas paas saas
+short: תוכנה שמשתמשים בה דרך האינטרנט ומשלמים עליה כמנוי, בלי להתקין או לתחזק שרתים. IaaS ו-PaaS הם שכבות תשתית מתחתיה.
 long: null
-lessons: []
-see: []
+lessons:
+- m40-l4
+see:
+- cloud-computing
+- tco
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

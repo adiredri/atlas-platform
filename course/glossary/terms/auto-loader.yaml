@@ -13,7 +13,8 @@ aliases:
 short: יכולת ב-Databricks שקולטת רק קבצים חדשים מתיקייה באחסון, עוקבת אחרי מה שכבר נקלט ומטפלת בשינויי
   סכמה.
 long: library/auto-loader.md
-lessons: []
+lessons:
+- m02-l4
 see:
 - databricks
 - landing-zone

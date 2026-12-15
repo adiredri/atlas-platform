@@ -1,0 +1,21 @@
+id: data-labeling
+en: Data labeling
+he: תיוג נתונים
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases:
+- annotation
+- labeling
+short: הוספת תוויות נכונות לנתונים, כדי לאמן מודלים מפוקחים או להעריך אותם.
+long: null
+lessons: []
+see:
+- machine-learning
+- golden-dataset
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

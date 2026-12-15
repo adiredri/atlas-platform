@@ -15,7 +15,8 @@ aliases:
 short: טבלה רחבה שמאחדת עובדות וממדים בלי צירופים בזמן שאילתה. מהירה לצרכן ופשוטה, אבל כבדה לתחזוקה וקשה
   לשינויים.
 long: null
-lessons: []
+lessons:
+- m05-l4
 see:
 - star-schema
 - data-mart

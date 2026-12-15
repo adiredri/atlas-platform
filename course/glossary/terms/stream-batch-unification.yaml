@@ -1,0 +1,22 @@
+id: stream-batch-unification
+en: Unified batch and streaming
+he: איחוד אצווה וסטרימינג
+kind: term
+domains:
+- streaming
+- architecture
+tier: 2
+icon: null
+aliases:
+- kappa
+- structured streaming
+short: אותו קוד ואותה טבלה משרתים גם עיבוד אצוות וגם עיבוד מתמשך. בכך נמנעים משני קווי עיבוד נפרדים.
+long: null
+lessons: []
+see:
+- lambda-kappa
+- micro-batch
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

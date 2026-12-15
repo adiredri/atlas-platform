@@ -13,7 +13,8 @@ aliases:
 - transaction_log
 short: קובץ או תיקייה שמתעדים כל שינוי בטבלה לפי סדר. ב-Delta זה _delta_log, והוא מה שמאפשר ACID על קבצים.
 long: null
-lessons: []
+lessons:
+- m03-l1
 see:
 - delta-lake
 - acid

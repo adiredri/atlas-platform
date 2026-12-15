@@ -1,0 +1,21 @@
+id: policy
+en: Insurance policy
+he: פוליסה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- פוליסת ביטוח
+- insurance policy
+short: ההסכם בין חברת הביטוח למבוטח, שמגדיר מה מכוסה, לכמה זמן ובאיזה מחיר.
+long: null
+lessons: []
+see:
+- insurance-premium
+- underwriting
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

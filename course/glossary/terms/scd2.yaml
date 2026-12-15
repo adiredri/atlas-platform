@@ -12,9 +12,11 @@ aliases:
 - SCD
 - היסטוריית ממד
 - slowly changing dimension
-short: כל שינוי יוצר שורה חדשה עם תאריכי תוקף, כך שאפשר לשאול מה היה נכון בתאריך מסוים. ראה השיעור לדוגמה.
+short: כל שינוי יוצר שורה חדשה עם תאריכי תוקף, כך שאפשר לשאול מה היה נכון בתאריך מסוים.
 long: library/scd2.md
-lessons: []
+lessons:
+- m05-l3
+- m23-l2
 see:
 - as-of-join
 - surrogate-key

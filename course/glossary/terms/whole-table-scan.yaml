@@ -1,0 +1,21 @@
+id: whole-table-scan
+en: Full table scan
+he: סריקת טבלה מלאה
+kind: term
+domains:
+- processing
+tier: 2
+icon: null
+aliases:
+- full scan
+- table scan
+short: קריאה של כל שורות הטבלה. מתאימה כשצריך את רוב הנתונים, ויקרה כשצריך שורה אחת.
+long: null
+lessons: []
+see:
+- index
+- partition-pruning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

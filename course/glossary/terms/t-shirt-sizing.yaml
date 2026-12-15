@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: אומדן גס ב-S, M, L ו-XL. מתאים כשעדיין אין מספיק מידע למספר מדויק.
 long: null
-lessons: []
+lessons:
+- m41-l2
 see: []
 in_project: false
 used_by_site: false

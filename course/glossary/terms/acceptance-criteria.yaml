@@ -14,6 +14,7 @@ short: תנאי שאפשר לבדוק, שאומר מתי המשימה הושלמ
   כשזה נראה גמור.
 long: null
 lessons:
+- m40-l2
 - m45-l2
 see:
 - definition-of-done

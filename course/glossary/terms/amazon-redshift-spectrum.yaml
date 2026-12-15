@@ -1,0 +1,20 @@
+id: amazon-redshift-spectrum
+en: Redshift Spectrum
+he: Redshift Spectrum
+kind: tool
+domains:
+- storage
+- cloud
+tier: 3
+icon: null
+aliases: []
+short: יכולת של Redshift לשאול קבצים ישירות מ-S3 בלי לטעון אותם למחסן.
+long: null
+lessons: []
+see:
+- amazon-redshift
+- amazon-s3
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -10,7 +10,8 @@ aliases:
 - SSOT
 short: מקום אחד שבו מוגדרת כל עובדה, והשאר מפנים אליו. בקורס, ה-ADR והחוזה הם מקורות האמת.
 long: null
-lessons: []
+lessons:
+- m42-l1
 see: []
 in_project: false
 used_by_site: false

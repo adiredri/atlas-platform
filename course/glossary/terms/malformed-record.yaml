@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: שורה או אובייקט שלא ניתן לפרש לפי הפורמט, למשל JSON חתוך. צריך להפריד אותה מהשאר ולא להפיל את הריצה.
-lessons: []
+lessons:
+- m32-l3
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,22 @@
+id: regular-expression-flavors
+en: Regex in practice
+he: ביטויים רגולריים בפועל
+kind: term
+domains:
+- languages
+tier: 2
+icon: null
+aliases:
+- regexp
+- regexp_extract
+- rlike
+short: דרך לתאר תבניות טקסט. כל מנוע תומך בגרסה מעט שונה, ולכן צריך לבדוק את התחביר בכל שפה.
+long: null
+lessons: []
+see:
+- regex
+- string-function
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

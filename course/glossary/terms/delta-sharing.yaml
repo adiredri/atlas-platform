@@ -1,0 +1,20 @@
+id: delta-sharing
+en: Delta Sharing
+he: Delta Sharing
+kind: tool
+domains:
+- governance
+- storage
+tier: 3
+icon: null
+aliases: []
+short: פרוטוקול פתוח לשיתוף נתונים בין ארגונים בלי להעתיק אותם, שמתאים גם ללקוחות שאינם ב-Databricks.
+long: null
+lessons: []
+see:
+- data-sharing
+- delta-lake
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,16 +1,23 @@
 id: north-star-metric
-en: north star metric
+en: North Star metric
 he: מדד כוכב הצפון
 kind: term
 domains:
 - business
-tier: 3
+- product-management
+tier: 2
 icon: null
-aliases: []
-short: המדד היחיד שמייצג הכי טוב את הערך שהחברה נותנת ללקוחות. כל צוות מקשר אליו את העבודה שלו.
+aliases:
+- north star
+- nsm
+short: המדד היחיד שמסכם את הערך שהמוצר נותן ללקוחות ומכוון את כל הצוות, למשל מספר עמלות ששולמו נכון בזמן.
 long: null
-lessons: []
-see: []
+lessons:
+- m40-l5
+see:
+- kpi
+- okr
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

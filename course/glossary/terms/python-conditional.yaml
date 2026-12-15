@@ -9,10 +9,11 @@ icon: null
 aliases: []
 short: 'הוראה שמריצה קוד רק אם ביטוי הוא אמת: if, elif, else. ערכים כמו 0, ריק ו-None נחשבים שקר.'
 long: null
-lessons: []
+lessons:
+- m30-l5
 see:
 - python-loop
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

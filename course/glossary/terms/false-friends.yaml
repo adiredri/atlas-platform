@@ -10,7 +10,8 @@ aliases:
 - false friend
 short: מילים שנשמעות כמו מילה בעברית אבל משמעותן אחרת, כמו actual שפירושו "בפועל" ולא "אקטואלי".
 long: null
-lessons: []
+lessons:
+- m44-l6
 see: []
 in_project: false
 used_by_site: false

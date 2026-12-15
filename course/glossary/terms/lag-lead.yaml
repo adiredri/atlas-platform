@@ -8,6 +8,8 @@ tier: 2
 icon: null
 aliases: []
 short: גישה לערך של השורה הקודמת או הבאה בקבוצה מסודרת. ב-pandas `shift`, ב-SQL `LAG` ו-`LEAD`.
-lessons: []
+lessons:
+- m33-l7
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

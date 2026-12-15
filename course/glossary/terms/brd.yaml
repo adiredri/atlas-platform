@@ -10,7 +10,8 @@ aliases:
 - business requirements document
 short: מסמך שמתאר את הצורך העסקי ואת התועלת הצפויה, בדרך כלל לפני שנקבע פתרון. נפוץ בארגונים גדולים וברגולציה.
 long: null
-lessons: []
+lessons:
+- m42-l1
 see: []
 in_project: false
 used_by_site: false

@@ -10,7 +10,8 @@ aliases:
 - STAR
 short: 'מבנה לתשובה בראיון: Situation, Task, Action, Result. הדגש על הפעולה שלך ועל התוצאה במספרים.'
 long: null
-lessons: []
+lessons:
+- m44-l5
 see: []
 in_project: false
 used_by_site: false

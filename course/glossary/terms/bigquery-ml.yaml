@@ -1,0 +1,19 @@
+id: bigquery-ml
+en: BigQuery ML
+he: BigQuery ML
+kind: tool
+domains:
+- ml-ai
+tier: 3
+icon: googlebigquery
+aliases: []
+short: מאפשר לאמן ולהריץ מודלי ML בתוך BigQuery באמצעות SQL.
+long: null
+lessons: []
+see:
+- google-bigquery
+- machine-learning
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

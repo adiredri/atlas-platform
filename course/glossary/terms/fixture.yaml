@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: בפייתסט, פונקציה שמכינה משאב לבדיקה (טבלה זמנית, session של Spark) ומוסרת אותו לכל בדיקה שמבקשת אותו בשמו.
-lessons: []
+lessons:
+- m35-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

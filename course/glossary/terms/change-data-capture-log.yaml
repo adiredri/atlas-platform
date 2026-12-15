@@ -1,0 +1,23 @@
+id: change-data-capture-log
+en: Log-based CDC
+he: CDC מבוסס יומן
+kind: term
+domains:
+- ingestion
+- sources
+tier: 3
+icon: null
+aliases:
+- log based cdc
+- binlog
+- wal
+short: קריאת יומן הטרנזקציות של המסד כדי לתפוס כל שינוי. פחות עומס על המסד מאשר שליפה חוזרת של טבלאות, ותופס גם מחיקות.
+long: null
+lessons: []
+see:
+- cdc
+- lsn
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,21 @@
+id: archival
+en: Data archival
+he: ארכוב נתונים
+kind: term
+domains:
+- storage
+tier: 2
+icon: null
+aliases:
+- archive
+- ארכיון
+short: העברת נתונים שאין בהם שימוש שוטף לאחסון זול, תוך שמירה על היכולת לשחזר אותם.
+long: null
+lessons: []
+see:
+- retention-policy
+- hot-warm-cold
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

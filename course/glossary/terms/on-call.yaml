@@ -1,17 +1,22 @@
 id: on-call
-en: on-call
-he: תורנות
+en: On-call rotation
+he: תורנות זמינות
 kind: term
 domains:
-- business
-tier: 1
+- devops
+tier: 2
 icon: null
 aliases:
-- כוננות
-short: תקופה שבה אדם זמין לטפל בתקלות בלילה או בסוף שבוע. דורשת runbook, התראות מדויקות והחלפה הוגנת.
+- oncall
+- pager
+short: תורנות שבה אדם אחד זמין לטפל בהתראות מחוץ לשעות העבודה. כוללת תיעוד והעברת מקל בין המשמרות.
 long: null
-lessons: []
-see: []
+lessons:
+- m41-l3
+see:
+- alerting
+- runbook
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -12,7 +12,8 @@ aliases:
 - apache_airflow
 short: 'כלי התזמור הנפוץ בעולם: מגדירים DAG בקוד Python, והוא מריץ, מנסה שוב ומתריע.'
 long: library/apache-airflow.md
-lessons: []
+lessons:
+- m08-l1
 see:
 - orchestration
 - dag

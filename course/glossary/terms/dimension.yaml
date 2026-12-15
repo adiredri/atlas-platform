@@ -12,7 +12,8 @@ aliases:
 - ממד
 short: טבלה שמתארת ישויות (סוכן, פוליסה, מוצר) ונותנת הקשר לעובדות.
 long: null
-lessons: []
+lessons:
+- m05-l1
 see:
 - fact-table
 - scd2

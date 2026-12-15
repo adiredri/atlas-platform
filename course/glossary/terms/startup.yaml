@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: חברה צעירה שמחפשת מודל עסקי שחוזר על עצמו. הדאטה שם צריך מהירות יותר מממשל.
 long: null
-lessons: []
+lessons:
+- m40-l3
 see: []
 in_project: false
 used_by_site: false

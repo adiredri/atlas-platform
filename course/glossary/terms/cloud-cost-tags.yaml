@@ -1,0 +1,22 @@
+id: cloud-cost-tags
+en: Cost tagging
+he: תיוג עלויות
+kind: term
+domains:
+- cloud
+tier: 2
+icon: null
+aliases:
+- tags
+- resource tags
+- chargeback showback
+short: הוספת תוויות למשאבי ענן, כמו צוות ופרויקט, כדי לשייך עלויות. בסיס ל-showback ול-chargeback.
+long: null
+lessons: []
+see:
+- finops
+- unit-economics
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

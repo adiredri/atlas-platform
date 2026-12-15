@@ -1,0 +1,22 @@
+id: z-order
+en: Z-ORDER
+he: סידור Z-order
+kind: term
+domains:
+- storage
+tier: 3
+icon: null
+aliases:
+- zorder
+- z order
+short: טכניקה שמסדרת את הנתונים בקבצים לפי כמה עמודות יחד, כדי לדלג על קבצים בקריאה. בטבלאות חדשות ב-Databricks מעדיפים Liquid Clustering.
+long: null
+lessons: []
+see:
+- liquid-clustering
+- data-skipping
+- optimize-vacuum
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

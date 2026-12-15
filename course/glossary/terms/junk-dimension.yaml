@@ -1,0 +1,20 @@
+id: junk-dimension
+en: Junk dimension
+he: ממד אשפה
+kind: term
+domains:
+- modeling
+tier: 3
+icon: null
+aliases:
+- junk dim
+short: ממד אחד שאוסף כמה דגלים ואינדיקטורים קטנים מטבלת העובדות, כדי לא ליצור הרבה ממדים זעירים.
+long: null
+lessons: []
+see:
+- dimension
+- fact-table
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

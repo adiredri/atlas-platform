@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: קובץ יחיד שמגדיר שם, תלויות, נקודות כניסה והגדרות כלים של פרויקט פייתון.
-lessons: []
+lessons:
+- m35-l3
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

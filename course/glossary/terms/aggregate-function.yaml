@@ -13,12 +13,18 @@ aliases:
 - min
 - max
 - aggregation
+- aggregate
+- aggregation function
+- פונקציות צבירה
 short: פונקציה שמצמצמת הרבה שורות לערך אחד, כמו COUNT, SUM, AVG, MIN ו-MAX.
 long: null
-lessons: []
+lessons:
+- m20-l6
 see:
 - group-by
+- having
+- window-function
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

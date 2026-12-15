@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'שיטת עבודה בשלבים עוקבים: דרישות, תכנון, בנייה, בדיקות ושחרור. מתאימה כשהדרישות קבועות וברורות.'
 long: null
-lessons: []
+lessons:
+- m41-l1
 see: []
 in_project: false
 used_by_site: false

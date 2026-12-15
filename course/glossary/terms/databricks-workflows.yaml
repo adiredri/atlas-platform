@@ -1,0 +1,19 @@
+id: databricks-workflows
+en: Databricks Workflows
+he: Databricks Workflows
+kind: tool
+domains:
+- orchestration
+tier: 2
+icon: databricks
+aliases: []
+short: שם קודם של Lakeflow Jobs, מתזמן ה-Jobs המובנה של Databricks.
+long: null
+lessons: []
+see:
+- lakeflow-jobs
+- orchestration
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

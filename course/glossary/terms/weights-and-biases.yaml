@@ -1,0 +1,20 @@
+id: weights-and-biases
+en: Weights & Biases
+he: Weights & Biases
+kind: tool
+domains:
+- ml-ai
+tier: 3
+icon: weightsandbiases
+aliases:
+- wandb
+short: פלטפורמה למעקב אחרי ניסויי ML, לשמירת מדדים והשוואה בין ריצות.
+long: null
+lessons: []
+see:
+- mlflow
+- mlops
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

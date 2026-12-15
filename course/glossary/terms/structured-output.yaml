@@ -1,0 +1,21 @@
+id: structured-output
+en: Structured output
+he: פלט מובנה
+kind: term
+domains:
+- ai-architecture
+tier: 2
+icon: null
+aliases:
+- json mode
+- schema output
+short: הנחיית המודל להחזיר תשובה בפורמט קבוע, כמו JSON לפי סכמה, כדי שקוד יוכל לקרוא אותה בלי פענוח חופשי.
+long: null
+lessons: []
+see:
+- json
+- pydantic
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

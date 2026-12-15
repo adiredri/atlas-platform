@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: 'ביטויים שמסמנים לשומע לאן הולכים: "First", "Let me move on to", "To sum up". מקלים על מי שמקשיב בשפה שנייה.'
 long: null
-lessons: []
+lessons:
+- m44-l1
 see: []
 in_project: false
 used_by_site: false

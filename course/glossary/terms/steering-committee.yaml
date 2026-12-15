@@ -10,7 +10,8 @@ aliases:
 - SteerCo
 short: פורום הנהלה שמקבל החלטות ותקציב לפרויקט לפי דוח סטטוס.
 long: null
-lessons: []
+lessons:
+- m41-l6
 see: []
 in_project: false
 used_by_site: false

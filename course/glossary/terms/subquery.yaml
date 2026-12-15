@@ -10,12 +10,17 @@ aliases:
 - subselect
 - nested query
 - תת שאילתה
+- nested select
+- correlated subquery
 short: שאילתה בתוך שאילתה. יכולה להחזיר ערך אחד, רשימה או טבלה, ומשמשת בתנאי, ב-FROM או ב-SELECT.
 long: null
-lessons: []
+lessons:
+- m22-l1
 see:
 - cte
+- join
+- where-clause
 in_project: false
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

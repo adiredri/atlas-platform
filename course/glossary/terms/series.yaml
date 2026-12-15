@@ -9,6 +9,8 @@ tier: 2
 icon: null
 aliases: []
 short: 'עמודה אחת של נתונים ב-pandas: ערכים עם אינדקס ועם טיפוס אחד. DataFrame הוא אוסף של סדרות.'
-lessons: []
+lessons:
+- m33-l1
 see: []
-status: stub
+status: ready
+verified: '2026-12-15'

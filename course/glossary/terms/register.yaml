@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: מידת הרשמיות של הניסוח. הודעה לצוות ב-Slack שונה ממייל להנהלה, וגם ההגייה והדקדוק משתנים.
 long: null
-lessons: []
+lessons:
+- m44-l2
 see: []
 in_project: false
 used_by_site: false

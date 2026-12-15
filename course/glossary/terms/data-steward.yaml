@@ -1,16 +1,21 @@
 id: data-steward
-en: Data Steward
-he: ממונה/ת נתונים (Data Steward)
+en: Data steward
+he: דאטה סטיוארד
 kind: role
 domains:
-- roles
-tier: 3
+- governance
+tier: 2
 icon: null
-aliases: []
-short: 'אחראי על ההגדרות, האיכות והבעלות של נתוני תחום: מילון נתונים, הגדרת מדדים וטיפול בחריגות איכות.'
+aliases:
+- steward
+- ממונה נתונים
+short: מי שמטפל בשוטף באיכות ובהגדרות של נתונים בתחום מסוים ומקשר בין העסק לצוות הנתונים.
 long: null
 lessons: []
-see: []
+see:
+- data-owner
+- data-quality
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

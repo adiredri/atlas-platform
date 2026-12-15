@@ -10,11 +10,12 @@ aliases: []
 short: 'פונקציה שעוטפת פונקציה אחרת ומוסיפה לה התנהגות, עם @ מעל ההגדרה. דוגמאות: @property, @dataclass,
   @cache.'
 long: null
-lessons: []
+lessons:
+- m31-l5
 see:
 - python-function
 - dataclass
 in_project: true
 used_by_site: false
-status: stub
+status: ready
 verified: '2026-12-15'

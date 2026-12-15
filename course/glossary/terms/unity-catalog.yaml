@@ -12,7 +12,8 @@ aliases:
 - unity_catalog
 short: 'המקום שבו Databricks מנהל טבלאות, הרשאות, מיסוך ו-lineage. בפרויקט: governance/policies.py.'
 long: library/unity-catalog.md
-lessons: []
+lessons:
+- m03-l5
 see:
 - catalog
 - data-lineage

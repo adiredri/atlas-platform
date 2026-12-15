@@ -1,0 +1,21 @@
+id: metadata-management
+en: Metadata management
+he: ניהול מטא-דאטה
+kind: term
+domains:
+- governance
+tier: 2
+icon: null
+aliases:
+- metadata
+- מטא דאטה
+short: 'ניהול המידע על הנתונים: מבנה, בעלות, שושלת, סיווג ושימוש. הבסיס לקטלוג ולממשל.'
+long: null
+lessons: []
+see:
+- catalog
+- data-lineage
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

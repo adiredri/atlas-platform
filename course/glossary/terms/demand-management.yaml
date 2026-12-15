@@ -9,7 +9,8 @@ icon: null
 aliases: []
 short: תהליך לקבלת בקשות, בירורן ותעדופן, כדי שהצוות לא יהפוך לשירות בקשות אינסופי.
 long: null
-lessons: []
+lessons:
+- m40-l2
 see: []
 in_project: false
 used_by_site: false

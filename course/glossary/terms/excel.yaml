@@ -1,0 +1,22 @@
+id: excel
+en: Microsoft Excel
+he: Microsoft Excel
+kind: tool
+domains:
+- serving-bi
+- foundations
+tier: 1
+icon: null
+aliases:
+- spreadsheet
+- גיליון אלקטרוני
+short: גיליון אלקטרוני, כלי הניתוח הנפוץ ביותר בעסקים. כל מהנדס נתונים פוגש אותו כמקור וכיעד.
+long: null
+lessons: []
+see:
+- csv
+- business-intelligence
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

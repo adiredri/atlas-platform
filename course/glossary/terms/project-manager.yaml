@@ -1,16 +1,23 @@
 id: project-manager
-en: Project Manager
-he: מנהל/ת פרויקט
+en: Project manager
+he: מנהל פרויקט
 kind: role
 domains:
+- business
+- product-management
 - roles
-tier: 3
+tier: 2
 icon: null
-aliases: []
-short: 'מוביל פרויקט מתחילתו ועד סופו: תכולה, לוח זמנים, תקציב, סיכונים ובעלי עניין.'
+aliases:
+- pm
+- program manager
+short: אחראי על לוח זמנים, תקציב, משאבים וסיכונים של פרויקט. מוגדר בזמן, בניגוד למנהל מוצר שמלווה מוצר לאורך חייו.
 long: null
 lessons: []
-see: []
+see:
+- product-manager
+- risk-register
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -1,0 +1,19 @@
+id: timescaledb
+en: TimescaleDB
+he: TimescaleDB
+kind: tool
+domains:
+- storage
+tier: 3
+icon: timescale
+aliases: []
+short: הרחבה ל-PostgreSQL לטיפול בסדרות זמן, עם חלוקה אוטומטית לפי זמן.
+long: null
+lessons: []
+see:
+- postgresql
+- time-series
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

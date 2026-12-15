@@ -7,7 +7,7 @@
     node scripts/prepare.mjs --fixtures  the golden examples (course/examples) -> .cache/content-examples
 
   Both outputs are git-ignored. The content comes from the Python pipeline in tools/course_ci, which
-  needs python3 and the packages in requirements-course.txt; when they are missing a virtualenv is made
+  needs python3 and the packages in requirements-course.txt and requirements-course-python.txt (pandas, for the Python problem checker); when they are missing a virtualenv is made
   in .cache/venv. Escape hatches: SKIP_CONTENT=1, SKIP_ENGINES=1 (a faster local build without them).
 */
 import { spawnSync } from 'node:child_process';
@@ -36,7 +36,7 @@ function findPython() {
   mkdirSync(join(site, '.cache'), { recursive: true });
   if (!run(base, ['-m', 'venv', join(site, '.cache', 'venv')], repo)) throw new Error('could not create a virtualenv');
   if (!run(venvPy, ['-m', 'pip', 'install', '--disable-pip-version-check', '-q', '-r', 'requirements-course.txt', '-r', 'requirements-course-python.txt'], repo))
-    throw new Error('pip install of the course requirements failed');
+    throw new Error('pip install -r requirements-course.txt -r requirements-course-python.txt failed');
   return venvPy;
 }
 

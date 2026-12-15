@@ -1,16 +1,22 @@
 id: ceo
 en: CEO
-he: מנכ"ל/ית
+he: מנכ"ל
 kind: role
 domains:
+- business
 - roles
-tier: 3
+tier: 1
 icon: null
-aliases: []
-short: 'מוביל את החברה: אסטרטגיה, תוצאות עסקיות, גיוס הון ושיתוף פעולה בין ההנהלה.'
+aliases:
+- chief executive officer
+- מנכל
+short: 'האחראי הבכיר על החברה כולה: אסטרטגיה, תוצאות ותרבות. מדווח לדירקטוריון.'
 long: null
 lessons: []
-see: []
+see:
+- c-level
+- cfo
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

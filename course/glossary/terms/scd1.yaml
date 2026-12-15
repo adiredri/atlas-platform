@@ -12,7 +12,8 @@ aliases:
 - דריסה
 short: שינוי דורס את הערך הקודם. אין היסטוריה. מתאים לתיקון טעות או לסטטוס פוליסה.
 long: null
-lessons: []
+lessons:
+- m05-l3
 see:
 - scd2
 - dimension

@@ -12,7 +12,9 @@ aliases:
 - apache_parquet
 short: שומר נתונים לפי עמודות ולא לפי שורות, עם דחיסה. שאילתה שקוראת 3 עמודות מתוך 50 קוראת רק אותן.
 long: library/apache-parquet.md
-lessons: []
+lessons:
+- m-1-l3
+- m03-l1
 see:
 - apache-orc
 - delta-lake

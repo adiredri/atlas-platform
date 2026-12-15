@@ -10,7 +10,8 @@ aliases:
 - hedging language
 short: שימוש בביטויים כמו "I think" ו-"it seems" כדי לא להישמע חד או כשאין ודאות. באנגלית עסקית זה נחשב מקצועי.
 long: null
-lessons: []
+lessons:
+- m44-l3
 see: []
 in_project: false
 used_by_site: false

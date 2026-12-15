@@ -1,0 +1,19 @@
+id: pandera
+en: Pandera
+he: Pandera
+kind: tool
+domains:
+- quality
+tier: 3
+icon: null
+aliases: []
+short: ספריית פייתון לאימות מבנה ותוכן של DataFrame באמצעות הגדרת סכמה.
+long: null
+lessons: []
+see:
+- pandas
+- data-quality
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'

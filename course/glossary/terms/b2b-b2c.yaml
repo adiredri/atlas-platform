@@ -1,18 +1,22 @@
 id: b2b-b2c
-en: B2B / B2C
-he: עסק לעסק, עסק לצרכן
+en: B2B and B2C
+he: עסק לעסק ועסק לצרכן
 kind: term
 domains:
 - business
 tier: 2
 icon: null
 aliases:
-- B2B
-- B2C
-short: B2B מוכר לארגונים, B2C מוכר לצרכנים פרטיים. ההבדל משנה את סוג הנתונים והדרישות.
+- b2b
+- b2c
+short: B2B מוכר לארגונים, ו-B2C מוכר ללקוחות פרטיים. ההבדל משפיע על מחזור המכירה, התמחור והנתונים שנאספים.
 long: null
-lessons: []
-see: []
+lessons:
+- m40-l4
+see:
+- sales-funnel
+- saas
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

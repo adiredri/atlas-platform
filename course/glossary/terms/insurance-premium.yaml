@@ -1,0 +1,21 @@
+id: insurance-premium
+en: Insurance premium
+he: פרמיה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- premium
+- דמי ביטוח
+short: הסכום שהמבוטח משלם עבור הכיסוי הביטוחי. מקור הכנסה מרכזי של חברת ביטוח, ובסיס לחישוב עמלות סוכנים.
+long: null
+lessons: []
+see:
+- commission
+- policy
+in_project: false
+used_by_site: false
+status: ready
+verified: '2026-12-15'
