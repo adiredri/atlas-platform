@@ -5,7 +5,7 @@ specific to Python: the curriculum, how a Python problem works, and the commands
 
 ```
 python -m venv .venv && . .venv/bin/activate        # Python 3.11
-pip install -r requirements-course.txt              # includes pandas, the CI runs solutions with it
+pip install -r requirements-course.txt -r requirements-course-python.txt   # the second file pins pandas, the CI runs solutions with it
 python -m tools.course_ci validate                  # a red validate is a red PR
 python -m tools.course_ci.fill_expected course/problems/python/py-001.yaml   # computes `expected`
 ```
