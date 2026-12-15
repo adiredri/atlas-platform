@@ -1,0 +1,38 @@
+lesson: m44-l2
+questions:
+- id: q1
+  q: מה חייב להיות בעדכון ראשוני על תקלה?
+  options:
+  - text: השפעה, מה עושים ומתי העדכון הבא.
+    correct: true
+    explain: נכון. מי שמחכה צריך לדעת מה נפגע ומתי ישמע שוב.
+  - text: שם מי שגרם לתקלה.
+    correct: false
+    explain: האשמה אינה חלק מעדכון, וגם לא ידועה בשלב הזה.
+  - text: הסבר טכני מלא.
+    correct: false
+    explain: ההסבר המלא מגיע בתחקיר.
+- id: q2
+  q: איזה ביטוי מתאים לפתרון זמני?
+  options:
+  - text: As a workaround...
+    correct: true
+    explain: נכון. מציין פתרון זמני עד לתיקון מלא.
+  - text: In the end...
+    correct: false
+    explain: מתאר סוף ולא פתרון זמני.
+  - text: By the way...
+    correct: false
+    explain: ביטוי אגבי ולא מתאים לאירוע.
+- id: q3
+  q: איזה משפט מכיל האשמה שאין להשתמש בה?
+  options:
+  - text: The delivery did not arrive.
+    correct: false
+    explain: זה תיאור עובדתי.
+  - text: The CRM team forgot to send the file.
+    correct: true
+    explain: נכון. מייחס אשמה לא מוכחת, ולא מקובל בעדכון.
+  - text: We are checking the cause.
+    correct: false
+    explain: זה תיאור ניטרלי.
