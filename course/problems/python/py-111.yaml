@@ -73,6 +73,7 @@ interviewer_checks: 'בודקים שהמועמד שואל איך מתייחסי�
   בונוס: `QUALIFY` ב-SQL.'
 spark_note: 'ב-Spark: `F.rank().over(Window.partitionBy("region").orderBy(F.desc("amount")))` ואז `filter("rnk
   <= 2")`.'
-lessons: []
+lessons:
+- m33-l7
 verified: '2026-12-15'
 status: ready

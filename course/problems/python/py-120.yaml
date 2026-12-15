@@ -74,6 +74,8 @@ interviewer_checks: 'בודקים את סדר ה-dedupe והוולידציה ו�
   נשמרת (Delta), ואיך הצינור idempotent בהרצה חוזרת.'
 spark_note: 'ב-Databricks: Bronze כטבלת streaming מ-Auto Loader, Silver עם `expect_or_drop` ו-`AUTO CDC`
   ל-dedupe, ו-Gold כ-materialized view.'
-lessons: []
+lessons:
+- m33-l3
+- m33-l6
 verified: '2026-12-15'
 status: ready

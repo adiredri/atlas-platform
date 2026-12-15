@@ -78,5 +78,6 @@ interviewer_checks: 'בודקים אסטרטגיית בדיקות (מקרי קצ
   `Decimal` במקום `float` לכסף.'
 lessons:
 - m30-l8
+- m35-l1
 verified: '2026-12-15'
 status: ready

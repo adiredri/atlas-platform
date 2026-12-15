@@ -67,5 +67,6 @@ spark_note: 'ב-Lakeflow: `dp.create_auto_cdc_flow(..., keys=["key"], sequence_b
   = ''D''"))`. ב-`MERGE` רגיל מסננים קודם לשורה אחרונה לכל מפתח עם `row_number`.'
 lessons:
 - m30-l4
+- m35-l7
 verified: '2026-12-15'
 status: ready

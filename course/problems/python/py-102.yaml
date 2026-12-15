@@ -67,5 +67,6 @@ interviewer_checks: 'בודקים שהמועמד מזהה דו-משמעות של
   ולמה לא להשתמש בו בצינור פרודקשן.'
 lessons:
 - m31-l8
+- m33-l5
 verified: '2026-12-15'
 status: ready

@@ -61,6 +61,8 @@ explanation: '`diff` (או `shift`) בתוך `groupby` הוא `LAG` ב-SQL. אם
   0 ימים היא טענה אחרת.'
 interviewer_checks: 'בודקים מיון קודם ושימוש ב-groupby עם diff או shift. בונוס: אותו דבר עם `LAG` ו-`DATEDIFF`.'
 spark_note: 'ב-Spark: `F.datediff("pay_date", F.lag("pay_date").over(Window.partitionBy("policy_id").orderBy("pay_date")))`.'
-lessons: []
+lessons:
+- m33-l5
+- m33-l7
 verified: '2026-12-15'
 status: ready

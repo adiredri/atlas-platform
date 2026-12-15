@@ -62,6 +62,7 @@ interviewer_checks: 'בודקים שהמועמד מבדיל בין שינויי�
   evolve). בונוס: `schema evolution` ב-Delta ו-`rescued data column` ב-Auto Loader.'
 spark_note: Auto Loader עם `cloudFiles.schemaEvolutionMode` ו-`_rescued_data` תופס עמודות חדשות וסוגים
   לא תואמים בלי להפיל את הזרם.
-lessons: []
+lessons:
+- m32-l4
 verified: '2026-12-15'
 status: ready

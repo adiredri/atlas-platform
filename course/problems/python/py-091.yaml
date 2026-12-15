@@ -53,5 +53,6 @@ interviewer_checks: בודקים שהמועמד מבדיל בין 0, מחרוז�
 lessons:
 - m30-l4
 - m30-l6
+- m33-l6
 verified: '2026-12-15'
 status: ready

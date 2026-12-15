@@ -81,6 +81,7 @@ explanation: 'תנאי העצירה הנכון הוא סימן הסיום של �
   עמוד, ושומרים את ה-cursor האחרון כדי להמשיך אחרי כשל.'
 interviewer_checks: 'בודקים תנאי עצירה נכון, הגנה מלולאה אינסופית, והעלאה של checkpoint של cursor לחידוש.
   בונוס: offset מול cursor pagination.'
-lessons: []
+lessons:
+- m32-l6
 verified: '2026-12-15'
 status: ready

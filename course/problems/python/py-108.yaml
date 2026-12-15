@@ -50,6 +50,7 @@ explanation: 'עמודה שמחזיקה כמה ערכים היא הפרה של �
   אחרת סוכן שמופיע פעמיים באותו אזור היה נספר פעמיים.'
 interviewer_checks: בודקים שהמועמד מזהה denormalized column, מנקה לפני ספירה, ומבדיל בין count ל-nunique.
 spark_note: 'ב-Spark: `F.explode(F.split("regions", ";"))` ואז `trim`, `dropDuplicates` ו-`countDistinct`.'
-lessons: []
+lessons:
+- m33-l6
 verified: '2026-12-15'
 status: ready

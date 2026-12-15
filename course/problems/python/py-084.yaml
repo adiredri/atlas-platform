@@ -66,6 +66,7 @@ explanation: '`count` מדלג על null ו-`size` סופר שורות, והבח
   של עמודה שכולה null מחזיר 0 ב-pandas (ולא null כמו ב-SQL), וזה הבדל שמפתיע אנשי SQL. named aggregation
   מפיק שמות עמודות קריאים בלי MultiIndex.'
 interviewer_checks: 'בודקים את ההבדל בין count ל-size ואת התנהגות sum על null. בונוס: min_count=1.'
-lessons: []
+lessons:
+- m33-l3
 verified: '2026-12-15'
 status: ready

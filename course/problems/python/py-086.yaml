@@ -59,6 +59,7 @@ explanation: 'Anti-join הוא "שורות בצד אחד בלי התאמה בצ�
 interviewer_checks: 'בודקים נרמול מפתחות, טיפול ב-null, והבנה שמיזוג עם כפילויות מכפיל שורות. בונוס: `NOT
   EXISTS` מול `LEFT JOIN ... IS NULL` ב-SQL.'
 spark_note: 'ב-Spark: `payments.join(policies, "policy_id", "left_anti")`. ה-join הזה לא מכפיל שורות.'
-lessons: []
+lessons:
+- m33-l4
 verified: '2026-12-15'
 status: ready

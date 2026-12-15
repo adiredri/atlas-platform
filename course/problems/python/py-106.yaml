@@ -69,5 +69,6 @@ interviewer_checks: 'בודקים בחירת מבנה נתונים (deque), טי
   bucket, ו-429 עם `Retry-After`.'
 lessons:
 - m31-l7
+- m32-l6
 verified: '2026-12-15'
 status: ready

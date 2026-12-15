@@ -75,6 +75,8 @@ interviewer_checks: 'בודקים הבנה של idempotent ingestion, ההבדל
   איפה שומרים את המניפסט ואיך מונעים race conditions.'
 spark_note: Auto Loader שומר state של קבצים שעובדו ב-checkpoint (RocksDB) ולכן לא קורא קובץ פעמיים; `COPY
   INTO` עושה זאת לפי נתיב הקובץ.
-lessons: []
+lessons:
+- m32-l1
+- m35-l7
 verified: '2026-12-15'
 status: ready

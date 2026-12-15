@@ -66,5 +66,6 @@ interviewer_checks: 'בודקים שיש שובר שוויון מפורש ושה
 spark_note: ב-Spark `dropDuplicates` לא מבטיח איזו שורה תישאר. משתמשים ב-`row_number()` מעל חלון ממוין.
 lessons:
 - m30-l9
+- m33-l6
 verified: '2026-12-15'
 status: ready

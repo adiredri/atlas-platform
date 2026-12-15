@@ -96,5 +96,6 @@ spark_note: ב-Spark מחשבים עמודת `reason` עם `when/otherwise` וש
   (או משתמשים ב-expectations של Lakeflow עם `expect_or_drop`).
 lessons:
 - m30-l8
+- m35-l2
 verified: '2026-12-15'
 status: ready

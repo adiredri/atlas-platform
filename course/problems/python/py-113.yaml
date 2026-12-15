@@ -53,6 +53,7 @@ interviewer_checks: 'בודקים שהמועמד מסביר איך shuffle ו-ha
   AQE skew join, ו-repartition.'
 spark_note: ב-Spark ה-hash הוא `murmur3` על המפתח, ו-`spark.sql.shuffle.partitions` קובע את מספר ה-partitions.
   AQE יכול לפצל partition מוטה אוטומטית.
-lessons: []
+lessons:
+- m34-l4
 verified: '2026-12-15'
 status: ready

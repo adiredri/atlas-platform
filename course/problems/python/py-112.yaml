@@ -77,6 +77,8 @@ interviewer_checks: 'בודקים מיון קודם, שימוש ב-diff ו-cumsu
   עם session שחוצה חצות או עם אירועים מאוחרים.'
 spark_note: 'ב-Spark: `lag("ts")` על חלון לפי סוכן, דגל `when(diff > 1800, 1).otherwise(0)`, ו-`sum` מצטבר
   על אותו חלון נותן session id.'
-lessons: []
+lessons:
+- m33-l5
+- m33-l7
 verified: '2026-12-15'
 status: ready

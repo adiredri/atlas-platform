@@ -64,6 +64,7 @@ interviewer_checks: 'בודקים שהמועמד מבין שיעור שולי ל
   בונוס: `pd.cut`, ומקרי קצה על גבולות (1000 בדיוק).'
 spark_note: 'ב-Spark: `F.least`/`F.greatest` (או `F.when`) מחליפים את `clip`. אין צורך ב-UDF, וה-Catalyst
   מבצע אופטימיזציה לביטוי.'
-lessons: []
+lessons:
+- m33-l8
 verified: '2026-12-15'
 status: ready

@@ -48,6 +48,7 @@ explanation: '`errors="coerce"` הופך כל פסול ל-`NaN` בלי להפי�
   מחרוזת ריקה היא לא 0, והמרה שקטה ל-0 מזהמת סכומים.'
 interviewer_checks: 'בודקים שימוש ב-coerce יחד עם ספירת פסולים, ולא מחליפים חסר ב-0 בלי החלטה. בונוס:
   `Decimal` לכסף.'
-lessons: []
+lessons:
+- m33-l6
 verified: '2026-12-15'
 status: ready

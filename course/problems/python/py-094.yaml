@@ -85,5 +85,7 @@ interviewer_checks: 'בודקים שהמועמד מגדיר אילו שגיאו�
 lessons:
 - m30-l8
 - m31-l5
+- m32-l6
+- m35-l7
 verified: '2026-12-15'
 status: ready

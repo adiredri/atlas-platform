@@ -78,6 +78,7 @@ interviewer_checks: 'בודקים שהמועמד מכיר point-in-time join, ו
   `ASOF JOIN` ב-DuckDB ו-Databricks, ו-SCD2 כחלופה.'
 spark_note: ב-Spark אין `merge_asof` מובנה. עושים join על `effective_from <= pay_date` ואז `row_number()`
   לפי `effective_from` יורד ובוחרים 1, או משתמשים ב-`ASOF JOIN` ב-SQL של Databricks.
-lessons: []
+lessons:
+- m33-l4
 verified: '2026-12-15'
 status: ready

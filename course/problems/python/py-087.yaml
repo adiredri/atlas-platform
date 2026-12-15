@@ -61,6 +61,7 @@ interviewer_checks: 'בודקים שהמועמד מכיר את טריק ההפר
   לפני כן. בונוס: אותו דבר ב-SQL עם `ROW_NUMBER`.'
 spark_note: 'ב-Spark: `datediff(pay_date, to_date(lit("1970-01-01"))) - row_number().over(Window.partitionBy("agent_id").orderBy("pay_date"))`
   כעמודת קבוצה.'
-lessons: []
+lessons:
+- m33-l7
 verified: '2026-12-15'
 status: ready

@@ -85,6 +85,7 @@ interviewer_checks: 'בודקים שכללים מוגדרים כנתונים, ש
   אזהרה, quarantine). בונוס: ספירה מול אחוז כשל וסף סובלנות.'
 spark_note: 'ב-Lakeflow: `@dp.expect("name", "amount BETWEEN 0 AND 1000")` מתעד, ו-`expect_or_drop` /
   `expect_or_fail` קובעים מה קורה לשורה כושלת.'
-lessons: []
+lessons:
+- m33-l6
 verified: '2026-12-15'
 status: ready

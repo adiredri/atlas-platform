@@ -86,6 +86,7 @@ explanation: 'שתי פונקציות חלון בלי `OVER`: `cumsum` בתוך 
 interviewer_checks: בודקים שהמועמד מבין ש-cumsum תלוי בסדר, ויודע את ההבדל בין שיטות הדירוג (min, dense,
   first).
 spark_note: 'ב-Spark: `F.sum("amount").over(Window.partitionBy("agent_id").orderBy("month"))` ו-`F.rank().over(Window.partitionBy("month").orderBy(F.desc("amount")))`.'
-lessons: []
+lessons:
+- m33-l7
 verified: '2026-12-15'
 status: ready

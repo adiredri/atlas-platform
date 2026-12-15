@@ -62,6 +62,7 @@ interviewer_checks: 'בודקים שהמועמד לא נשען על כך שכל 
   ומול `melt` (הפעולה ההפוכה).'
 spark_note: 'ב-Spark: `df.groupBy("agent_id").pivot("month", months).sum("amount").na.fill(0)`. מציינים
   את רשימת הערכים כדי לחסוך מעבר נוסף על הנתונים.'
-lessons: []
+lessons:
+- m33-l3
 verified: '2026-12-15'
 status: ready

@@ -67,6 +67,7 @@ interviewer_checks: 'בודקים שהמועמד מסביר למה broadcast מ�
   בלי התאמה. בונוס: מה קורה כשהטבלה "הקטנה" גדלה.'
 spark_note: 'ב-Spark: `payments.join(F.broadcast(policies), "policy_id", "left")`. ברירת המחדל לסף אוטומטי
   היא `spark.sql.autoBroadcastJoinThreshold` (בערך 10MB).'
-lessons: []
+lessons:
+- m34-l4
 verified: '2026-12-15'
 status: ready

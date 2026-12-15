@@ -60,6 +60,7 @@ interviewer_checks: 'בודקים transform מול agg, ושהמועמד שוא�
   מרובה שלבים.'
 spark_note: 'ב-Spark: `F.coalesce("bonus", F.percentile_approx("bonus", 0.5).over(Window.partitionBy("region")),
   F.lit(0))`.'
-lessons: []
+lessons:
+- m33-l6
 verified: '2026-12-15'
 status: ready

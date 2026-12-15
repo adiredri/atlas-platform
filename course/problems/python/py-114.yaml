@@ -81,6 +81,7 @@ interviewer_checks: 'בודקים שהמועמד מסביר למה skew קורה
   בונוס: AQE skew join ו-broadcast של הצד הקטן.'
 spark_note: 'ב-Spark: `F.concat(key, F.lit("#"), (F.rand() * k).cast("int"))` (או `monotonically_increasing_id()
   % k` לתוצאה דטרמיניסטית). AQE (`spark.sql.adaptive.skewJoin.enabled`) מפצל partitions מוטים בלי קוד.'
-lessons: []
+lessons:
+- m34-l4
 verified: '2026-12-15'
 status: ready
