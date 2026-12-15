@@ -20,6 +20,7 @@ function Anonymous() {
   const local = useLocalProgress();
   return (
     <div className="mx-auto grid max-w-2xl gap-5 py-6">
+      <h1 className="sr-only">החשבון שלי</h1>
       <EmptyState
         icon={<CloudOff />}
         title="אתה לא מחובר"
