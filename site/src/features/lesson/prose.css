@@ -1,0 +1,148 @@
+/* Styles for the HTML that tools/course_ci writes (sanitised Markdown). Tokens only, logical properties only. */
+.atlas-prose {
+  font-size: var(--text-md);
+  line-height: var(--text-md--line-height);
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+.atlas-prose > * + * {
+  margin-block-start: calc(var(--spacing) * 3.5);
+}
+.atlas-prose h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin-block-start: calc(var(--spacing) * 6);
+}
+.atlas-prose ul,
+.atlas-prose ol {
+  padding-inline-start: calc(var(--spacing) * 6);
+}
+.atlas-prose ul {
+  list-style: disc;
+}
+.atlas-prose ol {
+  list-style: decimal;
+}
+.atlas-prose li + li {
+  margin-block-start: calc(var(--spacing) * 1.5);
+}
+.atlas-prose strong {
+  font-weight: 600;
+}
+.atlas-prose a {
+  color: var(--pri-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--bw);
+}
+.atlas-prose a.term {
+  text-decoration-style: dotted;
+  text-decoration-thickness: var(--bw-strong);
+  cursor: help;
+  font-family: var(--font-latin);
+}
+.atlas-prose a.coderef {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  text-decoration-style: solid;
+}
+.atlas-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--s2);
+  border: var(--bw) solid var(--bd);
+  border-radius: var(--radius-sm);
+  padding-inline: calc(var(--spacing) * 1.25);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.atlas-prose pre {
+  direction: ltr;
+  text-align: start;
+  unicode-bidi: isolate;
+  background: var(--code-bg);
+  color: var(--code-t);
+  border-radius: var(--radius-lg);
+  padding: calc(var(--spacing) * 3.5);
+  overflow-x: auto;
+  max-inline-size: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.atlas-prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  white-space: pre;
+}
+.atlas-prose blockquote {
+  border-inline-start: var(--bw-strong) solid var(--bd);
+  padding-inline-start: calc(var(--spacing) * 3);
+  color: var(--t2);
+}
+.atlas-prose .table-wrap {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border: var(--bw) solid var(--bd);
+  border-radius: var(--radius-lg);
+}
+.atlas-prose table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.atlas-prose th,
+.atlas-prose td {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  text-align: start;
+  border-block-end: var(--bw) solid var(--bd);
+  white-space: nowrap;
+}
+.atlas-prose th {
+  background: var(--s2);
+  font-weight: 600;
+}
+.atlas-prose tr:last-child td {
+  border-block-end: 0;
+}
+.atlas-prose aside.callout {
+  border-inline-start: calc(var(--bw-strong) * 2) solid var(--pri);
+  background: var(--pri-s);
+  border-radius: var(--radius-lg);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3.5);
+  font-size: var(--text-base);
+}
+.atlas-prose aside.callout::before {
+  display: block;
+  font-weight: 600;
+  margin-block-end: calc(var(--spacing) * 1);
+}
+.atlas-prose aside.callout-tip::before {
+  content: 'טיפ';
+}
+.atlas-prose aside.callout-trap {
+  border-color: var(--warn);
+  background: var(--warn-s);
+}
+.atlas-prose aside.callout-trap::before {
+  content: 'מלכודת נפוצה';
+}
+.atlas-prose aside.callout-interview {
+  border-color: var(--vio);
+  background: var(--s2);
+}
+.atlas-prose aside.callout-interview::before {
+  content: 'בראיון';
+}
+.atlas-prose aside.callout-repo {
+  border-color: var(--ok);
+  background: var(--ok-s);
+}
+.atlas-prose aside.callout-repo::before {
+  content: 'מהפרויקט';
+}
+.atlas-prose aside.callout > p + p {
+  margin-block-start: calc(var(--spacing) * 2);
+}

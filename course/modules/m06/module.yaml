@@ -1,0 +1,19 @@
+id: m06
+order: 7
+stage: processing
+coverage: full
+title_he: טרנספורמציות אינקרמנטליות
+title_en: Incremental transformations
+summary: איך מעבדים רק מה שחדש, כותבים בלי כפילויות, מטפלים בנתונים שמגיעים באיחור, ובונים מחדש כשצריך.
+lessons:
+  - m06-l1
+  - m06-l2
+  - m06-l3
+  - m06-l4
+roles:
+  analyst: 1
+  analytics_engineer: 3
+  engineer: 3
+  platform: 1
+  architect: 2
+  head: 1
