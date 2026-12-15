@@ -1,0 +1,15 @@
+id: kafka-offset
+en: Kafka offset
+he: היסט (offset)
+kind: term
+domains:
+- streaming
+tier: 1
+icon: null
+aliases: []
+short: המספר הסידורי של אירוע בתוך מחיצה. הקורא זוכר את ההיסט האחרון שעיבד, ומשם ממשיך אחרי כשל.
+lessons: []
+see:
+- kafka-partition
+- consumer-group
+status: stub

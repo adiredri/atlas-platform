@@ -1,0 +1,77 @@
+# Lab 17 reference solution: an interview story pack where every claim points at something that exists.
+# Written in English because the interview is. The project is real code, but nothing here claims it ran in production.
+pitch: >-
+  I built a lakehouse for insurance agent commissions: four source systems, a medallion pipeline on Spark and
+  Delta, deployed to Databricks serverless with Asset Bundles and Unity Catalog. The interesting part is the
+  money. Commissions, chargebacks and late data have to reconcile with what finance actually paid, so I designed
+  for idempotent incremental loads, data contracts that drive both typing and PII masking, a quality gate that
+  stops the payroll run on a spike of bad rows, and a reconciliation mart that separates real breaks from
+  explained late arrivals. Every trade-off is written down as an ADR, and every edge case has a test.
+cv_bullets:
+  - text: >-
+      Built an idempotent incremental pipeline across 4 source systems (file manifest, watermark, insert-only
+      MERGE), so re-running any day changes nothing.
+    metric: "4 source systems"
+    status: tested
+    evidence:
+      - src/commissions_pipeline/transformations/_incremental.py
+      - tests/unit/test_incremental_edge_cases.py
+  - text: >-
+      Added a data-quality gate that quarantines bad rows and fails the run above a 2% tolerance, replacing a
+      check that always passed because it ran after filtering.
+    metric: "2% tolerance"
+    status: tested
+    evidence:
+      - src/commissions_pipeline/dq/gate.py
+      - tests/unit/test_dq_failure_ratio.py
+  - text: >-
+      Drove PII masking and row-level security in Unity Catalog from 12 data contracts, so a new sensitive column
+      is masked without a code change.
+    metric: "12 data contracts"
+    status: tested
+    evidence:
+      - src/commissions_pipeline/governance/policies.py
+      - tests/unit/test_governance.py
+  - text: >-
+      Fixed a LEFT JOIN that hid recurring chargebacks in a reconciliation mart, which cut reported breaks from
+      32 to 18 before late-arrival handling explained more of them.
+    metric: "32 to 18"
+    status: tested
+    evidence:
+      - src/commissions_pipeline/aggregations/reconciliation_report.py
+      - tests/unit/test_reconciliation_report.py
+  - text: >-
+      Scheduled the daily run at 20:00 Israel time with Databricks Asset Bundles, using an arrival sensor,
+      retries and a backfill job limited to 1 concurrent run.
+    metric: "20:00"
+    status: built
+    evidence:
+      - resources/commissions_job.yml
+      - docs/adr/0013-orchestration-and-scheduling.md
+stories:
+  - id: always-green-check
+    situation: A data-quality check always passed, because it ran after bad rows had been filtered out.
+    task: Make a corrupted source stop the payroll run instead of being absorbed silently.
+    action: >-
+      Moved the check to run on all incoming rows, quarantined bad rows, and set a 2% tolerance derived from
+      the observed error rate with a margin for noise.
+    result: >-
+      A run with a corrupted source now stops with a clear message, and the tolerance decision is written down
+      with its reasoning.
+    evidence:
+      - docs/adr/0003-quarantine-with-failure-tolerance.md
+  - id: left-join-bug
+    situation: The reconciliation report showed 32 gaps between computed commissions and what was received.
+    task: Find out whether the gaps were real or a calculation problem.
+    action: >-
+      Found that 16 gaps came from a LEFT JOIN that dropped recurring chargebacks in months with no sales, which
+      made agents look better paid than they were. Switched to a FULL OUTER JOIN and added a regression test.
+    result: >-
+      Gaps fell to 18, and late-arrival handling then explained part of what remained.
+    evidence:
+      - src/commissions_pipeline/aggregations/reconciliation_report.py
+known_limits:
+  - Azure Terraform validates but has never been applied to a subscription.
+  - The Lakeflow declarative pipeline has only a definition test and has not run in the workspace.
+  - GDPR erasure removes PII from Silver and Gold, but Bronze still holds the raw text (ADR 0012).
+  - Cost queries were written against system tables and not verified on Free Edition.

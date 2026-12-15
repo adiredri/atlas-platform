@@ -1,0 +1,15 @@
+id: data-leakage
+en: data leakage
+he: דליפת נתונים (ב-ML)
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases: []
+short: 'מידע שלא יהיה זמין בזמן החיזוי האמיתי נכנס לאימון. התוצאה: מדדים מצוינים באימון ומודל שנכשל בייצור.'
+lessons: []
+see:
+- point-in-time-correctness
+- label
+status: stub

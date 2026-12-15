@@ -1,0 +1,38 @@
+lesson: m15-l3
+questions:
+- id: q1
+  q: מה מוסיף `is_hns_enabled` לחשבון אחסון?
+  options:
+  - text: הצפנה.
+    correct: false
+    explain: הצפנה קיימת בכל מקרה. הדגל קשור למבנה.
+  - text: ספריות אמיתיות, שינוי שם אטומי והרשאות בספרייה, כלומר ADLS Gen2.
+    correct: true
+    explain: נכון. זה מה ש-Spark ו-Delta צריכים.
+  - text: גיבוי אוטומטי.
+    correct: false
+    explain: הגיבוי נקבע בהגדרות אחרות.
+- id: q2
+  q: למה זהות מנוהלת עדיפה על מפתח אחסון?
+  options:
+  - text: אין סוד להעתיק, לסובב או לדלוף.
+    correct: true
+    explain: נכון. ההרשאה היא תפקיד, לא סיסמה.
+  - text: היא מהירה יותר.
+    correct: false
+    explain: אין קשר למהירות.
+  - text: היא זולה יותר באופן ישיר.
+    correct: false
+    explain: המחיר לא הסיבה. הביטחון והתחזוקה כן.
+- id: q3
+  q: מה מצבו של Synapse מול Fabric לפי התיעוד שנבדק?
+  options:
+  - text: Synapse נסגר ב-2026.
+    correct: false
+    explain: לא פורסמה הודעת סגירה. אין להתחייב לתאריך.
+  - text: Fabric הוא רק שם חדש לאותו מוצר.
+    correct: false
+    explain: Fabric פלטפורמה אחודה, עם מודל חיוב אחר.
+  - text: אין הודעת סגירה ל-Synapse, אבל Microsoft מכוונת ל-Fabric.
+    correct: true
+    explain: נכון. אומרים את זה בלי להתחייב לעתיד.

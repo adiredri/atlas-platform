@@ -1,0 +1,16 @@
+id: separation-of-storage-and-compute
+en: separation of storage and compute
+he: הפרדה בין אחסון לחישוב
+kind: term
+domains:
+- storage
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: הנתונים נשמרים בנפרד ממנוע השאילתות, ולכן אפשר להגדיל חישוב בלי להכפיל אחסון ולהריץ כמה מנועים על אותם נתונים.
+lessons: []
+see:
+- lakehouse
+- data-lake
+status: stub

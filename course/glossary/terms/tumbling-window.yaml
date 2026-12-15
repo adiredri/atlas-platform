@@ -1,0 +1,16 @@
+id: tumbling-window
+en: tumbling window
+he: חלון נופל
+kind: term
+domains:
+- streaming
+- processing
+tier: 2
+icon: null
+aliases: []
+short: חלון זמן בגודל קבוע ובלי חפיפה, למשל שעה, שמקבץ אירועים לחישוב.
+lessons: []
+see:
+- window-streaming
+- watermark
+status: stub

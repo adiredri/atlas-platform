@@ -1,0 +1,15 @@
+id: processing-time
+en: processing time
+he: זמן עיבוד
+kind: term
+domains:
+- streaming
+tier: 2
+icon: null
+aliases: []
+short: הרגע שבו המערכת עיבדה את האירוע, בניגוד לזמן האירוע שבו הוא קרה. חישוב לפיו משתנה בין הרצות.
+lessons: []
+see:
+- event-time
+- watermark
+status: stub

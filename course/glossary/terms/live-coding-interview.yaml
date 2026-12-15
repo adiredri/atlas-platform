@@ -1,0 +1,14 @@
+id: live-coding-interview
+en: live coding interview
+he: ראיון קוד חי
+kind: term
+domains:
+- roles
+tier: 1
+icon: null
+aliases: []
+short: סבב ראיון שבו פותרים בעיה בזמן אמת, בדרך כלל SQL או Python. נבדקים התהליך, מקרי הקצה והתקשורת, לא רק התשובה.
+lessons: []
+see:
+- behavioral-interview
+status: stub

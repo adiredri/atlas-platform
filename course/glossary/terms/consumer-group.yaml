@@ -1,0 +1,15 @@
+id: consumer-group
+en: consumer group
+he: קבוצת צרכנים
+kind: term
+domains:
+- streaming
+tier: 1
+icon: null
+aliases: []
+short: קבוצה של צרכנים שמחלקת ביניה את מחיצות ה-topic, וזוכרת היסט משותף. כל מחיצה נקראת על ידי צרכן אחד בקבוצה.
+lessons: []
+see:
+- kafka-partition
+- kafka-offset
+status: stub

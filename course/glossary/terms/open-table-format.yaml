@@ -1,0 +1,17 @@
+id: open-table-format
+en: open table format
+he: פורמט טבלה פתוח
+kind: term
+domains:
+- storage
+- architecture
+tier: 1
+icon: null
+aliases: []
+short: 'שכבת מטא-דאטה פתוחה מעל קבצים באחסון אובייקטים, שנותנת טרנזקציות ACID, אכיפת סכמה וגרסאות. דוגמאות: Delta Lake ו-Apache Iceberg.'
+lessons: []
+see:
+- delta-lake
+- apache-iceberg
+- lakehouse
+status: stub

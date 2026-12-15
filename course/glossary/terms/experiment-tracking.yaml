@@ -1,0 +1,15 @@
+id: experiment-tracking
+en: experiment tracking
+he: מעקב ניסויים
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases: []
+short: רישום פרמטרים, מדדים, גרסת קוד וזהות הנתונים לכל הרצת אימון, כדי לשחזר ולהשוות.
+lessons: []
+see:
+- mlflow
+- model-registry
+status: stub

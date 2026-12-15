@@ -1,0 +1,15 @@
+id: event-driven-architecture
+en: event-driven architecture
+he: ארכיטקטורה מבוססת אירועים
+kind: term
+domains:
+- streaming
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: מערכות מגיבות לאירועים שמתפרסמים ליומן, במקום לקרוא זו לזו ישירות. מאפשרת כמה צרכנים עצמאיים של אותם אירועים.
+lessons: []
+see:
+- apache-kafka
+status: stub

@@ -1,0 +1,16 @@
+id: system-design
+en: system design
+he: תכנון מערכת
+kind: term
+domains:
+- architecture
+- roles
+tier: 1
+icon: null
+aliases: []
+short: תהליך של הבהרת דרישות, הערכת קיבולת, זרימת נתונים, מקרי קצה וחלופות עם מחיר. שיחה על החלטות, לא ציור של קוביות.
+lessons: []
+see:
+- adr
+- capacity-estimation
+status: stub

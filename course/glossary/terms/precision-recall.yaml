@@ -1,0 +1,15 @@
+id: precision-recall
+en: precision and recall
+he: דיוק התראה ותפיסה (precision ו-recall)
+kind: term
+domains:
+- ml-ai
+tier: 1
+icon: null
+aliases: []
+short: precision הוא כמה מההתראות היו נכונות, ו-recall הוא כמה מהמקרים האמיתיים נתפסו. הסף קובע את האיזון ביניהם.
+lessons: []
+see:
+- class-imbalance
+- baseline-model
+status: stub

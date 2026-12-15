@@ -1,0 +1,38 @@
+lesson: m15-l1
+questions:
+- id: q1
+  q: מה lakehouse מוסיף על data lake?
+  options:
+  - text: מנוע SQL משלו.
+    correct: false
+    explain: מנוע הוא לא ההבדל. ההבדל הוא שכבת טבלה.
+  - text: טרנזקציות ACID, אכיפת סכמה וגרסאות, מעל קבצים פתוחים.
+    correct: true
+    explain: נכון. זה מה שפורמט כמו Delta נותן.
+  - text: אחסון יקר יותר אבל מהיר יותר.
+    correct: false
+    explain: האחסון נשאר זול. הוא קבצים באחסון אובייקטים.
+- id: q2
+  q: מה היתרון בהפרדה בין אחסון לחישוב?
+  options:
+  - text: אפשר להגדיל חישוב בלי להכפיל אחסון, ולהריץ כמה מנועים על אותם נתונים.
+    correct: true
+    explain: נכון. זה היתרון המרכזי.
+  - text: אין צורך יותר במטא-דאטה.
+    correct: false
+    explain: 'ההפך: מטא-דאטה של הטבלה חיוני.'
+  - text: השאילתות תמיד מהירות יותר.
+    correct: false
+    explain: לא תמיד. ביצועים תלויים בניהול קבצים ובמטמון.
+- id: q3
+  q: למה בחרנו ב-Bronze שמשמר נתונים כמו שהם?
+  options:
+  - text: כדי לחסוך אחסון.
+    correct: false
+    explain: זה מגדיל אחסון. הוא נבחר בשביל יכולת בנייה מחדש.
+  - text: כדי שאפשר יהיה לבנות מחדש את Silver ו-Gold בלי לשאול שוב את המקור.
+    correct: true
+    explain: נכון. כך באג שמתגלה מאוחר לא דורש מקור.
+  - text: כי Delta דורש זאת.
+    correct: false
+    explain: Delta לא דורש. זו החלטה ארכיטקטונית.

@@ -1,0 +1,19 @@
+id: m16
+order: 17
+stage: serving
+coverage: theory
+title_he: ML ו-AI על הנתונים
+title_en: ML and AI on data
+summary: 'מה Data Engineer נותן ל-ML: features בלי דליפה, תוויות נכונות, ניסויים ומודלים רשומים, ונתונים מוכנים ל-RAG. כולל מעבדה שבונה חיזוי סיכון chargeback מתוך טבלאות Gold, עם נתונים סינתטיים, פיצול לפי זמן ומדדים כנים.'
+lessons:
+- m16-l1
+- m16-l2
+- m16-l3
+- m16-l4
+roles:
+  analyst: 0
+  analytics_engineer: 1
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 2

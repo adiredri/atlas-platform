@@ -1,0 +1,19 @@
+id: m17
+order: 18
+stage: career
+coverage: full
+title_he: קריירה וראיונות
+title_en: Career and interviews
+summary: 'מפת התפקידים מ-BI ל-Head of Data, קורות חיים וסיפור פרויקט שכל טענה בהם נתמכת בקובץ, מה נבדק בכל סבב ראיון, והשאלות של ראש צוות דאטה: צוות, בנה או קנה, תקציב ובעלי עניין. כולל מעבדה שבודקת שכל טענה בסיפור שלכם היא ספציפית, כנה ומוכחת.'
+lessons:
+- m17-l1
+- m17-l2
+- m17-l3
+- m17-l4
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 2
+  platform: 2
+  architect: 3
+  head: 3

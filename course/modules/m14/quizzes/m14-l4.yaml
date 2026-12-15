@@ -1,0 +1,38 @@
+lesson: m14-l4
+questions:
+- id: q1
+  q: למה חישוב כספי נבנה על זמן אירוע?
+  options:
+  - text: כי הוא מהיר יותר.
+    correct: false
+    explain: זמן אירוע אינו מהיר יותר, אלא יציב יותר.
+  - text: כי התוצאה לא תלויה במתי הרצנו, וניתן לשחזר אותה.
+    correct: true
+    explain: נכון. כך אירוע מאוחר נספר בתקופה שלו.
+  - text: כי אין צורך ב-watermark.
+    correct: false
+    explain: 'ההפך: בזמן אירוע צריך watermark כדי להחליט מתי חלון נסגר.'
+- id: q2
+  q: מה קובע את ה-watermark ב-Spark?
+  options:
+  - text: זמן הקליטה המקסימלי.
+    correct: false
+    explain: זה זמן עיבוד, וה-watermark מבוסס על זמן אירוע.
+  - text: שעון המערכת פחות סף.
+    correct: false
+    explain: הוא לא תלוי בשעון המערכת.
+  - text: זמן האירוע המקסימלי שנראה, פחות סף השהיה.
+    correct: true
+    explain: נכון. והסף הוא מינימום ולא גבול קשיח.
+- id: q3
+  q: מה ההבדל בין Lambda ל-Kappa?
+  options:
+  - text: ב-Lambda יש שני מסלולים, אצווה וזרם, וב-Kappa מסלול זרם אחד.
+    correct: true
+    explain: נכון. ב-Kappa שחזור נעשה בהרצה מחדש של היומן.
+  - text: Kappa הוא אצווה בלבד.
+    correct: false
+    explain: Kappa מבוסס על זרם.
+  - text: Lambda נועד רק ל-ML.
+    correct: false
+    explain: אין קשר ל-ML. זה דפוס ארכיטקטורה לעיבוד.
