@@ -82,25 +82,25 @@ serve({
     return { engine: 'python', version: py.version };
   },
 
-  async packages({ names }, progress) {
-    progress({ phase: 'packages', label: names.join(', ') });
-    await py.loadPackage(names);
+  /** Load the wheels the code needs. Separate from `run` so the page can give downloads a long
+   *  budget and the code itself a strict one. */
+  async prepare({ code, packages }, progress) {
+    if (packages?.length) {
+      progress({ phase: 'packages', label: packages.join(', ') });
+      await py.loadPackage(packages);
+    }
+    // Detect `import pandas` etc. and load the wheels listed in the lock file.
+    progress({ phase: 'packages', label: 'imports' });
+    await py.loadPackagesFromImports(code);
     return { ok: true };
   },
 
-  async run({ code, files, packages }, progress) {
+  async run({ code, files }) {
     const t0 = performance.now();
     out = [];
     err = [];
     try {
       writeFiles(files);
-      if (packages?.length) {
-        progress({ phase: 'packages', label: packages.join(', ') });
-        await py.loadPackage(packages);
-      }
-      // Detect `import pandas` etc. and load the wheels from the engine's own files.
-      progress({ phase: 'packages', label: 'imports' });
-      await py.loadPackagesFromImports(code);
       const globals = py.globals.get('dict')();
       globals.set('__name__', '__main__');
       let result = null;

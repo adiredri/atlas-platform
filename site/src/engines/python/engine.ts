@@ -86,12 +86,20 @@ export class PythonEngine {
       const timeoutMs = options.timeoutMs ?? this.timeoutMs;
       try {
         await this.ensureInit();
-        const progress = this.onProgress;
-        // The first run after a cold start also downloads wheels: give it the cold-start budget.
+        // Downloads get the long budget (and progress events keep it alive); the code itself gets the strict one.
+        try {
+          await this.rpc.call('prepare', { code, packages: options.packages ?? [] }, {
+            timeoutMs: this.initTimeoutMs,
+            ...(this.onProgress ? { onProgress: this.onProgress } : {}),
+          });
+        } catch (e) {
+          if (e instanceof EngineTimeoutError) throw new Error('הורדת החבילות לקחה יותר מדי זמן');
+          throw e;
+        }
         const reply = await this.rpc.call<RunReply>(
           'run',
-          { code, files: options.files ?? {}, packages: options.packages ?? [] },
-          { timeoutMs: Math.max(timeoutMs, this.packagesBudget(code, options)), ...(progress ? { onProgress: progress } : {}) },
+          { code, files: options.files ?? {} },
+          { timeoutMs },
         );
         return {
           stdout: reply.stdout,
@@ -118,12 +126,6 @@ export class PythonEngine {
 
   dispose(): void {
     this.rpc.terminate();
-  }
-
-  /** Imports of numpy/pandas trigger a wheel download on the first run: allow for it. */
-  private packagesBudget(code: string, options: PythonRunOptions): number {
-    const heavy = /\b(import|from)\s+(numpy|pandas)\b/.test(code) || (options.packages?.length ?? 0) > 0;
-    return heavy ? 60_000 : 0;
   }
 
   private enqueue<T>(fn: () => Promise<T>): Promise<T> {
