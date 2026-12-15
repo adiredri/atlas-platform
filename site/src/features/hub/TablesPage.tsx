@@ -60,6 +60,7 @@ export default function TablesPage() {
                     keyCols={t.keys.primary.join(', ') || '—'}
                     writer={t.writer ? (t.writer.path.split('/').pop() ?? '') : t.layer === 'serving' ? 'view' : '—'}
                     to={tableHref(t.id)}
+                    className="[&_dl]:grid-cols-[max-content_minmax(0,1fr)] [&_dd]:min-w-0 [&_dd_bdi]:break-all"
                   />
                 ))}
               </div>
