@@ -1,0 +1,16 @@
+id: federated-governance
+en: federated computational governance
+he: ממשל פדרטיבי
+kind: term
+domains:
+- governance
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: כללים גלובליים, כמו הצפנה ומיסוך, נאכפים בקוד, והדומיינים מחליטים בתוך הגבולות.
+lessons: []
+see:
+- data-mesh
+- data-governance
+status: stub

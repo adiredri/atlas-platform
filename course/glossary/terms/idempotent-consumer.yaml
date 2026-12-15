@@ -1,0 +1,16 @@
+id: idempotent-consumer
+en: idempotent consumer
+he: צרכן אידמפוטנטי
+kind: term
+domains:
+- streaming
+- ingestion
+tier: 2
+icon: null
+aliases: []
+short: צרכן שמזהה אירועים לפי מפתח יציב, וקבלה חוזרת של אותו אירוע לא משנה את התוצאה. כך משיגים אפקט exactly-once מעל מסירה לפחות פעם אחת.
+lessons: []
+see:
+- idempotency
+- exactly-once
+status: stub

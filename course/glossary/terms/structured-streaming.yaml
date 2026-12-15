@@ -1,0 +1,16 @@
+id: structured-streaming
+en: Structured Streaming
+he: Structured Streaming (ממשק הזרם של Spark)
+kind: term
+domains:
+- streaming
+- processing
+tier: 1
+icon: null
+aliases: []
+short: ממשק הזרם של Spark. זרם נחשב לטבלה שרק גדלה, ושאילתה רצה עליו באצוות קטנות עם checkpoint.
+lessons: []
+see:
+- micro-batch
+- checkpoint
+status: stub

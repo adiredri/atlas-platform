@@ -1,0 +1,14 @@
+id: capacity-estimation
+en: capacity estimation
+he: הערכת קיבולת
+kind: term
+domains:
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: חישוב גס של נפח וקצב לפני שבוחרים רכיבים, כדי לדעת סדר גודל ואם רכיב כבד נחוץ.
+lessons: []
+see:
+- system-design
+status: stub

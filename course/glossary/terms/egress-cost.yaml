@@ -1,0 +1,16 @@
+id: egress-cost
+en: egress cost
+he: עלות יציאת נתונים
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: חיוב על העברת נתונים החוצה מאזור או מענן. ארכיטקטורה שמשכפלת נתונים בין ענן לענן עלולה להפתיע בעלות הזו.
+lessons: []
+see:
+- finops
+- cost-optimization
+status: stub

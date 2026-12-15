@@ -1,0 +1,15 @@
+id: model-drift
+en: model drift
+he: סטיית מודל
+kind: term
+domains:
+- ml-ai
+tier: 2
+icon: null
+aliases: []
+short: ההתפלגות של הנתונים או הקשר שלהם לתווית משתנה, והמודל מתדרדר. מזוהה בניטור features ותוצאות.
+lessons: []
+see:
+- mlops
+- model-registry
+status: stub
