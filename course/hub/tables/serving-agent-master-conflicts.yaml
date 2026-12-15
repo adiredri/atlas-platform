@@ -1,0 +1,44 @@
+id: serving-agent-master-conflicts
+name: agent_master_conflicts
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה agent_master_conflicts לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל סוכן ולכל סוג סתירה.
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: conflict_type
+  type: string
+  nullable: true
+  description: 'סוג הסתירה: MISSING_IN_CRM, MISSING_IN_AMS, ERASED_IN_CRM, STATUS_MISMATCH או AGENCY_MISMATCH.'
+- name: resolution
+  type: string
+  nullable: true
+  description: 'איזו מערכת קובעת ברשומת הזהב ולמה (למשל: AMS קובעת כי השכר נגזר ממנה).'
+- name: ams_value
+  type: string
+  nullable: true
+  description: הערך במערכת ניהול הסוכנים.
+- name: crm_value
+  type: string
+  nullable: true
+  description: הערך ב-CRM.
+- name: crm_updated_at
+  type: timestamp
+  nullable: true
+  description: מתי ה-CRM עדכן את הסוכן לאחרונה.
+keys:
+  primary:
+  - agent_id
+  - conflict_type
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - gold.agent_master_conflicts
+  downstream: []
+lessons: []

@@ -1,0 +1,30 @@
+id: payment-events
+name: payment_events
+layer: bronze
+summary: אירועי הגבייה של ספק הסליקה (חיוב, כישלון, זיכוי), כשורות JSON גולמיות בעמודה אחת. הפענוח נעשה
+  רק ב-Silver, מול החוזה.
+grain: שורה אחת לכל שורת טקסט בקובץ אירועים. אותו אירוע יכול להגיע פעמיים (at-least-once).
+columns:
+- name: raw
+  type: string
+  nullable: true
+  description: שורת ה-JSON כפי שהתקבלה, בלי פענוח. כך שורה קטועה או שדה חדש לא מפילים את הקליטה.
+keys:
+  primary:
+  - raw
+writer:
+  path: src/commissions_pipeline/ingestion/stream_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/fact_premium_collections.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.fact_premium_collections
+  - silver.quarantine_payment_events
+lessons: []

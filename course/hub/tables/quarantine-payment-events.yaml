@@ -1,0 +1,24 @@
+id: quarantine-payment-events
+name: quarantine_payment_events
+layer: silver
+summary: שורות אירוע שלא ניתן לפענח (למשל JSON קטוע), עם הטקסט הגולמי שלהן. שורות כאלה לא מפילות את הריצה,
+  אבל קפיצה בכמותן נעצרת בשער האיכות.
+grain: שורה אחת לכל שורת טקסט שנדחתה.
+columns:
+- name: raw
+  type: string
+  nullable: true
+  description: שורת ה-JSON כפי שהתקבלה, בלי פענוח.
+keys:
+  primary:
+  - raw
+writer:
+  path: src/commissions_pipeline/transformations/fact_premium_collections.py
+  symbol: run
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - bronze.payment_events
+  downstream: []
+lessons: []

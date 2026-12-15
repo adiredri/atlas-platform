@@ -1,0 +1,184 @@
+# Hebrew column descriptions shared by every table that has a column of that name.
+# A table's own note (notes/tables.yaml, key `columns`) wins over this file.
+# Lineage columns (names starting with an underscore) are described once, in the hub UI.
+
+# --- keys and entities
+agent_id: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+agent_sk: מפתח חלופי (surrogate key) של גרסת הסוכן, מורכב מ-agent_id ומספר הגרסה.
+agent_crm_sk: מפתח חלופי של גרסת הסוכן ב-CRM.
+agency_id: מזהה הסוכנות שהסוכן שייך אליה.
+agency_name: שם הסוכנות.
+agency_type: סוג הסוכנות.
+region: אזור גיאוגרפי של הסוכנות.
+upline_agent_id: הסוכן העליון בהיררכיה. הוא מרוויח override על הייצור של הסוכן.
+policy_id: מזהה הפוליסה.
+policy_number: מספר הפוליסה כפי שהלקוח רואה אותו.
+customer_id: מזהה הלקוח. נחשב מידע אישי ומוסתר (מגובב) בתצוגות המוגנות.
+product_id: מזהה מוצר הביטוח.
+product_name: שם המוצר.
+line_of_business: ענף הביטוח (חיים, בריאות ועוד).
+plan_id: מזהה תוכנית העמלה.
+transaction_id: מזהה אירוע העמלה.
+original_transaction_id: אירוע העמלה המקורי שה-chargeback מבטל.
+chargeback_id: מזהה ה-chargeback.
+payment_id: מזהה התשלום לסוכן.
+event_id: מזהה האירוע. זה המפתח שמסיר כפילויות כשהסליקה שולחת אותו אירוע פעמיים.
+gateway_reference: מספר אסמכתא של ספק הסליקה.
+
+# --- people (personal data)
+first_name: שם פרטי. מידע אישי, מוסתר בתצוגות המוגנות.
+last_name: שם משפחה. מידע אישי, מוסתר בתצוגות המוגנות.
+agent_name: שם הסוכן המלא, שרשור של שם פרטי ושם משפחה. מידע אישי.
+email: כתובת דוא"ל. מידע אישי.
+phone: טלפון. מידע אישי.
+license_number: מספר רישיון הסוכן. מידע אישי.
+license_state: המדינה שבה הסוכן מורשה לפעול.
+hire_date: תאריך הצטרפות הסוכן.
+termination_date: תאריך סיום ההעסקה. ריק לסוכן פעיל.
+agent_status: סטטוס הסוכן (למשל פעיל או לא פעיל).
+tier: דרגת הסוכן. הדרגה קובעת את שיעור העמלה.
+agent_tier: דרגת הסוכן שעליה חלה תוכנית העמלה.
+
+# --- time and versioning
+effective_start_date: תחילת התקופה שבה השורה בתוקף.
+effective_end_date: סוף התקופה שבה השורה בתוקף. ריק לגרסה הנוכחית.
+valid_from: תחילת תוקף הגרסה.
+valid_to: סוף תוקף הגרסה. ריק לגרסה הנוכחית.
+is_current: האם זו הגרסה הנוכחית של הישות.
+is_deleted: האם הגרסה היא קבר (tombstone) של מחיקה.
+is_erased: האם המידע האישי נמחק מהגרסה בעקבות בקשת מחיקה.
+pay_period: תקופת התשלום, חודש בפורמט YYYY-MM.
+billing_period: תקופת החיוב, חודש בפורמט YYYY-MM.
+landed_month: החודש שבו השורה הגיעה בפועל, לפי תיקיית הנחיתה.
+rate_date: התאריך שאליו השער מתייחס.
+published_date: התאריך שבו השער פורסם.
+issue_date: תאריך הנפקת הפוליסה.
+policy_start_date: תאריך תחילת הפוליסה. הוא קובע את יום החיוב החודשי.
+cancel_date: תאריך ביטול הפוליסה. ריק לפוליסה שלא בוטלה.
+transaction_date: תאריך אירוע העמלה.
+chargeback_date: תאריך ה-chargeback.
+payment_date: תאריך התשלום.
+occurred_at: מתי האירוע קרה, לפי הסליקה.
+event_date: תאריך האירוע, ללא שעה.
+ts_ms: חותמת הזמן של האירוע במערכת המקור, באלפיות שנייה.
+lsn: מספר רץ שקובע את הסדר האמיתי של השינויים (Log Sequence Number), גם כשהם מגיעים לא לפי הסדר.
+op: "סוג השינוי ב-CDC: r (צילום ראשוני), c (יצירה), u (עדכון), d (מחיקה)."
+
+# --- money
+annual_premium: פרמיה שנתית בדולר.
+premium_amount: סכום הפרמיה שעליה חושבה העמלה.
+premium_low: תחתית טווח הפרמיה של המוצר.
+premium_high: תקרת טווח הפרמיה של המוצר.
+base_commission_rate: שיעור העמלה הבסיסי של המוצר.
+commission_rate: שיעור העמלה שהוחל.
+commission_amount: סכום העמלה בדולר. חיובי תמיד, ואם לא, זו טעות מקור והשורה בהסגר.
+chargeback_amount: סכום ההחזר בדולר, שלילי.
+chargeback_reason: סיבת ה-chargeback.
+transaction_type: "סוג העסקה: עסקה חדשה, חידוש או override."
+policy_status: סטטוס הפוליסה (פעילה, פגה, בוטלה, חודשה).
+gross_commission: עמלה ברוטו לפני ניכוי chargebacks.
+new_business_commission: עמלה על עסקאות חדשות.
+new_business_count: מספר עסקאות חדשות.
+renewal_commission: עמלה על חידושים. משולמת בחצי משיעור השנה הראשונה.
+override_commission: עמלת override שמגיעה לסוכן העליון על הייצור של הסוכנים שמתחתיו.
+chargeback_deductions: סך ה-chargebacks שנוכו בתקופה, שלילי.
+chargeback_count: מספר ה-chargebacks.
+total_chargeback_amount: סך ה-chargebacks לאורך כל התקופה, בערך מוחלט.
+chargeback_rate: שיעור ה-chargebacks מתוך עמלת העסקאות החדשות.
+is_high_risk: האם שיעור ה-chargebacks גבוה מהסף שהוגדר ל-25 אחוז.
+net_commission: עמלה נטו, ברוטו ועוד ניכויי chargebacks. זה מה שמגיע לסוכן.
+net_payment_amount: הסכום ששולם בפועל לסוכן.
+payment_status: סטטוס התשלום (Paid, Held, Scheduled, Failed).
+payment_method: אמצעי התשלום.
+amount: סכום האירוע במטבע המקורי.
+currency: מטבע החיוב.
+amount_usd: סכום האירוע בדולר, לפי שער as-of.
+net_collected_usd: "סכום נטו שנגבה בדולר: חיוב חיובי, זיכוי שלילי."
+failure_reason: סיבת הכישלון, כשהחיוב נכשל.
+event_type: "סוג האירוע: premium.charged, premium.failed או premium.refunded."
+
+# --- fx
+base_currency: מטבע הבסיס של השער, תמיד דולר.
+quote_currency: המטבע שמצוטט מול הדולר.
+rate: שער ההמרה.
+provider: "ספק השער: treasury_vendor או ecb_api."
+vendor_rate: השער של ספק הגזברות.
+api_rate: השער של ה-API של הבנק האירופי.
+provider_divergence: הפער היחסי בין שני הספקים. פער גדול אומר שאחד מהם טועה.
+fx_rate: השער ששימש להמרת האירוע.
+fx_rate_date: תאריך השער ששימש. עד יום האירוע.
+fx_provider: הספק של השער ששימש.
+fx_age_days: כמה ימים לפני האירוע פורסם השער ששימש.
+
+# --- gold: ranking, reconciliation, late data
+trailing_12mo_gross_commission: עמלה ברוטו ב-12 החודשים האחרונים.
+trailing_12mo_net_commission: עמלה נטו ב-12 החודשים האחרונים.
+trailing_12mo_chargebacks: סך ה-chargebacks ב-12 החודשים האחרונים.
+rank: הדירוג לפי עמלה נטו, מהגבוהה לנמוכה.
+num_payments: מספר התשלומים בריצה.
+total_gross_commission: סך העמלה ברוטו ששולמה.
+total_chargeback_deductions: סך ניכויי ה-chargebacks.
+total_net_paid: סך הסכום נטו ששולם.
+num_held: מספר התשלומים שנעצרו.
+num_failed: מספר התשלומים שנכשלו.
+calculated_net_commission: מה שהצינור חישב שמגיע לסוכן.
+recorded_net_payment: מה שמערכת הכספים רשמה כשולם.
+late_arrival_amount: עמלה שהגיעה באיחור ומסבירה חלק מהפער.
+variance: הפער בין מה ששולם למה שחושב.
+reconciliation_status: "תוצאת ההתאמה: MATCHED, BREAK, LATE_ARRIVAL ועוד."
+original_pay_period: תקופת התשלום שאליה העמלה שייכת.
+months_late: בכמה חודשים העמלה איחרה.
+adjustment_amount: הסכום שנותר לשלם כהתאמה.
+adjust_in_pay_period: תקופת התשלום הפתוחה שבה ההתאמה תשולם.
+due_date: יום החיוב החודשי הצפוי של הפוליסה.
+in_coverage_window: האם יום החיוב נופל בטווח הימים שפיד הסליקה מכסה. מחוץ לטווח אי אפשר לטעון שחיוב חסר.
+expected_usd: מה שהפוליסה אמורה לשלם החודש, בדולר.
+collected_usd: מה שנגבה בפועל, בדולר.
+difference_usd: ההפרש בין מה שנגבה למה שציפינו לו.
+charges: מספר החיובים המוצלחים.
+failures: מספר החיובים שנכשלו.
+refunds: מספר הזיכויים.
+last_event_date: תאריך האירוע האחרון של הפוליסה בתקופה.
+recon_status: "תוצאת ההתאמה: MATCHED, SHORT, OVER, FAILED, REFUNDED, NOT_BILLED, UNEXPECTED_CHARGE או ORPHAN_EVENT."
+sources: "מאילו מערכות הרשומה נבנתה: AMS בלבד, AMS ו-CRM, או AMS כשה-CRM מחק את הסוכן."
+crm_updated_at: מתי ה-CRM עדכן את הסוכן לאחרונה.
+conflict_type: "סוג הסתירה: MISSING_IN_CRM, MISSING_IN_AMS, ERASED_IN_CRM, STATUS_MISMATCH או AGENCY_MISMATCH."
+resolution: "איזו מערכת קובעת ברשומת הזהב ולמה (למשל: AMS קובעת כי השכר נגזר ממנה)."
+ams_value: הערך במערכת ניהול הסוכנים.
+crm_value: הערך ב-CRM.
+
+# --- operations and quality
+source: שם מקור הנתונים.
+owner: הצוות או המערכת שאחראים על המקור.
+load_type: אופן הטעינה של המקור (full_snapshot, incremental, cdc, event_stream, api).
+freshness_sla_hours: כמה שעות מותר להיות בלי נתונים חדשים לפי החוזה.
+last_ingested_at: מתי נקלטו נתונים לאחרונה.
+hours_since_ingest: כמה שעות עברו מהקליטה האחרונה.
+rows_last_run: כמה שורות נקלטו בריצה האחרונה.
+bronze_rows: כמה שורות יש ב-Bronze.
+silver_table: טבלת ה-Silver שהמקור מזין.
+dq_errors_latest_run: כמה בדיקות איכות מסוג error נכשלו בריצה האחרונה.
+dq_warnings_latest_run: כמה בדיקות מסוג warn נכשלו בריצה האחרונה.
+status: "מצב הבריאות: OK, WARN, STALE, FAILING או NO_DATA."
+checked_at: מתי נבדק.
+table_name: שם הטבלה שנבדקה או נקלטה.
+check_name: שם בדיקת האיכות.
+description: מה הבדיקה בודקת.
+severity: "חומרת הבדיקה: error עוצרת את הריצה, warn רק מתריעה."
+failing_rows: כמה שורות נכשלו בבדיקה.
+total_rows: כמה שורות נבדקו.
+passed: האם הבדיקה עברה, אחרי התחשבות בסף הסובלנות.
+max_failure_ratio: שיעור הכישלון המותר לפני שהבדיקה נחשבת כושלת.
+run_timestamp: מתי הבדיקה רצה.
+run_id: מזהה הריצה. כל הבדיקות של אותה ריצה חולקות אותו.
+file_name: שם הקובץ שנקלט.
+file_path: הנתיב המלא של הקובץ שנקלט.
+row_count: כמה שורות היו בקובץ.
+ingested_at: מתי הקובץ נקלט.
+run_date: תאריך העסקים שהריצה מטפלת בו.
+system: שם מערכת המקור.
+critical: האם מקור קריטי. מקור קריטי שחסר מכשיל את הריצה.
+expected: האם ציפינו שהמקור יגיע היום.
+arrived: האם הקובץ הגיע (נמצא קובץ _SUCCESS).
+raw: שורת ה-JSON כפי שהתקבלה, כשלא ניתן היה לפענח אותה.
+_raw: שורת ה-JSON כפי שהתקבלה, בלי פענוח.

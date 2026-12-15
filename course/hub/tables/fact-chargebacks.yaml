@@ -1,0 +1,74 @@
+id: fact-chargebacks
+name: fact_chargebacks
+layer: silver
+summary: החזרי עמלה אחרי ניקוי. הסכום שלילי תמיד, כי זו עמלה שחוזרת.
+grain: שורה אחת לכל chargeback.
+columns:
+- name: chargeback_id
+  type: string
+  nullable: true
+  description: מזהה ה-chargeback.
+- name: original_transaction_id
+  type: string
+  nullable: true
+  description: אירוע העמלה המקורי שה-chargeback מבטל.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: chargeback_date
+  type: date
+  nullable: true
+  description: תאריך ה-chargeback.
+- name: chargeback_reason
+  type: string
+  nullable: true
+  description: סיבת ה-chargeback.
+- name: chargeback_amount
+  type: double
+  nullable: true
+  description: סכום ההחזר בדולר, שלילי.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: landed_month
+  type: string
+  nullable: true
+  description: החודש שבו השורה הגיעה בפועל, לפי תיקיית הנחיתה.
+keys:
+  primary:
+  - chargeback_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+  - columns:
+    - policy_id
+    references: dim_policy.policy_id
+writer:
+  path: src/commissions_pipeline/transformations/fact_chargebacks.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/agent_commission_summary.py
+  symbol: '@file'
+- path: src/commissions_pipeline/aggregations/chargeback_exposure.py
+  symbol: '@file'
+dq_rules:
+- chargeback_id_not_null
+- chargeback_id_unique
+- chargeback_amount_negative
+- schema_required_columns_present
+- schema_no_unexpected_columns
+lineage:
+  upstream:
+  - bronze.chargebacks
+  downstream:
+  - gold.agent_commission_summary
+  - gold.chargeback_exposure
+  - serving.fact_chargebacks
+lessons: []

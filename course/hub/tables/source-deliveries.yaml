@@ -1,0 +1,56 @@
+id: source-deliveries
+name: source_deliveries
+layer: bronze
+summary: 'תיעוד בדיקת ההגעה של ה-sensor, בכל ריצה: לכל מקור, האם הגיע, האם ציפינו לו והאם הוא קריטי.'
+grain: שורה אחת לכל מקור בכל ריצה.
+columns:
+- name: run_date
+  type: date
+  nullable: true
+  description: תאריך העסקים שהריצה מטפלת בו.
+- name: source
+  type: string
+  nullable: true
+  description: שם מקור הנתונים.
+- name: system
+  type: string
+  nullable: true
+  description: שם מערכת המקור.
+- name: critical
+  type: boolean
+  nullable: true
+  description: האם מקור קריטי. מקור קריטי שחסר מכשיל את הריצה.
+- name: expected
+  type: boolean
+  nullable: true
+  description: האם ציפינו שהמקור יגיע היום.
+- name: arrived
+  type: boolean
+  nullable: true
+  description: האם הקובץ הגיע (נמצא קובץ _SUCCESS).
+- name: status
+  type: string
+  nullable: true
+  description: 'מצב הבריאות: OK, WARN, STALE, FAILING או NO_DATA.'
+- name: checked_at
+  type: timestamp
+  nullable: true
+  description: מתי נבדק.
+- name: run_id
+  type: string
+  nullable: true
+  description: מזהה הריצה. כל הבדיקות של אותה ריצה חולקות אותו.
+keys:
+  primary:
+  - run_date
+  - source
+  - run_id
+writer:
+  path: src/commissions_pipeline/orchestration/check_sources.py
+  symbol: record
+readers: []
+dq_rules: []
+lineage:
+  upstream: []
+  downstream: []
+lessons: []

@@ -363,11 +363,12 @@
 @utility safe-pt {
   padding-block-start: var(--safe-top);
 }
+/* the page gutter (px-4 / lg:px-8) or the device's safe area, whichever is larger; a bare var() here used to replace the gutter with 0 */
 @utility safe-ps {
-  padding-inline-start: var(--safe-start);
+  padding-inline-start: max(var(--safe-start), calc(var(--spacing) * 4));
 }
 @utility safe-pe {
-  padding-inline-end: var(--safe-end);
+  padding-inline-end: max(var(--safe-end), calc(var(--spacing) * 4));
 }
 
 /* Reduced motion turns every animation and transition off. */

@@ -1,0 +1,3467 @@
+{
+ "tables": {
+  "bronze.agencies": {
+   "layer": "bronze",
+   "name": "agencies",
+   "columns": [
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "region",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agency_id": "AGY0001",
+     "agency_name": "Watkins and Sons Insurance Group",
+     "agency_type": "Independent",
+     "region": "Midwest"
+    },
+    {
+     "agency_id": "AGY0002",
+     "agency_name": "Moon-Wells Insurance Partners",
+     "agency_type": "Franchise",
+     "region": "West"
+    },
+    {
+     "agency_id": "AGY0003",
+     "agency_name": "Jones, Smith and Monroe Insurance Group",
+     "agency_type": "Captive",
+     "region": "Southwest"
+    }
+   ]
+  },
+  "bronze.agent_tier_history": {
+   "layer": "bronze",
+   "name": "agent_tier_history",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "tier",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "effective_start_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "effective_end_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "is_current",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "tier": "Bronze",
+     "effective_start_date": "2023-10-31",
+     "effective_end_date": null,
+     "is_current": "True"
+    },
+    {
+     "agent_id": "AGT000002",
+     "tier": "Bronze",
+     "effective_start_date": "2026-09-24",
+     "effective_end_date": null,
+     "is_current": "True"
+    },
+    {
+     "agent_id": "AGT000003",
+     "tier": "Bronze",
+     "effective_start_date": "2021-12-25",
+     "effective_end_date": "2023-07-03",
+     "is_current": "False"
+    }
+   ]
+  },
+  "bronze.agents": {
+   "layer": "bronze",
+   "name": "agents",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "first_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "last_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "hire_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "termination_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "license_number",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "license_state",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "upline_agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "first_name": "M****",
+     "last_name": "R****",
+     "email": "****@agencymail.com",
+     "hire_date": "2023-10-31",
+     "termination_date": null,
+     "agent_status": "Active",
+     "license_number": "****28",
+     "license_state": "ME",
+     "agency_id": "AGY0008",
+     "upline_agent_id": null
+    },
+    {
+     "agent_id": "AGT000002",
+     "first_name": "E****",
+     "last_name": "M****",
+     "email": "****@gmail.com",
+     "hire_date": "2026-09-24",
+     "termination_date": null,
+     "agent_status": "Active",
+     "license_number": "****07",
+     "license_state": "LA",
+     "agency_id": "AGY0016",
+     "upline_agent_id": null
+    },
+    {
+     "agent_id": "AGT000003",
+     "first_name": "M****",
+     "last_name": "O****",
+     "email": "****@gmail.com",
+     "hire_date": "2021-12-25",
+     "termination_date": null,
+     "agent_status": "Active",
+     "license_number": "****18",
+     "license_state": "ND",
+     "agency_id": "AGY0010",
+     "upline_agent_id": null
+    }
+   ]
+  },
+  "bronze.chargebacks": {
+   "layer": "bronze",
+   "name": "chargebacks",
+   "columns": [
+    {
+     "name": "chargeback_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "original_transaction_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_reason",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_amount",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "chargeback_id": "CBK000001",
+     "original_transaction_id": "TXN00000016",
+     "policy_id": "POL0000013",
+     "agent_id": "AGT000014",
+     "chargeback_date": "2026-06-19",
+     "chargeback_reason": "Customer requested cancellation",
+     "chargeback_amount": "-1241.23"
+    },
+    {
+     "chargeback_id": "CBK000002",
+     "original_transaction_id": "TXN00000028",
+     "policy_id": "POL0000020",
+     "agent_id": "AGT000015",
+     "chargeback_date": "2026-12-10",
+     "chargeback_reason": "Free-look cancellation",
+     "chargeback_amount": "-2627.24"
+    },
+    {
+     "chargeback_id": "CBK000003",
+     "original_transaction_id": "TXN00000050",
+     "policy_id": "POL0000032",
+     "agent_id": "AGT000018",
+     "chargeback_date": "2026-11-23",
+     "chargeback_reason": "Underwriting rescission",
+     "chargeback_amount": "-199.91"
+    }
+   ]
+  },
+  "bronze.commission_plans": {
+   "layer": "bronze",
+   "name": "commission_plans",
+   "columns": [
+    {
+     "name": "plan_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_tier",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "commission_rate",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "effective_start_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "effective_end_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "plan_id": "PLN00001",
+     "product_id": "AUTO",
+     "agent_tier": "Bronze",
+     "transaction_type": "New Business",
+     "commission_rate": "0.096",
+     "effective_start_date": "2024-12-10",
+     "effective_end_date": "2025-12-09"
+    },
+    {
+     "plan_id": "PLN00002",
+     "product_id": "AUTO",
+     "agent_tier": "Bronze",
+     "transaction_type": "Renewal",
+     "commission_rate": "0.048",
+     "effective_start_date": "2024-12-10",
+     "effective_end_date": "2025-12-09"
+    },
+    {
+     "plan_id": "PLN00003",
+     "product_id": "AUTO",
+     "agent_tier": "Silver",
+     "transaction_type": "New Business",
+     "commission_rate": "0.12",
+     "effective_start_date": "2024-12-10",
+     "effective_end_date": "2025-12-09"
+    }
+   ]
+  },
+  "bronze.commission_transactions": {
+   "layer": "bronze",
+   "name": "commission_transactions",
+   "columns": [
+    {
+     "name": "transaction_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "premium_amount",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "commission_rate",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "commission_amount",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "transaction_id": "TXN00000001",
+     "policy_id": "POL0000001",
+     "agent_id": "AGT000004",
+     "product_id": "HOME",
+     "transaction_type": "New Business",
+     "transaction_date": "2026-04-24",
+     "premium_amount": "2190.58",
+     "commission_rate": "0.1989",
+     "commission_amount": "435.71"
+    },
+    {
+     "transaction_id": "TXN00000002",
+     "policy_id": "POL0000002",
+     "agent_id": "AGT000018",
+     "product_id": "LWHOLE",
+     "transaction_type": "New Business",
+     "transaction_date": "2026-06-28",
+     "premium_amount": "4160.67",
+     "commission_rate": "0.9282",
+     "commission_amount": "3861.93"
+    },
+    {
+     "transaction_id": "TXN00000003",
+     "policy_id": "POL0000003",
+     "agent_id": "AGT000008",
+     "product_id": "HOME",
+     "transaction_type": "New Business",
+     "transaction_date": "2024-12-29",
+     "premium_amount": "2056.98",
+     "commission_rate": "0.12",
+     "commission_amount": "246.84"
+    }
+   ]
+  },
+  "bronze.crm_agent_cdc": {
+   "layer": "bronze",
+   "name": "crm_agent_cdc",
+   "columns": [
+    {
+     "name": "_raw",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "_raw": "{\"op\":\"c\",\"ts_ms\":1797325205000,\"source\":{\"system\":\"agent-crm\",\"table\":\"crm.agents\",\"lsn\":739965000005},\"before\":null,\"after\":{\"agent_id\":\"AGT9261215\",\"email\":\"****\",\"phone\":\"****\",\"agent_status\":\"Active\",\"agency_id\":\"AGY0004\"}}"
+    },
+    {
+     "_raw": "{\"op\":\"c\",\"ts_ms\":1797325205000,\"source\":{\"system\":\"agent-crm\",\"table\":\"crm.agents\",\"lsn\":739965000005},\"before\":null,\"after\":{\"agent_id\":\"AGT9261215\",\"email\":\"****\",\"phone\":\"****\",\"agent_status\":\"Active\",\"agency_id\":\"AGY0004\"}}"
+    },
+    {
+     "_raw": "{\"op\":\"r\",\"ts_ms\":1797238801000,\"source\":{\"system\":\"agent-crm\",\"table\":\"crm.agents\",\"lsn\":739964000001},\"before\":null,\"after\":{\"agent_id\":\"AGT000001\",\"email\":\"****\",\"phone\":\"****\",\"agent_status\":\"Active\",\"agency_id\":\"AGY0008\"}}"
+    }
+   ]
+  },
+  "bronze.fx_rates": {
+   "layer": "bronze",
+   "name": "fx_rates",
+   "columns": [
+    {
+     "name": "rate_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "base_currency",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "quote_currency",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "provider",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "published_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "rate_date": "2026-11-16",
+     "base_currency": "USD",
+     "quote_currency": "EUR",
+     "rate": 0.92955,
+     "provider": "treasury_vendor",
+     "published_date": "2026-11-16"
+    },
+    {
+     "rate_date": "2026-11-16",
+     "base_currency": "USD",
+     "quote_currency": "GBP",
+     "rate": 0.780997,
+     "provider": "treasury_vendor",
+     "published_date": "2026-11-16"
+    },
+    {
+     "rate_date": "2026-11-16",
+     "base_currency": "USD",
+     "quote_currency": "ILS",
+     "rate": 3.296781,
+     "provider": "treasury_vendor",
+     "published_date": "2026-11-16"
+    }
+   ]
+  },
+  "bronze.ingest_log": {
+   "layer": "bronze",
+   "name": "ingest_log",
+   "columns": [
+    {
+     "name": "table_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "file_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "file_path",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "row_count",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "ingested_at",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "table_name": "chargebacks",
+     "file_name": "chargebacks_2026-09.csv",
+     "row_count": 1
+    },
+    {
+     "table_name": "chargebacks",
+     "file_name": "chargebacks_2025-01.csv",
+     "row_count": 1
+    },
+    {
+     "table_name": "chargebacks",
+     "file_name": "chargebacks_2026-11.csv",
+     "row_count": 1
+    }
+   ]
+  },
+  "bronze.payment_events": {
+   "layer": "bronze",
+   "name": "payment_events",
+   "columns": [
+    {
+     "name": "_raw",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "_raw": "{\"event_id\": \"evt-trunc\", \"event_ty"
+    },
+    {
+     "_raw": "{\"event_id\":\"evt_08e2e99c\",\"event_type\":\"premium.charged\",\"occurred_at\":\"2026-12-15T09:09:37Z\",\"gateway_reference\":\"gw_ef1e47b3\",\"payload\":{\"policy_id\":\"POL261215004\",\"customer_id\":\"****\",\"billing_period\":\"2026-12\",\"amount\":{\"value\":\"266.62\",\"currency\":\"USD\"},\"failure_reason\":null}}"
+    },
+    {
+     "_raw": "{\"event_id\":\"evt_0de8a41d\",\"event_type\":\"premium.failed\",\"occurred_at\":\"2026-12-15T13:35:32Z\",\"gateway_reference\":\"gw_90dcc77e\",\"payload\":{\"policy_id\":\"POL261215008\",\"customer_id\":\"****\",\"billing_period\":\"2026-12\",\"amount\":{\"value\":\"79.42\",\"currency\":\"USD\"},\"failure_reason\":\"expired_card\"}}"
+    }
+   ]
+  },
+  "bronze.payments": {
+   "layer": "bronze",
+   "name": "payments",
+   "columns": [
+    {
+     "name": "payment_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "payment_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "gross_commission",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_deductions",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "net_payment_amount",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "payment_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "payment_method",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "payment_id": "PAY0000001",
+     "agent_id": "AGT000001",
+     "pay_period": "2024-12",
+     "payment_date": "2025-01-05",
+     "gross_commission": "136.32",
+     "chargeback_deductions": "0.0",
+     "net_payment_amount": "136.32",
+     "payment_status": "Paid",
+     "payment_method": "ACH"
+    },
+    {
+     "payment_id": "PAY0000002",
+     "agent_id": "AGT000001",
+     "pay_period": "2025-03",
+     "payment_date": "2025-04-05",
+     "gross_commission": "427.65",
+     "chargeback_deductions": "0.0",
+     "net_payment_amount": "427.65",
+     "payment_status": "Paid",
+     "payment_method": "ACH"
+    },
+    {
+     "payment_id": "PAY0000003",
+     "agent_id": "AGT000001",
+     "pay_period": "2025-04",
+     "payment_date": "2025-05-05",
+     "gross_commission": "145.48",
+     "chargeback_deductions": "0.0",
+     "net_payment_amount": "145.48",
+     "payment_status": "Paid",
+     "payment_method": "ACH"
+    }
+   ]
+  },
+  "bronze.policies": {
+   "layer": "bronze",
+   "name": "policies",
+   "columns": [
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_number",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "customer_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "issue_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_start_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "cancel_date",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "annual_premium",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "policy_id": "POL0000001",
+     "policy_number": "HOME-0000001",
+     "customer_id": "sha256:…",
+     "product_id": "HOME",
+     "agent_id": "AGT000004",
+     "issue_date": "2026-04-24",
+     "policy_start_date": "2026-04-24",
+     "cancel_date": null,
+     "annual_premium": "2190.58",
+     "policy_status": "Renewed"
+    },
+    {
+     "policy_id": "POL0000002",
+     "policy_number": "LWHOLE-0000002",
+     "customer_id": "sha256:…",
+     "product_id": "LWHOLE",
+     "agent_id": "AGT000018",
+     "issue_date": "2026-06-28",
+     "policy_start_date": "2026-06-28",
+     "cancel_date": null,
+     "annual_premium": "4160.67",
+     "policy_status": "Active"
+    },
+    {
+     "policy_id": "POL0000003",
+     "policy_number": "HOME-0000003",
+     "customer_id": "sha256:…",
+     "product_id": "HOME",
+     "agent_id": "AGT000008",
+     "issue_date": "2024-12-29",
+     "policy_start_date": "2024-12-29",
+     "cancel_date": null,
+     "annual_premium": "2056.98",
+     "policy_status": "Lapsed"
+    }
+   ]
+  },
+  "bronze.products": {
+   "layer": "bronze",
+   "name": "products",
+   "columns": [
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "line_of_business",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "base_commission_rate",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "premium_low",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "premium_high",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_ingest_run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "product_id": "AUTO",
+     "product_name": "Personal Auto",
+     "line_of_business": "Property & Casualty",
+     "base_commission_rate": "0.12",
+     "premium_low": "800",
+     "premium_high": "2600"
+    },
+    {
+     "product_id": "HLTH",
+     "product_name": "Supplemental Health",
+     "line_of_business": "Health",
+     "base_commission_rate": "0.2",
+     "premium_low": "600",
+     "premium_high": "3600"
+    },
+    {
+     "product_id": "HOME",
+     "product_name": "Homeowners",
+     "line_of_business": "Property & Casualty",
+     "base_commission_rate": "0.15",
+     "premium_low": "900",
+     "premium_high": "3200"
+    }
+   ]
+  },
+  "bronze.source_deliveries": {
+   "layer": "bronze",
+   "name": "source_deliveries",
+   "columns": [
+    {
+     "name": "run_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "source",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "system",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "critical",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "expected",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "arrived",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "checked_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "run_date": "2026-12-14",
+     "source": "crm_cdc",
+     "system": "Agent CRM (CDC feed)",
+     "critical": false,
+     "expected": true,
+     "arrived": true,
+     "status": "ARRIVED"
+    },
+    {
+     "run_date": "2026-12-14",
+     "source": "policy_admin",
+     "system": "Policy Admin System (CSV extract)",
+     "critical": true,
+     "expected": true,
+     "arrived": true,
+     "status": "ARRIVED"
+    },
+    {
+     "run_date": "2026-12-14",
+     "source": "fx_vendor",
+     "system": "Treasury FX vendor (file)",
+     "critical": false,
+     "expected": true,
+     "arrived": true,
+     "status": "ARRIVED"
+    }
+   ]
+  },
+  "gold.agent_commission_summary": {
+   "layer": "gold",
+   "name": "agent_commission_summary",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "new_business_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "renewal_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "override_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "gross_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_deductions",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "net_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "agent_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "tier",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_status",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "pay_period": "2024-12",
+     "new_business_commission": 136.32,
+     "renewal_commission": 0.0,
+     "override_commission": 0.0,
+     "gross_commission": 136.32,
+     "chargeback_deductions": 0.0,
+     "net_commission": 136.32,
+     "agent_name": "M****",
+     "agency_id": "AGY0008",
+     "tier": "Bronze",
+     "agent_status": "Active"
+    },
+    {
+     "agent_id": "AGT000001",
+     "pay_period": "2025-08",
+     "new_business_commission": 309.27000000000004,
+     "renewal_commission": 0.0,
+     "override_commission": 0.0,
+     "gross_commission": 309.27000000000004,
+     "chargeback_deductions": -2088.47,
+     "net_commission": -1779.1999999999998,
+     "agent_name": "M****",
+     "agency_id": "AGY0008",
+     "tier": "Bronze",
+     "agent_status": "Active"
+    },
+    {
+     "agent_id": "AGT000001",
+     "pay_period": "2026-09",
+     "new_business_commission": 976.83,
+     "renewal_commission": 212.11,
+     "override_commission": 0.0,
+     "gross_commission": 1188.94,
+     "chargeback_deductions": 0.0,
+     "net_commission": 1188.94,
+     "agent_name": "M****",
+     "agency_id": "AGY0008",
+     "tier": "Bronze",
+     "agent_status": "Active"
+    }
+   ]
+  },
+  "gold.agent_golden_record": {
+   "layer": "gold",
+   "name": "agent_golden_record",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "first_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "last_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "phone",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "tier",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "hire_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "license_state",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "sources",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "crm_updated_at",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "first_name": "M****",
+     "last_name": "R****",
+     "email": "****@agencymail.com",
+     "phone": "***-***-4055",
+     "agent_status": "Active",
+     "agency_id": "AGY0008",
+     "tier": "Bronze",
+     "hire_date": "2023-10-31",
+     "license_state": "ME",
+     "sources": "AMS + CRM",
+     "crm_updated_at": "2026-12-15 09:00:01"
+    },
+    {
+     "agent_id": "AGT000002",
+     "first_name": "E****",
+     "last_name": "M****",
+     "email": "****@gmail.com",
+     "phone": "***-***-1230",
+     "agent_status": "Active",
+     "agency_id": "AGY0016",
+     "tier": "Bronze",
+     "hire_date": "2026-09-24",
+     "license_state": "LA",
+     "sources": "AMS + CRM",
+     "crm_updated_at": "2026-12-14 09:00:02"
+    },
+    {
+     "agent_id": "AGT000003",
+     "first_name": "M****",
+     "last_name": "O****",
+     "email": "****@gmail.com",
+     "phone": "***-***-9289",
+     "agent_status": "Active",
+     "agency_id": "AGY0010",
+     "tier": "Gold",
+     "hire_date": "2021-12-25",
+     "license_state": "ND",
+     "sources": "AMS + CRM",
+     "crm_updated_at": "2026-12-14 09:00:03"
+    }
+   ]
+  },
+  "gold.agent_leaderboard": {
+   "layer": "gold",
+   "name": "agent_leaderboard",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "tier",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "trailing_12mo_gross_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "trailing_12mo_net_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "trailing_12mo_chargebacks",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "rank",
+     "type": "int",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "agent_name": "M****",
+     "agency_id": "AGY0008",
+     "tier": "Bronze",
+     "trailing_12mo_gross_commission": 4180.3,
+     "trailing_12mo_net_commission": 4180.3,
+     "trailing_12mo_chargebacks": 0.0,
+     "rank": 23
+    },
+    {
+     "agent_id": "AGT000002",
+     "agent_name": "E****",
+     "agency_id": "AGY0016",
+     "tier": "Bronze",
+     "trailing_12mo_gross_commission": 6665.200000000001,
+     "trailing_12mo_net_commission": 6621.92,
+     "trailing_12mo_chargebacks": -43.28,
+     "rank": 18
+    },
+    {
+     "agent_id": "AGT000003",
+     "agent_name": "M****",
+     "agency_id": "AGY0010",
+     "tier": "Gold",
+     "trailing_12mo_gross_commission": 10844.06,
+     "trailing_12mo_net_commission": 10564.300000000001,
+     "trailing_12mo_chargebacks": -279.76,
+     "rank": 10
+    }
+   ]
+  },
+  "gold.agent_master_conflicts": {
+   "layer": "gold",
+   "name": "agent_master_conflicts",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "conflict_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "resolution",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "ams_value",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "crm_value",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "crm_updated_at",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "conflict_type": "STATUS_MISMATCH",
+     "resolution": "status differs; AMS wins for payroll",
+     "ams_value": "Active",
+     "crm_value": "Suspended",
+     "crm_updated_at": "2026-12-15 09:00:01"
+    },
+    {
+     "agent_id": "AGT000009",
+     "conflict_type": "AGENCY_MISMATCH",
+     "resolution": "agency differs; AMS wins for commission splits",
+     "ams_value": "AGY0010",
+     "crm_value": "AGY0014",
+     "crm_updated_at": "2026-12-15 09:00:02"
+    },
+    {
+     "agent_id": "AGT000015",
+     "conflict_type": "STATUS_MISMATCH",
+     "resolution": "status differs; AMS wins for payroll",
+     "ams_value": "Active",
+     "crm_value": "Suspended",
+     "crm_updated_at": "2026-12-14 09:00:33"
+    }
+   ]
+  },
+  "gold.chargeback_exposure": {
+   "layer": "gold",
+   "name": "chargeback_exposure",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "new_business_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "new_business_count",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "total_chargeback_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_count",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "is_high_risk",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "agent_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "tier",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "new_business_commission": 12351.039999999999,
+     "new_business_count": 22,
+     "total_chargeback_amount": 2669.56,
+     "chargeback_count": 2,
+     "chargeback_rate": 0.21614050314791305,
+     "is_high_risk": false,
+     "agent_name": "M****",
+     "agency_id": "AGY0008",
+     "tier": "Bronze"
+    },
+    {
+     "agent_id": "AGT000002",
+     "new_business_commission": 6665.2,
+     "new_business_count": 14,
+     "total_chargeback_amount": 43.28,
+     "chargeback_count": 1,
+     "chargeback_rate": 0.006493428554281942,
+     "is_high_risk": false,
+     "agent_name": "E****",
+     "agency_id": "AGY0016",
+     "tier": "Bronze"
+    },
+    {
+     "agent_id": "AGT000003",
+     "new_business_commission": 12829.420000000002,
+     "new_business_count": 18,
+     "total_chargeback_amount": 514.8,
+     "chargeback_count": 2,
+     "chargeback_rate": 0.04012652169778524,
+     "is_high_risk": false,
+     "agent_name": "M****",
+     "agency_id": "AGY0010",
+     "tier": "Gold"
+    }
+   ]
+  },
+  "gold.late_adjustments": {
+   "layer": "gold",
+   "name": "late_adjustments",
+   "columns": [
+    {
+     "name": "transaction_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "original_pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "landed_month",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "months_late",
+     "type": "int",
+     "nullable": true
+    },
+    {
+     "name": "adjustment_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "adjust_in_pay_period",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "transaction_id": "TXN00000092",
+     "agent_id": "AGT000012",
+     "policy_id": "POL0000066",
+     "transaction_type": "New Business",
+     "transaction_date": "2026-05-11",
+     "original_pay_period": "2026-05",
+     "landed_month": "2026-06",
+     "months_late": 1,
+     "adjustment_amount": 40.76,
+     "adjust_in_pay_period": "2026-06"
+    },
+    {
+     "transaction_id": "TXN00000242",
+     "agent_id": "AGT000027",
+     "policy_id": "POL0000168",
+     "transaction_type": "New Business",
+     "transaction_date": "2026-07-11",
+     "original_pay_period": "2026-07",
+     "landed_month": "2026-09",
+     "months_late": 2,
+     "adjustment_amount": 325.47,
+     "adjust_in_pay_period": "2026-09"
+    },
+    {
+     "transaction_id": "TXN00000281",
+     "agent_id": "AGT000018",
+     "policy_id": "POL0000200",
+     "transaction_type": "New Business",
+     "transaction_date": "2026-08-09",
+     "original_pay_period": "2026-08",
+     "landed_month": "2026-10",
+     "months_late": 2,
+     "adjustment_amount": 140.47,
+     "adjust_in_pay_period": "2026-10"
+    }
+   ]
+  },
+  "gold.payment_run_summary": {
+   "layer": "gold",
+   "name": "payment_run_summary",
+   "columns": [
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "region",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "num_payments",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "total_gross_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "total_chargeback_deductions",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "total_net_paid",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "num_held",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "num_failed",
+     "type": "bigint",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "pay_period": "2024-12",
+     "agency_id": "AGY0004",
+     "agency_name": "Pierce-Lee Agency",
+     "region": "Southeast",
+     "num_payments": 1,
+     "total_gross_commission": 461.88,
+     "total_chargeback_deductions": 0.0,
+     "total_net_paid": 461.88,
+     "num_held": 0,
+     "num_failed": 0
+    },
+    {
+     "pay_period": "2024-12",
+     "agency_id": "AGY0008",
+     "agency_name": "Chang PLC Insurance Partners",
+     "region": "West",
+     "num_payments": 2,
+     "total_gross_commission": 447.43,
+     "total_chargeback_deductions": 0.0,
+     "total_net_paid": 447.43,
+     "num_held": 0,
+     "num_failed": 0
+    },
+    {
+     "pay_period": "2024-12",
+     "agency_id": "AGY0010",
+     "agency_name": "Kennedy-Higgins Insurance Group",
+     "region": "Midwest",
+     "num_payments": 1,
+     "total_gross_commission": 223.66,
+     "total_chargeback_deductions": 0.0,
+     "total_net_paid": 223.66,
+     "num_held": 0,
+     "num_failed": 0
+    }
+   ]
+  },
+  "gold.pipeline_health": {
+   "layer": "gold",
+   "name": "pipeline_health",
+   "columns": [
+    {
+     "name": "source",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "owner",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "load_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "freshness_sla_hours",
+     "type": "int",
+     "nullable": true
+    },
+    {
+     "name": "last_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "hours_since_ingest",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "rows_last_run",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "bronze_rows",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "silver_table",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "dq_errors_latest_run",
+     "type": "int",
+     "nullable": true
+    },
+    {
+     "name": "dq_warnings_latest_run",
+     "type": "int",
+     "nullable": true
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "checked_at",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "source": "agencies",
+     "owner": "agency-management-system",
+     "load_type": "full_snapshot",
+     "freshness_sla_hours": 24,
+     "rows_last_run": 18,
+     "bronze_rows": 18,
+     "silver_table": "dim_agency",
+     "dq_errors_latest_run": 0,
+     "dq_warnings_latest_run": 0,
+     "status": "OK"
+    },
+    {
+     "source": "agent_tier_history",
+     "owner": "agency-management-system",
+     "load_type": "full_snapshot",
+     "freshness_sla_hours": 24,
+     "rows_last_run": 54,
+     "bronze_rows": 54,
+     "silver_table": "dim_agent",
+     "dq_errors_latest_run": 0,
+     "dq_warnings_latest_run": 0,
+     "status": "OK"
+    },
+    {
+     "source": "agents",
+     "owner": "agency-management-system",
+     "load_type": "full_snapshot",
+     "freshness_sla_hours": 24,
+     "rows_last_run": 31,
+     "bronze_rows": 31,
+     "silver_table": "dim_agent",
+     "dq_errors_latest_run": 0,
+     "dq_warnings_latest_run": 0,
+     "status": "OK"
+    }
+   ]
+  },
+  "gold.premium_collection_recon": {
+   "layer": "gold",
+   "name": "premium_collection_recon",
+   "columns": [
+    {
+     "name": "billing_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "due_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "in_coverage_window",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "expected_usd",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "collected_usd",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "difference_usd",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "charges",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "failures",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "refunds",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "last_event_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "recon_status",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "billing_period": "2026-12",
+     "policy_id": "POL0000023",
+     "agent_id": "AGT000018",
+     "due_date": "2026-12-15",
+     "in_coverage_window": true,
+     "expected_usd": 295.77,
+     "collected_usd": 295.77,
+     "difference_usd": 0.0,
+     "currency": "USD",
+     "charges": 1,
+     "failures": 0,
+     "refunds": 0,
+     "last_event_date": "2026-12-15",
+     "recon_status": "MATCHED"
+    },
+    {
+     "billing_period": "2026-12",
+     "policy_id": "POL0000086",
+     "agent_id": "AGT000029",
+     "due_date": "2026-12-14",
+     "in_coverage_window": true,
+     "expected_usd": 102.83,
+     "collected_usd": 102.83,
+     "difference_usd": 0.0,
+     "currency": "USD",
+     "charges": 1,
+     "failures": 0,
+     "refunds": 0,
+     "last_event_date": "2026-12-14",
+     "recon_status": "MATCHED"
+    },
+    {
+     "billing_period": "2026-12",
+     "policy_id": "POL0000103",
+     "agent_id": "AGT000026",
+     "due_date": "2026-12-14",
+     "in_coverage_window": true,
+     "expected_usd": 128.72,
+     "collected_usd": 128.72,
+     "difference_usd": 0.0,
+     "currency": "USD",
+     "charges": 1,
+     "failures": 0,
+     "refunds": 0,
+     "last_event_date": "2026-12-14",
+     "recon_status": "MATCHED"
+    }
+   ]
+  },
+  "gold.reconciliation_report": {
+   "layer": "gold",
+   "name": "reconciliation_report",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "calculated_net_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "recorded_net_payment",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "payment_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "late_arrival_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "variance",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "reconciliation_status",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "pay_period": "2024-12",
+     "agent_name": "M****",
+     "calculated_net_commission": 136.32,
+     "recorded_net_payment": 136.32,
+     "payment_status": "Paid",
+     "late_arrival_amount": 0.0,
+     "variance": 0.0,
+     "reconciliation_status": "MATCHED"
+    },
+    {
+     "agent_id": "AGT000001",
+     "pay_period": "2025-04",
+     "agent_name": "M****",
+     "calculated_net_commission": 145.48,
+     "recorded_net_payment": 145.48,
+     "payment_status": "Paid",
+     "late_arrival_amount": 0.0,
+     "variance": 0.0,
+     "reconciliation_status": "MATCHED"
+    },
+    {
+     "agent_id": "AGT000001",
+     "pay_period": "2025-03",
+     "agent_name": "M****",
+     "calculated_net_commission": 427.65,
+     "recorded_net_payment": 427.65,
+     "payment_status": "Paid",
+     "late_arrival_amount": 0.0,
+     "variance": 0.0,
+     "reconciliation_status": "MATCHED"
+    }
+   ]
+  },
+  "silver.dim_agency": {
+   "layer": "silver",
+   "name": "dim_agency",
+   "columns": [
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "region",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agency_id": "AGY0001",
+     "agency_name": "Watkins and Sons Insurance Group",
+     "agency_type": "Independent",
+     "region": "Midwest"
+    },
+    {
+     "agency_id": "AGY0002",
+     "agency_name": "Moon-Wells Insurance Partners",
+     "agency_type": "Franchise",
+     "region": "West"
+    },
+    {
+     "agency_id": "AGY0003",
+     "agency_name": "Jones, Smith and Monroe Insurance Group",
+     "agency_type": "Captive",
+     "region": "Southwest"
+    }
+   ]
+  },
+  "silver.dim_agent": {
+   "layer": "silver",
+   "name": "dim_agent",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "first_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "last_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "hire_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "termination_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "agent_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "license_number",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "license_state",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "upline_agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "tier",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "effective_start_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "effective_end_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "is_current",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "agent_sk",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_id": "AGT000001",
+     "first_name": "M****",
+     "last_name": "R****",
+     "email": "****@agencymail.com",
+     "hire_date": "2023-10-31",
+     "termination_date": null,
+     "agent_status": "Active",
+     "license_number": "****28",
+     "license_state": "ME",
+     "agency_id": "AGY0008",
+     "upline_agent_id": null,
+     "tier": "Bronze",
+     "effective_start_date": "2023-10-31",
+     "effective_end_date": null,
+     "is_current": true,
+     "agent_sk": "AGT000001_1"
+    },
+    {
+     "agent_id": "AGT000002",
+     "first_name": "E****",
+     "last_name": "M****",
+     "email": "****@gmail.com",
+     "hire_date": "2026-09-24",
+     "termination_date": null,
+     "agent_status": "Active",
+     "license_number": "****07",
+     "license_state": "LA",
+     "agency_id": "AGY0016",
+     "upline_agent_id": null,
+     "tier": "Bronze",
+     "effective_start_date": "2026-09-24",
+     "effective_end_date": null,
+     "is_current": true,
+     "agent_sk": "AGT000002_1"
+    },
+    {
+     "agent_id": "AGT000003",
+     "first_name": "M****",
+     "last_name": "O****",
+     "email": "****@gmail.com",
+     "hire_date": "2021-12-25",
+     "termination_date": null,
+     "agent_status": "Active",
+     "license_number": "****18",
+     "license_state": "ND",
+     "agency_id": "AGY0010",
+     "upline_agent_id": null,
+     "tier": "Bronze",
+     "effective_start_date": "2021-12-25",
+     "effective_end_date": "2023-07-03",
+     "is_current": false,
+     "agent_sk": "AGT000003_1"
+    }
+   ]
+  },
+  "silver.dim_agent_crm": {
+   "layer": "silver",
+   "name": "dim_agent_crm",
+   "columns": [
+    {
+     "name": "agent_crm_sk",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "phone",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agency_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "op",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "lsn",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "valid_from",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "valid_to",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "is_current",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "is_deleted",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "is_erased",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "agent_crm_sk": "AGT000001_1",
+     "agent_id": "AGT000001",
+     "email": "****@agencymail.com",
+     "phone": "***-***-4055",
+     "agent_status": "Active",
+     "agency_id": "AGY0008",
+     "op": "r",
+     "lsn": 739964000001,
+     "valid_from": "2026-12-14 09:00:01",
+     "valid_to": "2026-12-15 09:00:01",
+     "is_current": false,
+     "is_deleted": false,
+     "is_erased": false
+    },
+    {
+     "agent_crm_sk": "AGT000001_2",
+     "agent_id": "AGT000001",
+     "email": "****@agencymail.com",
+     "phone": "***-***-4055",
+     "agent_status": "Suspended",
+     "agency_id": "AGY0008",
+     "op": "u",
+     "lsn": 739965000001,
+     "valid_from": "2026-12-15 09:00:01",
+     "valid_to": null,
+     "is_current": true,
+     "is_deleted": false,
+     "is_erased": false
+    },
+    {
+     "agent_crm_sk": "AGT000002_1",
+     "agent_id": "AGT000002",
+     "email": "****@gmail.com",
+     "phone": "***-***-1230",
+     "agent_status": "Active",
+     "agency_id": "AGY0016",
+     "op": "r",
+     "lsn": 739964000002,
+     "valid_from": "2026-12-14 09:00:02",
+     "valid_to": null,
+     "is_current": true,
+     "is_deleted": false,
+     "is_erased": false
+    }
+   ]
+  },
+  "silver.dim_commission_plan": {
+   "layer": "silver",
+   "name": "dim_commission_plan",
+   "columns": [
+    {
+     "name": "plan_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_tier",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "commission_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "effective_start_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "effective_end_date",
+     "type": "date",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "plan_id": "PLN00001",
+     "product_id": "AUTO",
+     "agent_tier": "Bronze",
+     "transaction_type": "New Business",
+     "commission_rate": 0.096,
+     "effective_start_date": "2024-12-10",
+     "effective_end_date": "2025-12-09"
+    },
+    {
+     "plan_id": "PLN00002",
+     "product_id": "AUTO",
+     "agent_tier": "Bronze",
+     "transaction_type": "Renewal",
+     "commission_rate": 0.048,
+     "effective_start_date": "2024-12-10",
+     "effective_end_date": "2025-12-09"
+    },
+    {
+     "plan_id": "PLN00003",
+     "product_id": "AUTO",
+     "agent_tier": "Silver",
+     "transaction_type": "New Business",
+     "commission_rate": 0.12,
+     "effective_start_date": "2024-12-10",
+     "effective_end_date": "2025-12-09"
+    }
+   ]
+  },
+  "silver.dim_policy": {
+   "layer": "silver",
+   "name": "dim_policy",
+   "columns": [
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_number",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "customer_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "issue_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "policy_start_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "cancel_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "annual_premium",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "policy_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "policy_id": "POL0000001",
+     "policy_number": "HOME-0000001",
+     "customer_id": "sha256:…",
+     "product_id": "HOME",
+     "agent_id": "AGT000004",
+     "issue_date": "2026-04-24",
+     "policy_start_date": "2026-04-24",
+     "cancel_date": null,
+     "annual_premium": 2190.58,
+     "policy_status": "Renewed"
+    },
+    {
+     "policy_id": "POL0000002",
+     "policy_number": "LWHOLE-0000002",
+     "customer_id": "sha256:…",
+     "product_id": "LWHOLE",
+     "agent_id": "AGT000018",
+     "issue_date": "2026-06-28",
+     "policy_start_date": "2026-06-28",
+     "cancel_date": null,
+     "annual_premium": 4160.67,
+     "policy_status": "Active"
+    },
+    {
+     "policy_id": "POL0000003",
+     "policy_number": "HOME-0000003",
+     "customer_id": "sha256:…",
+     "product_id": "HOME",
+     "agent_id": "AGT000008",
+     "issue_date": "2024-12-29",
+     "policy_start_date": "2024-12-29",
+     "cancel_date": null,
+     "annual_premium": 2056.98,
+     "policy_status": "Lapsed"
+    }
+   ]
+  },
+  "silver.dim_product": {
+   "layer": "silver",
+   "name": "dim_product",
+   "columns": [
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "line_of_business",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "base_commission_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "premium_low",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "premium_high",
+     "type": "double",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "product_id": "AUTO",
+     "product_name": "Personal Auto",
+     "line_of_business": "Property & Casualty",
+     "base_commission_rate": 0.12,
+     "premium_low": 800.0,
+     "premium_high": 2600.0
+    },
+    {
+     "product_id": "HLTH",
+     "product_name": "Supplemental Health",
+     "line_of_business": "Health",
+     "base_commission_rate": 0.2,
+     "premium_low": 600.0,
+     "premium_high": 3600.0
+    },
+    {
+     "product_id": "HOME",
+     "product_name": "Homeowners",
+     "line_of_business": "Property & Casualty",
+     "base_commission_rate": 0.15,
+     "premium_low": 900.0,
+     "premium_high": 3200.0
+    }
+   ]
+  },
+  "silver.dq_log": {
+   "layer": "silver",
+   "name": "dq_log",
+   "columns": [
+    {
+     "name": "table_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "check_name",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "severity",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "failing_rows",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "total_rows",
+     "type": "bigint",
+     "nullable": true
+    },
+    {
+     "name": "passed",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "max_failure_ratio",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "run_timestamp",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "run_id",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "table_name": "dim_agency",
+     "check_name": "agency_id_not_null",
+     "description": "agency_id must never be null",
+     "severity": "error",
+     "failing_rows": 0,
+     "total_rows": 18,
+     "passed": true,
+     "max_failure_ratio": 0.0
+    },
+    {
+     "table_name": "dim_agency",
+     "check_name": "agency_id_unique",
+     "description": "agency_id must be unique",
+     "severity": "error",
+     "failing_rows": 0,
+     "total_rows": 18,
+     "passed": true,
+     "max_failure_ratio": 0.0
+    },
+    {
+     "table_name": "dim_agent",
+     "check_name": "agent_sk_unique",
+     "description": "one row per agent per tier period",
+     "severity": "error",
+     "failing_rows": 0,
+     "total_rows": 54,
+     "passed": true,
+     "max_failure_ratio": 0.0
+    }
+   ]
+  },
+  "silver.fact_chargebacks": {
+   "layer": "silver",
+   "name": "fact_chargebacks",
+   "columns": [
+    {
+     "name": "chargeback_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "original_transaction_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_reason",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "landed_month",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "chargeback_id": "CBK000001",
+     "original_transaction_id": "TXN00000016",
+     "policy_id": "POL0000013",
+     "agent_id": "AGT000014",
+     "chargeback_date": "2026-06-19",
+     "chargeback_reason": "Customer requested cancellation",
+     "chargeback_amount": -1241.23,
+     "pay_period": "2026-06",
+     "landed_month": "2026-06"
+    },
+    {
+     "chargeback_id": "CBK000002",
+     "original_transaction_id": "TXN00000028",
+     "policy_id": "POL0000020",
+     "agent_id": "AGT000015",
+     "chargeback_date": "2026-12-10",
+     "chargeback_reason": "Free-look cancellation",
+     "chargeback_amount": -2627.24,
+     "pay_period": "2026-12",
+     "landed_month": "2026-12"
+    },
+    {
+     "chargeback_id": "CBK000003",
+     "original_transaction_id": "TXN00000050",
+     "policy_id": "POL0000032",
+     "agent_id": "AGT000018",
+     "chargeback_date": "2026-11-23",
+     "chargeback_reason": "Underwriting rescission",
+     "chargeback_amount": -199.91,
+     "pay_period": "2026-11",
+     "landed_month": "2026-11"
+    }
+   ]
+  },
+  "silver.fact_commission_transactions": {
+   "layer": "silver",
+   "name": "fact_commission_transactions",
+   "columns": [
+    {
+     "name": "transaction_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "premium_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "commission_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "commission_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "landed_month",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "transaction_id": "TXN00000001",
+     "policy_id": "POL0000001",
+     "agent_id": "AGT000004",
+     "product_id": "HOME",
+     "transaction_type": "New Business",
+     "transaction_date": "2026-04-24",
+     "premium_amount": 2190.58,
+     "commission_rate": 0.1989,
+     "commission_amount": 435.71,
+     "pay_period": "2026-04",
+     "landed_month": "2026-04"
+    },
+    {
+     "transaction_id": "TXN00000002",
+     "policy_id": "POL0000002",
+     "agent_id": "AGT000018",
+     "product_id": "LWHOLE",
+     "transaction_type": "New Business",
+     "transaction_date": "2026-06-28",
+     "premium_amount": 4160.67,
+     "commission_rate": 0.9282,
+     "commission_amount": 3861.93,
+     "pay_period": "2026-06",
+     "landed_month": "2026-06"
+    },
+    {
+     "transaction_id": "TXN00000003",
+     "policy_id": "POL0000003",
+     "agent_id": "AGT000008",
+     "product_id": "HOME",
+     "transaction_type": "New Business",
+     "transaction_date": "2024-12-29",
+     "premium_amount": 2056.98,
+     "commission_rate": 0.12,
+     "commission_amount": 246.84,
+     "pay_period": "2024-12",
+     "landed_month": "2024-12"
+    }
+   ]
+  },
+  "silver.fact_payments": {
+   "layer": "silver",
+   "name": "fact_payments",
+   "columns": [
+    {
+     "name": "payment_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "payment_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "gross_commission",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "chargeback_deductions",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "net_payment_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "payment_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "payment_method",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "payment_id": "PAY0000001",
+     "agent_id": "AGT000001",
+     "pay_period": "2024-12",
+     "payment_date": "2025-01-05",
+     "gross_commission": 136.32,
+     "chargeback_deductions": 0.0,
+     "net_payment_amount": 136.32,
+     "payment_status": "Paid",
+     "payment_method": "ACH"
+    },
+    {
+     "payment_id": "PAY0000002",
+     "agent_id": "AGT000001",
+     "pay_period": "2025-03",
+     "payment_date": "2025-04-05",
+     "gross_commission": 427.65,
+     "chargeback_deductions": 0.0,
+     "net_payment_amount": 427.65,
+     "payment_status": "Paid",
+     "payment_method": "ACH"
+    },
+    {
+     "payment_id": "PAY0000003",
+     "agent_id": "AGT000001",
+     "pay_period": "2025-04",
+     "payment_date": "2025-05-05",
+     "gross_commission": 145.48,
+     "chargeback_deductions": 0.0,
+     "net_payment_amount": 145.48,
+     "payment_status": "Paid",
+     "payment_method": "ACH"
+    }
+   ]
+  },
+  "silver.fact_premium_collections": {
+   "layer": "silver",
+   "name": "fact_premium_collections",
+   "columns": [
+    {
+     "name": "event_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "event_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "occurred_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "gateway_reference",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "customer_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "billing_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "failure_reason",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "event_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "fx_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "fx_rate_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "fx_provider",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "fx_age_days",
+     "type": "int",
+     "nullable": true
+    },
+    {
+     "name": "amount_usd",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "net_collected_usd",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "event_id": "evt_08e2e99c",
+     "event_type": "premium.charged",
+     "occurred_at": "2026-12-15 09:09:37",
+     "gateway_reference": "gw_ef1e47b3",
+     "policy_id": "POL261215004",
+     "customer_id": "sha256:…",
+     "billing_period": "2026-12",
+     "amount": 266.62,
+     "currency": "USD",
+     "failure_reason": null,
+     "event_date": "2026-12-15",
+     "fx_rate": 1.0,
+     "fx_rate_date": "2026-12-15",
+     "fx_provider": "identity",
+     "fx_age_days": 0,
+     "amount_usd": 266.62,
+     "net_collected_usd": 266.62
+    },
+    {
+     "event_id": "evt_0de8a41d",
+     "event_type": "premium.failed",
+     "occurred_at": "2026-12-15 13:35:32",
+     "gateway_reference": "gw_90dcc77e",
+     "policy_id": "POL261215008",
+     "customer_id": "sha256:…",
+     "billing_period": "2026-12",
+     "amount": 79.42,
+     "currency": "USD",
+     "failure_reason": "expired_card",
+     "event_date": "2026-12-15",
+     "fx_rate": 1.0,
+     "fx_rate_date": "2026-12-15",
+     "fx_provider": "identity",
+     "fx_age_days": 0,
+     "amount_usd": 79.42,
+     "net_collected_usd": 0.0
+    },
+    {
+     "event_id": "evt_119c650d",
+     "event_type": "premium.charged",
+     "occurred_at": "2026-12-14 06:03:10",
+     "gateway_reference": "gw_57175bcb",
+     "policy_id": "POL0000103",
+     "customer_id": "sha256:…",
+     "billing_period": "2026-12",
+     "amount": 128.72,
+     "currency": "USD",
+     "failure_reason": null,
+     "event_date": "2026-12-14",
+     "fx_rate": 1.0,
+     "fx_rate_date": "2026-12-14",
+     "fx_provider": "identity",
+     "fx_age_days": 0,
+     "amount_usd": 128.72,
+     "net_collected_usd": 128.72
+    }
+   ]
+  },
+  "silver.fx_rates_daily": {
+   "layer": "silver",
+   "name": "fx_rates_daily",
+   "columns": [
+    {
+     "name": "rate_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "base_currency",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "quote_currency",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "provider",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "vendor_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "api_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "provider_divergence",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "rate_date": "2026-11-16",
+     "base_currency": "USD",
+     "quote_currency": "EUR",
+     "rate": 0.92955,
+     "provider": "treasury_vendor",
+     "vendor_rate": 0.92955,
+     "api_rate": null,
+     "provider_divergence": null
+    },
+    {
+     "rate_date": "2026-11-16",
+     "base_currency": "USD",
+     "quote_currency": "GBP",
+     "rate": 0.780997,
+     "provider": "treasury_vendor",
+     "vendor_rate": 0.780997,
+     "api_rate": null,
+     "provider_divergence": null
+    },
+    {
+     "rate_date": "2026-11-16",
+     "base_currency": "USD",
+     "quote_currency": "ILS",
+     "rate": 3.296781,
+     "provider": "treasury_vendor",
+     "vendor_rate": 3.296781,
+     "api_rate": null,
+     "provider_divergence": null
+    }
+   ]
+  },
+  "silver.quarantine_dim_policy": {
+   "layer": "silver",
+   "name": "quarantine_dim_policy",
+   "columns": [
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_number",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "customer_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "issue_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "policy_start_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "cancel_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "annual_premium",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "policy_status",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "policy_id": "POL0000011",
+     "policy_number": "RENT-0000011",
+     "customer_id": "sha256:…",
+     "product_id": "RENT",
+     "agent_id": "AGT000025",
+     "issue_date": "2026-10-23",
+     "policy_start_date": "2026-10-23",
+     "cancel_date": null,
+     "annual_premium": null,
+     "policy_status": "Lapsed"
+    },
+    {
+     "policy_id": "POL0000067",
+     "policy_number": "HOME-0000067",
+     "customer_id": "sha256:…",
+     "product_id": "HOME",
+     "agent_id": "AGT000008",
+     "issue_date": "2026-04-30",
+     "policy_start_date": "2026-04-30",
+     "cancel_date": "2026-05-02",
+     "annual_premium": null,
+     "policy_status": "Cancelled"
+    },
+    {
+     "policy_id": "POL0000110",
+     "policy_number": "HOME-0000110",
+     "customer_id": "sha256:…",
+     "product_id": "HOME",
+     "agent_id": "AGT000014",
+     "issue_date": "2026-06-04",
+     "policy_start_date": "2026-06-04",
+     "cancel_date": null,
+     "annual_premium": null,
+     "policy_status": "Renewed"
+    }
+   ]
+  },
+  "silver.quarantine_fact_commission_transactions": {
+   "layer": "silver",
+   "name": "quarantine_fact_commission_transactions",
+   "columns": [
+    {
+     "name": "transaction_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "policy_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "agent_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "product_id",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_type",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "transaction_date",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "premium_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "commission_rate",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "commission_amount",
+     "type": "double",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "pay_period",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "landed_month",
+     "type": "string",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "transaction_id": "TXN00000044",
+     "policy_id": "POL0000030",
+     "agent_id": "AGT000011",
+     "product_id": "HOME",
+     "transaction_type": "New Business",
+     "transaction_date": "2024-12-24",
+     "premium_amount": 2346.87,
+     "commission_rate": 0.195,
+     "commission_amount": -457.64,
+     "pay_period": "2024-12",
+     "landed_month": "2024-12"
+    },
+    {
+     "transaction_id": "TXN00000045",
+     "policy_id": "POL0000030",
+     "agent_id": "AGT000022",
+     "product_id": "HOME",
+     "transaction_type": "Override",
+     "transaction_date": "2024-12-24",
+     "premium_amount": 2346.87,
+     "commission_rate": 0.1,
+     "commission_amount": -45.76,
+     "pay_period": "2024-12",
+     "landed_month": "2024-12"
+    }
+   ]
+  },
+  "silver.quarantine_payment_events": {
+   "layer": "silver",
+   "name": "quarantine_payment_events",
+   "columns": [
+    {
+     "name": "_raw",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_source_file",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "_bronze_ingested_at",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "sample": [
+    {
+     "_raw": "{\"event_id\": \"evt-trunc\", \"event_ty"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,60 @@
+id: payments
+name: payments
+layer: bronze
+summary: מה שמערכת הכספים שילמה בפועל לכל סוכן בכל תקופת תשלום. ההשוואה שלו למה שחושב היא בקרת ההתאמה.
+grain: שורה אחת לכל תשלום בכל קובץ שהגיע.
+columns:
+- name: payment_id
+  type: string
+  nullable: true
+  description: מזהה התשלום לסוכן.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: payment_date
+  type: string
+  nullable: true
+  description: תאריך התשלום.
+- name: gross_commission
+  type: string
+  nullable: true
+  description: עמלה ברוטו לפני ניכוי chargebacks.
+- name: chargeback_deductions
+  type: string
+  nullable: true
+  description: סך ה-chargebacks שנוכו בתקופה, שלילי.
+- name: net_payment_amount
+  type: string
+  nullable: true
+  description: הסכום ששולם בפועל לסוכן.
+- name: payment_status
+  type: string
+  nullable: true
+  description: סטטוס התשלום (Paid, Held, Scheduled, Failed).
+- name: payment_method
+  type: string
+  nullable: true
+  description: אמצעי התשלום.
+keys:
+  primary:
+  - payment_id
+writer:
+  path: src/commissions_pipeline/ingestion/bronze_ingest.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/fact_payments.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.fact_payments
+lessons: []

@@ -1,0 +1,64 @@
+id: late-adjustments
+name: late_adjustments
+layer: gold
+summary: עמלה שהגיעה אחרי שתקופת התשלום שלה כבר שולמה. היא לא נמחקת ולא משכתבת את העבר, אלא הופכת להתאמה
+  שמשולמת בתקופה הפתוחה הבאה.
+grain: שורה אחת לכל אירוע עמלה שהגיע באיחור.
+columns:
+- name: transaction_id
+  type: string
+  nullable: true
+  description: מזהה אירוע העמלה.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: transaction_type
+  type: string
+  nullable: true
+  description: 'סוג העסקה: עסקה חדשה, חידוש או override.'
+- name: transaction_date
+  type: date
+  nullable: true
+  description: תאריך אירוע העמלה.
+- name: original_pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום שאליה העמלה שייכת.
+- name: landed_month
+  type: string
+  nullable: true
+  description: החודש שבו השורה הגיעה בפועל, לפי תיקיית הנחיתה.
+- name: months_late
+  type: int
+  nullable: true
+  description: בכמה חודשים העמלה איחרה.
+- name: adjustment_amount
+  type: double
+  nullable: true
+  description: הסכום שנותר לשלם כהתאמה.
+- name: adjust_in_pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום הפתוחה שבה ההתאמה תשולם.
+keys:
+  primary:
+  - transaction_id
+writer:
+  path: src/commissions_pipeline/aggregations/late_adjustments.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/reconciliation_report.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream:
+  - silver.fact_commission_transactions
+  downstream:
+  - gold.reconciliation_report
+  - serving.late_adjustments
+lessons: []

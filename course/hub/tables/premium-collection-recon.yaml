@@ -1,0 +1,80 @@
+id: premium-collection-recon
+name: premium_collection_recon
+layer: gold
+summary: התאמה בין מה שמערכת הפוליסות הייתה אמורה לחייב לבין מה שהסליקה גבתה בפועל, ומסווגת כל פער (MATCHED,
+  SHORT, FAILED, NOT_BILLED ועוד).
+grain: שורה אחת לכל פוליסה בכל תקופת חיוב שראתה אחת המערכות.
+columns:
+- name: billing_period
+  type: string
+  nullable: true
+  description: תקופת החיוב, חודש בפורמט YYYY-MM.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: due_date
+  type: date
+  nullable: true
+  description: יום החיוב החודשי הצפוי של הפוליסה.
+- name: in_coverage_window
+  type: boolean
+  nullable: true
+  description: האם יום החיוב נופל בטווח הימים שפיד הסליקה מכסה. מחוץ לטווח אי אפשר לטעון שחיוב חסר.
+- name: expected_usd
+  type: double
+  nullable: true
+  description: מה שהפוליסה אמורה לשלם החודש, בדולר.
+- name: collected_usd
+  type: double
+  nullable: true
+  description: מה שנגבה בפועל, בדולר.
+- name: difference_usd
+  type: double
+  nullable: true
+  description: ההפרש בין מה שנגבה למה שציפינו לו.
+- name: currency
+  type: string
+  nullable: true
+  description: מטבע החיוב.
+- name: charges
+  type: bigint
+  nullable: true
+  description: מספר החיובים המוצלחים.
+- name: failures
+  type: bigint
+  nullable: true
+  description: מספר החיובים שנכשלו.
+- name: refunds
+  type: bigint
+  nullable: true
+  description: מספר הזיכויים.
+- name: last_event_date
+  type: date
+  nullable: true
+  description: תאריך האירוע האחרון של הפוליסה בתקופה.
+- name: recon_status
+  type: string
+  nullable: true
+  description: 'תוצאת ההתאמה: MATCHED, SHORT, OVER, FAILED, REFUNDED, NOT_BILLED, UNEXPECTED_CHARGE או
+    ORPHAN_EVENT.'
+keys:
+  primary:
+  - policy_id
+  - billing_period
+writer:
+  path: src/commissions_pipeline/aggregations/premium_collection_recon.py
+  symbol: run
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_policy
+  - silver.fact_premium_collections
+  downstream:
+  - serving.premium_collection_recon
+lessons: []

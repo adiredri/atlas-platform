@@ -1,0 +1,85 @@
+# The project's pull requests as a timeline, with the roadmap phase each belonged to.
+# Titles and summaries are Hebrew; `title_en` is the PR's own title on GitHub.
+phases:
+  - {id: "0", title: ייצוב, status: done, summary: מתקנים באגים ובודקים לפני שפורסים לענן. מוצאים בדיקת איכות שאף פעם לא יכלה להיכשל, ו-join שמשמיט chargebacks.}
+  - {id: "1", title: פריסה ל-Databricks, status: done, summary: אותו קוד רץ על המחשב ובענן. חבילת wheel, bundle על serverless ו-Unity Catalog, ופריסה מ-GitHub Actions.}
+  - {id: "2", title: קליטה אינקרמנטלית, status: done, summary: הצינור אידמפוטנטי. חוזי נתונים, watermark ו-MERGE, ובדיקה לכל מקרה קצה.}
+  - {id: "3", title: Lakeflow Declarative Pipelines, status: done, summary: אותו מודל נבנה גם כצינור הצהרתי, להשוואה מול ה-job.}
+  - {id: "4", title: ממשל נתונים, status: done, summary: תצוגות מוגנות עם מיסוך מידע אישי וסינון שורות, שנגזרים מחוזי הנתונים.}
+  - {id: "5", title: ניטור, status: done, summary: טבלת בריאות מול ה-SLA, דשבורד ושאילתת עלות לכל ריצה.}
+  - {id: "6", title: Azure מלא, status: later, summary: ה-Terraform קיים אבל לא הופעל. מחכה לסביבה בתשלום.}
+  - {id: "7", title: מערכת יומית מרובת מקורות, status: done, summary: ארבע מערכות מקור, תזמור ב-19:30 וב-20:00 שעון ישראל, ושרידות לתקלות.}
+history:
+  - pr: 1
+    title_en: Guard deploy-dev against missing Databricks credentials
+    title: שמירה על ה-deploy מפני סודות חסרים
+    date: "2026-09-05"
+    phase: "0"
+    summary: ה-workflow של הפריסה נכשל כשסודות Databricks לא היו מוגדרים. נוסף צעד בדיקה שמדלג על הפריסה עם הודעה ברורה במקום להיכשל.
+  - pr: 2
+    title_en: Fix Docker Java pin and chargeback sign bug
+    title: תיקון גרסת Java ב-Docker ובאג סימן ב-chargebacks
+    date: "2026-09-05"
+    phase: "0"
+    summary: הרצה מלאה בקונטיינר חשפה שני באגים אמיתיים. תמונת הבסיס עברה ל-Java 21 שלא נבדקה מול Spark 3.5.1, ו-chargeback נוצר עם סימן חיובי כשהשורה המקורית הייתה שלילית. בדיקת האיכות עצרה את הריצה, בדיוק כמו שתוכננה.
+    tables: [silver.fact_chargebacks]
+  - pr: 3
+    title_en: "Phase 0: fix DQ and chargeback bugs, add tests and ADRs"
+    title: שלב 0, תיקון באגי איכות ו-chargebacks, בדיקות ו-ADRs
+    date: "2026-12-12"
+    phase: "0"
+    summary: שני באגים שקטים. בדיקת הסימן והפרמיה רצו על שורות שכבר סוננו ולכן אף פעם לא נכשלו, ו-LEFT join השמיט chargebacks מחודשים בלי מכירות ונפח עמלה נטו מנופח. הכיסוי עלה מ-54 ל-94 אחוז, ונוספו ADRs 0001 עד 0004.
+    adrs: ["0001", "0002", "0003", "0004"]
+    tables: [gold.agent_commission_summary, silver.fact_commission_transactions]
+  - pr: 4
+    title_en: "Phase 1: serverless Databricks bundle on Unity Catalog"
+    title: שלב 1, bundle ל-Databricks על serverless ו-Unity Catalog
+    date: "2026-12-12"
+    phase: "1"
+    summary: כתובת טבלה היא נתיב Delta או סכמה ב-Unity Catalog, ולכן אותו קוד רץ מקומית ובענן. כל משימה היא נקודת כניסה של wheel, ונוספו שער איכות, סכמות כ-resources ופריסה אוטומטית מ-main.
+    adrs: ["0004", "0005"]
+  - pr: 5
+    title_en: "Phase 2: incremental, idempotent pipeline with data contracts and edge cases"
+    title: שלב 2, צינור אינקרמנטלי ואידמפוטנטי עם חוזי נתונים
+    date: "2026-12-12"
+    phase: "2"
+    summary: Bronze זוכרת קבצים, Silver עובדת עם watermark ו-MERGE, וחוזי YAML מגדירים את צורת כל מקור. עמלה שמגיעה באיחור נרשמת כהתאמה ולא משכתבת את העבר. הרצה חוזרת של כל הצינור אינה משנה דבר.
+    adrs: ["0006", "0007", "0008"]
+    tables: [bronze.ingest_log, gold.late_adjustments, gold.reconciliation_report]
+  - pr: 6
+    title_en: "Phases 3-5: Lakeflow pipeline, governance, observability + interview prep"
+    title: שלבים 3 עד 5, צינור הצהרתי, ממשל וניטור
+    date: "2026-12-12"
+    phase: "3"
+    summary: צינור Lakeflow הצהרתי לצד ה-job, תצוגות מוגנות עם מיסוך וסינון שורות, וטבלת בריאות עם דשבורד. נוסף גם מדריך הכנה לראיונות בעברית.
+    adrs: ["0009", "0010"]
+    tables: [gold.pipeline_health, serving.agent_commission_summary]
+  - pr: 7
+    title_en: Fix serverless numpy/pandas binary incompatibility
+    title: תיקון אי-התאמה בינארית של numpy ו-pandas ב-serverless
+    date: "2026-12-12"
+    phase: "1"
+    summary: הפריסה הראשונה האמיתית נכשלה. ה-wheel דרש numpy בגרסה מינימלית, ו-pip שדרג רק אותו ושבר את pandas שהסביבה מספקת. הפתרון הוא להצהיר על ספריות מקומפלות בלי גבולות.
+    adrs: ["0011"]
+  - pr: 8
+    title_en: "Bundle: dynamic wheel version to bust serverless env cache"
+    title: גרסת wheel דינמית כדי לעקוף את מטמון הסביבה
+    date: "2026-12-12"
+    phase: "1"
+    summary: אותה שגיאה חזרה, כי serverless שומר סביבה במטמון לפי מפרט התלויות וה-wheel נשאר בגרסה 0.1.0. כל פריסה מקבלת עכשיו גרסה ייחודית.
+    adrs: ["0011"]
+  - pr: 9
+    title_en: "Bronze: remove DataFrame.cache() (unsupported on serverless)"
+    title: הסרת cache מקליטת Bronze שלא נתמך ב-serverless
+    date: "2026-12-12"
+    phase: "1"
+    summary: Serverless לא תומך ב-persist. הספירות ויומן הקבצים נלקחים עכשיו מטבלת Bronze עצמה, מסוננות לפי מזהה הריצה, וכך הקבצים גם לא נקראים פעמיים.
+    tables: [bronze.ingest_log]
+  - pr: 10
+    title_en: "Phase 7: daily multi-source system with orchestration and scheduling"
+    title: שלב 7, מערכת יומית מרובת מקורות עם תזמור
+    date: "2026-12-14"
+    phase: "7"
+    summary: סימולטור של ארבע מערכות מקור, קליטה עם Auto Loader, שערי מטבע עם failover, SCD2 מ-CDC והתאמות בין מערכות. שני jobs מתוזמנים לפי שעון ישראל עם sensor, תנאי, פיצול ו-backfill.
+    adrs: ["0012", "0013", "0014"]
+    tables: [bronze.payment_events, bronze.crm_agent_cdc, bronze.fx_rates, silver.fact_premium_collections, silver.dim_agent_crm, silver.fx_rates_daily, gold.premium_collection_recon, gold.agent_golden_record, gold.agent_master_conflicts]

@@ -1,0 +1,44 @@
+id: ingest-log
+name: ingest_log
+layer: bronze
+summary: 'יומן הקליטה של קבצי ה-CSV: אילו קבצים כבר נקלטו ולכמה שורות. ממנו יודעים לדלג על קובץ שכבר נקלט,
+  וכך הקליטה חוזרת-בטוחה.'
+grain: שורה אחת לכל קובץ שנקלט, לכל טבלה.
+columns:
+- name: table_name
+  type: string
+  nullable: true
+  description: שם הטבלה שנבדקה או נקלטה.
+- name: file_name
+  type: string
+  nullable: true
+  description: שם הקובץ שנקלט.
+- name: file_path
+  type: string
+  nullable: true
+  description: הנתיב המלא של הקובץ שנקלט.
+- name: row_count
+  type: bigint
+  nullable: true
+  description: כמה שורות היו בקובץ.
+- name: ingested_at
+  type: string
+  nullable: true
+  description: מתי הקובץ נקלט.
+- name: run_id
+  type: string
+  nullable: true
+  description: מזהה הריצה. כל הבדיקות של אותה ריצה חולקות אותו.
+keys:
+  primary:
+  - table_name
+  - file_name
+writer:
+  path: src/commissions_pipeline/ingestion/bronze_ingest.py
+  symbol: _record_ingested
+readers: []
+dq_rules: []
+lineage:
+  upstream: []
+  downstream: []
+lessons: []

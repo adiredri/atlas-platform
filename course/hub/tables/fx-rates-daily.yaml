@@ -1,0 +1,59 @@
+id: fx-rates-daily
+name: fx_rates_daily
+layer: silver
+summary: שער רשמי אחד לכל מטבע בכל יום פרסום. שער הגזברות קודם, והשער של ה-API משלים ימים שבהם הגזברות
+  לא פרסמה.
+grain: שורה אחת לכל מטבע בכל תאריך פרסום.
+columns:
+- name: rate_date
+  type: date
+  nullable: true
+  description: התאריך שאליו השער מתייחס.
+- name: base_currency
+  type: string
+  nullable: true
+  description: מטבע הבסיס של השער, תמיד דולר.
+- name: quote_currency
+  type: string
+  nullable: true
+  description: המטבע שמצוטט מול הדולר.
+- name: rate
+  type: double
+  nullable: true
+  description: שער ההמרה.
+- name: provider
+  type: string
+  nullable: true
+  description: 'ספק השער: treasury_vendor או ecb_api.'
+- name: vendor_rate
+  type: double
+  nullable: true
+  description: השער של ספק הגזברות.
+- name: api_rate
+  type: double
+  nullable: true
+  description: השער של ה-API של הבנק האירופי.
+- name: provider_divergence
+  type: double
+  nullable: true
+  description: הפער היחסי בין שני הספקים. פער גדול אומר שאחד מהם טועה.
+keys:
+  primary:
+  - rate_date
+  - quote_currency
+writer:
+  path: src/commissions_pipeline/transformations/fx_rates_daily.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/transformations/fact_premium_collections.py
+  symbol: '@file'
+dq_rules:
+- rate_positive
+- providers_agree
+lineage:
+  upstream:
+  - bronze.fx_rates
+  downstream:
+  - serving.fx_rates_daily
+  - silver.fact_premium_collections
+lessons: []

@@ -1,0 +1,58 @@
+id: agent-leaderboard
+name: agent_leaderboard
+layer: gold
+summary: דירוג הסוכנים לפי עמלה נטו ב-12 החודשים האחרונים. נבנה מ-agent_commission_summary ולא מ-Silver,
+  כדי שהמספרים יהיו תמיד אותם מספרים.
+grain: שורה אחת לכל סוכן עם דירוג.
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: agent_name
+  type: string
+  nullable: true
+  description: שם הסוכן המלא, שרשור של שם פרטי ושם משפחה. מידע אישי.
+  pii: true
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: tier
+  type: string
+  nullable: true
+  description: דרגת הסוכן. הדרגה קובעת את שיעור העמלה.
+- name: trailing_12mo_gross_commission
+  type: double
+  nullable: true
+  description: עמלה ברוטו ב-12 החודשים האחרונים.
+- name: trailing_12mo_net_commission
+  type: double
+  nullable: true
+  description: עמלה נטו ב-12 החודשים האחרונים.
+- name: trailing_12mo_chargebacks
+  type: double
+  nullable: true
+  description: סך ה-chargebacks ב-12 החודשים האחרונים.
+- name: rank
+  type: int
+  nullable: true
+  description: הדירוג לפי עמלה נטו, מהגבוהה לנמוכה.
+keys:
+  primary:
+  - agent_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+writer:
+  path: src/commissions_pipeline/aggregations/agent_leaderboard.py
+  symbol: run
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - gold.agent_commission_summary
+  downstream:
+  - serving.agent_leaderboard
+lessons: []

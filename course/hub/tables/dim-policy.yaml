@@ -1,0 +1,78 @@
+id: dim-policy
+name: dim_policy
+layer: silver
+summary: הפוליסות במצבן העדכני. פוליסה שנשלחה שוב מחליפה את הגרסה הקודמת (SCD1). פוליסה בלי פרמיה עוברת
+  ל-quarantine ולא נמחקת.
+grain: שורה אחת לכל פוליסה, הגרסה האחרונה שנקלטה.
+columns:
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: policy_number
+  type: string
+  nullable: true
+  description: מספר הפוליסה כפי שהלקוח רואה אותו.
+- name: customer_id
+  type: string
+  nullable: true
+  description: מזהה הלקוח. נחשב מידע אישי ומוסתר (מגובב) בתצוגות המוגנות.
+  pii: true
+- name: product_id
+  type: string
+  nullable: true
+  description: מזהה מוצר הביטוח.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: issue_date
+  type: date
+  nullable: true
+  description: תאריך הנפקת הפוליסה.
+- name: policy_start_date
+  type: date
+  nullable: true
+  description: תאריך תחילת הפוליסה. הוא קובע את יום החיוב החודשי.
+- name: cancel_date
+  type: date
+  nullable: true
+  description: תאריך ביטול הפוליסה. ריק לפוליסה שלא בוטלה.
+- name: annual_premium
+  type: double
+  nullable: true
+  description: פרמיה שנתית בדולר.
+- name: policy_status
+  type: string
+  nullable: true
+  description: סטטוס הפוליסה (פעילה, פגה, בוטלה, חודשה).
+keys:
+  primary:
+  - policy_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+  - columns:
+    - product_id
+    references: dim_product.product_id
+writer:
+  path: src/commissions_pipeline/transformations/dim_policy.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/premium_collection_recon.py
+  symbol: '@file'
+dq_rules:
+- premium_not_null
+- policy_id_not_null
+- policy_id_unique
+- premium_positive
+- schema_required_columns_present
+- schema_no_unexpected_columns
+lineage:
+  upstream:
+  - bronze.policies
+  downstream:
+  - gold.premium_collection_recon
+  - serving.dim_policy
+lessons: []

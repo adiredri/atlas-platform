@@ -1,0 +1,89 @@
+id: fact-commission-transactions
+name: fact_commission_transactions
+layer: silver
+summary: 'אירועי העמלה אחרי ניקוי: מוקלדים, בלי כפילויות, ועם בדיקת סימן. שורות עם סכום לא חיובי עוברות
+  ל-quarantine.'
+grain: שורה אחת לכל אירוע עמלה.
+columns:
+- name: transaction_id
+  type: string
+  nullable: true
+  description: מזהה אירוע העמלה.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: product_id
+  type: string
+  nullable: true
+  description: מזהה מוצר הביטוח.
+- name: transaction_type
+  type: string
+  nullable: true
+  description: 'סוג העסקה: עסקה חדשה, חידוש או override.'
+- name: transaction_date
+  type: date
+  nullable: true
+  description: תאריך אירוע העמלה.
+- name: premium_amount
+  type: double
+  nullable: true
+  description: סכום הפרמיה שעליה חושבה העמלה.
+- name: commission_rate
+  type: double
+  nullable: true
+  description: שיעור העמלה שהוחל.
+- name: commission_amount
+  type: double
+  nullable: true
+  description: סכום העמלה בדולר. חיובי תמיד, ואם לא, זו טעות מקור והשורה בהסגר.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: landed_month
+  type: string
+  nullable: true
+  description: החודש שבו השורה הגיעה בפועל, לפי תיקיית הנחיתה.
+keys:
+  primary:
+  - transaction_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+  - columns:
+    - policy_id
+    references: dim_policy.policy_id
+writer:
+  path: src/commissions_pipeline/transformations/fact_commission_transactions.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/agent_commission_summary.py
+  symbol: '@file'
+- path: src/commissions_pipeline/aggregations/chargeback_exposure.py
+  symbol: '@file'
+- path: src/commissions_pipeline/aggregations/late_adjustments.py
+  symbol: '@file'
+dq_rules:
+- commission_amount_positive
+- transaction_id_not_null
+- transaction_id_unique
+- agent_id_not_null
+- transaction_date_valid
+- transaction_type_valid
+- schema_required_columns_present
+- schema_no_unexpected_columns
+lineage:
+  upstream:
+  - bronze.commission_transactions
+  downstream:
+  - gold.agent_commission_summary
+  - gold.chargeback_exposure
+  - gold.late_adjustments
+  - serving.fact_commission_transactions
+lessons: []

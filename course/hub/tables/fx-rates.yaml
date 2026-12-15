@@ -1,0 +1,51 @@
+id: fx-rates
+name: fx_rates
+layer: bronze
+summary: 'שערי המרה מדולר ל-EUR, GBP ו-ILS משני ספקים: קובץ של הגזברות (הרשמי) וה-API של הבנק האירופי
+  (גיבוי).'
+grain: שורה אחת לכל תאריך פרסום, מטבע וספק.
+columns:
+- name: rate_date
+  type: date
+  nullable: true
+  description: התאריך שאליו השער מתייחס.
+- name: base_currency
+  type: string
+  nullable: true
+  description: מטבע הבסיס של השער, תמיד דולר.
+- name: quote_currency
+  type: string
+  nullable: true
+  description: המטבע שמצוטט מול הדולר.
+- name: rate
+  type: double
+  nullable: true
+  description: שער ההמרה.
+- name: provider
+  type: string
+  nullable: true
+  description: 'ספק השער: treasury_vendor או ecb_api.'
+- name: published_date
+  type: date
+  nullable: true
+  description: התאריך שבו השער פורסם.
+keys:
+  primary:
+  - rate_date
+  - quote_currency
+  - provider
+writer:
+  path: src/commissions_pipeline/ingestion/fx_rates.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/monitoring/health.py
+  symbol: '@file'
+- path: src/commissions_pipeline/transformations/fx_rates_daily.py
+  symbol: '@file'
+dq_rules: []
+lineage:
+  upstream: []
+  downstream:
+  - gold.pipeline_health
+  - silver.fx_rates_daily
+lessons: []

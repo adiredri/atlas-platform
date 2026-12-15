@@ -1,0 +1,84 @@
+id: pipeline-health
+name: pipeline_health
+layer: gold
+summary: 'שורה לכל מקור שעונה על השאלה "אפשר לסמוך על המספרים של היום?": רעננות מול ה-SLA, כמה נקלט בריצה
+  האחרונה, ותוצאת בדיקות האיכות.'
+grain: שורה אחת לכל מקור נתונים.
+columns:
+- name: source
+  type: string
+  nullable: true
+  description: שם מקור הנתונים.
+- name: owner
+  type: string
+  nullable: true
+  description: הצוות או המערכת שאחראים על המקור.
+- name: load_type
+  type: string
+  nullable: true
+  description: אופן הטעינה של המקור (full_snapshot, incremental, cdc, event_stream, api).
+- name: freshness_sla_hours
+  type: int
+  nullable: true
+  description: כמה שעות מותר להיות בלי נתונים חדשים לפי החוזה.
+- name: last_ingested_at
+  type: timestamp
+  nullable: true
+  description: מתי נקלטו נתונים לאחרונה.
+- name: hours_since_ingest
+  type: double
+  nullable: true
+  description: כמה שעות עברו מהקליטה האחרונה.
+- name: rows_last_run
+  type: bigint
+  nullable: true
+  description: כמה שורות נקלטו בריצה האחרונה.
+- name: bronze_rows
+  type: bigint
+  nullable: true
+  description: כמה שורות יש ב-Bronze.
+- name: silver_table
+  type: string
+  nullable: true
+  description: טבלת ה-Silver שהמקור מזין.
+- name: dq_errors_latest_run
+  type: int
+  nullable: true
+  description: כמה בדיקות איכות מסוג error נכשלו בריצה האחרונה.
+- name: dq_warnings_latest_run
+  type: int
+  nullable: true
+  description: כמה בדיקות מסוג warn נכשלו בריצה האחרונה.
+- name: status
+  type: string
+  nullable: true
+  description: 'מצב הבריאות: OK, WARN, STALE, FAILING או NO_DATA.'
+- name: checked_at
+  type: timestamp
+  nullable: true
+  description: מתי נבדק.
+keys:
+  primary:
+  - source
+writer:
+  path: src/commissions_pipeline/monitoring/health.py
+  symbol: run
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - bronze.agencies
+  - bronze.agent_tier_history
+  - bronze.agents
+  - bronze.chargebacks
+  - bronze.commission_plans
+  - bronze.commission_transactions
+  - bronze.crm_agent_cdc
+  - bronze.fx_rates
+  - bronze.payment_events
+  - bronze.payments
+  - bronze.policies
+  - bronze.products
+  - silver.dq_log
+  downstream: []
+lessons: []

@@ -1,0 +1,91 @@
+id: serving-dim-agent
+name: dim_agent
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה dim_agent לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל סוכן לכל תקופת דרגה.
+columns:
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: first_name
+  type: string
+  nullable: true
+  description: שם פרטי. מידע אישי, מוסתר בתצוגות המוגנות.
+  pii: true
+- name: last_name
+  type: string
+  nullable: true
+  description: שם משפחה. מידע אישי, מוסתר בתצוגות המוגנות.
+  pii: true
+- name: email
+  type: string
+  nullable: true
+  description: כתובת דוא"ל. מידע אישי.
+  pii: true
+- name: hire_date
+  type: date
+  nullable: true
+  description: תאריך הצטרפות הסוכן.
+- name: termination_date
+  type: date
+  nullable: true
+  description: תאריך סיום ההעסקה. ריק לסוכן פעיל.
+- name: agent_status
+  type: string
+  nullable: true
+  description: סטטוס הסוכן (למשל פעיל או לא פעיל).
+- name: license_number
+  type: string
+  nullable: true
+  description: מספר רישיון הסוכן. מידע אישי.
+  pii: true
+- name: license_state
+  type: string
+  nullable: true
+  description: המדינה שבה הסוכן מורשה לפעול.
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: upline_agent_id
+  type: string
+  nullable: true
+  description: הסוכן העליון בהיררכיה. הוא מרוויח override על הייצור של הסוכן.
+- name: tier
+  type: string
+  nullable: true
+  description: דרגת הסוכן. הדרגה קובעת את שיעור העמלה.
+- name: effective_start_date
+  type: date
+  nullable: true
+  description: תחילת התקופה שבה השורה בתוקף.
+- name: effective_end_date
+  type: date
+  nullable: true
+  description: סוף התקופה שבה השורה בתוקף. ריק לגרסה הנוכחית.
+- name: is_current
+  type: boolean
+  nullable: true
+  description: האם זו הגרסה הנוכחית של הישות.
+- name: agent_sk
+  type: string
+  nullable: true
+  description: מפתח חלופי (surrogate key) של גרסת הסוכן, מורכב מ-agent_id ומספר הגרסה.
+keys:
+  primary:
+  - agent_sk
+  foreign:
+  - columns:
+    - agency_id
+    references: dim_agency.agency_id
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_agent
+  downstream: []
+lessons: []

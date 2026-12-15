@@ -1,0 +1,67 @@
+id: serving-dim-policy
+name: dim_policy
+layer: serving
+summary: 'תצוגה (view) מוגנת של הטבלה dim_policy לאנליסטים: עמודות מידע אישי מוסתרות.'
+grain: שורה אחת לכל פוליסה, הגרסה האחרונה שנקלטה.
+columns:
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: policy_number
+  type: string
+  nullable: true
+  description: מספר הפוליסה כפי שהלקוח רואה אותו.
+- name: customer_id
+  type: string
+  nullable: true
+  description: מזהה הלקוח. נחשב מידע אישי ומוסתר (מגובב) בתצוגות המוגנות.
+  pii: true
+- name: product_id
+  type: string
+  nullable: true
+  description: מזהה מוצר הביטוח.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: issue_date
+  type: date
+  nullable: true
+  description: תאריך הנפקת הפוליסה.
+- name: policy_start_date
+  type: date
+  nullable: true
+  description: תאריך תחילת הפוליסה. הוא קובע את יום החיוב החודשי.
+- name: cancel_date
+  type: date
+  nullable: true
+  description: תאריך ביטול הפוליסה. ריק לפוליסה שלא בוטלה.
+- name: annual_premium
+  type: double
+  nullable: true
+  description: פרמיה שנתית בדולר.
+- name: policy_status
+  type: string
+  nullable: true
+  description: סטטוס הפוליסה (פעילה, פגה, בוטלה, חודשה).
+keys:
+  primary:
+  - policy_id
+  foreign:
+  - columns:
+    - agent_id
+    references: dim_agent.agent_id
+  - columns:
+    - product_id
+    references: dim_product.product_id
+writer:
+  path: src/commissions_pipeline/governance/policies.py
+  symbol: main
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - silver.dim_policy
+  downstream: []
+lessons: []

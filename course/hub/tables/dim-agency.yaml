@@ -1,0 +1,41 @@
+id: dim-agency
+name: dim_agency
+layer: silver
+summary: ממד הסוכנויות הנקי. נבנה מחדש מצילום Bronze האחרון בכל הרצה.
+grain: שורה אחת לכל סוכנות.
+columns:
+- name: agency_id
+  type: string
+  nullable: true
+  description: מזהה הסוכנות שהסוכן שייך אליה.
+- name: agency_name
+  type: string
+  nullable: true
+  description: שם הסוכנות.
+- name: agency_type
+  type: string
+  nullable: true
+  description: סוג הסוכנות.
+- name: region
+  type: string
+  nullable: true
+  description: אזור גיאוגרפי של הסוכנות.
+keys:
+  primary:
+  - agency_id
+writer:
+  path: src/commissions_pipeline/transformations/dim_agency.py
+  symbol: run
+readers:
+- path: src/commissions_pipeline/aggregations/payment_run_summary.py
+  symbol: '@file'
+dq_rules:
+- agency_id_not_null
+- agency_id_unique
+lineage:
+  upstream:
+  - bronze.agencies
+  downstream:
+  - gold.payment_run_summary
+  - serving.dim_agency
+lessons: []

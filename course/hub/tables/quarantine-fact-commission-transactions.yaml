@@ -1,0 +1,64 @@
+id: quarantine-fact-commission-transactions
+name: quarantine_fact_commission_transactions
+layer: silver
+summary: אירועי עמלה עם סכום לא חיובי (טעות סימן במקור). לא מתקנים אותם אוטומטית, כי לא מהפכים סימן בנתונים
+  פיננסיים בלי אישור.
+grain: שורה אחת לכל אירוע עמלה שנדחה.
+columns:
+- name: transaction_id
+  type: string
+  nullable: true
+  description: מזהה אירוע העמלה.
+- name: policy_id
+  type: string
+  nullable: true
+  description: מזהה הפוליסה.
+- name: agent_id
+  type: string
+  nullable: true
+  description: מזהה עסקי של הסוכן, המפתח שמחבר כמעט כל טבלה בפרויקט.
+- name: product_id
+  type: string
+  nullable: true
+  description: מזהה מוצר הביטוח.
+- name: transaction_type
+  type: string
+  nullable: true
+  description: 'סוג העסקה: עסקה חדשה, חידוש או override.'
+- name: transaction_date
+  type: date
+  nullable: true
+  description: תאריך אירוע העמלה.
+- name: premium_amount
+  type: double
+  nullable: true
+  description: סכום הפרמיה שעליה חושבה העמלה.
+- name: commission_rate
+  type: double
+  nullable: true
+  description: שיעור העמלה שהוחל.
+- name: commission_amount
+  type: double
+  nullable: true
+  description: סכום העמלה בדולר. חיובי תמיד, ואם לא, זו טעות מקור והשורה בהסגר.
+- name: pay_period
+  type: string
+  nullable: true
+  description: תקופת התשלום, חודש בפורמט YYYY-MM.
+- name: landed_month
+  type: string
+  nullable: true
+  description: החודש שבו השורה הגיעה בפועל, לפי תיקיית הנחיתה.
+keys:
+  primary:
+  - transaction_id
+writer:
+  path: src/commissions_pipeline/transformations/fact_commission_transactions.py
+  symbol: run
+readers: []
+dq_rules: []
+lineage:
+  upstream:
+  - bronze.commission_transactions
+  downstream: []
+lessons: []
