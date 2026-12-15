@@ -1,0 +1,17 @@
+id: prd
+en: PRD (product requirements document)
+he: מסמך דרישות מוצר
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- product requirements document
+short: 'מסמך שמגדיר מה בונים ולמה: בעיה, משתמשים, מדדי הצלחה ותכולה. הוא לא מתאר איך בונים.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

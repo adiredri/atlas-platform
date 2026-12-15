@@ -1,0 +1,16 @@
+id: data-dictionary
+en: data dictionary
+he: מילון נתונים
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: רשימה של טבלאות ושדות עם משמעות, יחידות, ערכים אפשריים ובעלים. מונע ויכוחים על מה כל עמודה אומרת.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

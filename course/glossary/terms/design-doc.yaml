@@ -1,0 +1,18 @@
+id: design-doc
+en: design doc
+he: מסמך תכנון
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases:
+- technical design document
+- TDD
+short: 'מסמך שמתאר איך בונים: חלופות, החלטה, סיכונים ותוכנית בדיקה. נכתב לפני הקוד ונסקר בפגישה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

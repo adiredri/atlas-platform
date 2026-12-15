@@ -1,0 +1,38 @@
+lesson: m42-l3
+questions:
+- id: q1
+  q: מה ההבדל המרכזי בין מסמך תכנון ל-ADR?
+  options:
+  - text: אין הבדל.
+    correct: false
+    explain: הם שונים באורך, בעיתוי ובמטרה.
+  - text: מסמך תכנון בוחן חלופות לפני בנייה, ADR רושם החלטה אחת ומה שנדחה.
+    correct: true
+    explain: נכון. התכנון מבקש משוב, וה-ADR נשמר כרישום.
+  - text: ADR נכתב רק לקוד חדש.
+    correct: false
+    explain: ADR נכתב לכל החלטה משמעותית, לא רק לקוד.
+- id: q2
+  q: מה עושים כשהחלטה שנרשמה ב-ADR השתנתה?
+  options:
+  - text: מוחקים את ה-ADR הישן.
+    correct: false
+    explain: מחיקה מעלימה את ההיסטוריה ואת הסיבות.
+  - text: עורכים אותו בשקט.
+    correct: false
+    explain: עריכה שקטה מטעה את מי שקרא קודם.
+  - text: כותבים ADR חדש שמחליף, ומסמנים את הישן כמוחלף.
+    correct: true
+    explain: נכון. נשמרת ההיסטוריה והסיבה לשינוי.
+- id: q3
+  q: מה הסימן לכך שמסמך תכנון חלש?
+  options:
+  - text: הוא מציג חלופה אחת בלבד.
+    correct: true
+    explain: נכון. בלי חלופות אין בחירה אלא הצדקה למה שכבר הוחלט.
+  - text: הוא קצר.
+    correct: false
+    explain: קצר זה בסדר, אם הוא מכיל חלופות.
+  - text: הוא כולל דיאגרמה.
+    correct: false
+    explain: דיאגרמה עוזרת ולא פוגעת.

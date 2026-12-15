@@ -1,0 +1,16 @@
+id: runbook
+en: runbook
+he: ספר הפעלה
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: מדריך צעד אחר צעד לטיפול בתקלה או במשימה חוזרת. כתוב כך שמי שעומד בתורנות בלילה יוכל לבצע אותו.
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub

@@ -1,0 +1,20 @@
+id: m42
+order: 122
+stage: career
+coverage: theory
+title_he: מסמכים, אפיונים ותבניות
+title_en: Documents, specs and templates
+summary: איזה מסמך כותבים בכל שלב, איך כותבים אפיון למוצר דאטה בשתים עשרה כותרות, מסמך תכנון ו-ADR, runbook ותחקיר, ודוח סטטוס שמנהל קורא בדקה. עם תבניות להורדה וביטויים באנגלית.
+lessons:
+- m42-l1
+- m42-l2
+- m42-l3
+- m42-l4
+- m42-l5
+roles:
+  analyst: 2
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 3

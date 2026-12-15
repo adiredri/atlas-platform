@@ -1,0 +1,16 @@
+id: postmortem
+en: postmortem
+he: תחקיר אירוע
+kind: term
+domains:
+- business
+tier: 1
+icon: null
+aliases: []
+short: 'מסמך שמסכם תקלה: ציר זמן, סיבות, מה עבד ומה לא, ופעולות מתקנות עם בעלים. כתוב בלי האשמה.'
+long: null
+lessons: []
+see: []
+in_project: false
+used_by_site: false
+status: stub
