@@ -9,7 +9,7 @@ All notable changes to the platform are listed here. Format: [Keep a Changelog](
 
 ### Changed
 - The repository holds the platform only. The Data Atlas learning site (`site/`, `course/`, `backend/`, `tools/course_ci/`, ADRs 0015-0021) moved to [data-atlas](https://github.com/adiredri/data-atlas) with its history (ADR 0022 there). CI and the Databricks CD no longer need `paths-ignore`, and the bundle no longer needs `sync.exclude`.
-- Renamed to `data-atlas-platform` (GitHub redirects the old name `insurance-agent-commissions`); links in the setup guide updated.
+- Renamed to `atlas-platform` (GitHub redirects the old name `insurance-agent-commissions`); links in the setup guide updated. Dependabot watches GitHub Actions only (the Python pins follow the Databricks runtime).
 
 ### Fixed
 ### Removed

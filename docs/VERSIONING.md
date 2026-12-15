@@ -4,7 +4,7 @@
 
 | Repository | Deploys to | Version lives in | Changelog |
 |---|---|---|---|
-| `data-atlas-platform` (this one) | Databricks (bundle, GitHub Actions CD) | `pyproject.toml` | `CHANGELOG.md` |
+| `atlas-platform` (this one) | Databricks (bundle, GitHub Actions CD) | `pyproject.toml` | `CHANGELOG.md` |
 | [`data-atlas`](https://github.com/adiredri/data-atlas) | Vercel (site) and Supabase | `site/package.json`, `course/VERSION` | its own `CHANGELOG.md` |
 
 They are versioned **independently**. The site pins a commit of this repository in its `platform.lock`; lessons, the project hub and the coverage gate read the code at that commit. This repository needs no knowledge of the site.

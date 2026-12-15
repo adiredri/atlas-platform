@@ -20,9 +20,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/adiredri/data-atlas-platform"
+Homepage = "https://github.com/adiredri/atlas-platform"
 Learning-site = "https://github.com/adiredri/data-atlas"
-Changelog = "https://github.com/adiredri/data-atlas-platform/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/adiredri/atlas-platform/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 local = [

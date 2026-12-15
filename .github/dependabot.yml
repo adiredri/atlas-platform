@@ -1,12 +1,7 @@
+# GitHub Actions only: the Python pins (pyspark, delta-spark, numpy/pandas) follow the Databricks runtime on purpose (ADR 0011).
 # Monthly and grouped on purpose: every update PR runs CI (free minutes) and a merge deploys the bundle.
 version: 2
 updates:
-  - package-ecosystem: pip
-    directory: /
-    schedule: { interval: monthly }
-    open-pull-requests-limit: 2
-    groups: { all: { patterns: ["*"] } }
-    labels: [no-changelog]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
