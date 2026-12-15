@@ -1,0 +1,124 @@
+title_he: הגיית מונחים מקצועיים
+intro_he: מונחים שנהוג לטעות בהם. ההגייה בכתב עברי היא קירוב בלבד. אפשר להשמיע כל מילה בדפדפן, אם הוא תומך בהקראה.
+items:
+- id: data
+  word: data
+  say_he: דֵיטָה או דָטָה (שניהם מקובלים)
+  note: בארצות הברית בדרך כלל דֵיטָה, בבריטניה לעיתים דָטָה.
+  term: data-engineering
+- id: schema
+  word: schema
+  say_he: סְקִימָה
+  note: ה-ch נשמע כמו k, לא כמו ש.
+  term: schema
+- id: cache
+  word: cache
+  say_he: קֶאש
+  note: נשמע כמו cash. לא קאשה.
+- id: queue
+  word: queue
+  say_he: קְיוּ
+  note: האותיות שאחרי q לא נשמעות.
+- id: azure
+  word: Azure
+  say_he: אָז'וּר (או אֵי-זֶ'ר בבריטניה)
+  note: הצליל ז' כמו ב-vision.
+  term: microsoft-azure
+- id: sql
+  word: SQL
+  say_he: אֶס קְיוּ אֶל, או סִיקוּאֶל
+  note: שתי ההגיות מקובלות. סִיקוּאֶל נפוץ בשיחה.
+  term: sql
+- id: pipeline
+  word: pipeline
+  say_he: פַּיְיפְּלַיין
+  note: הדגש על המילה הראשונה.
+  term: pipeline
+- id: idempotent
+  word: idempotent
+  say_he: אִידֶמְפּוֹטֶנְט
+  note: הדגש על ההברה השנייה.
+  term: idempotency
+- id: deploy
+  word: deploy
+  say_he: דִיפְּלוֹי
+  note: הדגש על ההברה השנייה.
+- id: repository
+  word: repository
+  say_he: רִיפּוֹזִיטוֹרִי
+  note: 'אפשר לקצר ל-repo: רִיפּוֹ.'
+- id: kubernetes
+  word: Kubernetes
+  say_he: קוּבֶּרְנֶטִיס
+  note: 'מקובל גם לקצר ל-k8s: קֵיְיטְס.'
+  term: kubernetes
+- id: parquet
+  word: Parquet
+  say_he: פַּרְקֵיי
+  note: ה-t האחרונה לא נשמעת.
+  term: apache-parquet
+- id: delta
+  word: Delta
+  say_he: דֶלְטָה
+  note: הדגש על ההברה הראשונה.
+  term: delta-lake
+- id: databricks
+  word: Databricks
+  say_he: דֵיטָה-בְּרִיקְס
+  note: 'שני חלקים: data ו-bricks.'
+  term: databricks
+- id: latency
+  word: latency
+  say_he: לֵיְיטֶנְסִי
+  note: הדגש על ההברה הראשונה.
+  term: latency
+- id: throughput
+  word: throughput
+  say_he: ת'רוּפּוּט
+  note: ה-th מתחילה בלשון בין השיניים.
+  term: throughput
+- id: metadata
+  word: metadata
+  say_he: מֶטָה-דֵיטָה
+  note: הדגש על ההברה הראשונה.
+- id: sensitive
+  word: sensitive
+  say_he: סֶנְסִיטִיב
+  note: הדגש על ההברה הראשונה.
+- id: stakeholder
+  word: stakeholder
+  say_he: סְטֵיְיקְהוֹלְדֶר
+  note: 'שתי מילים מחוברות: stake ו-holder.'
+  term: stakeholder
+- id: roadmap
+  word: roadmap
+  say_he: רוֹדְמַפּ
+  note: הדגש על ההברה הראשונה.
+  term: roadmap
+- id: compliance
+  word: compliance
+  say_he: קוֹמְפְּלַיְיאֶנְס
+  note: הדגש על ההברה השנייה.
+- id: schedule
+  word: schedule
+  say_he: סְקֶג'וּל (ארה"ב) או שֶׁדְיוּל (בריטניה)
+  note: שתי הגיות נכונות, בחרו אחת והתמידו.
+- id: analytics
+  word: analytics
+  say_he: אָנָלִיטִיקְס
+  note: הדגש על ההברה השלישית.
+  term: data-analytics
+- id: cloud
+  word: cloud
+  say_he: קְלָאוּד
+  note: תנועה אחת, ללא הברה מיותרת.
+  term: cloud-computing
+- id: code-review
+  word: code review
+  say_he: קוֹד רִיוְויוּ
+  note: הדגש על המילה השנייה.
+- id: quarantine
+  word: quarantine
+  say_he: קְווֹרַנְטִין
+  note: ה-qu נשמע כמו kw.
+  term: quarantine

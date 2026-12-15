@@ -1,0 +1,63 @@
+title_he: 'חברים מטעים: עברית ואנגלית'
+intro_he: 'מילים באנגלית שנדמה שאנחנו מכירים, ופירושן שונה. בכל שורה: הטעות הנפוצה, המילה והמשמעות הנכונה.'
+items:
+- id: actually
+  trap: אקטואלי
+  en: actually
+  meaning: בפועל, למעשה
+  example: Actually, the report was ready at eight.
+- id: eventually
+  trap: אולי
+  en: eventually
+  meaning: בסופו של דבר
+  example: Eventually, we moved to incremental loads.
+- id: sensible
+  trap: רגיש
+  en: sensible
+  meaning: הגיוני, סביר
+  example: Quarantine is a sensible default.
+- id: sensitive
+  trap: הגיוני
+  en: sensitive
+  meaning: רגיש (למשל מידע רגיש)
+  example: Salary is sensitive data.
+- id: sympathetic
+  trap: סימפטי
+  en: sympathetic
+  meaning: מזדהה, אוהד
+  example: The manager was sympathetic to our request.
+- id: library
+  trap: ספרייה של ספרים בלבד
+  en: library
+  meaning: ספרייה, גם של קוד
+  example: We use a library for data quality checks.
+- id: fabric
+  trap: פבריקה
+  en: fabric
+  meaning: בד, וגם שם של מוצר
+  example: Microsoft Fabric is a data platform.
+- id: control
+  trap: לשלוט בלבד
+  en: control
+  meaning: בקרה, בדיקה (גם שליטה)
+  example: The control checks that every payment has a policy.
+- id: conservative
+  trap: קונסרבטיבי
+  en: conservative
+  meaning: שמרני
+  example: We take a conservative approach to schema changes.
+- id: deliver
+  trap: לספק פרטי מידע
+  en: deliver
+  meaning: לספק, למסור
+  example: The source delivers a file every day at 19:30.
+- id: assist
+  trap: להשתתף
+  en: assist
+  meaning: לסייע
+  example: Can you assist me with the access request?
+- id: agenda
+  trap: אג'נדה אישית
+  en: agenda
+  meaning: סדר יום של פגישה
+  example: Let me share the agenda before we start.
