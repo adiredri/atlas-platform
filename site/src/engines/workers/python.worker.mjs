@@ -69,7 +69,6 @@ serve({
     if (py) return { engine: 'python', version: py.version };
     const base = indexURL ?? `${workerBase()}pyodide/`;
     progress({ phase: 'download', label: 'Pyodide' });
-    // eslint-disable-next-line no-undef
     importScripts(`${base}pyodide.js`);
     progress({ phase: 'init', label: 'Pyodide' });
     // eslint-disable-next-line no-undef

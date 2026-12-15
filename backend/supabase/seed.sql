@@ -1,0 +1,1 @@
+-- Local/CI only. Production invite codes are created with the admin-invites function, never committed.
