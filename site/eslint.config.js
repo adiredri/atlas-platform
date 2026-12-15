@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 import logicalOnly from './eslint-rules/logical-only.js';
 
 export default tseslint.config(
-  { ignores: ['public', 'dist', 'node_modules', 'src/engines/node_modules', '**/.dist', 'test-results', 'playwright-report', 'tests/__screenshots__'] },
+  { ignores: ['public', 'dist', '.cache', 'node_modules', 'src/engines/node_modules', '**/.dist', 'test-results', 'playwright-report', 'tests/__screenshots__'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
