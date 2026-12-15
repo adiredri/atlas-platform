@@ -1,0 +1,38 @@
+lesson: m10-l1
+questions:
+- id: q1
+  q: איפה מצהירים על כך שעמודה היא מידע אישי?
+  options:
+  - text: ברשימה ידנית בכל תצוגה.
+    correct: false
+    explain: רשימה ידנית נשכחת. זה בדיוק מה שהחוזה בא למנוע.
+  - text: בשם העמודה בלבד.
+    correct: false
+    explain: שם לא מבטיח כלום, ואי אפשר לבדוק אותו אוטומטית.
+  - text: בחוזה הנתונים, עם סוג לכל עמודה.
+    correct: true
+    explain: נכון. זה מקור אמת יחיד, ומשם נגזרות המסכות והתגיות.
+- id: q2
+  q: למה agent_name ב-Gold דורש טיפול מיוחד?
+  options:
+  - text: כי הוא ארוך מדי.
+    correct: false
+    explain: האורך לא משנה.
+  - text: כי הוא נבנה משם פרטי ושם משפחה בחישוב, ולכן לא מופיע באף חוזה.
+    correct: true
+    explain: נכון. לכן הוא נרשם ב-DERIVED_PII.
+  - text: כי Gold לא תומך בעמודות מסוכות.
+    correct: false
+    explain: Gold תומך. הבעיה היא שיש לזכור להצהיר על העמודה.
+- id: q3
+  q: מה בודקת test_every_contract_pii_column_is_masked?
+  options:
+  - text: שאין מידע אישי ב-Bronze.
+    correct: false
+    explain: ב-Bronze יש מידע אישי גולמי, וזה פער ידוע בשיעור על מחיקה.
+  - text: שמפת המידע האישי של Silver זהה למה שהחוזים מצהירים.
+    correct: true
+    explain: נכון. היא תופסת סטייה אם הגזירה האוטומטית תוחלף ברשימה ידנית.
+  - text: שהמסכה אי אפשר לעקוף.
+    correct: false
+    explain: היא בודקת תאימות בין החוזה למפה, לא עקיפות.

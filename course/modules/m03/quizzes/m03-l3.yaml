@@ -1,0 +1,38 @@
+lesson: m03-l3
+questions:
+- id: q1
+  q: איזו עמודה מתאימה ביותר לחלוקה (partitioning)?
+  options:
+  - text: 'חודש תשלום (pay_period): מעט ערכים, ושאילתות מסננות לפיו כמעט תמיד.'
+    correct: true
+    explain: נכון. כמה תיקיות גדולות הן הרבה יותר יעילות ממיליוני תיקיות קטנות.
+  - text: מזהה תשלום (payment_id), כי הוא ייחודי.
+    correct: false
+    explain: 'ייחודיות היא בדיוק הבעיה: תיקייה וקובץ לכל שורה.'
+  - text: שם הסוכן, כי הוא קל לקריאה.
+    correct: false
+    explain: שם סוכן מכיל הרבה ערכים ואינו עמודת סינון קבועה, ולכן אינו מתאים.
+- id: q2
+  q: מה Liquid Clustering מחליף?
+  options:
+  - text: גם partitioning וגם ZORDER, ואי אפשר לשלב אותו איתם.
+    correct: true
+    explain: נכון. הוא נועד להחליף את שניהם, והמפתחות ניתנים לשינוי בלי שכתוב של כל הנתונים.
+  - text: את יומן הטרנזקציות של Delta.
+    correct: false
+    explain: היומן נשאר. clustering הוא עניין של פריסת הקבצים.
+  - text: רק את הפקודה VACUUM.
+    correct: false
+    explain: VACUUM נשאר נחוץ למחיקת קבצים ישנים.
+- id: q3
+  q: מה עושה OPTIMIZE?
+  options:
+  - text: מוסיף אינדקס על כל עמודה.
+    correct: false
+    explain: OPTIMIZE לא יוצר אינדקסים. הוא מאחד קבצים ומארגן אותם.
+  - text: מוחק קבצים ישנים אחרי 7 ימים.
+    correct: false
+    explain: זה VACUUM. OPTIMIZE יוצר קבצים חדשים והישנים נשארים עד VACUUM.
+  - text: מאחד קבצים קטנים לקבצים גדולים, כדי לפתור את בעיית הקבצים הקטנים.
+    correct: true
+    explain: נכון. כך הקריאה מהירה יותר והמטא-דאטה קטנה.

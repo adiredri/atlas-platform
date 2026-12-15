@@ -1,0 +1,38 @@
+lesson: m04-l2
+questions:
+- id: q1
+  q: איזו מהשורות מפעילה חישוב בפועל ב-Spark?
+  options:
+  - text: df.filter("x > 1")
+    correct: false
+    explain: filter היא טרנספורמציה. היא רק מוסיפה שלב לתוכנית.
+  - text: df.withColumn("y", F.lit(1))
+    correct: false
+    explain: withColumn היא טרנספורמציה ולא מריצה כלום.
+  - text: df.count()
+    correct: true
+    explain: נכון. count היא פעולה, והיא מפעילה את כל התוכנית.
+- id: q2
+  q: קוראים count פעמיים על אותו DataFrame, בלי cache. מה קורה?
+  options:
+  - text: הפעם השנייה נכשלת.
+    correct: false
+    explain: היא לא נכשלת. היא פשוט מחשבת הכול שוב.
+  - text: התוכנית כולה, כולל קריאת הקבצים, מחושבת פעמיים.
+    correct: true
+    explain: נכון. כל פעולה מריצה את התוכנית שלה מחדש, ולכן שלמות הנתונים נשארת אבל העלות כפולה.
+  - text: התוצאה נשמרת אוטומטית מהפעם הראשונה.
+    correct: false
+    explain: Spark לא שומר תוצאות ביניים בלי cache מפורש.
+- id: q3
+  q: מה Catalyst עושה לפני שהתוכנית רצה?
+  options:
+  - text: מריץ את הקוד על כל מחשב באשכול בנפרד.
+    correct: false
+    explain: זה תפקיד ה-executors. Catalyst עוסק בתכנון.
+  - text: בודק את תקינות הנתונים מול חוזה.
+    correct: false
+    explain: בדיקות נתונים הן עניין של שכבת ה-DQ. Catalyst מייעל תוכנית.
+  - text: משכתב אותה לתוכנית יעילה יותר, למשל דוחף סינונים קרוב למקור וחותך עמודות מיותרות.
+    correct: true
+    explain: נכון. זה קורה אוטומטית על התוכנית של הטרנספורמציות.

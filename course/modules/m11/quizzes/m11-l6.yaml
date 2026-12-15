@@ -1,0 +1,38 @@
+lesson: m11-l6
+questions:
+- id: q1
+  q: מה גרם לכשל של numpy ו-pandas בפריסה הראשונה?
+  options:
+  - text: הקוד כלל שגיאת תחביר.
+    correct: false
+    explain: השגיאה הייתה תאימות בינארית ולא תחביר.
+  - text: גבול תחתון ב-wheel גרם ל-pip לשדרג את numpy לבד, וה-pandas של הסביבה לא הסתדר עם הגרסה החדשה.
+    correct: true
+    explain: נכון. הם הותקנו כזוג מקומפל בסביבה.
+  - text: pandas לא היה מותקן בסביבה.
+    correct: false
+    explain: הוא היה מותקן, ובדיוק זה היה חלק מהבעיה.
+- id: q2
+  q: למה ה-CI לא תפס את הבעיה?
+  options:
+  - text: כי ב-CI pip מתקין את numpy ואת pandas יחד כזוג תואם.
+    correct: true
+    explain: נכון. הסביבה המקומית אינה מחקה את הסביבה המותקנת מראש.
+  - text: כי אין ב-CI בדיקות.
+    correct: false
+    explain: יש בדיקות רבות, והן עברו.
+  - text: כי CI לא תומך ב-numpy.
+    correct: false
+    explain: CI תומך ב-numpy, והבעיה הייתה שהסביבה המקומית שונה מזו שבענן.
+- id: q3
+  q: למה הסרת הגבולות לבדה לא תיקנה את הבעיה?
+  options:
+  - text: כי Databricks דורשת גבולות.
+    correct: false
+    explain: היא לא דורשת, ובסוף הוסרו.
+  - text: כי serverless שומרת במטמון את הסביבה לפי רשימת התלויות, וה-wheel עדיין נשא את אותה גרסה.
+    correct: true
+    explain: נכון. לכן נוסף dynamic_version.
+  - text: כי numpy לא ניתן להסרה.
+    correct: false
+    explain: הבעיה הייתה מטמון ולא אפשרות להסיר.

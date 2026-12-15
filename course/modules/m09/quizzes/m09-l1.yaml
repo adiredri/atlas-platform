@@ -1,0 +1,38 @@
+lesson: m09-l1
+questions:
+- id: q1
+  q: איזה סוג טבלה ב-Lakeflow מתאים לקליטה של קבצים שמתווספים כל יום?
+  options:
+  - text: streaming table, כי היא מעבדת מצטבר רק את מה שחדש.
+    correct: true
+    explain: נכון. היא מתאימה למקורות שרק גדלים, כמו קבצים שנקלטים עם Auto Loader.
+  - text: materialized view, כי הוא תמיד מהיר.
+    correct: false
+    explain: תצוגה ממומשת היא תוצאת שאילתה, ולא מנהלת checkpoint של קבצים.
+  - text: temporary view, כי היא נשמרת לצמיתות.
+    correct: false
+    explain: תצוגה זמנית אינה נשמרת.
+- id: q2
+  q: מה Lakeflow מחליט בעצמו, ואתם לא צריכים לכתוב?
+  options:
+  - text: את הלוגיקה העסקית של חישוב העמלות.
+    correct: false
+    explain: הלוגיקה העסקית נשארת אצלכם, ובפרויקט היא משותפת עם ה-Job.
+  - text: סדר הרצה לפי תלויות בין טבלאות, checkpoints וניסיונות חוזרים.
+    correct: true
+    explain: נכון. זו האינסטלציה שהצהרתי מעביר לפלטפורמה.
+  - text: את החוזים והסכימות של המקורות.
+    correct: false
+    explain: החוזים נקבעים על ידי הצוות.
+- id: q3
+  q: למה commissions_ldp.py מייבא פונקציות מהחבילה ולא מעתיק אותן?
+  options:
+  - text: כי Lakeflow לא מאפשר לכתוב פונקציות.
+    correct: false
+    explain: מאפשר. זו החלטה עיצובית.
+  - text: כדי שהלוגיקה העסקית תהיה פעם אחת, ושני המימושים לא יתרחקו זה מזה.
+    correct: true
+    explain: 'נכון. זו ההחלטה ב-ADR 0009: משתפים לוגיקה ומצהירים רק על האינסטלציה.'
+  - text: כי זה מהיר יותר בריצה.
+    correct: false
+    explain: אין השפעה מהותית על מהירות.

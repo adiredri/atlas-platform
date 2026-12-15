@@ -1,0 +1,38 @@
+lesson: m04-l3
+questions:
+- id: q1
+  q: למה shuffle יקר?
+  options:
+  - text: כי הנתונים נכתבים לדיסק, נשלחים ברשת בין ה-executors ושלבים צריכים להסתנכרן.
+    correct: true
+    explain: נכון. זו שלוש עלויות שונות שמצטברות.
+  - text: כי הוא מריץ את התוכנית פעמיים.
+    correct: false
+    explain: הוא לא מריץ פעמיים. הוא מזיז נתונים.
+  - text: כי הוא מוחק את הנתונים הישנים.
+    correct: false
+    explain: הוא לא מוחק. הוא מארגן מחדש.
+- id: q2
+  q: מתי broadcast join מתאים?
+  options:
+  - text: כשהטבלאות בגודל דומה ושתיהן גדולות.
+    correct: false
+    explain: במצב כזה broadcast של אחת מהן יחרוג מהזיכרון.
+  - text: תמיד, כי זה מהיר יותר.
+    correct: false
+    explain: לא תמיד. טבלה שגדלה מדי מפילה את הפעולה.
+  - text: כשאחת הטבלאות קטנה באמת ונכנסת לזיכרון של כל executor.
+    correct: true
+    explain: נכון. הקטנה נשלחת לכולם והגדולה לא זזה, וכך נחסך shuffle שלה.
+- id: q3
+  q: איזו מהפעולות הבאות לא גורמת ל-shuffle?
+  options:
+  - text: full_outer join בין שתי טבלאות.
+    correct: false
+    explain: join מחייב shuffle, אלא אם אחת מהטבלאות מועברת ב-broadcast.
+  - text: groupBy לפי agent_id.
+    correct: false
+    explain: groupBy מחייב ששורות של אותו מפתח ייפגשו, ולכן יש shuffle.
+  - text: filter על עמודה.
+    correct: true
+    explain: נכון. סינון פועל על כל חלק בנפרד, בלי צורך בתנועה בין executors.

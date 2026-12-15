@@ -1,0 +1,38 @@
+lesson: m08-l3
+questions:
+- id: q1
+  q: איזה run_if הוגדר ל-silver_transform, ולמה?
+  options:
+  - text: ALL_DONE, כדי שתרוץ גם כשתלות נכשלה.
+    correct: false
+    explain: ALL_DONE רץ גם אחרי כישלון. Silver לא אמורה לרוץ אם קליטה נכשלה, ולכן NONE_FAILED.
+  - text: ALL_SUCCESS, כי כל התלויות חייבות להצליח.
+    correct: false
+    explain: זו ברירת המחדל, והיא דווקא הבעיה כשענף דולג.
+  - text: NONE_FAILED, כדי שתרוץ גם כשענף ה-CRM דולג.
+    correct: true
+    explain: נכון. ברירת המחדל ALL_SUCCESS הייתה מדלגת על Silver כשאחת התלויות לא רצה.
+- id: q2
+  q: למה pipeline_health מוגדרת עם ALL_DONE?
+  options:
+  - text: כדי שדוח הבריאות ירוץ גם כשמשימה נכשלה, כי דווקא אז הוא נחוץ.
+    correct: true
+    explain: נכון. דוח שרץ רק בהצלחה לא יראה את הבעיות.
+  - text: כדי לחסוך עלות.
+    correct: false
+    explain: אין קשר לעלות. זו החלטה לגבי נראות.
+  - text: כדי שהיא תרוץ ראשונה בצינור.
+    correct: false
+    explain: ALL_DONE לא קובע סדר. הוא קובע מתי המשימה רצה לפי מצב התלויות.
+- id: q3
+  q: מה היתרון של fan-out בקליטות?
+  options:
+  - text: הוא מבטיח שכל קליטה תצליח.
+    correct: false
+    explain: מקביליות לא מבטיחה הצלחה. לכל קליטה יש ניסיונות חוזרים משלה.
+  - text: הוא מפחית את כמות הנתונים.
+    correct: false
+    explain: הנתונים זהים. רק זמן הריצה משתנה.
+  - text: הקליטות לא תלויות זו בזו ולכן רצות במקביל, וזמן הצינור קצר יותר.
+    correct: true
+    explain: נכון. רק Silver מחכה לכולן.

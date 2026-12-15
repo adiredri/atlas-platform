@@ -1,0 +1,38 @@
+lesson: m03-l5
+questions:
+- id: q1
+  q: איך נראה שם מלא של טבלה ב-Unity Catalog?
+  options:
+  - text: schema/table, עם לוכסן.
+    correct: false
+    explain: לוכסן הוא נתיב בקבצים, לא שם טבלה.
+  - text: catalog.schema.table, שלושה חלקים מופרדים בנקודות.
+    correct: true
+    explain: נכון. זה מרחב השמות של שלוש רמות.
+  - text: table בלבד, והקטלוג נקבע מהמשתמש.
+    correct: false
+    explain: אפשר להשמיט חלקים כשיש ברירת מחדל, אבל השם המלא כולל את שלושת החלקים.
+- id: q2
+  q: למה בפרויקט יש סכימה נפרדת לכל שכבה?
+  options:
+  - text: כי Delta לא תומך בטבלאות בשכבות שונות באותו קטלוג.
+    correct: false
+    explain: אין הגבלה כזו. ההפרדה לסכימות היא החלטה של הפרויקט.
+  - text: כדי לתת הרשאות לפי שכבה, למשל לאנליסטים רק ל-serving או ל-gold.
+    correct: true
+    explain: נכון. Bronze מכילה נתונים גולמיים ופרטיים, ולכן הפרדה לסכימה מאפשרת לאכוף גישה בנפרד.
+  - text: כי Unity Catalog לא מאפשר יותר מטבלה אחת בסכימה.
+    correct: false
+    explain: סכימה יכולה להכיל טבלאות רבות. ההפרדה היא עיצובית.
+- id: q3
+  q: מה table_ref עושה לשם כמו _quarantine/dim_policy כשהבסיס הוא סכימה של Unity Catalog?
+  options:
+  - text: משאירה אותו כמו שהוא.
+    correct: false
+    explain: זה יגרום לשגיאה, כי לוכסן אינו תו חוקי בשם טבלה.
+  - text: מיישרת אותו ל-quarantine_dim_policy, כי בסכימה אין תיקיות.
+    correct: true
+    explain: נכון. שם טבלה ב-Unity Catalog לא יכול להכיל לוכסנים.
+  - text: זורקת שגיאה.
+    correct: false
+    explain: הפונקציה מתאימה את השם ולא נכשלת.

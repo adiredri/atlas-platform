@@ -1,0 +1,14 @@
+id: operations-dashboard
+en: "operations dashboard"
+he: "דף תפעול"
+kind: term
+domains:
+- serving-bi
+- quality
+tier: 2
+icon: null
+aliases: []
+short: "דף שמראה מה מצב הצינור עצמו, לא מה מצב העסק: האם המקורות נמסרו, האם הנתונים טריים, ומה נכשל. מיועד לתורן ולאנליסטים."
+lessons: []
+see: []
+status: stub

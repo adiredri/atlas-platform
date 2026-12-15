@@ -1,0 +1,38 @@
+lesson: m04-l1
+questions:
+- id: q1
+  q: מה קורה כשמריצים collect על DataFrame עם 50 מיליון שורות?
+  options:
+  - text: Spark מחלק את התוצאה אוטומטית בין ה-executors.
+    correct: false
+    explain: collect מחזיר את התוצאה לתהליך אחד. אין חלוקה.
+  - text: כל executor מקבל עותק של כל השורות.
+    correct: false
+    explain: ההפך. collect מעביר נתונים מה-executors אל ה-driver.
+  - text: כל השורות מועברות לזיכרון של ה-driver, ועלולות להפיל אותו.
+    correct: true
+    explain: נכון. ה-driver הוא תהליך יחיד עם זיכרון מוגבל, ו-collect מביא אליו את כל התוצאה.
+- id: q2
+  q: למה בדיקות מקומיות לא חושפות בעיית collect?
+  options:
+  - text: כי במצב local ה-driver וה-executors הם אותו תהליך, והנתונים קטנים.
+    correct: true
+    explain: נכון. בלי הפרדה אמיתית ובנפח קטן, אין סימנים לבעיה.
+  - text: כי collect לא נתמך בסביבה מקומית.
+    correct: false
+    explain: הוא נתמך. פשוט אין בו בעיה עם נתונים קטנים.
+  - text: כי בדיקות לא מריצות פעולות.
+    correct: false
+    explain: בדיקות מריצות פעולות כרגיל. הבעיה היא היקף ופיזור, לא היעדר פעולות.
+- id: q3
+  q: באיזה מקרה collect הוא בחירה סבירה?
+  options:
+  - text: כשרוצים לעבד כל שורה בלולאת Python.
+    correct: false
+    explain: זה בדיוק מה שמונע הרצה מבוזרת. עדיף פונקציית Spark.
+  - text: כשהתוצאה קטנה וידועה מראש, למשל ערך מצטבר יחיד כמו התקופה האחרונה.
+    correct: true
+    explain: נכון. ב-agent_leaderboard משתמשים כך ב-collect לערך אחד.
+  - text: תמיד, כי זה הדרך הפשוטה ביותר לקרוא נתונים.
+    correct: false
+    explain: פשוט לא תמיד נכון. הוא בטוח רק כשהגודל לא תלוי בנתונים.

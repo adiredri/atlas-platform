@@ -1,0 +1,38 @@
+lesson: m12-l4
+questions:
+- id: q1
+  q: למה צריך לתייג Jobs?
+  options:
+  - text: כדי שה-Job ירוץ מהר יותר.
+    correct: false
+    explain: תג לא משפיע על ביצועים.
+  - text: כדי לשייך עלות ל-Job מסוים, כי בטבלת הצריכה אפשר לסנן לפי התג.
+    correct: true
+    explain: נכון. בלי תיוג, העלות היא סכום כולל בלבד.
+  - text: כי Databricks מחייבת תיוג.
+    correct: false
+    explain: היא לא מחייבת, אבל בלעדיו אין שיוך.
+- id: q2
+  q: למה מצרפים את הצריכה למחירון בחלון זמן?
+  options:
+  - text: כדי לחשב עלות בשקלים.
+    correct: false
+    explain: מטבע לא קשור לחלון הזמן.
+  - text: כי מחיר משתנה לאורך הזמן, וצריך את המחיר שהיה בתוקף ברגע השימוש.
+    correct: true
+    explain: נכון. אחרת מקבלים עלות מנופחת.
+  - text: כי הטבלה גדולה מדי להצטרפות רגילה.
+    correct: false
+    explain: הסיבה היא נכונות ולא גודל.
+- id: q3
+  q: איזה מדד עלות עדיף להציג להנהלה?
+  options:
+  - text: מספר ה-Jobs.
+    correct: false
+    explain: מספר Jobs לא מראה עלות.
+  - text: כלכלת יחידה, למשל עלות ל-1,000 שורות או לתשלום שהופק.
+    correct: true
+    explain: נכון. היא מראה יעילות ולא רק גודל.
+  - text: סך חשבון הענן.
+    correct: false
+    explain: הוא עולה גם בגלל צמיחה, ולכן לא מראה יעילות.

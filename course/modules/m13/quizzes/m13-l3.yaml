@@ -1,0 +1,38 @@
+lesson: m13-l3
+questions:
+- id: q1
+  q: איפה מוגדרת עמלה נטו בפרויקט?
+  options:
+  - text: בכל דוח בנפרד.
+    correct: false
+    explain: זה בדיוק מה שיוצר שני מספרים שונים.
+  - text: רק בתצוגת ההגשה.
+    correct: false
+    explain: התצוגה מציגה את העמודה, וההגדרה נמצאת ב-Gold.
+  - text: בטבלת Gold agent_commission_summary, והדוחות מסכמים אותה.
+    correct: true
+    explain: נכון. כך יש הגדרה אחת לכל הצרכנים.
+- id: q2
+  q: למה דוחות ה-SQL קוראים מ-commissions_serving ולא מ-Gold הפיזי?
+  options:
+  - text: כי Gold הפיזי איטי.
+    correct: false
+    explain: ההחלטה היא על אבטחה ולא על מהירות.
+  - text: כי תצוגות תמיד מהירות יותר.
+    correct: false
+    explain: תצוגה היא שאילתה על הטבלה.
+  - text: כדי שהמסכות וסינון השורות יחולו גם על הדוח.
+    correct: true
+    explain: נכון. קריאה ישירה מהשכבה הפיזית עוקפת את ההגנות.
+- id: q3
+  q: מה היתרון בשכבה סמנטית ייעודית?
+  options:
+  - text: היא מחליפה את הצורך בטבלאות Gold.
+    correct: false
+    explain: היא נשענת על טבלאות ולא מחליפה אותן.
+  - text: מדדים וממדים מוגדרים פעם אחת ומשותפים לכל הכלים.
+    correct: true
+    explain: נכון. כך מונעים מספרים שונים לאותו מדד.
+  - text: היא מסתירה מידע אישי אוטומטית.
+    correct: false
+    explain: מסכות מוגדרות בנפרד בתצוגות.

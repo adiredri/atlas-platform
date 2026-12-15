@@ -1,0 +1,14 @@
+id: materialized-view
+en: "materialized view"
+he: "תצוגה ממומשת"
+kind: term
+domains:
+- processing
+- serving-bi
+tier: 2
+icon: null
+aliases: []
+short: "תוצאה של שאילתה שנשמרת כטבלה ומתעדכנת אוטומטית. ב-Lakeflow משתמשים בה לטרנספורמציות ולטבלאות Gold שמחושבות מחדש לפי הצורך."
+lessons: []
+see: []
+status: stub

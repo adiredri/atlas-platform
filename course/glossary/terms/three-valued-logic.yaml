@@ -1,0 +1,14 @@
+id: three-valued-logic
+en: "three-valued logic"
+he: "לוגיקה תלת-ערכית"
+kind: term
+domains:
+- languages
+- quality
+tier: 2
+icon: null
+aliases: []
+short: "ב-SQL תנאי יכול להיות אמת, שקר או לא ידוע (NULL). שורה שהתנאי עליה לא ידוע לא עוברת סינון, וגם לא נתפסת בסינון ההפוך."
+lessons: []
+see: []
+status: stub

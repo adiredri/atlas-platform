@@ -1,0 +1,14 @@
+id: service-principal
+en: "service principal"
+he: "זהות שירות"
+kind: term
+domains:
+- security
+- cloud
+tier: 2
+icon: null
+aliases: []
+short: "זהות של מערכת ולא של אדם, שמריצה Jobs ופריסות. לא נעלמת כשמישהו עוזב את החברה, וניתן להגביל את ההרשאות שלה."
+lessons: []
+see: []
+status: stub

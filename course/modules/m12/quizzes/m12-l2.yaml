@@ -1,0 +1,38 @@
+lesson: m12-l2
+questions:
+- id: q1
+  q: למה בנוסף להתראה על כישלון יש כלל משך ריצה?
+  options:
+  - text: כי אי אפשר לשלוח מייל על כישלון.
+    correct: false
+    explain: אפשר, וזה מוגדר ב-on_failure.
+  - text: כי כישלונות לא מייצרים התראות.
+    correct: false
+    explain: הם מייצרים, וזו השכבה הראשונה.
+  - text: כי ריצה איטית מאוד היא סימן מוקדם לתקלה, ולפעמים הנתונים מגיעים באיחור בלי שהריצה נכשלה.
+    correct: true
+    explain: נכון. הכלל תופס את זה לפני כישלון.
+- id: q2
+  q: למה pipeline_health מוגדרת עם run_if ALL_DONE?
+  options:
+  - text: כי היא חשובה במיוחד כשמשימה קודמת נכשלה, ולכן אסור שתדלג.
+    correct: true
+    explain: נכון. בדיוק אז צריך לדעת מה המצב.
+  - text: כי היא לא תלויה באף משימה.
+    correct: false
+    explain: היא תלויה ב-silver_transform, אבל רצה בלי קשר לתוצאה.
+  - text: כי היא רצה רק כשהכול הצליח.
+    correct: false
+    explain: זה ההפך מהגדרת ALL_DONE.
+- id: q3
+  q: מה הסיבה לניסיונות חוזרים בהקשר של התראות?
+  options:
+  - text: כדי להאיץ את הריצה.
+    correct: false
+    explain: ניסיונות נוספים מאריכים ולא מקצרים.
+  - text: כדי להסתיר כשלים.
+    correct: false
+    explain: הניסיונות לא מסתירים כשל סופי.
+  - text: כדי שתקלה חולפת לא תפעיל התראה, ורק כשל אחרי כל הניסיונות ישלח הודעה.
+    correct: true
+    explain: נכון. זה מקטין רעש.

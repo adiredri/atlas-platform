@@ -1,0 +1,14 @@
+id: least-privilege
+en: "least privilege"
+he: "הרשאה מינימלית"
+kind: term
+domains:
+- security
+- governance
+tier: 2
+icon: null
+aliases: []
+short: "כל משתמש מקבל רק את ההרשאות שהוא צריך לעבודתו. בפרויקט: אנליסטים מקבלים רק את סכמת ה-serving, ולא את הטבלאות הפיזיות."
+lessons: []
+see: []
+status: stub

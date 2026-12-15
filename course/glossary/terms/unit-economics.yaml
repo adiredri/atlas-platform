@@ -1,0 +1,14 @@
+id: unit-economics
+en: "unit economics"
+he: "כלכלת יחידה"
+kind: term
+domains:
+- cloud
+- architecture
+tier: 2
+icon: null
+aliases: []
+short: "עלות ליחידת תוצר עסקי, למשל דולרים לריצה, ל-1,000 שורות או לתשלום שהופק. המספר שראש צוות נתונים מדווח, במקום סך חשבון הענן."
+lessons: []
+see: []
+status: stub

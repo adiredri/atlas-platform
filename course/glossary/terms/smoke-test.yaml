@@ -1,0 +1,13 @@
+id: smoke-test
+en: "smoke test"
+he: "בדיקת עשן"
+kind: term
+domains:
+- devops
+tier: 2
+icon: null
+aliases: []
+short: "הרצה קצרה מקצה לקצה על מעט נתונים, שבודקת שהמערכת עולה ועובדת בכלל. בפרויקט: שני ימי נתונים סינתטיים דרך כל הצינור."
+lessons: []
+see: []
+status: stub

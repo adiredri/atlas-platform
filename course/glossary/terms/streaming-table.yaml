@@ -1,0 +1,14 @@
+id: streaming-table
+en: "streaming table"
+he: "טבלת זרימה"
+kind: term
+domains:
+- processing
+- streaming
+tier: 2
+icon: null
+aliases: []
+short: "טבלה שמתעדכנת מצטבר: כל ריצה מעבדת רק נתונים חדשים שהגיעו מהמקור. ב-Lakeflow משתמשים בה לקליטה ולשינויים שמגיעים בזרם."
+lessons: []
+see: []
+status: stub

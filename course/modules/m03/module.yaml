@@ -1,0 +1,21 @@
+id: m03
+order: 4
+stage: storage
+coverage: full
+title_he: אחסון ו-Lakehouse
+title_en: Storage and the lakehouse
+summary: >-
+  מקובצי Parquet לטבלאות Delta: טרנזקציות, time travel, חלוקה מול Liquid Clustering, דפוסי כתיבה (upsert ו-MERGE), והמבנה catalog.schema.table ב-Unity Catalog.
+lessons:
+  - m03-l1
+  - m03-l2
+  - m03-l3
+  - m03-l4
+  - m03-l5
+roles:
+  analyst: 1
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 1

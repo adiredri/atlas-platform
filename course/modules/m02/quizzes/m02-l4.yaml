@@ -1,0 +1,38 @@
+lesson: m02-l4
+questions:
+- id: q1
+  q: מה השורה trigger(availableNow=True) נותנת ל-Job מתוזמן?
+  options:
+  - text: קליטה של קובץ אחד בלבד בכל ריצה.
+    correct: false
+    explain: אין הגבלה לקובץ אחד. נקלטים כל הקבצים שעוד לא עובדו.
+  - text: עיבוד של כל הקבצים החדשים ואז עצירה, כלומר בקרה של זרם בעלות של batch.
+    correct: true
+    explain: נכון. הזרם לא נשאר רץ ומחכה, והוא מעבד מה שהצטבר ועוצר.
+  - text: זרם שרץ בלי הפסקה עד שעוצרים אותו ידנית.
+    correct: false
+    explain: זה trigger ברירת מחדל. availableNow נועד להיפך, לעיבוד חד פעמי של מה שזמין.
+- id: q2
+  q: מה קורה אם תיקיית ה-checkpoint נמחקה?
+  options:
+  - text: הזרם לא יודע מה עובד וקורא את כל הקבצים מחדש, וחוזרים לכפילויות ב-Bronze.
+    correct: true
+    explain: נכון. ה-checkpoint הוא הזיכרון היחיד של הזרם, ולכן שומרים אותו.
+  - text: כלום, כי הנתונים בטבלת היעד מספיקים.
+    correct: false
+    explain: טבלת היעד לא מכילה את המידע מה עובד. רק ה-checkpoint מכיל אותו.
+  - text: הזרם עוצר ומוחק את הטבלה.
+    correct: false
+    explain: הוא לא מוחק נתונים. הוא פשוט מתחיל מחדש.
+- id: q3
+  q: למה בבדיקות המקומיות אותו קוד משתמש במקור קבצים רגיל של Spark?
+  options:
+  - text: כי מקור הקבצים הרגיל מהיר יותר.
+    correct: false
+    explain: המהירות לא הסיבה. הסיבה היא זמינות בסביבת הבדיקה.
+  - text: כי Auto Loader אסור לשימוש בבדיקות.
+    correct: false
+    explain: אין איסור כזה. הוא פשוט לא זמין מחוץ ל-Databricks.
+  - text: כי Auto Loader קיים רק ב-Databricks, ולמקור הרגיל יש אותה סמנטיקה של checkpoint בקנה מידה קטן.
+    correct: true
+    explain: נכון. כך אפשר לבדוק את הלוגיקה ב-CI בלי סביבת ענן.

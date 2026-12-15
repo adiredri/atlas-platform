@@ -1,0 +1,14 @@
+id: ranking
+en: "ranking (rank vs row_number)"
+he: "דירוג (rank מול row_number)"
+kind: term
+domains:
+- processing
+- serving-bi
+tier: 2
+icon: null
+aliases: []
+short: "rank נותן אותו מקום לשוויון ומדלג על המספר הבא, row_number נותן מקום שונה לכל שורה. הבחירה קובעת מה קורה כששני סוכנים שווים."
+lessons: []
+see: []
+status: stub

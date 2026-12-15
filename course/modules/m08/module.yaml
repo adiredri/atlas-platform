@@ -1,0 +1,21 @@
+id: m08
+order: 9
+stage: processing
+coverage: full
+title_he: תזמור
+title_en: Orchestration
+summary: >-
+  איך מריצים את הפלטפורמה לבד כל ערב ושורדים תקלות: DAG, חיישן הגעה, תנאים ו-fan-out, תזמון לפי שעון ישראל, וריצות חוזרות. כולל השוואה ל-Airflow ול-Dagster.
+lessons:
+  - m08-l1
+  - m08-l2
+  - m08-l3
+  - m08-l4
+  - m08-l5
+roles:
+  analyst: 0
+  analytics_engineer: 2
+  engineer: 3
+  platform: 3
+  architect: 3
+  head: 1

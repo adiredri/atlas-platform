@@ -1,0 +1,38 @@
+lesson: m12-l1
+questions:
+- id: q1
+  q: למה הסף של טריות נקבע לכל מקור בחוזה ולא כמספר אחד?
+  options:
+  - text: כי לקבצים יומיים וחודשיים יש קצב תקין שונה, וסף אחד יפיק אזעקות שווא או יפספס תקלות.
+    correct: true
+    explain: נכון. לכן freshness_sla_hours שייך לחוזה.
+  - text: כי זה מצריך פחות קוד.
+    correct: false
+    explain: זה מצריך יותר, והסיבה היא דיוק.
+  - text: כי Delta דורשת סף לכל טבלה.
+    correct: false
+    explain: Delta לא דורשת.
+- id: q2
+  q: איזה סטטוס מנצח כשבדיקת error נכשלה והמקור גם התיישן?
+  options:
+  - text: FAILING, כי הגרוע ביותר מנצח.
+    correct: true
+    explain: נכון. כשל איכות חמור יותר מהתיישנות.
+  - text: OK, כי הנתונים הגיעו.
+    correct: false
+    explain: נתונים שהגיעו ונכשלו בבדיקת איכות אינם תקינים.
+  - text: STALE, כי הוא נבדק ראשון.
+    correct: false
+    explain: הסדר הוא לפי חומרה, ו-FAILING גבוה יותר.
+- id: q3
+  q: מה ההבדל בין NO_DATA ל-STALE?
+  options:
+  - text: NO_DATA מציין מקור שמעולם לא נמסר, ו-STALE מקור שהיה ומתעכב.
+    correct: true
+    explain: נכון. שני המצבים דורשים טיפול שונה.
+  - text: אין הבדל.
+    correct: false
+    explain: יש, והוא חשוב לתורן.
+  - text: NO_DATA מציין שגיאת איכות.
+    correct: false
+    explain: שגיאת איכות מסומנת כ-FAILING.

@@ -1,0 +1,38 @@
+lesson: m03-l2
+questions:
+- id: q1
+  q: איזו מההבטחות של ACID מבטיחה שכתיבה או נכשלת כולה או מצליחה כולה?
+  options:
+  - text: אטומיות (Atomicity).
+    correct: true
+    explain: 'נכון. אטומיות אומרת שהטרנזקציה היא יחידה שלמה: הכול או כלום.'
+  - text: עמידות (Durability).
+    correct: false
+    explain: עמידות אומרת שמה שנכתב לא נעלם אחרי הצלחה, ולא קשורה לכישלון באמצע.
+  - text: בידוד (Isolation).
+    correct: false
+    explain: בידוד עוסק בפעולות מקבילות שלא מפריעות זו לזו.
+- id: q2
+  q: ל-scd2_merge יש UPDATE ואחריו append. מה הסכנה?
+  options:
+  - text: כשל ביניהם משאיר גרסה סגורה בלי גרסה חדשה, כי כל פעולה היא טרנזקציה נפרדת.
+    correct: true
+    explain: נכון. ההבטחה של Delta היא לפעולה אחת, ולא לצמד של פעולות.
+  - text: Delta ידחה את ה-append כי הטבלה כבר עודכנה.
+    correct: false
+    explain: Delta לא דוחה. הוא פשוט מבצע כל פעולה כטרנזקציה עצמאית.
+  - text: ה-UPDATE ירוץ פעמיים בכל הרצה.
+    correct: false
+    explain: ה-UPDATE רץ פעם אחת. הבעיה היא אי אטומיות של הצמד, לא כפל.
+- id: q3
+  q: עד מתי אפשר לבצע time travel לגרסה ישנה של טבלה?
+  options:
+  - text: לתמיד, כי היומן אף פעם לא נמחק.
+    correct: false
+    explain: היומן עצמו אינו מספיק. אם הקבצים נמחקו, אי אפשר לקרוא גרסה.
+  - text: רק בטבלאות שלא עברו OPTIMIZE.
+    correct: false
+    explain: OPTIMIZE לא מבטל time travel. הוא יוצר קבצים חדשים והישנים נשארים עד VACUUM.
+  - text: 'כל עוד הקבצים הישנים עדיין לא נמחקו ב-VACUUM (ברירת מחדל: 7 ימים).'
+    correct: true
+    explain: נכון. VACUUM מוחק קבצים שכבר לא נחוצים אחרי תקופת שמירה, ואז הגרסאות שהסתמכו עליהם אינן נגישות.

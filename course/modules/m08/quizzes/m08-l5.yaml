@@ -1,0 +1,38 @@
+lesson: m08-l5
+questions:
+- id: q1
+  q: מה התנאי החשוב ביותר לביצוע backfill בטוח?
+  options:
+  - text: שכל שלב בצינור יהיה אידמפוטנטי, כך שהרצה חוזרת לא משכפלת נתונים.
+    correct: true
+    explain: נכון. בלי זה כל הרצה חוזרת היא סיכון לכפילויות.
+  - text: שהנתונים יהיו קטנים.
+    correct: false
+    explain: לא קשור לבטיחות.
+  - text: שהצינור יהיה מהיר מספיק.
+    correct: false
+    explain: מהירות עוזרת, אבל לא מבטיחה נכונות.
+- id: q2
+  q: למה concurrency של ה-for_each ב-backfill הוא 1?
+  options:
+  - text: כדי לחסוך בעלות.
+    correct: false
+    explain: ההחלטה היא על נכונות ולא על עלות.
+  - text: כי Databricks מגביל for_each למשימה אחת.
+    correct: false
+    explain: אין הגבלה כזו.
+  - text: כי הסימולטור של ה-CRM משחזר את ההיסטוריה שלו, והימים חייבים להימסר בסדר.
+    correct: true
+    explain: נכון. מקביליות יוצרת מסירה לפני שהיום הקודם נכתב ומקלקלת את המצב.
+- id: q3
+  q: למה אחרי ה-for_each יש ריצה אחת של catch_up ולא ריצה לכל יום?
+  options:
+  - text: כי catch_up מוחקת את הנתונים הישנים.
+    correct: false
+    explain: היא לא מוחקת. היא קולטת ומעבדת את מה שחדש.
+  - text: כי הקליטה אינקרמנטלית, והיא מעבדת את כל הימים שנמסרו בריצה אחת.
+    correct: true
+    explain: נכון. ריצה לכל יום הייתה מיותרת ויקרה.
+  - text: כי הצינור הראשי לא תומך בכמה ריצות.
+    correct: false
+    explain: הוא תומך, עם תור. הבחירה היא ביעילות.
