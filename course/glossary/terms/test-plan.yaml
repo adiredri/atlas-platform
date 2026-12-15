@@ -10,7 +10,9 @@ aliases: []
 short: מסמך שמגדיר מה בודקים, באילו נתונים ועל ידי מי, ומה קריטריון המעבר.
 long: null
 lessons: []
-see: []
+see:
+- uat
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

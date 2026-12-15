@@ -11,7 +11,9 @@ short: מספר המשרות שהחברה אישרה, מאוישות או פנו
 long: null
 lessons:
 - m40-l3
-see: []
+see:
+- hiring-plan
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

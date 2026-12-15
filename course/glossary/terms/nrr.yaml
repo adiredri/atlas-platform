@@ -12,7 +12,9 @@ short: 'Net Revenue Retention: כמה הכנסה מלקוחות שהיו לפנ�
 long: null
 lessons:
 - m40-l4
-see: []
+see:
+- arr-mrr
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

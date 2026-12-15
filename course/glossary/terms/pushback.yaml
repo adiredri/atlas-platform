@@ -12,7 +12,10 @@ short: הבעת הסתייגות או סירוב בצורה מקצועית, עם
 long: null
 lessons:
 - m44-l4
-see: []
+see:
+- hedging
+- register
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

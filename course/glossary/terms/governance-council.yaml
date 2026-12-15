@@ -11,7 +11,10 @@ short: פורום שמחליט על הגדרות, בעלות, גישה ושמי�
 long: null
 lessons:
 - m41-l6
-see: []
+see:
+- data-governance
+- architecture-review-board
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

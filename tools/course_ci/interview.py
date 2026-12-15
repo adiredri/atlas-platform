@@ -79,8 +79,21 @@ def _check_roles(c: Content) -> None:
         for sk in (r.get("extra") or {}):
             if sk not in seen:
                 c.error("interview", doc.path, f"role {r.get('id')}: extra skill {sk!r} is not in skills")
+    extra_modules: dict[str, str] = {}
+    for s in doc.data.get("skills", []):
+        if isinstance(s, dict):
+            for m in s.get("modules") or []:
+                if m in module_skills or m in extra_modules:
+                    c.error("interview", doc.path, f"module {m} belongs to more than one skill (skill {s.get('id')})")
+                extra_modules[m] = s.get("id")
+    if c.modules:
+        for s in doc.data.get("skills", []):
+            if isinstance(s, dict):
+                for m in [s.get("module"), *(s.get("modules") or [])]:
+                    if m and m not in c.modules:
+                        c.error("interview", doc.path, f"skill {s.get('id')} points to module {m}, which does not exist")
     for m in c.modules:
-        if m not in module_skills:
+        if m not in module_skills and m not in extra_modules:
             c.warn("interview", doc.path, f"module {m} has no skill in roles.yaml; its lessons will not move any meter")
 
 

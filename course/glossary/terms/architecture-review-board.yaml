@@ -12,7 +12,11 @@ short: פורום קבוע שמאשר החלטות ארכיטקטורה גדול
 long: null
 lessons:
 - m41-l5
-see: []
+see:
+- governance-council
+- design-review
+- adr
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

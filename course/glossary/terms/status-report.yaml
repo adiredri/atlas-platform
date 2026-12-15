@@ -11,7 +11,10 @@ short: 'דוח קצר שמראה איפה הפרויקט עומד: מצב כלל
 long: null
 lessons:
 - m42-l5
-see: []
+see:
+- rag-status
+- steering-committee
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

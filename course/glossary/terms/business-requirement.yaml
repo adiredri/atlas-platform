@@ -11,7 +11,10 @@ short: תיאור של מה העסק צריך להשיג, בלי להגדיר א
 long: null
 lessons:
 - m40-l2
-see: []
+see:
+- brd
+- functional-spec
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

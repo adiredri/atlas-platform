@@ -12,7 +12,9 @@ short: סקירה של תוצאות הרבעון מול יעדים ותכנית 
 long: null
 lessons:
 - m41-l6
-see: []
+see:
+- status-report
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

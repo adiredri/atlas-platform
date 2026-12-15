@@ -11,7 +11,9 @@ short: העברת בעיה לגורם בכיר או לצוות אחר כשאי �
 long: null
 lessons:
 - m41-l6
-see: []
+see:
+- incident
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

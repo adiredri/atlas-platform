@@ -11,7 +11,10 @@ short: 'תיאור מפורט של מה המערכת עושה: תהליכים, �
 long: null
 lessons:
 - m42-l1
-see: []
+see:
+- brd
+- uat
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

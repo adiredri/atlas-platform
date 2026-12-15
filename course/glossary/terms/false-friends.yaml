@@ -12,7 +12,9 @@ short: מילים שנשמעות כמו מילה בעברית אבל משמעו�
 long: null
 lessons:
 - m44-l6
-see: []
+see:
+- register
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

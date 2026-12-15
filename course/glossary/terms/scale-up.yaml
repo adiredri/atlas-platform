@@ -12,7 +12,10 @@ short: חברה שמצאה מוצר מוצלח וצומחת מהר. הדאטה �
 long: null
 lessons:
 - m40-l3
-see: []
+see:
+- startup
+- enterprise
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

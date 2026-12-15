@@ -12,7 +12,9 @@ short: 'כמה עולה לארגון כל שבוע שבו הדבר לא מוכן
 long: null
 lessons:
 - m43-l2
-see: []
+see:
+- rice-scoring
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

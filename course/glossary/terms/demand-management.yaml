@@ -11,7 +11,9 @@ short: תהליך לקבלת בקשות, בירורן ותעדופן, כדי ש�
 long: null
 lessons:
 - m40-l2
-see: []
+see:
+- cross-functional-team
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

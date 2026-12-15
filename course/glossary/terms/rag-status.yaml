@@ -11,7 +11,10 @@ short: הערכה בצבע של מצב פרויקט. ירוק על המסלול,
 long: null
 lessons:
 - m42-l5
-see: []
+see:
+- status-report
+- raid-log
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

@@ -40,6 +40,14 @@
                 "type": "null"
               }
             ]
+          },
+          "modules": {
+            "description": "More modules whose lessons also credit this skill. Role weights come from `module` (or `extra` when module is null).",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "common.schema.json#/$defs/moduleId"
+            }
           }
         }
       }

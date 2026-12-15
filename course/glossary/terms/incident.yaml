@@ -11,7 +11,10 @@ short: אירוע שפוגע בשירות או בנתונים ודורש טיפ�
 long: null
 lessons:
 - m41-l3
-see: []
+see:
+- blameless-postmortem
+- escalation
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

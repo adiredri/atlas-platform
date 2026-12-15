@@ -14,7 +14,9 @@ short: ניסוי קטן שמוכיח שהפתרון עובד לצורך שלנ�
 long: null
 lessons:
 - m40-l6
-see: []
+see:
+- discovery-phase
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

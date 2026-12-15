@@ -11,7 +11,9 @@ short: אחוז הצרכנים הצפויים שבאמת משתמשים במוצ
 long: null
 lessons:
 - m43-l1
-see: []
+see:
+- data-product
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

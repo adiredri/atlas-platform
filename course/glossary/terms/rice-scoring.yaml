@@ -12,7 +12,10 @@ short: 'שיטת תעדוף: (Reach כפול Impact כפול Confidence) לחל�
 long: null
 lessons:
 - m43-l2
-see: []
+see:
+- moscow
+- cost-of-delay
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

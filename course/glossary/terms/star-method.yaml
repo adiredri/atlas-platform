@@ -12,7 +12,9 @@ short: 'מבנה לתשובה בראיון: Situation, Task, Action, Result. ה�
 long: null
 lessons:
 - m44-l5
-see: []
+see:
+- behavioral-interview
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

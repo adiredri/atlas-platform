@@ -11,7 +11,9 @@ short: פעולה קונקרטית שנבחרה בפגישה, עם בעלים ו
 long: null
 lessons:
 - m41-l5
-see: []
+see:
+- decision-log
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'

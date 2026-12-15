@@ -13,7 +13,10 @@ short: סכום ההכנסות החוזרות ממנויים. המדד המרכ�
 long: null
 lessons:
 - m40-l4
-see: []
+see:
+- nrr
+- cac-ltv
 in_project: false
 used_by_site: false
-status: stub
+status: ready
+verified: '2026-12-15'
