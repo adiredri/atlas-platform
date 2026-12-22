@@ -601,7 +601,7 @@ Commission engine against finance, per agent and period.
 | `payment_status` | string |  |
 | `late_arrival_amount` | double | Commission for this period that arrived after it was paid |
 | `variance` | double | `recorded_net_payment - calculated_net_commission` |
-| `reconciliation_status` | string | `MATCHED`, `LATE_ARRIVAL`, `BREAK` (variance over 1 USD), `CALCULATED_BUT_NOT_PAID`, `PAID_WITHOUT_CALCULATION` |
+| `reconciliation_status` | string | `MATCHED`, `LATE_ARRIVAL`, `BREAK` (variance over 1 USD), `CALCULATED_BUT_NOT_PAID`, `PAID_WITHOUT_CALCULATION`, `NOT_DUE` (paid on the 5th of the next month) |
 
 ### `gold.premium_collection_recon`
 

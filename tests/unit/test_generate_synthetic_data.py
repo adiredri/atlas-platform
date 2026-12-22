@@ -59,3 +59,9 @@ def test_new_business_and_renewal_commission_amounts_are_positive_except_injecte
     # a tiny fraction of rows are deliberately fat-fingered negative to exercise DQ checks downstream
     negative_ratio = (nb_and_renewal["commission_amount"] < 0).mean()
     assert negative_ratio < 0.01
+
+
+def test_no_payment_run_is_dated_after_the_end_of_history():
+    payments = _small_dataset()["payments"]  # end_date = 2026-01-01
+    assert payments["payment_date"].max() <= "2026-01-01"
+    assert payments["pay_period"].max() == "2025-11"  # December is paid on 5 January

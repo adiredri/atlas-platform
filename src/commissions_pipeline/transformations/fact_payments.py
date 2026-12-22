@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS, PAYMENT_STATUSES
 from commissions_pipeline.contracts.contract import load_contract
@@ -44,6 +45,12 @@ def run(
             "payment_status_valid",
             "payment_status must be one of the known enum values",
             in_set("payment_status", set(PAYMENT_STATUSES)),
+        ),
+        Check(
+            "payment_date_not_in_future",
+            "a payment run that hasn't happened yet should not be in the feed",
+            lambda d: d.filter(F.col("payment_date") > F.current_date()),
+            severity="warn",
         ),
     ]
     run_checks(spark, df, checks, table_name=TABLE, dq_log_path=table_ref(silver_dir, "_dq_log"))

@@ -1,3 +1,5 @@
+from datetime import date
+
 from commissions_pipeline.aggregations import reconciliation_report
 
 
@@ -54,3 +56,15 @@ def test_reconciliation_variance_is_paid_minus_calculated(spark, tmp_path):
 
     row = df.filter("agent_id = 'AGT002'").collect()[0]
     assert round(row["variance"], 2) == 50.0
+
+
+def test_unpaid_month_is_not_due_until_payment_day(spark, tmp_path):
+    silver_dir, gold_dir = _seed(spark, tmp_path)
+
+    def status(as_of, agent):
+        df = reconciliation_report.transform(spark, silver_dir, gold_dir, as_of)
+        return df.filter(f"agent_id = '{agent}'").first()["reconciliation_status"]
+
+    assert status(date(2025, 2, 4), "AGT003") == "NOT_DUE"
+    assert status(date(2025, 2, 5), "AGT003") == "CALCULATED_BUT_NOT_PAID"
+    assert status(date(2025, 1, 15), "AGT002") == "BREAK"  # a premature payment is still a break

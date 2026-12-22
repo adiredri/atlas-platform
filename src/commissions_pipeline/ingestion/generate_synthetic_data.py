@@ -580,6 +580,10 @@ def gen_payments(
         net = r.net_payment_amount
         status = "Held" if net < PAYMENT_HOLD_THRESHOLD else "Paid"
         pay_date = (pd.Period(r.pay_period).end_time + timedelta(days=5)).date()
+        # the history ends at `end_date`: a month whose payment run is later hasn't been paid yet
+        # (the daily simulator, which calls this with cfg=None, only pays on the run day itself)
+        if cfg is not None and pay_date > cfg.end_date:
+            continue
         # inject a reconciliation break on ~2% of rows: finance system pays a slightly different amount
         recorded_net = net
         if rng.random() < 0.02:

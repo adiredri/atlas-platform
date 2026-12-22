@@ -179,7 +179,9 @@ def gold_late_adjustments():
 
 
 @dp.materialized_view(name="reconciliation_report", table_properties={"quality": "gold"})
-@dp.expect("no_unexplained_breaks", "reconciliation_status IN ('MATCHED', 'LATE_ARRIVAL')")
+@dp.expect(
+    "no_unexplained_breaks", "reconciliation_status IN ('MATCHED', 'LATE_ARRIVAL', 'NOT_DUE')"
+)
 def gold_reconciliation_report():
     return reconciliation_report.transform(spark, TARGET, TARGET)
 
