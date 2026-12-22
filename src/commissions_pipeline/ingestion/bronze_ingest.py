@@ -12,7 +12,8 @@ Two load patterns, matching how the sources actually deliver data:
   `full_load_date=` snapshot is kept, and the Bronze table is overwritten.
 * Transactional tables (policies, commission_transactions, chargebacks, payments) arrive
   as **incremental files**. Each run ingests only files it hasn't seen before, tracked in
-  the `_ingest_log` table (file manifest). Re-running is a no-op: the load is idempotent.
+  the `_ingest_log` table (file manifest) by their **full path**, so two files with the
+  same name in different folders are both loaded. Re-running is a no-op: the load is idempotent.
 
 Edge cases handled here, because they are cheapest to handle at the door:
 
@@ -35,6 +36,7 @@ import argparse
 import os
 from collections import defaultdict
 from datetime import UTC, datetime
+from urllib.parse import unquote, urlparse
 
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
@@ -85,12 +87,19 @@ def _list_csv_files(root: str) -> list[str]:
     return sorted(found)
 
 
+def _path_key(path: str) -> str:
+    """One spelling per file: Spark reports `file:/a/b` or `dbfs:/a/b`, `os.walk` says `/a/b`."""
+    if ":/" in path:
+        path = unquote(urlparse(path).path)
+    return os.path.abspath(path)
+
+
 def _already_ingested(spark: SparkSession, out_dir: str, name: str) -> set[str]:
     log_ref = table_ref(out_dir, INGEST_LOG)
     if not table_exists(spark, log_ref):
         return set()
-    rows = read_delta(spark, log_ref).filter(F.col("table_name") == name).select("file_name")
-    return {r["file_name"] for r in rows.collect()}
+    rows = read_delta(spark, log_ref).filter(F.col("table_name") == name).select("file_path")
+    return {_path_key(r["file_path"]) for r in rows.collect()}
 
 
 def _record_ingested(
@@ -102,14 +111,11 @@ def _record_ingested(
     reprocess: bool = False,
 ) -> None:
     counts = {
-        os.path.basename(r["_source_file"]): r["count"]
+        _path_key(r["_source_file"]): r["count"]
         for r in df.groupBy("_source_file").count().collect()
     }
     now = datetime.now(UTC).isoformat()
-    rows = [
-        (name, os.path.basename(f), f, counts.get(os.path.basename(f), 0), now, RUN_ID)
-        for f in files
-    ]
+    rows = [(name, os.path.basename(f), f, counts.get(_path_key(f), 0), now, RUN_ID) for f in files]
     log_ref = table_ref(out_dir, INGEST_LOG)
     if reprocess and table_exists(spark, log_ref):
         delta_table(spark, log_ref).delete(F.col("table_name") == name)
@@ -146,7 +152,7 @@ def ingest_incremental_table(
     files = _list_csv_files(f"{raw_dir}/{name}")
     if not reprocess:
         seen = _already_ingested(spark, out_dir, name)
-        files = [f for f in files if os.path.basename(f) not in seen]
+        files = [f for f in files if _path_key(f) not in seen]
     if not files:
         return 0
 

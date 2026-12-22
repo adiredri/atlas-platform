@@ -41,6 +41,10 @@ variables:
       Daily schedule state. Development mode pauses every schedule by default; an explicit
       pause_status on a job wins over that, so dev sets UNPAUSED to really run daily.
     default: PAUSED
+  warehouse_id:
+    description: SQL warehouse that runs the dashboard (Free Edition ships one starter warehouse)
+    lookup:
+      warehouse: Serverless Starter Warehouse
   alert_email:
     description: Where job failure emails go
     default: ""

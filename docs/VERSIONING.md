@@ -23,4 +23,4 @@ See [`CLAUDE.md`](../CLAUDE.md#release-routine). **Tags use the prefix `platform
 
 ## After a platform change
 
-Renaming, moving or deleting a file under `src/`, `jobs/`, `resources/`, `sql/`, `pipelines/`, `docs/adr/`, `infra/terraform/` or the CI/CD workflows breaks lessons in Data Atlas the next time its pin moves. The "Bump platform pin" workflow over there opens a pull request that lists exactly which lessons need an update, so there is nothing to do here except mention the change in this changelog.
+Renaming, moving or deleting a file under `src/`, `resources/`, `sql/`, `pipelines/`, `docs/adr/`, `infra/terraform/` or the CI/CD workflows breaks lessons in Data Atlas the next time its pin moves. The "Bump platform pin" workflow over there opens a pull request that lists exactly which lessons need an update, so there is nothing to do here except mention the change in this changelog.

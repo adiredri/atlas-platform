@@ -1,4 +1,10 @@
-"""Gold agent_leaderboard: trailing-12-month agent ranking by net commission."""
+"""Gold agent_leaderboard: trailing-12-month agent ranking by net commission.
+
+A company-wide rank needs a total order. The obvious `Window.orderBy(...)` with no
+`partitionBy` gets one by moving every row to a single task, which stops scaling (and Spark
+warns about it). `global_rank` gets the same `RANK()` result while each task only ranks one
+slice of the value range: rank = rows in all higher slices + rank inside the slice.
+"""
 
 from __future__ import annotations
 
@@ -9,6 +15,34 @@ from pyspark.sql.window import Window
 from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
+
+
+def global_rank(df: DataFrame, col: str, slices: int = 16) -> DataFrame:
+    """`RANK()` over `col` descending, without a single-partition window.
+
+    1. Cut the value range into `slices` slices at approximate quantiles. Equal values always
+       fall in the same slice, so ties keep the same rank.
+    2. Count the rows per slice (at most `slices` numbers, safe to collect to the driver) and
+       turn the counts into offsets: how many rows rank above each slice.
+    3. Rank inside each slice, in parallel, and add the slice's offset.
+
+    The quantiles only decide how evenly the work is split, never the result.
+    """
+    quantiles = [i / slices for i in range(1, slices)]
+    cuts = sorted(set(df.approxQuantile(col, quantiles, 0.01)))
+    # slice 0 holds the highest values: a row's slice is the number of cuts above it
+    above = [F.when(F.col(col) <= F.lit(c), 1).otherwise(0) for c in cuts]
+    sliced = df.withColumn("_slice", sum(above, F.lit(0)))
+
+    sizes = {r["_slice"]: r["count"] for r in sliced.groupBy("_slice").count().collect()}
+    offset, offsets = 0, []
+    for i in range(len(cuts) + 1):
+        offsets.append(F.lit(offset))
+        offset += sizes.get(i, 0)
+
+    w = Window.partitionBy("_slice").orderBy(F.col(col).desc())
+    rank = F.element_at(F.array(*offsets), F.col("_slice") + 1) + F.rank().over(w)
+    return sliced.withColumn("rank", rank.cast("int")).drop("_slice")
 
 
 def transform(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:
@@ -26,8 +60,7 @@ def transform(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:
         F.sum("chargeback_deductions").alias("trailing_12mo_chargebacks"),
     )
 
-    w = Window.orderBy(F.col("trailing_12mo_net_commission").desc())
-    return totals.withColumn("rank", F.rank().over(w))
+    return global_rank(totals, "trailing_12mo_net_commission")
 
 
 def run(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:

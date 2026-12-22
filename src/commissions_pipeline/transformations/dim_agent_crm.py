@@ -13,7 +13,8 @@ Edge cases and how they're handled:
   queries still work, and it closes the previous version.
 * **Right to erasure**: a CRM delete here is a GDPR-style erasure request, so the agent's
   email and phone are nulled in *every* version, not only the latest. (A plain SCD2 would
-  keep the PII forever in history; that's a compliance bug, not a feature.)
+  keep the PII forever in history; that's a compliance bug, not a feature.) The raw CDC
+  lines in Bronze are redacted too, and old file versions are vacuumed (ADR 0040).
 
 Build strategy: a full rebuild from Bronze each run. The feed is small (thousands of
 events), and a rebuild is trivially correct under out-of-order arrival. At large scale
@@ -29,6 +30,7 @@ from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
 from commissions_pipeline.dq.expectations import Check, in_set, not_null, run_checks
+from commissions_pipeline.governance.erasure import erase_from_bronze, purge_history
 from commissions_pipeline.utils.delta_helpers import table_exists, write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
@@ -125,5 +127,15 @@ def run(spark: SparkSession, bronze_dir: str, silver_dir: str) -> DataFrame | No
         table_name=TABLE,
         dq_log_path=table_ref(silver_dir, "_dq_log"),
     )
-    write_delta(dim, table_ref(silver_dir, TABLE), mode="overwrite")
+    target = table_ref(silver_dir, TABLE)
+    write_delta(dim, target, mode="overwrite")
+
+    # Right to erasure, after Silver is safely written: the raw copy and the old versions.
+    erased = [
+        r["agent_id"] for r in events.filter("op = 'd'").select("agent_id").distinct().collect()
+    ]
+    if erased:
+        redacted = erase_from_bronze(spark, src, erased)
+        purge_history(spark, target)
+        print(f"{SOURCE}: {len(erased)} erased agents, {redacted} raw Bronze lines redacted")
     return dim

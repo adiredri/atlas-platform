@@ -1,6 +1,10 @@
 # Entity-Relationship Diagram
 
-Logical model as it lands in Silver/Gold (Bronze mirrors this 1:1 plus lineage columns).
+The logical model. Bronze mirrors the sources 1:1 plus lineage columns, so only Silver and Gold are drawn.
+Relationships are logical: Delta does not enforce foreign keys, the data quality checks do the guarding.
+Full column lists are in [data_dictionary.md](data_dictionary.md).
+
+## Silver: the core model
 
 ```mermaid
 erDiagram
@@ -13,73 +17,89 @@ erDiagram
     DIM_AGENT ||--o{ FACT_COMMISSION_TRANSACTIONS : earns
     FACT_COMMISSION_TRANSACTIONS ||--o| FACT_CHARGEBACKS : "clawed back by"
     DIM_AGENT ||--o{ FACT_PAYMENTS : "paid via"
+    DIM_POLICY ||--o{ FACT_PREMIUM_COLLECTIONS : "billed through"
+    FX_RATES_DAILY ||--o{ FACT_PREMIUM_COLLECTIONS : "converts (as-of)"
+    DIM_AGENT ||--o{ DIM_AGENT_CRM : "known to CRM as"
 
-    DIM_AGENCY {
-        string agency_id PK
-        string agency_name
-        string agency_type
-        string region
-    }
+    DIM_AGENCY { string agency_id PK }
     DIM_AGENT {
         string agent_sk PK "one row per tier period (SCD2)"
         string agent_id "business key"
-        string first_name
-        string last_name
-        string agent_status
         string agency_id FK
-        string upline_agent_id FK "nullable — self-referencing"
-        string tier
-        date effective_start_date
-        date effective_end_date "null = current"
+        string upline_agent_id FK
         boolean is_current
     }
-    DIM_PRODUCT {
-        string product_id PK
-        string product_name
-        string line_of_business
-        double base_commission_rate
+    DIM_AGENT_CRM {
+        string agent_crm_sk PK "one row per CRM change (SCD2)"
+        string agent_id "business key"
+        bigint lsn
+        boolean is_erased
     }
+    DIM_PRODUCT { string product_id PK }
     DIM_COMMISSION_PLAN {
         string plan_id PK
         string product_id FK
         string agent_tier
         string transaction_type
-        double commission_rate
-        date effective_start_date
-        date effective_end_date
     }
     DIM_POLICY {
         string policy_id PK
         string agent_id FK
         string product_id FK
-        date issue_date
         double annual_premium
-        string policy_status
     }
     FACT_COMMISSION_TRANSACTIONS {
         string transaction_id PK
         string policy_id FK
         string agent_id FK
-        string transaction_type "New Business | Renewal | Override"
-        date transaction_date
-        double commission_amount
         string pay_period
     }
     FACT_CHARGEBACKS {
         string chargeback_id PK
         string original_transaction_id FK
-        string policy_id FK
         string agent_id FK
         double chargeback_amount "always negative"
-        string chargeback_reason
     }
     FACT_PAYMENTS {
         string payment_id PK
         string agent_id FK
         string pay_period
-        double gross_commission
-        double chargeback_deductions
-        double net_payment_amount
-        string payment_status
+    }
+    FACT_PREMIUM_COLLECTIONS {
+        string event_id PK
+        string policy_id FK
+        string billing_period
+        double amount_usd
+    }
+    FX_RATES_DAILY {
+        date rate_date PK
+        string quote_currency PK
+        double rate
     }
 ```
+
+## Gold: which Silver tables feed which mart
+
+```mermaid
+flowchart LR
+    T[fact_commission_transactions] --> ACS[agent_commission_summary]
+    C[fact_chargebacks] --> ACS
+    A[dim_agent] --> ACS
+    T & C & A --> CE[chargeback_exposure]
+    P[fact_payments] --> PRS[payment_run_summary]
+    A --> PRS
+    AG[dim_agency] --> PRS
+    ACS --> LB[agent_leaderboard]
+    T --> LA[late_adjustments]
+    ACS & P & LA --> RR[reconciliation_report]
+    POL[dim_policy] & PC[fact_premium_collections] --> PCR[premium_collection_recon]
+    A & CRM[dim_agent_crm] --> GR[agent_golden_record]
+    A & CRM --> MC[agent_master_conflicts]
+    DQ[dq_log] --> PH[pipeline_health]
+    BR[Bronze tables] --> PH
+```
+
+Grain (one row per): `agent_commission_summary` agent and pay period; `payment_run_summary` pay period and agency;
+`chargeback_exposure` and `agent_leaderboard` agent; `late_adjustments` transaction; `reconciliation_report` agent and pay
+period; `premium_collection_recon` policy and billing period; `agent_golden_record` agent; `agent_master_conflicts` agent
+and conflict type; `pipeline_health` source.
