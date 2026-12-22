@@ -12,6 +12,7 @@ All notable changes to the platform are listed here. Format: [Keep a Changelog](
 - Renamed to `atlas-platform` (GitHub redirects the old name `insurance-agent-commissions`); links in the setup guide updated. Dependabot watches GitHub Actions only (the Python pins follow the Databricks runtime).
 
 ### Fixed
+- Local Jupyter (`docker/docker-compose.yml`) is published on `127.0.0.1` only. It runs without a token and was reachable by anyone on the same network.
 ### Removed
 
 ## 0.1.0 (the version in `pyproject.toml`; the deployed wheel gets a unique dev version on every deploy, ADR 0011)

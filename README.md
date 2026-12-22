@@ -95,7 +95,7 @@ python -m commissions_pipeline.aggregations.run_gold
 pytest tests/unit -v
 ```
 
-Or launch Jupyter for exploration: `docker compose -f docker/docker-compose.yml up jupyter` → http://localhost:8888
+Or launch Jupyter for exploration: `docker compose -f docker/docker-compose.yml up jupyter` → http://localhost:8888 (no password, so it is published to this computer only).
 
 ### Option B — native Python (Linux/macOS, or Windows with a JDK + Hadoop winutils already configured)
 
