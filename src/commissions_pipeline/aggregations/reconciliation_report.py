@@ -7,22 +7,33 @@ what was *actually paid* (fact_payments). In any real commissions platform
 these should reconcile to the penny every period — this report is the
 control that catches it when they don't, before an agent notices a payment
 is wrong or finance overpays and can't get the money back.
+
+A period is paid on the 5th of the following month. Until then a calculated amount with no
+payment is `NOT_DUE`, not a break. A payment that exists for a month that isn't due yet is
+compared like any other, so a premature payment still shows up as a `BREAK`.
 """
 
 from __future__ import annotations
+
+from datetime import date
 
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from commissions_pipeline.config import PATHS
+from commissions_pipeline.orchestration.check_sources import business_today
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 BREAK_TOLERANCE = 1.00  # dollars — differences within a rounding tolerance aren't flagged
+PAYMENT_DAY = 5  # finance pays a month's commissions on this day of the next month
 
 
 def transform(
-    spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
+    spark: SparkSession,
+    silver_dir: str = PATHS.silver,
+    gold_dir: str = PATHS.gold,
+    as_of: date | None = None,
 ) -> DataFrame:
     calculated = read_delta(spark, table_ref(gold_dir, "agent_commission_summary")).select(
         "agent_id",
@@ -55,9 +66,13 @@ def transform(
             2,
         ),
     )
+    period_end = F.last_day(F.to_date(F.concat("pay_period", F.lit("-01"))))
+    not_due = F.date_add(period_end, PAYMENT_DAY) > F.lit(as_of or business_today())
     recon = recon.withColumn(
         "reconciliation_status",
-        F.when(F.col("calculated_net_commission").isNull(), "PAID_WITHOUT_CALCULATION")
+        F.when(F.col("calculated_net_commission").isNull(), "PAID_WITHOUT_CALCULATION").when(
+            F.col("recorded_net_payment").isNull() & not_due, "NOT_DUE"
+        )
         # finance paid before these rows arrived: the gap is exactly the late amount, and
         # it is already queued in late_adjustments, so it's explained rather than a break
         .when(
@@ -78,7 +93,9 @@ def run(
     df = transform(spark, silver_dir, gold_dir)
     write_delta(df, table_ref(gold_dir, "reconciliation_report"), mode="overwrite")
 
-    breaks = df.filter("reconciliation_status NOT IN ('MATCHED', 'LATE_ARRIVAL')").count()
+    breaks = df.filter(
+        "reconciliation_status NOT IN ('MATCHED', 'LATE_ARRIVAL', 'NOT_DUE')"
+    ).count()
     total = df.count()
     print(
         f"Reconciliation: {total - breaks:,}/{total:,} periods matched, {breaks:,} breaks flagged for review"

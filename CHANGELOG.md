@@ -17,6 +17,7 @@ All notable changes to the platform are listed here. Format: [Keep a Changelog](
 - Renamed to `atlas-platform` (GitHub redirects the old name `insurance-agent-commissions`); links in the setup guide updated. Dependabot watches GitHub Actions only (the Python pins follow the Databricks runtime).
 
 ### Fixed
+- The seed history no longer contains payment runs dated in the future, reconciliation marks a month that isn't due yet as `NOT_DUE` instead of an unexplained gap, and a future-dated payment raises a data-quality warning.
 - The CSV file manifest identifies files by full path, so a file with the same name in another folder is no longer skipped.
 - `agent_leaderboard` ranks without moving all rows to a single task (same ranks as before).
 - Local Jupyter (`docker/docker-compose.yml`) is published on `127.0.0.1` only. It runs without a token and was reachable by anyone on the same network.
