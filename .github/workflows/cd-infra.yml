@@ -1,3 +1,6 @@
+# מה הקובץ: פריסת התשתית ב-Azure בעזרת Terraform.
+# למה הוא כאן: מראה איך נראה CD לתשתית. לא מופעל אצלנו, כי Azure עולה כסף.
+
 name: CD - Terraform Infra
 
 on:

@@ -1,9 +1,15 @@
+# מה הקובץ: חוזה נתונים של chargebacks: עמלות שנלקחות בחזרה כשפוליסה מתבטלת מוקדם.
+# למה הוא כאן: בלי זה היו משלמים לסוכנים יותר ממה שמגיע להם.
+# שים לב: טעינה אינקרמנטלית (incremental): בכל פעם מגיעות רק שורות חדשות.
+
 name: chargebacks
 owner: commission-engine
 description: Commission clawed back when a policy cancels inside the chargeback window.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [chargeback_id]
 load_type: incremental
 freshness_sla_hours: 24
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: chargeback_id, type: string, required: true}
   - {name: original_transaction_id, type: string, required: true}

@@ -1,9 +1,15 @@
+# מה הקובץ: חוזה נתונים של התשלומים בפועל לסוכנים, לפי תקופת שכר.
+# למה הוא כאן: משווים אליו את מה שחושב (reconciliation, התאמה).
+# שים לב: ה-SLA הוא 35 יום, כי השכר רץ פעם בחודש.
+
 name: payments
 owner: finance-system
 description: What finance actually paid each agent per pay period.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [payment_id]
 load_type: incremental
 freshness_sla_hours: 840 # monthly payroll run on the 5th: 35 days
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: payment_id, type: string, required: true}
   - {name: agent_id, type: string, required: true}

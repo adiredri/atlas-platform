@@ -1,3 +1,9 @@
+# מה הקובץ: זכות להישכח (GDPR) בשכבות שמתחת ל-Silver.
+# למה הוא כאן: Bronze שומר את השורה הגולמית, ו-Delta שומר גרסאות ישנות. בשניהם יש מידע אישי.
+# מה נכנס: טבלת Bronze ורשימת מזהי סוכנים שביקשו מחיקה.
+# מה יוצא: מייל וטלפון מוחלפים ב-null, והגרסאות הישנות מנוקות (VACUUM).
+# אידמפוטנטי: הרצה נוספת לא משנה דבר.
+
 """Right to erasure (GDPR "right to be forgotten") below the Silver layer.
 
 Silver nulls an erased agent's email and phone, but Bronze keeps the raw CDC lines exactly
@@ -25,10 +31,12 @@ from commissions_pipeline.utils.delta_helpers import delta_table
 from commissions_pipeline.utils.tables import is_uc_table, read_delta
 
 # a JSON string value: any escaped character, or anything but a quote or a backslash
+# ביטוי רגולרי שמוצא ערך של email או phone בתוך JSON.
 PII_VALUE = r'"(email|phone)"\s*:\s*"(?:\\.|[^"\\])*"'
 REDACTED = r'"$1":null'
 
 
+# מוחק רק את שני הערכים. שאר השורה נשארת בדיוק כמו שהיא, ואפשר לעבד אותה מחדש.
 def erase_from_bronze(spark: SparkSession, bronze_ref: str, agent_ids: list[str]) -> int:
     """Null email and phone in every raw line that belongs to `agent_ids`. Returns lines changed."""
     ids = "|".join(re.escape(a) for a in sorted(agent_ids))
@@ -42,6 +50,7 @@ def erase_from_bronze(spark: SparkSession, bronze_ref: str, agent_ids: list[str]
     return lines
 
 
+# REORG כותב מחדש קבצים, ו-VACUUM מוחק קבצים שאף אחד לא צריך (אחרי 7 ימים כברירת מחדל).
 def purge_history(spark: SparkSession, ref: str) -> None:
     """Physically remove replaced data: rewrite deletion-vector files, then vacuum."""
     name = ref if is_uc_table(ref) else f"delta.`{ref}`"

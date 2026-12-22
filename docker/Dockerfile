@@ -1,3 +1,6 @@
+# מה הקובץ: מתכון לבניית image (תמונת קונטיינר) עם Python, Java ו-Spark.
+# למה הוא כאן: סביבה מקומית זהה בכל מחשב, בלי להתקין ידנית.
+
 FROM python:3.11-slim-bookworm
 # Pinned to bookworm (Debian 12) rather than the floating "3.11-slim" tag —
 # once that tag rolls to trixie (Debian 13), openjdk-17-jre-headless is gone

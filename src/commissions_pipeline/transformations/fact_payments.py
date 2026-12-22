@@ -1,3 +1,8 @@
+# מה הקובץ: טבלת העובדות של תשלומים לסוכנים.
+# למה הוא כאן: מאפשרת לבדוק אם ששילמו תואם את מה שחושב.
+# מה נכנס: bronze payments.
+# מה יוצא: silver fact_payments.
+
 """Silver fact_payments: agent payment-run records from the finance system (incremental)."""
 
 from __future__ import annotations
@@ -14,6 +19,7 @@ from commissions_pipeline.utils.tables import table_ref
 TABLE = "fact_payments"
 
 
+# שורות חדשות, לאחר בדיקת מבנה והסרת כפילויות.
 def transform(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str | None = None, full_refresh: bool = False
 ) -> DataFrame:
@@ -23,6 +29,7 @@ def transform(
     return conform_and_dedup(spark, bronze, load_contract("payments"), TABLE, dq_log)
 
 
+# בדיקות, ובהן אזהרה (לא עצירה) על תאריך תשלום עתידי.
 def run(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, full_refresh: bool = False
 ) -> DataFrame:

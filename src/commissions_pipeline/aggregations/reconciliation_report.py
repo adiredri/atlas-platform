@@ -1,3 +1,8 @@
+# מה הקובץ: התאמה בין מה שחושב לסוכן לבין מה ששולם בפועל.
+# למה הוא כאן: זו הבקרה שתופסת טעות לפני שהסוכן מתלונן או לפני תשלום יתר.
+# מה נכנס: gold agent_commission_summary ו-late_adjustments, silver fact_payments.
+# מה יוצא: gold reconciliation_report.
+
 """Gold reconciliation_report: commission engine vs. finance payment system.
 
 Two independent systems compute the same number two different ways: this
@@ -25,10 +30,12 @@ from commissions_pipeline.orchestration.check_sources import business_today
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
+# סובלנות של דולר אחד, ותשלום ב-5 בחודש שאחרי.
 BREAK_TOLERANCE = 1.00  # dollars — differences within a rounding tolerance aren't flagged
 PAYMENT_DAY = 5  # finance pays a month's commissions on this day of the next month
 
 
+# מחבר את המחושב, את המשולם ואת התיקונים המאוחרים.
 def transform(
     spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold, as_of: date | None = None
 ) -> DataFrame:
@@ -55,8 +62,10 @@ def transform(
             F.coalesce("recorded_net_payment", F.lit(0.0)) - F.coalesce("calculated_net_commission", F.lit(0.0)), 2
         ),
     )
+    # תקופה שעוד לא הגיע מועד התשלום שלה מסומנת NOT_DUE ולא כפער.
     period_end = F.last_day(F.to_date(F.concat("pay_period", F.lit("-01"))))
     not_due = F.date_add(period_end, PAYMENT_DAY) > F.lit(as_of or business_today())
+    # סטטוס: MATCHED תואם, BREAK פער, LATE_ARRIVAL פער שמוסבר על ידי הגעה מאוחרת.
     recon = recon.withColumn(
         "reconciliation_status",
         F.when(F.col("calculated_net_commission").isNull(), "PAID_WITHOUT_CALCULATION").when(
@@ -76,6 +85,7 @@ def transform(
     return recon.orderBy(F.abs(F.col("variance")).desc())
 
 
+# כותב את הדוח ומדפיס כמה פערים צריך לבדוק.
 def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold) -> DataFrame:
     df = transform(spark, silver_dir, gold_dir)
     write_delta(df, table_ref(gold_dir, "reconciliation_report"), mode="overwrite")

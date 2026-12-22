@@ -1,3 +1,8 @@
+# מה הקובץ: טבלת העובדות של chargebacks (החזרי עמלה).
+# למה הוא כאן: מקטינה את התשלום לסוכן כשפוליסה בוטלה מוקדם.
+# מה נכנס: bronze chargebacks.
+# מה יוצא: silver fact_chargebacks.
+
 """Silver fact_chargebacks: commission clawbacks from early policy cancellations (incremental)."""
 
 from __future__ import annotations
@@ -19,6 +24,7 @@ from commissions_pipeline.utils.tables import table_ref
 TABLE = "fact_chargebacks"
 
 
+# שורות חדשות בלבד, ובנוסף pay_period (תקופת שכר, שנה וחודש) ו-landed_month (מתי הגיע).
 def transform(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str | None = None, full_refresh: bool = False
 ) -> DataFrame:
@@ -31,6 +37,7 @@ def transform(
     )
 
 
+# בדיקה ייחודית: סכום chargeback חייב להיות שלילי.
 def run(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, full_refresh: bool = False
 ) -> DataFrame:

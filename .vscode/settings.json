@@ -1,0 +1,37 @@
+// מה הקובץ: הגדרות VS Code לפרויקט הזה בלבד.
+// למה הוא כאן: כל מי שפותח את התיקייה מקבל את אותו עיצוב ואותן בדיקות.
+{
+  // עורכים בקידוד UTF-8, כדי שההערות בעברית יוצגו נכון.
+  "files.encoding": "utf8",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  // קו עזר בעמודה 120, זה אורך השורה המרבי בפרויקט.
+  "editor.rulers": [120],
+
+  // בלי סימון אזהרה על אותיות עבריות שנראות כמו תווים אחרים.
+  "editor.unicodeHighlight.allowedLocales": { "he": true },
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+
+  // Python: עיצוב אוטומטי בשמירה עם black, ובדיקות עם pytest.
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests/unit"],
+  "python.analysis.extraPaths": ["src"],
+
+  // הטרמינל של VS Code מוצא את הקוד שבתיקייה src.
+  "terminal.integrated.env.windows": { "PYTHONPATH": "${workspaceFolder}/src" },
+  "terminal.integrated.env.linux": { "PYTHONPATH": "${workspaceFolder}/src" },
+  "terminal.integrated.env.osx": { "PYTHONPATH": "${workspaceFolder}/src" },
+
+  // תיקיות זמניות שלא צריך לראות בעץ הקבצים.
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true
+  }
+}

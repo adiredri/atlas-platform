@@ -1,12 +1,18 @@
+# מה הקובץ: חוזה נתונים של שינויים בסוכנים מתוך ה-CRM.
+# למה הוא כאן: CDC (Change Data Capture) מעביר כל שינוי בנפרד ולא רק את המצב האחרון.
+# שים לב: lsn הוא מספר סדר ביומן של מסד הנתונים, ולפיו יודעים מה קרה אחרי מה.
+
 # Data contract: agent change feed from the Agent CRM (Debezium-style CDC).
 # Columns describe one change event after flattening; the row image is `after` (or `before`
 # for deletes).
 name: crm_agent_cdc
 owner: agent-crm
 description: Change events (snapshot, create, update, delete) for agent contact and status data in the CRM.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [agent_id, lsn]
 load_type: cdc
 freshness_sla_hours: 50
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: op, type: string, required: true}
   - {name: lsn, type: long, required: true}

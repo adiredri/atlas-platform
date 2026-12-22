@@ -1,11 +1,17 @@
+# מה הקובץ: חוזה נתונים של אירועי גביית פרמיה משער התשלומים.
+# למה הוא כאן: מאפשר לבדוק אם הלקוח באמת שילם את מה שמשלמים עליו עמלה.
+# שים לב: זרם אירועים (event stream) בפורמט JSON Lines, שעשוי לשלוח אירוע פעמיים.
+
 # Data contract: premium collection events from the payments gateway (JSON Lines, at-least-once).
 # Columns describe the event *after* flattening the nested JSON in Silver.
 name: payment_events
 owner: payments-gateway
 description: One row per premium collection event (charged, failed, refunded) from the payments gateway.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [event_id]
 load_type: event_stream
 freshness_sla_hours: 26
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: event_id, type: string, required: true}
   - {name: event_type, type: string, required: true}

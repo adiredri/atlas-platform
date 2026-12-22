@@ -1,9 +1,15 @@
+# מה הקובץ: חוזה נתונים של תוכניות העמלה: שיעור לפי מוצר, דרגה וסוג עסקה.
+# למה הוא כאן: השיעורים משתנים עם הזמן, ולכן לכל שורה יש תאריך התחלה וסיום.
+# שים לב: צילום מלא, מתעדכן לפחות פעם בשבוע (168 שעות).
+
 name: commission_plans
 owner: commission-engine
 description: Commission rate per product, tier and transaction type over time.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [plan_id]
 load_type: full_snapshot
 freshness_sla_hours: 168
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: plan_id, type: string, required: true}
   - {name: product_id, type: string, required: true}

@@ -1,3 +1,10 @@
+# מה הקובץ: טבלת העובדות של עסקאות העמלה.
+# למה הוא כאן: זה הבסיס לחישוב מה מגיע לכל סוכן.
+# מה נכנס: bronze commission_transactions.
+# מה יוצא: silver fact_commission_transactions, ושורות עם סכום לא חיובי להסגר.
+# לא מתקנים סימן של סכום כספי בלי אישור, אלא שמים בצד.
+# נתונים מאוחרים: landed_month מאפשר ל-Gold למצוא עסקאות שפספסו את ריצת השכר.
+
 """Silver fact_commission_transactions: typed, deduplicated, quality-checked commission events.
 
 New Business, Renewal and Override transactions always carry a positive
@@ -31,6 +38,7 @@ from commissions_pipeline.transformations._incremental import (
 )
 from commissions_pipeline.utils.tables import table_ref
 
+# סוגי העסקה המותרים, וסף ההסגר.
 VALID_TYPES = {"New Business", "Renewal", "Override"}
 MAX_QUARANTINE_RATIO = 0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
 # ...but a handful of bad rows in a small daily batch is not a spike (see Check.max_failing_rows)
@@ -38,10 +46,12 @@ MAX_QUARANTINE_ROWS = 3
 TABLE = "fact_commission_transactions"
 
 
+# התנאי להסגר: סכום ריק או לא חיובי.
 def _is_quarantined(col: str = "commission_amount"):
     return (F.col(col) <= 0) | F.col(col).isNull()
 
 
+# מחזיר שני DataFrame: תקינים ובהסגר.
 def transform(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str | None = None, full_refresh: bool = False
 ) -> tuple[DataFrame, DataFrame]:
@@ -62,6 +72,7 @@ def run(
     clean, quarantined = transform(spark, bronze_dir, silver_dir, full_refresh)
     dq_log_path = table_ref(silver_dir, "_dq_log")
 
+    # בדיקה ראשונה: שיעור ההסגר מתוך כל השורות.
     # 1) Quarantine-rate check on ALL incoming rows (clean + quarantined), see docstring.
     run_checks(
         spark,
@@ -69,7 +80,7 @@ def run(
         [
             Check(
                 "commission_amount_positive",
-                f"commission_amount must be positive (quarantined; fails above " f"{MAX_QUARANTINE_RATIO:.0%} of rows)",
+                f"commission_amount must be positive (quarantined; fails above {MAX_QUARANTINE_RATIO:.0%} of rows)",
                 lambda d: d.filter(_is_quarantined()),
                 max_failure_ratio=MAX_QUARANTINE_RATIO,
                 max_failing_rows=MAX_QUARANTINE_ROWS,
@@ -79,6 +90,7 @@ def run(
         dq_log_path=dq_log_path,
     )
 
+    # בדיקה שנייה: בדיקות מבנה בלי סובלנות, על מה שעומדים לפרסם.
     # 2) Zero-tolerance structural checks on the rows we are about to publish.
     checks = [
         Check("transaction_id_not_null", "transaction_id must never be null", not_null("transaction_id")),
@@ -93,6 +105,7 @@ def run(
     ]
     run_checks(spark, clean, checks, table_name=TABLE, dq_log_path=dq_log_path)
 
+    # מיזוג ל-Silver, מחולק לפי תקופת שכר.
     contract = load_contract("commission_transactions")
     merge_into_silver(spark, clean, table_ref(silver_dir, TABLE), contract, full_refresh, ["pay_period"])
     if quarantined.take(1):

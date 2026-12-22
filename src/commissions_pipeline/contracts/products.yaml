@@ -1,9 +1,15 @@
+# מה הקובץ: חוזה נתונים של מוצרי הביטוח ושיעור העמלה הבסיסי.
+# למה הוא כאן: מתאר את קו העסקים של כל מוצר לצורך דוחות.
+# שים לב: צילום מלא, מתעדכן לפחות פעם בשבוע.
+
 name: products
 owner: policy-admin-system
 description: Insurance products and their base commission rate.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [product_id]
 load_type: full_snapshot
 freshness_sla_hours: 168
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: product_id, type: string, required: true}
   - {name: product_name, type: string, required: true}

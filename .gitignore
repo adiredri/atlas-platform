@@ -1,3 +1,7 @@
+# קבצים זמניים של Python וסביבה וירטואלית.
+# מה הקובץ: רשימת הקבצים ש-Git לא שומר.
+# למה הוא כאן: לא מעלים נתונים, סודות וקבצים זמניים.
+
 ## Python
 __pycache__/
 *.py[cod]
@@ -9,6 +13,7 @@ venv/
 .mypy_cache/
 .ruff_cache/
 
+# קבצים מקומיים ש-Spark יוצר.
 ## Spark / Delta
 spark-warehouse/
 metastore_db/
@@ -16,6 +21,7 @@ derby.log
 *.crc
 _delta_log/
 
+# נתונים נוצרים מקומית ולא נשמרים. הקבצים .gitkeep שומרים את התיקיות.
 ## Data (generated locally — never commit raw/simulated data, only tiny samples under data/samples)
 data/raw/*
 data/bronze/*
@@ -26,10 +32,12 @@ data/gold/*
 !data/silver/.gitkeep
 !data/gold/.gitkeep
 
+# מצב מקומי ופרטי התחברות.
 ## Databricks
 .databricks/
 .databricks-login.json
 
+# קובצי state ומשתנים. הם עלולים להכיל סודות.
 ## Terraform
 infra/terraform/.terraform/
 infra/terraform/*.tfstate
@@ -38,23 +46,32 @@ infra/terraform/*.tfvars
 !infra/terraform/environments/*.tfvars.example
 # .terraform.lock.hcl IS committed on purpose — it pins provider versions for reproducible plans
 
+# לעולם לא מעלים סודות.
 ## Secrets — never commit
 .env
 *.pem
 *.key
 secrets/
 
+# קבצים של מערכת ההפעלה והעורך. תיקיית vscode נשמרת חלקית, ההגדרות המשותפות בלבד.
 ## OS / editor
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/*
+# ההגדרות המשותפות של הפרויקט כן נשמרות.
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
 .idea/
 
+# תוצרים של בדיקות.
 ## Test artifacts
 .coverage
 coverage.xml
 htmlcov/
 
+# תוצרי בנייה.
 ## Build output
 dist/
 build/

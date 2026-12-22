@@ -118,6 +118,10 @@ Each stage is a separate, idempotent command — re-run any of them independentl
 once its upstream input exists. Or run all four in one shot with
 `scripts/run_pipeline.sh` (bash) / `scripts/run_pipeline.ps1` (PowerShell).
 
+## Reading the code in VS Code
+
+Open the folder in VS Code and accept the recommended extensions: tasks, tests and debugging are preconfigured. The code carries Hebrew study comments. First-time setup (Hebrew): [`docs/vscode_he.md`](docs/vscode_he.md).
+
 ## A daily multi-source system
 
 Every evening the platform runs by itself on Databricks (times are Asia/Jerusalem):

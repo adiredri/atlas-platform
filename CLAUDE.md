@@ -4,7 +4,8 @@ The Databricks / PySpark / Delta platform for insurance agent commissions. It is
 
 ## Rules
 
-- Talk to Adir in Hebrew. Code, ADRs, commit messages and PR titles are English. Explain new terms and translate them to Hebrew (he is learning).
+- Talk to Adir in Hebrew. Code, docstrings, ADRs, commit messages and PR titles are English. Explain new terms and translate them to Hebrew (he is learning).
+- The code is Adir's study material: every code and config file starts with a Hebrew comment (what it is, why, input, output) and blocks have a short Hebrew comment. Keep them true when you change code. One expression per line up to 120 columns (black, no magic trailing comma).
 - **Zero cost:** Databricks Free Edition (serverless only), GitHub Actions. Never enable paid compute, a paid add-on or a billing API key. Keep CI runs minimal; re-run only what failed.
 - The Databricks `dev` target is the live one. A merge to `main` deploys the bundle (`cd-databricks.yml`) with the schedules unpaused (19:30 sources, 20:00 pipeline, Asia/Jerusalem). Do not change schedules, `job_pause_status` or the catalog without being asked.
 - `dynamic_version: true` in `databricks.yml` must stay (ADR 0011); do not put lower bounds on numpy/pandas.

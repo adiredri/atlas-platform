@@ -1,0 +1,48 @@
+// מה הקובץ: פקודות מוכנות להרצה. פותחים עם Ctrl+Shift+P ואז "Tasks: Run Task".
+{
+  "version": "2.0.0",
+  "options": { "env": { "PYTHONPATH": "${workspaceFolder}/src" } },
+  "tasks": [
+    {
+      // התקנת כל הספריות, פעם אחת אחרי יצירת הסביבה הווירטואלית.
+      "label": "Install dependencies",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pip", "install", "-r", "requirements-dev.txt"],
+      "problemMatcher": []
+    },
+    {
+      // כל בדיקות היחידה.
+      "label": "Run unit tests",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pytest", "tests/unit", "-q"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      // בדיקת סגנון ושגיאות, כמו ב-CI.
+      "label": "Lint (ruff)",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "ruff", "check", "src", "tests", "scripts", "pipelines"],
+      "problemMatcher": []
+    },
+    {
+      // עיצוב כל קובצי ה-Python.
+      "label": "Format (black)",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "black", "src", "tests", "scripts", "pipelines"],
+      "problemMatcher": []
+    },
+    {
+      // הרצת כל ה-pipeline מקומית: יצירת נתונים, Bronze, Silver ו-Gold.
+      "label": "Run local pipeline",
+      "type": "shell",
+      "command": "bash scripts/run_pipeline.sh",
+      "windows": { "command": ".\\scripts\\run_pipeline.ps1" },
+      "problemMatcher": []
+    }
+  ]
+}

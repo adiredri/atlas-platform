@@ -1,8 +1,13 @@
+-- מה הקובץ: כמה עולה כל ריצה של ה-pipeline, מטבלאות המערכת של Databricks.
+-- למה הוא כאן: FinOps (ניהול עלויות ענן). תגית domain על המשימה מאפשרת לשייך עלות.
+
 -- Cost per pipeline run, from Databricks system tables (account admin may need to enable
 -- the `billing` and `lakeflow` system schemas; availability on Free Edition may be limited).
 -- The job is tagged `domain = commissions` in resources/commissions_job.yml, which is what
 -- makes cost attributable: tag everything you want to see on a bill.
+-- CTE (טבלה זמנית בתוך השאילתה): צריכת DBU (יחידות החיוב) כפול המחיר לפי התאריך.
 WITH usage AS (
+  -- סיכום לכל ריצה.
   SELECT
     u.usage_metadata.job_id      AS job_id,
     u.usage_metadata.job_run_id  AS run_id,

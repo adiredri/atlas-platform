@@ -1,3 +1,8 @@
+# מה הקובץ: התאמה (reconciliation) בין מה שמערכת הפוליסות ציפתה לגבות לבין מה שנגבה.
+# למה הוא כאן: בטוח לשלם עמלה רק על פרמיה שבאמת נגבתה.
+# מה נכנס: silver dim_policy ו-fact_premium_collections.
+# מה יוצא: gold premium_collection_recon, עם סטטוס לכל פוליסה וחודש.
+
 """Gold premium_collection_recon: does what the gateway collected match what PAS billed?
 
 A cross-system reconciliation. The Policy Admin System says what each policy should pay
@@ -30,10 +35,12 @@ from commissions_pipeline.utils.delta_helpers import table_exists, write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 TABLE = "premium_collection_recon"
+# סטייה של 2 אחוזים בגלל שער מטבע היא תקינה.
 FX_TOLERANCE = 0.02  # conversions at different rates/rounding legitimately differ a little
 
 
 def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
+    # מסכמים את הגביות לכל פוליסה וחודש חיוב.
     coll = collections.groupBy("policy_id", "billing_period").agg(
         F.round(F.sum("net_collected_usd"), 2).alias("collected_usd"),
         F.sum(F.when(F.col("event_type") == "premium.charged", 1).otherwise(0)).alias("charges"),
@@ -47,10 +54,12 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
     # folder date) to the last event day. Using the first event date instead would be
     # wrong: the first file also carries yesterday's late events, which would make the
     # whole of yesterday look covered and flag hundreds of policies as NOT_BILLED.
+    # חלון הכיסוי: בודקים רק ימים שהשער באמת שלח עליהם נתונים, כדי לא לייצר התרעות שווא.
     delivered = F.to_date(F.regexp_extract("_source_file", r"date=(\d{4}-\d{2}-\d{2})", 1))
     window = collections.groupBy("billing_period").agg(
         F.coalesce(F.min(delivered), F.min("event_date")).alias("feed_from"), F.max("event_date").alias("feed_to")
     )
+    # מתי החיוב היה צריך להיעשות (due date), כולל חודשים קצרים.
     start = F.to_date("policy_start_date")
     month_start = F.to_date(F.concat(F.col("billing_period"), F.lit("-01")))
     due = F.date_add(month_start, F.least(F.dayofmonth(start), F.dayofmonth(F.last_day(month_start))) - 1)
@@ -63,6 +72,7 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
         .select("policy_id", "billing_period", "due_date", F.lit(True).alias("_in_window"))
     )
 
+    # כל הפוליסות שמוכרות לנו, גם לא פעילות.
     known = policies.select(
         "policy_id",
         "agent_id",
@@ -70,6 +80,7 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
         billable.alias("_billable"),
         F.round(F.col("annual_premium") / 12, 2).alias("_installment"),
     )
+    # full_outer: צריך לראות גם ציפייה בלי גביה וגם גביה בלי ציפייה.
     df = (
         expected.join(coll, ["policy_id", "billing_period"], "full_outer").join(known, "policy_id", "left")
         # a charge outside the window (e.g. a late event from before the feed started) is
@@ -77,11 +88,13 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
         .withColumn("expected_usd", F.when(F.col("_billable"), F.col("_installment")))
     )
 
+    # ההפרש והסבילות (tolerance).
     diff = F.col("collected_usd") - F.col("expected_usd")
     tolerance = F.greatest(
         F.lit(0.01),
         F.when(F.col("currency") == "USD", F.lit(0.0)).otherwise(F.abs(F.col("expected_usd")) * FX_TOLERANCE),
     )
+    # סדר התנאים חשוב: התנאי הראשון שמתקיים קובע את הסטטוס.
     status = (
         F.when(F.col("_known").isNull(), "ORPHAN_EVENT")
         .when(~F.col("_billable") & (F.col("charges") > 0), "UNEXPECTED_CHARGE")

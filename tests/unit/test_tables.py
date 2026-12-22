@@ -1,3 +1,6 @@
+# מה הקובץ: בדיקות של כתובות טבלאות: נתיב מול Unity Catalog.
+# למה הוא כאן: מוודאות שאותו קוד עובד בשני המצבים.
+
 """Path mode vs. Unity Catalog mode addressing.
 
 Locally, `spark_catalog.<schema>` behaves like a Unity Catalog `catalog.schema`, so the
@@ -27,16 +30,19 @@ from commissions_pipeline.utils.tables import is_uc_schema, read_delta, table_re
         ),
     ],
 )
+# הכתובת נבנית נכון.
 def test_table_ref(base, name, expected):
     assert table_ref(base, name) == expected
 
 
+# נתיב עם נקודה לא נחשב לסכמה.
 def test_relative_paths_with_dots_are_not_mistaken_for_schemas():
     assert not is_uc_schema("./data")
     assert not is_uc_schema("data/silver.v2")
     assert is_uc_schema("workspace.commissions_gold")
 
 
+# סכמה זמנית שמדמה קטלוג.
 @pytest.fixture
 def uc_schema(spark):
     spark.sql("CREATE DATABASE IF NOT EXISTS uc_mode_test")
@@ -44,6 +50,7 @@ def uc_schema(spark):
     spark.sql("DROP DATABASE IF EXISTS uc_mode_test CASCADE")
 
 
+# כתיבה, קריאה ו-upsert בטבלה.
 def test_write_read_and_upsert_in_table_mode(spark, uc_schema):
     ref = table_ref(uc_schema, "t")
     write_delta(spark.createDataFrame([(1, "a")], ["id", "v"]), ref)
@@ -53,6 +60,7 @@ def test_write_read_and_upsert_in_table_mode(spark, uc_schema):
     assert spark.catalog.tableExists(ref)
 
 
+# השער עובר ואז נכשל לפי הריצה האחרונה.
 def test_dq_gate_passes_then_fails_on_latest_run(spark, uc_schema, monkeypatch):
     log = table_ref(uc_schema, "_dq_log")
     ok = spark.createDataFrame([(1,)], ["id"])

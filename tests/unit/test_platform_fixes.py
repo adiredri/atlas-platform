@@ -1,3 +1,6 @@
+# מה הקובץ: בדיקות לתיקונים שנעשו בפלטפורמה.
+# למה הוא כאן: כל באג שתוקן מקבל בדיקה כדי שלא יחזור (regression).
+
 """Fixes from the architect-level review: full-path file manifest, leaderboard rank without a
 single-partition window, and right to erasure in Bronze (ADR 0040)."""
 
@@ -14,6 +17,7 @@ from commissions_pipeline.transformations import dim_agent_crm
 from commissions_pipeline.utils.tables import read_delta
 
 
+# מנחית קובץ לבדיקה.
 def _land(folder, name, line):
     os.makedirs(folder, exist_ok=True)
     with open(f"{folder}/{name}", "w") as fh:
@@ -21,6 +25,7 @@ def _land(folder, name, line):
     open(f"{folder}/_SUCCESS", "w").close()  # daily drops are read only once complete
 
 
+# אותו שם קובץ בשתי תיקיות נטען פעמיים.
 def test_same_file_name_in_two_folders_is_loaded_twice(spark, tmp_path):
     raw, bronze = f"{tmp_path}/raw", f"{tmp_path}/bronze"
     _land(f"{raw}/payments/ingest_date=2026-01-01", "payments.csv", "P1")
@@ -34,6 +39,7 @@ def test_same_file_name_in_two_folders_is_loaded_twice(spark, tmp_path):
     assert [r["row_count"] for r in log.collect()] == [1, 1]
 
 
+# הדירוג זהה לדירוג רגיל, כולל תיקו.
 def test_global_rank_matches_a_plain_window_including_ties(spark):
     values = [float(v % 17) for v in range(200)] + [-5.0, 1000.0, 1000.0]
     df = spark.createDataFrame([(i, v) for i, v in enumerate(values)], "id int, net double")
@@ -42,6 +48,7 @@ def test_global_rank_matches_a_plain_window_including_ties(spark):
     assert sorted(ours.collect()) == sorted(plain.collect())
 
 
+# שורת CDC לבדיקה.
 def _line(op, agent, lsn):
     img = {
         "agent_id": agent,
@@ -57,6 +64,7 @@ def _line(op, agent, lsn):
     )
 
 
+# המחיקה נוגעת רק בסוכן שביקש.
 def test_erasure_redacts_bronze_lines_of_the_erased_agent_only(spark, tmp_path):
     bronze, silver = f"{tmp_path}/bronze", f"{tmp_path}/silver"
     lines = [_line("c", "AGT1", 1), _line("d", "AGT1", 2), _line("c", "AGT10", 3)]

@@ -1,3 +1,10 @@
+# מה הקובץ: היסטוריית SCD2 של פרטי קשר וסטטוס של סוכנים, מתוך ה-CDC של ה-CRM.
+# למה הוא כאן: השינויים מגיעים בלי סדר ובכפילויות, וצריך לבנות מהם היסטוריה נכונה.
+# מה נכנס: bronze crm_agent_cdc.
+# מה יוצא: silver dim_agent_crm.
+# tombstone (מצבה): מחיקה הופכת לגרסה אחרונה מסומנת, וההיסטוריה נשארת.
+# זכות למחיקה (GDPR): המייל והטלפון נמחקים מכל הגרסאות, גם מ-Bronze (ADR 0040).
+
 """Silver dim_agent_crm: SCD Type 2 history of agent contact/status data, built from CDC.
 
 The CRM sends a change feed (Debezium-style): ``op`` = r (initial snapshot), c (create),
@@ -36,15 +43,18 @@ from commissions_pipeline.utils.tables import read_delta, table_ref
 
 TABLE = "dim_agent_crm"
 SOURCE = "crm_agent_cdc"
+# מבנה שורת הסוכן, ומבנה הודעת ה-CDC שמפוענחת מה-JSON.
 IMAGE = "agent_id string, email string, phone string, agent_status string, agency_id string"
 CDC_SCHEMA = (
     f"op string, ts_ms long, source struct<lsn: long>, "
     f"before struct<{IMAGE.replace(' string', ': string')}>, "
     f"after struct<{IMAGE.replace(' string', ': string')}>"
 )
+# r צילום ראשוני, c יצירה, u עדכון, d מחיקה.
 OPS = {"r", "c", "u", "d"}
 
 
+# שורה אחת לכל אירוע שינוי. במחיקה לוקחים את המצב שלפני.
 def parse(bronze: DataFrame) -> DataFrame:
     """One row per change event in contract shape (row image = after, or before for d)."""
     e = bronze.withColumn("e", F.from_json("_raw", CDC_SCHEMA)).filter(F.col("e.op").isNotNull())
@@ -62,12 +72,16 @@ def parse(bronze: DataFrame) -> DataFrame:
     )
 
 
+# בונה את כל ההיסטוריה מחדש. פשוט ונכון גם כשהסדר מעורבב.
 def build(events: DataFrame) -> DataFrame:
+    # אירוע שנשלח פעמיים מזוהה לפי סוכן ו-lsn.
     dedup = Window.partitionBy("agent_id", "lsn").orderBy(F.col("_ingested_at").asc())
     events = events.withColumn("_rn", F.row_number().over(dedup)).filter("_rn = 1").drop("_rn")
 
+    # הסדר נקבע לפי lsn ולא לפי זמן ההגעה.
     by_lsn = Window.partitionBy("agent_id").orderBy("lsn")
     erased = events.groupBy("agent_id").agg(F.max(F.col("op") == "d").alias("_erased"))
+    # valid_to של גרסה הוא ה-valid_from של הבאה אחריה (lead). לגרסה האחרונה אין סוף.
     versions = (
         events.join(erased, "agent_id")
         .withColumn("valid_from", F.timestamp_millis("ts_ms"))
@@ -76,8 +90,10 @@ def build(events: DataFrame) -> DataFrame:
         .withColumn("is_deleted", F.col("op") == "d")
         .withColumn("version", F.row_number().over(by_lsn))
     )
+    # אם הסוכן ביקש מחיקה, מאפסים את המידע האישי בכל הגרסאות.
     for pii in ("email", "phone"):
         versions = versions.withColumn(pii, F.when(F.col("_erased"), F.lit(None).cast("string")).otherwise(F.col(pii)))
+    # agent_crm_sk: מפתח לכל גרסה.
     return versions.select(
         F.concat_ws("_", "agent_id", F.col("version").cast("string")).alias("agent_crm_sk"),
         "agent_id",
@@ -96,6 +112,7 @@ def build(events: DataFrame) -> DataFrame:
     )
 
 
+# בדיקות איכות, כתיבה, ורק אחר כך מחיקת המידע הגולמי והגרסאות הישנות של הקבצים.
 def run(spark: SparkSession, bronze_dir: str, silver_dir: str) -> DataFrame | None:
     src = table_ref(bronze_dir, SOURCE)
     if not table_exists(spark, src):
@@ -126,6 +143,7 @@ def run(spark: SparkSession, bronze_dir: str, silver_dir: str) -> DataFrame | No
     target = table_ref(silver_dir, TABLE)
     write_delta(dim, target, mode="overwrite")
 
+    # הסדר חשוב: קודם Silver נכתב בבטחה, ואז מוחקים.
     # Right to erasure, after Silver is safely written: the raw copy and the old versions.
     erased = [r["agent_id"] for r in events.filter("op = 'd'").select("agent_id").distinct().collect()]
     if erased:

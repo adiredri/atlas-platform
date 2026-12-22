@@ -1,3 +1,8 @@
+# מה הקובץ: איתור סוכנים עם שיעור chargeback חשוד.
+# למה הוא כאן: הרבה ביטולים מוקדמים הם סימן לעסקים לא איכותיים ואפילו להונאה.
+# מה נכנס: silver fact_commission_transactions, fact_chargebacks ו-dim_agent.
+# מה יוצא: gold chargeback_exposure.
+
 """Gold chargeback_exposure: flags agents whose chargeback rate signals risk.
 
 A high chargeback rate (lots of early policy cancellations relative to new
@@ -15,6 +20,7 @@ from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
+# מעל 25 אחוזים נחשב סיכון גבוה.
 HIGH_RISK_THRESHOLD = 0.25
 
 
@@ -23,6 +29,7 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
     chargebacks = read_delta(spark, table_ref(silver_dir, "fact_chargebacks"))
     agents = read_delta(spark, table_ref(silver_dir, "dim_agent")).filter("is_current = true")
 
+    # עמלה ממכירות חדשות לכל סוכן.
     nb = (
         txns.filter("transaction_type = 'New Business'")
         .groupBy("agent_id")
@@ -31,6 +38,7 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
             F.count("transaction_id").alias("new_business_count"),
         )
     )
+    # סכום ומספר ההחזרים לכל סוכן.
     cb = chargebacks.groupBy("agent_id").agg(
         F.sum(F.abs("chargeback_amount")).alias("total_chargeback_amount"),
         F.count("chargeback_id").alias("chargeback_count"),
@@ -42,6 +50,7 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
         .fillna(0, subset=["chargeback_count"])
     )
 
+    # שיעור ההחזר, עם הגנה מחלוקה באפס.
     exposure = exposure.withColumn(
         "chargeback_rate",
         F.when(

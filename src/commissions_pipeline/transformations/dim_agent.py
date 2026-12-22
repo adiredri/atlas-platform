@@ -1,3 +1,8 @@
+# מה הקובץ: ממד הסוכנים, כולל היסטוריית הדרגות (SCD2).
+# למה הוא כאן: דרגה של סוכן משתנה, ועמלה צריכה להיות מחושבת לפי הדרגה שהייתה אז.
+# מה נכנס: bronze agents ו-agent_tier_history.
+# מה יוצא: silver dim_agent, שורה לכל סוכן ולכל תקופת דרגה.
+
 """Silver dim_agent: a Type-2 SCD combining agent master data with tier history.
 
 One row per agent per tier period. `is_current = true` identifies the row to
@@ -19,6 +24,7 @@ from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
+# ניקוי: טיפוסים, אותיות גדולות במדינת הרישיון, והסרת כפילויות לפי מזהה.
 def _clean_agents(bronze_agents: DataFrame) -> DataFrame:
     df = conform(bronze_agents, load_contract("agents"))
     df = df.withColumn("license_state", F.upper(F.trim(F.col("license_state"))))
@@ -29,12 +35,14 @@ def _clean_agents(bronze_agents: DataFrame) -> DataFrame:
     return df
 
 
+# קורא את שתי הטבלאות ומפעיל את הלוגיקה.
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     agents = read_delta(spark, table_ref(bronze_dir, "agents"))
     tier_history = read_delta(spark, table_ref(bronze_dir, "agent_tier_history"))
     return build(agents, tier_history)
 
 
+# לוגיקה טהורה על DataFrame, משותפת ל-job ול-pipeline ההצהרתי.
 def build(agents: DataFrame, tier_history: DataFrame) -> DataFrame:
     """Pure DataFrame logic, shared by the job and the declarative pipeline."""
     agents_clean = _clean_agents(agents)
@@ -46,11 +54,13 @@ def build(agents: DataFrame, tier_history: DataFrame) -> DataFrame:
         how="inner",
     )
 
+    # agent_sk הוא surrogate key (מפתח מלאכותי): מזהה נפרד לכל תקופה של אותו סוכן.
     w = Window.partitionBy("agent_id").orderBy(F.col("effective_start_date").asc())
     dim = dim.withColumn("agent_sk", F.concat_ws("_", F.col("agent_id"), F.row_number().over(w).cast("string")))
     return dim
 
 
+# בדיקות, ובהן: בדיוק שורה אחת נוכחית לכל סוכן. הטבלה מחולקת (partition) לפי is_current.
 def run(spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver) -> DataFrame:
     dim = transform(spark, bronze_dir)
 

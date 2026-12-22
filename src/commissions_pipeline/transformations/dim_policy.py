@@ -1,3 +1,9 @@
+# מה הקובץ: ממד הפוליסות, שורה נוכחית אחת לכל פוליסה.
+# למה הוא כאן: פוליסה נשלחת שוב כשהיא משתנה, והגרסה האחרונה מנצחת (SCD1, בלי היסטוריה).
+# מה נכנס: bronze policies.
+# מה יוצא: silver dim_policy, ושורות בעייתיות ל-quarantine (הסגר).
+# quarantine: שורה בלי פרמיה נשמרת בצד ולא נמחקת, כדי שאפשר לבדוק אותה.
+
 """Silver dim_policy: one current row per policy (incremental, latest version wins).
 
 A policy is re-sent by the source when it changes (e.g. Active -> Cancelled), so the same
@@ -17,12 +23,14 @@ from commissions_pipeline.dq.expectations import Check, not_null, positive, run_
 from commissions_pipeline.transformations._incremental import conform_and_dedup, merge_into_silver, read_new_bronze
 from commissions_pipeline.utils.tables import table_ref
 
+# עד 2 אחוזים בהסגר זה רעש רגיל. יותר מזה עוצר את הריצה.
 MAX_QUARANTINE_RATIO = 0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
 # ...but a handful of bad rows in a small daily batch is not a spike (see Check.max_failing_rows)
 MAX_QUARANTINE_ROWS = 3
 TABLE = "dim_policy"
 
 
+# מחזיר שני DataFrame: תקינים ובהסגר.
 def transform(
     spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str | None = None, full_refresh: bool = False
 ) -> tuple[DataFrame, DataFrame]:
@@ -39,6 +47,7 @@ def run(
     clean, quarantined = transform(spark, bronze_dir, silver_dir, full_refresh)
     dq_log_path = table_ref(silver_dir, "_dq_log")
 
+    # הבדיקה נמדדת על כל השורות, אחרת היא לא הייתה יכולה להיכשל לעולם.
     # Measured on all deduped rows: checking "premium not null" on the clean half alone could
     # never fail, because the nulls were just filtered out of it.
     run_checks(
@@ -47,7 +56,7 @@ def run(
         [
             Check(
                 "premium_not_null",
-                f"annual_premium must be present (quarantined; fails above " f"{MAX_QUARANTINE_RATIO:.0%} of rows)",
+                f"annual_premium must be present (quarantined; fails above {MAX_QUARANTINE_RATIO:.0%} of rows)",
                 not_null("annual_premium"),
                 max_failure_ratio=MAX_QUARANTINE_RATIO,
                 max_failing_rows=MAX_QUARANTINE_ROWS,
@@ -64,6 +73,7 @@ def run(
     ]
     run_checks(spark, clean, checks, table_name=TABLE, dq_log_path=dq_log_path)
 
+    # מיזוג ל-Silver, ושורות ההסגר לטבלה נפרדת.
     contract = load_contract("policies")
     merge_into_silver(spark, clean, table_ref(silver_dir, TABLE), contract, full_refresh, ["policy_status"])
     if quarantined.take(1):

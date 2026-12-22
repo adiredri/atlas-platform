@@ -1,8 +1,12 @@
+# מה הקובץ: בדיקות של דוח ההתאמה.
+# למה הוא כאן: זו הבקרה הכספית המרכזית.
+
 from datetime import date
 
 from commissions_pipeline.aggregations import reconciliation_report
 
 
+# נתונים עם פערים ידועים.
 def _seed(spark, tmp_path):
     gold_dir = f"{tmp_path}/gold"
     silver_dir = f"{tmp_path}/silver"
@@ -37,6 +41,7 @@ def _seed(spark, tmp_path):
     return silver_dir, gold_dir
 
 
+# פערים ויתומים מסומנים.
 def test_reconciliation_flags_breaks_and_orphans(spark, tmp_path):
     silver_dir, gold_dir = _seed(spark, tmp_path)
     df = reconciliation_report.transform(spark, silver_dir, gold_dir)
@@ -49,6 +54,7 @@ def test_reconciliation_flags_breaks_and_orphans(spark, tmp_path):
     assert statuses["AGT005"] == "LATE_ARRIVAL"  # explained by late data, not a real break
 
 
+# הפער הוא שולם פחות חושב.
 def test_reconciliation_variance_is_paid_minus_calculated(spark, tmp_path):
     silver_dir, gold_dir = _seed(spark, tmp_path)
     df = reconciliation_report.transform(spark, silver_dir, gold_dir)
@@ -57,6 +63,7 @@ def test_reconciliation_variance_is_paid_minus_calculated(spark, tmp_path):
     assert round(row["variance"], 2) == 50.0
 
 
+# חודש שעוד לא הגיע מועדו אינו פער.
 def test_unpaid_month_is_not_due_until_payment_day(spark, tmp_path):
     silver_dir, gold_dir = _seed(spark, tmp_path)
 

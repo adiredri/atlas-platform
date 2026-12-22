@@ -1,3 +1,6 @@
+# מה הקובץ: בדיקות מקרי קצה של הטעינה האינקרמנטלית.
+# למה הוא כאן: אלה המקרים ששוברים pipelines אמיתיים.
+
 """Phase 2 edge cases: idempotency, schema drift, column-order drift, corrections,
 late-arriving data and full-refresh backfills, on small hand-written landing files."""
 
@@ -25,6 +28,7 @@ COLS = [
 ]
 
 
+# שורת עסקה לבדיקה.
 def _txn(i, date="2025-06-10", amount="10.0", agent="AGT1"):
     return {
         "transaction_id": f"T{i}",
@@ -39,6 +43,7 @@ def _txn(i, date="2025-06-10", amount="10.0", agent="AGT1"):
     }
 
 
+# מנחית קובץ CSV כמו מערכת מקור.
 def land(raw, month, rows, name=None, columns=COLS):
     folder = f"{raw}/commission_transactions/ingest_month={month}"
     os.makedirs(folder, exist_ok=True)
@@ -50,6 +55,7 @@ def land(raw, month, rows, name=None, columns=COLS):
     return path
 
 
+# מכין lakehouse זמני.
 @pytest.fixture
 def lake(tmp_path):
     raw, bronze, silver = (f"{tmp_path}/{d}" for d in ("raw", "bronze", "silver"))
@@ -63,10 +69,12 @@ def lake(tmp_path):
     return raw, bronze, silver, cycle, spark_holder
 
 
+# קורא את התוצאה ב-Silver.
 def _silver(spark, silver):
     return {r["transaction_id"]: r for r in read_delta(spark, f"{silver}/fact_commission_transactions").collect()}
 
 
+# הרצה חוזרת לא משנה.
 def test_rerun_is_a_noop(spark, lake):
     raw, bronze, silver, cycle, h = lake
     h["s"] = spark
@@ -77,6 +85,7 @@ def test_rerun_is_a_noop(spark, lake):
     assert len(_silver(spark, silver)) == 5
 
 
+# ב-Bronze הכול טקסט.
 def test_bronze_lands_everything_as_strings(spark, lake):
     raw, bronze, _, cycle, h = lake
     h["s"] = spark
@@ -86,6 +95,7 @@ def test_bronze_lands_everything_as_strings(spark, lake):
     assert types["commission_amount"] == "string"
 
 
+# קובץ מתוקן מעדכן בלי כפילות.
 def test_corrected_file_updates_silver_without_duplicates(spark, lake):
     raw, _, silver, cycle, h = lake
     h["s"] = spark
@@ -99,6 +109,7 @@ def test_corrected_file_updates_silver_without_duplicates(spark, lake):
     assert rows["T1"]["commission_amount"] == 12.5
 
 
+# סדר עמודות שונה לא מבלבל.
 def test_reordered_columns_land_in_the_right_place(spark, lake):
     raw, _, silver, cycle, h = lake
     h["s"] = spark
@@ -110,6 +121,7 @@ def test_reordered_columns_land_in_the_right_place(spark, lake):
     assert rows["T2"]["agent_id"] == "AGT1"
 
 
+# עמודה חדשה נשמרת ומדווחת.
 def test_new_source_column_is_kept_in_bronze_and_logged_as_drift(spark, lake):
     raw, bronze, silver, cycle, h = lake
     h["s"] = spark
@@ -129,6 +141,7 @@ def test_new_source_column_is_kept_in_bronze_and_logged_as_drift(spark, lake):
     assert len(_silver(spark, silver)) == 2  # a warning, not a stop
 
 
+# עמודת חובה חסרה עוצרת.
 def test_missing_required_column_stops_the_run(spark, lake):
     raw, _, _, cycle, h = lake
     h["s"] = spark
@@ -137,6 +150,7 @@ def test_missing_required_column_stops_the_run(spark, lake):
         cycle()
 
 
+# איחור מסומן לתיקון.
 def test_late_arrival_is_flagged_for_adjustment(spark, lake, tmp_path):
     raw, _, silver, cycle, h = lake
     h["s"] = spark
@@ -151,6 +165,7 @@ def test_late_arrival_is_flagged_for_adjustment(spark, lake, tmp_path):
     assert late[0]["adjustment_amount"] == 40.0
 
 
+# בנייה מחדש נותנת אותה תוצאה.
 def test_full_refresh_rebuilds_the_same_result(spark, lake):
     raw, _, silver, cycle, h = lake
     h["s"] = spark

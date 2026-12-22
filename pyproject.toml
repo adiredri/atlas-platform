@@ -1,3 +1,6 @@
+# מה הקובץ: הגדרת פרויקט ה-Python: שם, תלויות, נקודות כניסה וכלי איכות.
+# למה הוא כאן: זה הקובץ הראשי של חבילת Python.
+
 [project]
 name = "commissions-pipeline"
 version = "0.1.0"
@@ -39,6 +42,7 @@ dev = [
 ]
 
 # Entry points used by the Databricks job's python_wheel_task (see resources/).
+# כל שורה כאן היא פקודה ש-Databricks יכול להפעיל.
 [project.scripts]
 commissions_generate = "commissions_pipeline.ingestion.generate_synthetic_data:main"
 commissions_bronze = "commissions_pipeline.ingestion.bronze_ingest:main"
@@ -62,10 +66,12 @@ where = ["src"]
 [tool.setuptools.package-data]
 "commissions_pipeline.contracts" = ["*.yaml"]
 
+# אורך שורה 120, כדי שביטוי שלם יהיה בשורה אחת.
 [tool.ruff]
 line-length = 120
 target-version = "py311"
 
+# skip-magic-trailing-comma: פסיק בסוף לא מכריח פריסה של כל ארגומנט לשורה.
 [tool.black]
 line-length = 120
 skip-magic-trailing-comma = true

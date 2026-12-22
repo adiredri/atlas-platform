@@ -1,3 +1,6 @@
+# מה הקובץ: בדיקות של הגדרת ה-pipeline ההצהרתי.
+# למה הוא כאן: אין Databricks בבדיקות, ולכן מחליפים את ה-API באובייקט שרק מקליט.
+
 """Static check of the Lakeflow Declarative Pipeline definition.
 
 The pipeline only runs on Databricks, so here a stub `pyspark.pipelines` module records
@@ -13,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# מודול מדומה (mock) שזוכר מה הוגדר.
 class _Recorder(types.ModuleType):
     def __init__(self):
         super().__init__("pyspark.pipelines")
@@ -49,6 +53,7 @@ class _Recorder(types.ModuleType):
         self.cdc_flows.append(kwargs)
 
 
+# הגדרות מדומות.
 class _Conf:
     def get(self, key):
         return {
@@ -58,6 +63,7 @@ class _Conf:
         }[key]
 
 
+# טוען את קובץ ה-pipeline עם המודול המדומה.
 def _load(monkeypatch):
     # building Column expressions (F.struct) at import needs a live session: the `spark`
     # fixture provides one
@@ -72,6 +78,7 @@ def _load(monkeypatch):
     return dp
 
 
+# כל השכבות מוגדרות.
 def test_pipeline_declares_every_layer(spark, monkeypatch):
     dp = _load(monkeypatch)
     expected = {
@@ -92,6 +99,7 @@ def test_pipeline_declares_every_layer(spark, monkeypatch):
         assert dp.datasets.get(name) == kind, name
 
 
+# מפתחות ה-CDC הם אלה שבחוזה.
 def test_cdc_flows_use_contract_primary_keys(spark, monkeypatch):
     dp = _load(monkeypatch)
     keys = {f["target"]: f["keys"] for f in dp.cdc_flows}

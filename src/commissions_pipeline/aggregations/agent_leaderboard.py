@@ -1,3 +1,8 @@
+# מה הקובץ: דירוג הסוכנים לפי עמלה נטו ב-12 החודשים האחרונים.
+# למה הוא כאן: דירוג כלל-חברתי, בלי להעביר את כל השורות למחשב אחד.
+# מה נכנס: gold agent_commission_summary.
+# מה יוצא: gold agent_leaderboard.
+
 """Gold agent_leaderboard: trailing-12-month agent ranking by net commission.
 
 A company-wide rank needs a total order. The obvious `Window.orderBy(...)` with no
@@ -17,6 +22,8 @@ from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
+# דירוג בחלוקה לפלחים: כל מחשב מדרג חלק, ואז מוסיפים את מספר השורות שמעליו.
+# זו שאלת ראיון טובה: Window בלי partition מעביר הכול לפרטישן אחד ולא מתרחב.
 def global_rank(df: DataFrame, col: str, slices: int = 16) -> DataFrame:
     """`RANK()` over `col` descending, without a single-partition window.
 
@@ -28,23 +35,27 @@ def global_rank(df: DataFrame, col: str, slices: int = 16) -> DataFrame:
 
     The quantiles only decide how evenly the work is split, never the result.
     """
+    # approxQuantile: נקודות חיתוך משוערות. הן משפיעות רק על חלוקת העבודה, לא על התוצאה.
     quantiles = [i / slices for i in range(1, slices)]
     cuts = sorted(set(df.approxQuantile(col, quantiles, 0.01)))
     # slice 0 holds the highest values: a row's slice is the number of cuts above it
     above = [F.when(F.col(col) <= F.lit(c), 1).otherwise(0) for c in cuts]
     sliced = df.withColumn("_slice", sum(above, F.lit(0)))
 
+    # כמה שורות בכל פלח, כדי לחשב את ההיסט (offset) של כל אחד.
     sizes = {r["_slice"]: r["count"] for r in sliced.groupBy("_slice").count().collect()}
     offset, offsets = 0, []
     for i in range(len(cuts) + 1):
         offsets.append(F.lit(offset))
         offset += sizes.get(i, 0)
 
+    # הדירוג בתוך הפלח ועוד ההיסט.
     w = Window.partitionBy("_slice").orderBy(F.col(col).desc())
     rank = F.element_at(F.array(*offsets), F.col("_slice") + 1) + F.rank().over(w)
     return sliced.withColumn("rank", rank.cast("int")).drop("_slice")
 
 
+# חלון של 12 חודשים אחורה מהתקופה האחרונה, וסיכום לכל סוכן.
 def transform(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:
     summary = read_delta(spark, table_ref(gold_dir, "agent_commission_summary"))
 

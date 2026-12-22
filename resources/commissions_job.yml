@@ -1,3 +1,8 @@
+# מה הקובץ: הגדרת ה-Lakeflow Jobs: המשימות, סדר התלות, לוח הזמנים וניסיונות חוזרים.
+# למה הוא כאן: זה התזמור (orchestration) של כל המערכת.
+# מה נכנס: ה-wheel של הפרויקט ומשתנים מ-databricks.yml.
+# מה יוצא: ארבע משימות (jobs) ב-Databricks.
+
 # Lakeflow Jobs (ADR 0013). All tasks run serverless entry points of this project's wheel
 # (see [project.scripts] in pyproject.toml). Times are Asia/Jerusalem: Databricks applies
 # daylight saving time automatically for a named time zone, a UTC cron would drift an hour.
@@ -10,6 +15,7 @@
 # Landing volume layout: src/commissions_pipeline/sources/layout.py
 resources:
   jobs:
+    # זריעה חד-פעמית של שנתיים היסטוריה.
     seed_landing_data:
       name: commissions_seed_landing_data
       tasks:
@@ -32,6 +38,7 @@ resources:
             dependencies:
               - ../dist/*.whl
 
+    # מדמה את מערכות המקור, כל יום ב-19:30.
     source_systems_daily:
       name: source_systems_daily
       description: >-
@@ -39,6 +46,7 @@ resources:
         delivering one business day into the landing volume. Injects realistic edge cases.
       max_concurrent_runs: 1
       schedule:
+        # ביטוי cron (לוח זמנים): שנייה, דקה, שעה, יום בחודש, חודש, יום בשבוע.
         quartz_cron_expression: "0 30 19 * * ?" # 19:30 Israel time, every day
         timezone_id: Asia/Jerusalem
         pause_status: ${var.job_pause_status}
@@ -71,11 +79,13 @@ resources:
             dependencies:
               - ../dist/*.whl
 
+    # הריצה היומית המרכזית ב-20:00.
     commissions_pipeline:
       name: commissions_pipeline
       description: >-
         Daily multi-source run: arrival sensor, parallel ingestion of four sources,
         Silver, DQ gate, Gold marts, governance and a health report.
+      # ריצה אחת בכל רגע, ואם מפעילים עוד אחת היא ממתינה בתור.
       max_concurrent_runs: 1 # two overlapping runs could interleave writes to the same tables
       queue:
         enabled: true # a run triggered while one is active waits instead of being skipped
@@ -84,11 +94,13 @@ resources:
         quartz_cron_expression: "0 0 20 * * ?" # 20:00 Israel time, every day
         timezone_id: Asia/Jerusalem
         pause_status: ${var.job_pause_status}
+      # התראה במייל על כשל או ריצה ארוכה מדי.
       email_notifications:
         on_failure:
           - ${workspace.current_user.userName}
         on_duration_warning_threshold_exceeded:
           - ${workspace.current_user.userName}
+      # בדיקת בריאות: ריצה מעל 45 דקות היא חריגה.
       health:
         rules:
           - metric: RUN_DURATION_SECONDS # a normal run takes ~10 minutes
@@ -102,6 +114,7 @@ resources:
         layer: medallion
 
       tasks:
+        # שלב 1, חיישן: ניסיונות חוזרים כל 10 דקות הם ההמתנה למקור מאוחר.
         # 1. Sensor: did the sources deliver? Critical missing -> fail; retries = waiting.
         - task_key: check_sources
           environment_key: default
@@ -119,6 +132,7 @@ resources:
               - --audit-dir
               - ${var.catalog}.${resources.schemas.bronze.name}
 
+        # שלב 2, תנאי: אם ה-CRM לא הגיע, מדלגים על הקליטה שלו.
         # 2. If/else: the CRM is optional. No delivery -> skip its ingest, keep going.
         - task_key: crm_delivered
           depends_on: [{ task_key: check_sources }]
@@ -127,6 +141,7 @@ resources:
             left: "{{tasks.check_sources.values.crm_arrived}}"
             right: "true"
 
+        # שלב 3, fan-out (פיצול): ארבעת המקורות נקלטים במקביל.
         # 3. Fan-out: the four sources are independent, so they ingest in parallel.
         - task_key: ingest_policy_admin
           depends_on: [{ task_key: check_sources }]
@@ -196,6 +211,7 @@ resources:
               - --run-date
               - "{{job.parameters.run_date}}"
 
+        # שלב 4, fan-in (איחוד): Silver מתחיל כשהכול הסתיים בלי כשל.
         # 4. Fan-in. NONE_FAILED: runs when nothing failed, even if the CRM ingest was
         #    skipped by the condition above (ALL_SUCCESS would skip Silver on such a day).
         - task_key: silver_transform
@@ -216,6 +232,7 @@ resources:
               - --silver-dir
               - ${var.catalog}.${resources.schemas.silver.name}
 
+        # טבלאות Gold.
         - task_key: gold_aggregate
           depends_on: [{ task_key: silver_transform }]
           environment_key: default
@@ -229,6 +246,7 @@ resources:
               - --gold-dir
               - ${var.catalog}.${resources.schemas.gold.name}
 
+        # שער איכות שרץ במקביל ל-Gold.
         - task_key: dq_gate
           depends_on: [{ task_key: silver_transform }]
           environment_key: default
@@ -239,6 +257,7 @@ resources:
               - --silver-dir
               - ${var.catalog}.${resources.schemas.silver.name}
 
+        # דוח בריאות רץ תמיד, גם כשמשהו נכשל.
         - task_key: pipeline_health
           depends_on: [{ task_key: silver_transform }]
           run_if: ALL_DONE # report health even (especially) when an upstream task failed
@@ -254,6 +273,7 @@ resources:
               - --gold-dir
               - ${var.catalog}.${resources.schemas.gold.name}
 
+        # הרשאות ומיסוך, רק אחרי שהנתונים פורסמו.
         - task_key: apply_governance
           depends_on: [{ task_key: gold_aggregate }, { task_key: dq_gate }]
           environment_key: default
@@ -277,6 +297,7 @@ resources:
             dependencies:
               - ../dist/*.whl
 
+    # backfill (מילוי לאחור): משחזר ימים שעברו אחד אחרי השני, ואז ריצה אחת משלימה.
     commissions_backfill:
       name: commissions_backfill
       description: >-

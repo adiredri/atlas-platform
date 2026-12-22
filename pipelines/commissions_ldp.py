@@ -1,3 +1,8 @@
+# מה הקובץ: אותה זרימה Bronze, Silver, Gold, אבל כ-Lakeflow Declarative Pipeline (בעבר DLT).
+# למה הוא כאן: כדי להשוות בין כתיבה ידנית של כל מנגנון לבין הצהרה (declarative) שבה Databricks מריץ.
+# מה נכנס: קבצים מאזור הנחיתה, ושלוש הגדרות מ-resources/pipelines.yml.
+# מה יוצא: טבלאות Bronze, Silver ו-Gold בסכמת היעד.
+
 """The same Bronze -> Silver -> Gold flow as a Lakeflow Declarative Pipeline (formerly DLT).
 
 The job-based pipeline (src/commissions_pipeline) spells every mechanism out by hand:
@@ -28,6 +33,7 @@ from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 
 # `spark` is provided by the pipeline runtime.
+# מוסיף את src לנתיב, כדי לייבא את אותה לוגיקה עסקית ולא לשכפל אותה.
 sys.path.insert(0, spark.conf.get("commissions.src_path"))
 
 from commissions_pipeline.aggregations import (
@@ -41,9 +47,11 @@ from commissions_pipeline.contracts.contract import conform, load_contract
 from commissions_pipeline.transformations import dim_agent as dim_agent_job
 from commissions_pipeline.transformations._incremental import landed_month
 
+# ההגדרות של ה-pipeline.
 LANDING = spark.conf.get("commissions.landing_path")
 TARGET = spark.conf.get("commissions.target")
 
+# מקורות אינקרמנטליים מול טבלאות ייחוס.
 INCREMENTAL = {
     # source name: (silver table, pay-period date column or None)
     "commission_transactions": ("fact_commission_transactions", "transaction_date"),
@@ -55,6 +63,7 @@ REFERENCE = ["agencies", "agents", "agent_tier_history", "products", "commission
 
 
 # --------------------------------------------------------------------------- Bronze
+# טבלת streaming עם Auto Loader. drift נאסף בעמודה _rescued_data ולא מפיל.
 def _bronze_stream(source: str):
     @dp.table(
         name=f"bronze_{source}",
@@ -74,6 +83,7 @@ def _bronze_stream(source: str):
         )
 
 
+# materialized view (תצוגה ממומשת): שומרת רק את הצילום האחרון.
 def _bronze_snapshot(source: str):
     @dp.materialized_view(
         name=f"bronze_{source}", comment=f"Latest full snapshot of {source}.", table_properties={"quality": "bronze"}
@@ -90,6 +100,7 @@ def _bronze_snapshot(source: str):
         return df.join(latest, df.full_load_date == latest.d).drop("d", "full_load_date")
 
 
+# יוצר טבלה לכל מקור בלולאה.
 for _s in INCREMENTAL:
     _bronze_stream(_s)
 for _s in REFERENCE:
@@ -97,6 +108,7 @@ for _s in REFERENCE:
 
 
 # --------------------------------------------------------------------------- Silver
+# בונה טבלת Silver: המרה, expectations (ציפיות איכות), הסגר ו-CDC אוטומטי.
 def _silver_fact(source: str, table: str, date_col: str | None):
     contract = load_contract(source)
     pk = list(contract.primary_key)
@@ -117,11 +129,13 @@ def _silver_fact(source: str, table: str, date_col: str | None):
             df = df.withColumn("landed_month", landed_month())
         return df
 
+    # שורות שנכשלות נזרקות כאן ונספרות ביומן האירועים.
     @dp.temporary_view(name=f"{table}_valid")
     @dp.expect_all_or_drop(valid)  # failing rows are dropped here and counted in the event log
     def _valid():
         return spark.readStream.table(f"{table}_conformed")
 
+    # השורות שנכשלו נשמרות בטבלה נפרדת.
     @dp.table(name=f"quarantine_{table}", comment=f"Rows of {source} that failed expectations.")
     def _quarantine():
         return spark.readStream.table(f"{table}_conformed").filter(f"NOT ({is_valid}) OR ({is_valid}) IS NULL")
@@ -141,12 +155,14 @@ for _s, (_t, _d) in INCREMENTAL.items():
     _silver_fact(_s, _t, _d)
 
 
+# ממדי ייחוס כ-materialized views.
 @dp.materialized_view(name="dim_agency")
 @dp.expect_or_fail("agency_id_present", "agency_id IS NOT NULL")
 def dim_agency():
     return conform(spark.read.table("bronze_agencies"), load_contract("agencies")).dropDuplicates(["agency_id"])
 
 
+# אותה פונקציה build של ה-job.
 @dp.materialized_view(name="dim_agent", comment="One row per agent per tier period.")
 @dp.expect_or_fail("agent_id_present", "agent_id IS NOT NULL")
 def dim_agent():
@@ -157,6 +173,7 @@ def dim_agent():
 # --------------------------------------------------------------------------- Gold
 # Gold transforms read `<TARGET>.<table>`; inside the pipeline those names resolve to the
 # Silver tables declared above, so the dependency graph is inferred automatically.
+# טבלאות Gold: קוראות לאותן פונקציות transform, ו-Databricks מסיק לבד את התלויות.
 @dp.materialized_view(name="agent_commission_summary", table_properties={"quality": "gold"})
 def gold_agent_commission_summary():
     return agent_commission_summary.transform(spark, TARGET)
@@ -167,6 +184,7 @@ def gold_late_adjustments():
     return late_adjustments.transform(spark, TARGET)
 
 
+# expect מתעד הפרות בלי לעצור את הריצה.
 @dp.materialized_view(name="reconciliation_report", table_properties={"quality": "gold"})
 @dp.expect("no_unexplained_breaks", "reconciliation_status IN ('MATCHED', 'LATE_ARRIVAL', 'NOT_DUE')")
 def gold_reconciliation_report():

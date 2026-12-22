@@ -1,3 +1,6 @@
+# מה הקובץ: הערכים ש-Terraform מחזיר אחרי ההקמה.
+# למה הוא כאן: כדי להעתיק כתובות, למשל ל-LAKEHOUSE_ROOT.
+
 output "resource_group_name" {
   value = azurerm_resource_group.this.name
 }

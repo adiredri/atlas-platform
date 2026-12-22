@@ -1,3 +1,8 @@
+# מה הקובץ: Databricks Asset Bundle: הגדרה הצהרתית של כל מה שנפרס (סכמות, volume ומשימות).
+# למה הוא כאן: תשתית כקוד. פריסה אחת בפקודה אחת, בלי לחיצות ידניות בממשק.
+# מה נכנס: קובצי resources ומשתנים.
+# מה יוצא: משאבים ב-workspace של Databricks.
+
 # Databricks Asset Bundle: declarative deployment of this project's Unity Catalog
 # schemas, landing volume and jobs. All compute is serverless, so the same bundle runs
 # on Databricks Free Edition and on a paid Azure/AWS workspace.
@@ -14,9 +19,11 @@
 bundle:
   name: commissions_pipeline
 
+# טוען את כל קובצי ההגדרות בתיקייה resources.
 include:
   - resources/*.yml
 
+# בונה wheel (חבילת Python ארוזה) שהמשימות מריצות.
 artifacts:
   commissions_wheel:
     type: whl
@@ -25,8 +32,10 @@ artifacts:
     # Serverless caches a task's Python environment by its dependency list. With a fixed
     # wheel version (0.1.0) a fixed wheel is never reinstalled and a broken cached env is
     # reused. dynamic_version stamps each deployed build with a unique version. ADR 0011.
+    # חובה להשאיר. אחרת serverless משתמש בסביבה ישנה שנשמרה ב-cache.
     dynamic_version: true
 
+# משתנים שאפשר לשנות לכל סביבה.
 variables:
   catalog:
     description: >-
@@ -49,6 +58,7 @@ variables:
     description: Where job failure emails go
     default: ""
 
+# סביבות פריסה: dev (ברירת המחדל, ובפועל הסביבה החיה) ו-prod.
 targets:
   dev:
     # development mode prefixes every resource (job names AND schema names) with
@@ -58,8 +68,10 @@ targets:
     variables:
       # Free Edition is this project's only workspace, so dev is where the daily schedule
       # (19:30 sources, 20:00 pipeline, Asia/Jerusalem) actually runs. ADR 0013.
+      # ב-dev הלוחות הזמנים מופעלים, כדי שהריצה היומית תקרה באמת.
       job_pause_status: UNPAUSED
 
+  # ב-prod המשימות רצות בשם service principal (משתמש טכני) ולא בשם אדם.
   prod:
     mode: production
     variables:

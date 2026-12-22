@@ -1,3 +1,6 @@
+﻿# מה הקובץ: הרצת כל ה-pipeline מקומית, ב-PowerShell (Windows).
+# למה הוא כאן: אותו תפקיד כמו קובץ ה-sh.
+
 # Runs the full generate -> bronze -> silver -> gold pipeline locally.
 # Usage: .\scripts\run_pipeline.ps1 [numAgents] [numPolicies]
 param(
