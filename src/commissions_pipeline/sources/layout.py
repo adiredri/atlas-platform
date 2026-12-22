@@ -40,12 +40,8 @@ class Source:
         return f"{self.delivery_dir(landing, run_date)}/{SUCCESS_MARKER}"
 
 
-POLICY_ADMIN = Source(
-    "policy_admin", "Policy Admin System (CSV extract)", True, "raw/policies/ingest_date={d}"
-)
-PAYMENT_GATEWAY = Source(
-    "payment_gateway", "Payments gateway (JSON events)", True, "payment_gateway/date={d}"
-)
+POLICY_ADMIN = Source("policy_admin", "Policy Admin System (CSV extract)", True, "raw/policies/ingest_date={d}")
+PAYMENT_GATEWAY = Source("payment_gateway", "Payments gateway (JSON events)", True, "payment_gateway/date={d}")
 CRM_CDC = Source("crm_cdc", "Agent CRM (CDC feed)", False, "crm_cdc/date={d}")
 FX_VENDOR = Source("fx_vendor", "Treasury FX vendor (file)", False, "fx_vendor/date={d}")
 

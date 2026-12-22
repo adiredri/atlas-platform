@@ -50,8 +50,7 @@ def transform(spark: SparkSession, gold_dir: str = PATHS.gold) -> DataFrame:
 
     max_period = summary.agg(F.max("pay_period")).collect()[0][0]
     trailing_12 = summary.filter(
-        F.col("pay_period")
-        >= F.date_format(F.add_months(F.to_date(F.lit(max_period + "-01")), -11), "yyyy-MM")
+        F.col("pay_period") >= F.date_format(F.add_months(F.to_date(F.lit(max_period + "-01")), -11), "yyyy-MM")
     )
 
     totals = trailing_12.groupBy("agent_id", "agent_name", "agency_id", "tier").agg(

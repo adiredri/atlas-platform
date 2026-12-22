@@ -30,8 +30,7 @@ def _seed(spark, tmp_path):
     paid.write.format("delta").mode("overwrite").save(f"{silver_dir}/fact_payments")
 
     late = spark.createDataFrame(
-        [("AGT005", "2025-01", 40.0)],
-        "agent_id string, original_pay_period string, adjustment_amount double",
+        [("AGT005", "2025-01", 40.0)], "agent_id string, original_pay_period string, adjustment_amount double"
     )
     late.write.format("delta").mode("overwrite").save(f"{gold_dir}/late_adjustments")
 

@@ -54,10 +54,7 @@ def _latest_dq(spark: SparkSession, silver_dir: str) -> dict[str, tuple[int, int
 
 
 def transform(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str = PATHS.silver,
-    now: datetime | None = None,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, now: datetime | None = None
 ) -> DataFrame:
     now = now or datetime.now(timezone.utc)
     dq = _latest_dq(spark, silver_dir)
@@ -114,10 +111,7 @@ def transform(
 
 
 def run(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str = PATHS.silver,
-    gold_dir: str = PATHS.gold,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
 ) -> DataFrame:
     df = transform(spark, bronze_dir, silver_dir)
     write_delta(df, table_ref(gold_dir, "pipeline_health"), mode="overwrite")

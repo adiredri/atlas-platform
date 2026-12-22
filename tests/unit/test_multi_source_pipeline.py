@@ -18,9 +18,7 @@ from commissions_pipeline.transformations.fx_rates_daily import build as build_f
 from commissions_pipeline.utils.tables import read_delta
 
 
-def _event(
-    eid, policy="P1", currency="USD", value="100.00", kind="premium.charged", day="2026-12-14"
-):
+def _event(eid, policy="P1", currency="USD", value="100.00", kind="premium.charged", day="2026-12-14"):
     return json.dumps(
         {
             "event_id": eid,
@@ -97,22 +95,20 @@ def test_weekend_event_uses_fridays_rate(spark):
 
 def test_collections_run_is_idempotent_across_redeliveries(spark, tmp_path):
     bronze_dir, silver_dir = str(tmp_path / "b"), str(tmp_path / "s")
-    _bronze(spark, [_event("e1"), _event("e2", currency="EUR", value="90.00")]).write.format(
-        "delta"
-    ).save(f"{bronze_dir}/payment_events")
+    _bronze(spark, [_event("e1"), _event("e2", currency="EUR", value="90.00")]).write.format("delta").save(
+        f"{bronze_dir}/payment_events"
+    )
     spark.createDataFrame(
         [(date(2026, 12, 14), "EUR", 0.9, "treasury_vendor")],
         "rate_date date, quote_currency string, rate double, provider string",
     ).write.format("delta").save(f"{silver_dir}/fx_rates_daily")
     fpc.run(spark, bronze_dir, silver_dir)
     # the gateway re-sends e1 the next day
-    _bronze(spark, [_event("e1")]).withColumn(
-        "_ingested_at", F.lit(datetime(2026, 12, 15, 20, 0))
-    ).write.format("delta").mode("append").save(f"{bronze_dir}/payment_events")
+    _bronze(spark, [_event("e1")]).withColumn("_ingested_at", F.lit(datetime(2026, 12, 15, 20, 0))).write.format(
+        "delta"
+    ).mode("append").save(f"{bronze_dir}/payment_events")
     fpc.run(spark, bronze_dir, silver_dir)
-    out = {
-        r.event_id: r for r in read_delta(spark, f"{silver_dir}/fact_premium_collections").collect()
-    }
+    out = {r.event_id: r for r in read_delta(spark, f"{silver_dir}/fact_premium_collections").collect()}
     assert set(out) == {"e1", "e2"}
     assert out["e2"].amount_usd == 100.0
 
@@ -165,18 +161,14 @@ def test_fx_falls_back_when_api_is_down_and_fails_when_stale(spark, tmp_path):
         raise urllib.error.URLError("blocked")
 
     # Saturday: no vendor file, API down -> Friday's rate is fine
-    res = fx_rates.run(
-        spark, str(landing), bronze, date(2026, 12, 12), 5, True, api_down, lambda s: None
-    )
+    res = fx_rates.run(spark, str(landing), bronze, date(2026, 12, 12), 5, True, api_down, lambda s: None)
     assert res["age_days_EUR"] == 1
     # rerun: the vendor file is not ingested twice
     fx_rates.run(spark, str(landing), bronze, date(2026, 12, 12), 5, True, api_down, lambda s: None)
     assert read_delta(spark, f"{bronze}/fx_rates").count() == 3
     # ten days later with nothing new: refuse to convert with stale rates
     with pytest.raises(RuntimeError, match="older than 5 days"):
-        fx_rates.run(
-            spark, str(landing), bronze, date(2026, 12, 21), 5, True, api_down, lambda s: None
-        )
+        fx_rates.run(spark, str(landing), bronze, date(2026, 12, 21), 5, True, api_down, lambda s: None)
 
 
 def test_vendor_rate_wins_and_divergence_is_measured(spark):
@@ -198,13 +190,7 @@ def test_vendor_rate_wins_and_divergence_is_measured(spark):
 
 
 def _cdc(op, lsn, agent="A1", status="Active", email="a@x.com"):
-    img = {
-        "agent_id": agent,
-        "email": email,
-        "phone": "1",
-        "agent_status": status,
-        "agency_id": "G1",
-    }
+    img = {"agent_id": agent, "email": email, "phone": "1", "agent_status": status, "agency_id": "G1"}
     return json.dumps(
         {
             "op": op,
@@ -249,8 +235,7 @@ def test_premium_reconciliation_statuses(spark):
             ("P5", "A1", "Active", "2026-03-01", 1200.0),  # due before the feed started
             ("P6", "A1", "Active", "2026-03-13", 1200.0),  # due the day before: not expected
         ],
-        "policy_id string, agent_id string, policy_status string, policy_start_date string, "
-        "annual_premium double",
+        "policy_id string, agent_id string, policy_status string, policy_start_date string, " "annual_premium double",
     )
     coll = spark.createDataFrame(
         [
@@ -264,10 +249,7 @@ def test_premium_reconciliation_statuses(spark):
         "policy_id string, billing_period string, event_type string, net_collected_usd double, "
         "currency string, event_date date, _source_file string",
     )
-    out = {
-        r.policy_id: r.recon_status
-        for r in premium_collection_recon.build(policies, coll).collect()
-    }
+    out = {r.policy_id: r.recon_status for r in premium_collection_recon.build(policies, coll).collect()}
     assert out == {
         "P1": "MATCHED",
         "P2": "SHORT",
@@ -298,11 +280,5 @@ def test_master_data_survivorship_and_conflicts(spark):
     golden = {r.agent_id: r for r in agent_master_data.build_golden(ams, crm).collect()}
     assert golden["A1"].email == "new@x.com"  # CRM wins contact details
     assert golden["A1"].agent_status == "Active"  # AMS wins status
-    conflicts = {
-        (r.agent_id, r.conflict_type) for r in agent_master_data.build_conflicts(ams, crm).collect()
-    }
-    assert conflicts == {
-        ("A1", "STATUS_MISMATCH"),
-        ("A2", "MISSING_IN_CRM"),
-        ("A3", "MISSING_IN_AMS"),
-    }
+    conflicts = {(r.agent_id, r.conflict_type) for r in agent_master_data.build_conflicts(ams, crm).collect()}
+    assert conflicts == {("A1", "STATUS_MISMATCH"), ("A2", "MISSING_IN_CRM"), ("A3", "MISSING_IN_AMS")}

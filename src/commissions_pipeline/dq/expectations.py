@@ -99,10 +99,7 @@ def run_checks(
                 severity=check.severity,
                 failing_rows=failing_count,
                 total_rows=total,
-                passed=(
-                    failure_ratio <= check.max_failure_ratio
-                    or failing_count <= check.max_failing_rows
-                ),
+                passed=(failure_ratio <= check.max_failure_ratio or failing_count <= check.max_failing_rows),
                 max_failure_ratio=check.max_failure_ratio,
             )
         )
@@ -112,17 +109,13 @@ def run_checks(
 
     failed_errors = [r for r in results if not r.passed and r.severity == "error"]
     if fail_on_error and failed_errors:
-        summary = "; ".join(
-            f"{r.check_name} ({r.failing_rows}/{r.total_rows} rows failed)" for r in failed_errors
-        )
+        summary = "; ".join(f"{r.check_name} ({r.failing_rows}/{r.total_rows} rows failed)" for r in failed_errors)
         raise DataQualityError(f"Data quality checks failed for '{table_name}': {summary}")
 
     return results
 
 
-def log_results(
-    spark: SparkSession, results: list[CheckResult], table_name: str, dq_log_path: str
-) -> None:
+def log_results(spark: SparkSession, results: list[CheckResult], table_name: str, dq_log_path: str) -> None:
     """Append check results to the DQ log table (one row per check per run)."""
     run_ts = datetime.now(UTC).isoformat()
     rows = [
@@ -179,7 +172,5 @@ def check_schema_drift(
     if dq_log_path:
         log_results(spark, results, table_name, dq_log_path)
     if missing_required:
-        raise DataQualityError(
-            f"Schema drift in '{table_name}': required columns missing: {missing_required}"
-        )
+        raise DataQualityError(f"Schema drift in '{table_name}': required columns missing: {missing_required}")
     return results

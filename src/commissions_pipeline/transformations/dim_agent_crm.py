@@ -77,9 +77,7 @@ def build(events: DataFrame) -> DataFrame:
         .withColumn("version", F.row_number().over(by_lsn))
     )
     for pii in ("email", "phone"):
-        versions = versions.withColumn(
-            pii, F.when(F.col("_erased"), F.lit(None).cast("string")).otherwise(F.col(pii))
-        )
+        versions = versions.withColumn(pii, F.when(F.col("_erased"), F.lit(None).cast("string")).otherwise(F.col(pii)))
     return versions.select(
         F.concat_ws("_", "agent_id", F.col("version").cast("string")).alias("agent_crm_sk"),
         "agent_id",
@@ -119,9 +117,7 @@ def run(spark: SparkSession, bronze_dir: str, silver_dir: str) -> DataFrame | No
             Check(
                 "erased_pii_gone",
                 "no email or phone survives for an erased agent",
-                lambda d: d.filter(
-                    F.col("is_erased") & (F.col("email").isNotNull() | F.col("phone").isNotNull())
-                ),
+                lambda d: d.filter(F.col("is_erased") & (F.col("email").isNotNull() | F.col("phone").isNotNull())),
             ),
         ],
         table_name=TABLE,
@@ -131,9 +127,7 @@ def run(spark: SparkSession, bronze_dir: str, silver_dir: str) -> DataFrame | No
     write_delta(dim, target, mode="overwrite")
 
     # Right to erasure, after Silver is safely written: the raw copy and the old versions.
-    erased = [
-        r["agent_id"] for r in events.filter("op = 'd'").select("agent_id").distinct().collect()
-    ]
+    erased = [r["agent_id"] for r in events.filter("op = 'd'").select("agent_id").distinct().collect()]
     if erased:
         redacted = erase_from_bronze(spark, src, erased)
         purge_history(spark, target)

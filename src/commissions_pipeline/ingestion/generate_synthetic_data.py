@@ -29,11 +29,7 @@ import numpy as np
 import pandas as pd
 from faker import Faker
 
-from commissions_pipeline.config import (
-    CHARGEBACK_WINDOW_DAYS,
-    OVERRIDE_COMMISSION_RATE,
-    PAYMENT_HOLD_THRESHOLD,
-)
+from commissions_pipeline.config import CHARGEBACK_WINDOW_DAYS, OVERRIDE_COMMISSION_RATE, PAYMENT_HOLD_THRESHOLD
 
 US_STATES = [
     "AL",
@@ -167,9 +163,7 @@ def gen_agencies(fake: Faker, rng: random.Random, n: int = 18) -> pd.DataFrame:
         rows.append(
             {
                 "agency_id": _agency_id(i),
-                "agency_name": fake.company()
-                + " "
-                + rng.choice(["Insurance Group", "Agency", "Insurance Partners"]),
+                "agency_name": fake.company() + " " + rng.choice(["Insurance Group", "Agency", "Insurance Partners"]),
                 "agency_type": rng.choice(["Captive", "Independent", "Independent", "Franchise"]),
                 "region": rng.choice(REGIONS),
             }
@@ -188,9 +182,7 @@ def gen_agents(
     for i in range(1, cfg.num_agents + 1):
         agent_id = _agent_id(i)
         agency_id = rng.choice(agency_ids)
-        hire_date = _rand_date(
-            rng, cfg.start_date - timedelta(days=365 * 3), cfg.end_date - timedelta(days=30)
-        )
+        hire_date = _rand_date(rng, cfg.start_date - timedelta(days=365 * 3), cfg.end_date - timedelta(days=30))
         is_senior = rng.random() < 0.18
         terminated = rng.random() < 0.08
         term_date = None
@@ -218,9 +210,7 @@ def gen_agents(
                 "termination_date": term_date.isoformat() if term_date else None,
                 "agent_status": status,
                 "license_number": "".join(rng.choices(string.digits, k=8)),
-                "license_state": (
-                    rng.choice(US_STATES) if rng.random() > 0.02 else rng.choice(US_STATES).lower()
-                ),
+                "license_state": (rng.choice(US_STATES) if rng.random() > 0.02 else rng.choice(US_STATES).lower()),
                 "agency_id": agency_id,
                 "is_senior": is_senior,
                 "upline_agent_id": upline_agent_id,
@@ -295,19 +285,13 @@ def gen_commission_plans(products: pd.DataFrame, cfg: GeneratorConfig) -> pd.Dat
     plan_i = 1
     plan_year_starts = [cfg.start_date + timedelta(days=365 * y) for y in range(cfg.years + 1)]
     for y_idx, plan_start in enumerate(plan_year_starts):
-        plan_end = (
-            plan_year_starts[y_idx + 1] - timedelta(days=1)
-            if y_idx + 1 < len(plan_year_starts)
-            else None
-        )
+        plan_end = plan_year_starts[y_idx + 1] - timedelta(days=1) if y_idx + 1 < len(plan_year_starts) else None
         # small annual rate drift so history actually differs year over year
         drift = 1.0 + 0.02 * y_idx
         for _, prod in products.iterrows():
             for tier in AGENT_TIERS:
                 for txn_type, ratio in [("New Business", 1.0), ("Renewal", RENEWAL_RATIO)]:
-                    rate = round(
-                        prod["base_commission_rate"] * TIER_MULTIPLIER[tier] * ratio * drift, 4
-                    )
+                    rate = round(prod["base_commission_rate"] * TIER_MULTIPLIER[tier] * ratio * drift, 4)
                     rows.append(
                         {
                             "plan_id": f"PLN{plan_i:05d}",
@@ -327,11 +311,7 @@ def _tier_as_of(tier_history: pd.DataFrame, agent_id: str, as_of: date) -> str |
     rows = tier_history[tier_history["agent_id"] == agent_id]
     for _, r in rows.iterrows():
         start = datetime.fromisoformat(r["effective_start_date"]).date()
-        end = (
-            datetime.fromisoformat(r["effective_end_date"]).date()
-            if r["effective_end_date"]
-            else None
-        )
+        end = datetime.fromisoformat(r["effective_end_date"]).date() if r["effective_end_date"] else None
         if start <= as_of and (end is None or as_of <= end):
             return r["tier"]
     return None
@@ -360,11 +340,7 @@ def gen_policies_and_transactions(
         ]
         for _, r in cand.iterrows():
             start = datetime.fromisoformat(r["effective_start_date"]).date()
-            end = (
-                datetime.fromisoformat(r["effective_end_date"]).date()
-                if r["effective_end_date"]
-                else None
-            )
+            end = datetime.fromisoformat(r["effective_end_date"]).date() if r["effective_end_date"] else None
             if start <= as_of and (end is None or as_of <= end):
                 return r["commission_rate"]
         return None
@@ -375,9 +351,7 @@ def gen_policies_and_transactions(
         agent_id = agent_row["agent_id"]
         hire_date = datetime.fromisoformat(agent_row["hire_date"]).date()
         term_date = (
-            datetime.fromisoformat(agent_row["termination_date"]).date()
-            if agent_row["termination_date"]
-            else None
+            datetime.fromisoformat(agent_row["termination_date"]).date() if agent_row["termination_date"] else None
         )
         window_start = max(cfg.start_date, hire_date)
         window_end = min(cfg.end_date, term_date) if term_date else cfg.end_date
@@ -470,9 +444,7 @@ def gen_policies_and_transactions(
                     {
                         "chargeback_id": _cb_id(cb_i),
                         "original_transaction_id": (
-                            transactions[-2]["transaction_id"]
-                            if upline
-                            else transactions[-1]["transaction_id"]
+                            transactions[-2]["transaction_id"] if upline else transactions[-1]["transaction_id"]
                         ),
                         "policy_id": policy_id,
                         "agent_id": agent_id,
@@ -493,9 +465,7 @@ def gen_policies_and_transactions(
                 if renewal_date > cfg.end_date:
                     break
                 tier_at_renewal = _tier_as_of(tier_history, agent_id, renewal_date) or tier_at_issue
-                r_rate = plan_rate(product_id, tier_at_renewal, "Renewal", renewal_date) or (
-                    base_rate * RENEWAL_RATIO
-                )
+                r_rate = plan_rate(product_id, tier_at_renewal, "Renewal", renewal_date) or (base_rate * RENEWAL_RATIO)
                 r_amount = round(annual_premium * r_rate, 2)
                 transactions.append(
                     {
@@ -549,21 +519,13 @@ def gen_payments(
     if "_landed_month" in txn.columns:
         # finance only pays what had landed by the payment run
         txn = txn[txn["_landed_month"] <= txn["pay_period"]]
-    gross = (
-        txn.groupby(["agent_id", "pay_period"])["commission_amount"]
-        .sum()
-        .rename("gross_commission")
-    )
+    gross = txn.groupby(["agent_id", "pay_period"])["commission_amount"].sum().rename("gross_commission")
 
     cb = chargebacks.copy()
     if len(cb) > 0:
         cb["chargeback_date"] = pd.to_datetime(cb["chargeback_date"])
         cb["pay_period"] = cb["chargeback_date"].dt.to_period("M").astype(str)
-        cb_sum = (
-            cb.groupby(["agent_id", "pay_period"])["chargeback_amount"]
-            .sum()
-            .rename("chargeback_deductions")
-        )
+        cb_sum = cb.groupby(["agent_id", "pay_period"])["chargeback_amount"].sum().rename("chargeback_deductions")
     else:
         cb_sum = pd.Series(name="chargeback_deductions", dtype=float)
 
@@ -571,9 +533,7 @@ def gen_payments(
     # concat with an empty chargeback series drops the index names; restore them explicitly
     summary.index.names = ["agent_id", "pay_period"]
     summary = summary.reset_index()
-    summary["net_payment_amount"] = round(
-        summary["gross_commission"] + summary["chargeback_deductions"], 2
-    )
+    summary["net_payment_amount"] = round(summary["gross_commission"] + summary["chargeback_deductions"], 2)
 
     rows = []
     for i, r in enumerate(summary.itertuples(index=False), start=1):
@@ -620,9 +580,7 @@ def inject_late_arrivals(rng: random.Random, transactions: pd.DataFrame) -> pd.D
     period = pd.to_datetime(txn["transaction_date"]).dt.to_period("M")
     late = [rng.random() < LATE_ARRIVAL_RATE for _ in range(len(txn))]
     delay = [rng.choice([1, 2]) for _ in range(len(txn))]
-    txn["_landed_month"] = [
-        str(p + d) if is_late else str(p) for p, d, is_late in zip(period, delay, late)
-    ]
+    txn["_landed_month"] = [str(p + d) if is_late else str(p) for p, d, is_late in zip(period, delay, late)]
     return txn
 
 
@@ -673,9 +631,7 @@ def generate(cfg: GeneratorConfig) -> dict[str, pd.DataFrame]:
     }
 
 
-def write_all(
-    tables: dict[str, pd.DataFrame], output_dir: str, load_date: date | None = None
-) -> None:
+def write_all(tables: dict[str, pd.DataFrame], output_dir: str, load_date: date | None = None) -> None:
     out = Path(output_dir)
     load_date = load_date or date.today()
 
@@ -683,9 +639,7 @@ def write_all(
         write_reference_table(tables[name], out, name, load_date)
 
     write_incremental_table(tables["policies"], out, "policies", "issue_date")
-    write_incremental_table(
-        tables["commission_transactions"], out, "commission_transactions", "transaction_date"
-    )
+    write_incremental_table(tables["commission_transactions"], out, "commission_transactions", "transaction_date")
     write_incremental_table(tables["chargebacks"], out, "chargebacks", "chargeback_date")
     write_incremental_table(tables["payments"], out, "payments", "payment_date")
 

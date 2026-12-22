@@ -22,9 +22,7 @@ from commissions_pipeline.utils.tables import read_delta, table_ref
 
 def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
     txns = read_delta(spark, table_ref(silver_dir, "fact_commission_transactions"))
-    late = txns.filter(
-        (F.col("landed_month") != "") & (F.col("landed_month") > F.col("pay_period"))
-    )
+    late = txns.filter((F.col("landed_month") != "") & (F.col("landed_month") > F.col("pay_period")))
     return late.select(
         "transaction_id",
         "agent_id",
@@ -34,8 +32,7 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
         F.col("pay_period").alias("original_pay_period"),
         "landed_month",
         F.months_between(
-            F.to_date(F.concat("landed_month", F.lit("-01"))),
-            F.to_date(F.concat("pay_period", F.lit("-01"))),
+            F.to_date(F.concat("landed_month", F.lit("-01"))), F.to_date(F.concat("pay_period", F.lit("-01")))
         )
         .cast("int")
         .alias("months_late"),
@@ -45,9 +42,7 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
     )
 
 
-def run(
-    spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
-) -> DataFrame:
+def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold) -> DataFrame:
     df = transform(spark, silver_dir)
     write_delta(df, table_ref(gold_dir, "late_adjustments"), mode="overwrite")
     return df

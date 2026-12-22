@@ -71,11 +71,7 @@ def check(landing_dir: str, run_date: date) -> list[dict]:
                 "status": (
                     "ARRIVED"
                     if arrived
-                    else (
-                        "NOT_EXPECTED"
-                        if not expected
-                        else "MISSING_CRITICAL" if s.critical else "MISSING_OPTIONAL"
-                    )
+                    else ("NOT_EXPECTED" if not expected else "MISSING_CRITICAL" if s.critical else "MISSING_OPTIONAL")
                 ),
             }
         )

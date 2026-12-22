@@ -19,9 +19,7 @@ from commissions_pipeline.utils.tables import read_delta, table_ref
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--silver-dir", default=PATHS.silver)
-    parser.add_argument(
-        "--dq-log-path", default=None, help="explicit log location (overrides --silver-dir)"
-    )
+    parser.add_argument("--dq-log-path", default=None, help="explicit log location (overrides --silver-dir)")
     args = parser.parse_args(argv)
 
     spark = get_spark("dq-gate")
@@ -30,9 +28,7 @@ def main(argv: list[str] | None = None) -> None:
     if latest is None:
         print("DQ log is empty: did the Silver layer run?", file=sys.stderr)
         sys.exit(1)
-    failed = log.filter(
-        (F.col("run_id") == latest["run_id"]) & ~F.col("passed") & (F.col("severity") == "error")
-    )
+    failed = log.filter((F.col("run_id") == latest["run_id"]) & ~F.col("passed") & (F.col("severity") == "error"))
     count = failed.count()
 
     if count > 0:

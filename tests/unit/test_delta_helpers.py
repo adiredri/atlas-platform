@@ -67,9 +67,7 @@ def test_scd2_merge_inserts_brand_new_keys(spark, tmp_path):
     path = f"{tmp_path}/dim_agent_scd2"
     scd2_merge(
         spark,
-        spark.createDataFrame(
-            [("AGT001", "Gold", "2024-01-01")], ["agent_id", "tier", "effective_start_date"]
-        ),
+        spark.createDataFrame([("AGT001", "Gold", "2024-01-01")], ["agent_id", "tier", "effective_start_date"]),
         path,
         key_col="agent_id",
         tracked_cols=["tier"],

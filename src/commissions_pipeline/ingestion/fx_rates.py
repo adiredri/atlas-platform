@@ -34,13 +34,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
 from commissions_pipeline.dq.expectations import RUN_ID
-from commissions_pipeline.sources.layout import (
-    BASE_CURRENCY,
-    FX_VENDOR,
-    QUOTE_CURRENCIES,
-    SUCCESS_MARKER,
-    stream_root,
-)
+from commissions_pipeline.sources.layout import BASE_CURRENCY, FX_VENDOR, QUOTE_CURRENCIES, SUCCESS_MARKER, stream_root
 from commissions_pipeline.utils.delta_helpers import table_exists, write_delta
 from commissions_pipeline.utils.spark_session import get_spark
 from commissions_pipeline.utils.tables import read_delta, table_ref
@@ -70,10 +64,7 @@ def http_get_json(url: str, timeout: float = 10.0) -> dict:
 
 
 def with_retries(
-    fn: Callable[[], dict],
-    attempts: int = 4,
-    base_delay: float = 1.0,
-    sleep: Callable[[float], None] = time.sleep,
+    fn: Callable[[], dict], attempts: int = 4, base_delay: float = 1.0, sleep: Callable[[float], None] = time.sleep
 ) -> dict:
     """Exponential backoff with full jitter: delays ~1s, 2s, 4s (randomised, so many
     clients retrying at once don't hammer the API in lockstep)."""
@@ -90,15 +81,11 @@ def with_retries(
 
 
 def fetch_api_rates(
-    run_date: date,
-    get_json: Callable[[str], dict] = http_get_json,
-    sleep: Callable[[float], None] = time.sleep,
+    run_date: date, get_json: Callable[[str], dict] = http_get_json, sleep: Callable[[float], None] = time.sleep
 ) -> list[tuple]:
     """Rates from the public ECB API. On a weekend the API answers with Friday's rates, so
     `published_date` (what the API says) can be earlier than `rate_date` (what we asked)."""
-    url = API_URL.format(
-        day=run_date.isoformat(), base=BASE_CURRENCY, symbols=",".join(QUOTE_CURRENCIES)
-    )
+    url = API_URL.format(day=run_date.isoformat(), base=BASE_CURRENCY, symbols=",".join(QUOTE_CURRENCIES))
     body = with_retries(lambda: get_json(url), sleep=sleep)
     published = date.fromisoformat(body["date"])
     return [
@@ -133,11 +120,7 @@ def run(
 ) -> dict[str, int]:
     ref = table_ref(out_dir, TABLE)
     existing = read_delta(spark, ref) if table_exists(spark, ref) else None
-    seen = (
-        {r[0] for r in existing.select("_source_file").distinct().collect()}
-        if existing is not None
-        else set()
-    )
+    seen = {r[0] for r in existing.select("_source_file").distinct().collect()} if existing is not None else set()
 
     rows = read_vendor_files(landing_dir, seen)
     api_status = "skipped"
@@ -177,10 +160,7 @@ def run(
             f"FX rates older than {max_stale_days} days for {run_date}: {stale}. "
             "Check the treasury vendor delivery; refusing to convert with stale rates."
         )
-    return {
-        "new_rows": len(rows),
-        **{f"age_days_{c}": (run_date - d).days for c, d in latest.items()},
-    }
+    return {"new_rows": len(rows), **{f"age_days_{c}": (run_date - d).days for c, d in latest.items()}}
 
 
 def main(argv: list[str] | None = None) -> None:

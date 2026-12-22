@@ -64,10 +64,7 @@ def lake(tmp_path):
 
 
 def _silver(spark, silver):
-    return {
-        r["transaction_id"]: r
-        for r in read_delta(spark, f"{silver}/fact_commission_transactions").collect()
-    }
+    return {r["transaction_id"]: r for r in read_delta(spark, f"{silver}/fact_commission_transactions").collect()}
 
 
 def test_rerun_is_a_noop(spark, lake):

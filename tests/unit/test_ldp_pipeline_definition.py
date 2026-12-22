@@ -67,8 +67,7 @@ def _load(monkeypatch):
 
     monkeypatch.setattr(pyspark, "pipelines", dp, raising=False)
     runpy.run_path(
-        str(ROOT / "pipelines" / "commissions_ldp.py"),
-        init_globals={"spark": types.SimpleNamespace(conf=_Conf())},
+        str(ROOT / "pipelines" / "commissions_ldp.py"), init_globals={"spark": types.SimpleNamespace(conf=_Conf())}
     )
     return dp
 

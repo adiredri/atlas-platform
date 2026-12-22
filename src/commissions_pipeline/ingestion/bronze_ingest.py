@@ -103,17 +103,9 @@ def _already_ingested(spark: SparkSession, out_dir: str, name: str) -> set[str]:
 
 
 def _record_ingested(
-    spark: SparkSession,
-    out_dir: str,
-    name: str,
-    files: list[str],
-    df: DataFrame,
-    reprocess: bool = False,
+    spark: SparkSession, out_dir: str, name: str, files: list[str], df: DataFrame, reprocess: bool = False
 ) -> None:
-    counts = {
-        _path_key(r["_source_file"]): r["count"]
-        for r in df.groupBy("_source_file").count().collect()
-    }
+    counts = {_path_key(r["_source_file"]): r["count"] for r in df.groupBy("_source_file").count().collect()}
     now = datetime.now(UTC).isoformat()
     rows = [(name, os.path.basename(f), f, counts.get(_path_key(f), 0), now, RUN_ID) for f in files]
     log_ref = table_ref(out_dir, INGEST_LOG)
@@ -121,16 +113,13 @@ def _record_ingested(
         delta_table(spark, log_ref).delete(F.col("table_name") == name)
     log = spark.createDataFrame(
         rows,
-        "table_name string, file_name string, file_path string, row_count long, "
-        "ingested_at string, run_id string",
+        "table_name string, file_name string, file_path string, row_count long, " "ingested_at string, run_id string",
     )
     write_delta(log, log_ref, mode="append")
 
 
 def _with_lineage(df: DataFrame) -> DataFrame:
-    return df.withColumn("_ingested_at", F.current_timestamp()).withColumn(
-        "_ingest_run_id", F.lit(RUN_ID)
-    )
+    return df.withColumn("_ingested_at", F.current_timestamp()).withColumn("_ingest_run_id", F.lit(RUN_ID))
 
 
 def ingest_reference_table(spark: SparkSession, raw_dir: str, name: str, out_dir: str) -> int:
@@ -171,10 +160,7 @@ def ingest_incremental_table(
 
 
 def run(
-    spark: SparkSession,
-    raw_dir: str = PATHS.raw,
-    out_dir: str | None = None,
-    reprocess: bool = False,
+    spark: SparkSession, raw_dir: str = PATHS.raw, out_dir: str | None = None, reprocess: bool = False
 ) -> dict[str, int]:
     out_dir = out_dir or PATHS.bronze
     counts: dict[str, int] = {}
@@ -188,9 +174,7 @@ def run(
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", default=PATHS.raw, help="directory of raw CSV landing files")
-    parser.add_argument(
-        "--out-dir", default=PATHS.bronze, help="Bronze location (path or UC schema)"
-    )
+    parser.add_argument("--out-dir", default=PATHS.bronze, help="Bronze location (path or UC schema)")
     parser.add_argument(
         "--reprocess",
         action="store_true",

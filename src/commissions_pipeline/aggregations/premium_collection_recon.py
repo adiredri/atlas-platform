@@ -49,23 +49,17 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
     # whole of yesterday look covered and flag hundreds of policies as NOT_BILLED.
     delivered = F.to_date(F.regexp_extract("_source_file", r"date=(\d{4}-\d{2}-\d{2})", 1))
     window = collections.groupBy("billing_period").agg(
-        F.coalesce(F.min(delivered), F.min("event_date")).alias("feed_from"),
-        F.max("event_date").alias("feed_to"),
+        F.coalesce(F.min(delivered), F.min("event_date")).alias("feed_from"), F.max("event_date").alias("feed_to")
     )
     start = F.to_date("policy_start_date")
     month_start = F.to_date(F.concat(F.col("billing_period"), F.lit("-01")))
-    due = F.date_add(
-        month_start, F.least(F.dayofmonth(start), F.dayofmonth(F.last_day(month_start))) - 1
-    )
+    due = F.date_add(month_start, F.least(F.dayofmonth(start), F.dayofmonth(F.last_day(month_start))) - 1)
     billable = F.col("policy_status").isin("Active", "Renewed")
     expected = (
         policies.filter(billable)
         .crossJoin(window)
         .withColumn("due_date", due)
-        .filter(
-            (start <= F.col("due_date"))
-            & F.col("due_date").between(F.col("feed_from"), F.col("feed_to"))
-        )
+        .filter((start <= F.col("due_date")) & F.col("due_date").between(F.col("feed_from"), F.col("feed_to")))
         .select("policy_id", "billing_period", "due_date", F.lit(True).alias("_in_window"))
     )
 
@@ -77,9 +71,7 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
         F.round(F.col("annual_premium") / 12, 2).alias("_installment"),
     )
     df = (
-        expected.join(coll, ["policy_id", "billing_period"], "full_outer").join(
-            known, "policy_id", "left"
-        )
+        expected.join(coll, ["policy_id", "billing_period"], "full_outer").join(known, "policy_id", "left")
         # a charge outside the window (e.g. a late event from before the feed started) is
         # still compared with the policy's installment, it just can't be NOT_BILLED
         .withColumn("expected_usd", F.when(F.col("_billable"), F.col("_installment")))
@@ -88,9 +80,7 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
     diff = F.col("collected_usd") - F.col("expected_usd")
     tolerance = F.greatest(
         F.lit(0.01),
-        F.when(F.col("currency") == "USD", F.lit(0.0)).otherwise(
-            F.abs(F.col("expected_usd")) * FX_TOLERANCE
-        ),
+        F.when(F.col("currency") == "USD", F.lit(0.0)).otherwise(F.abs(F.col("expected_usd")) * FX_TOLERANCE),
     )
     status = (
         F.when(F.col("_known").isNull(), "ORPHAN_EVENT")
@@ -111,9 +101,9 @@ def build(policies: DataFrame, collections: DataFrame) -> DataFrame:
         F.coalesce("_in_window", F.lit(False)).alias("in_coverage_window"),
         "expected_usd",
         F.coalesce("collected_usd", F.lit(0.0)).alias("collected_usd"),
-        F.round(
-            F.coalesce("collected_usd", F.lit(0.0)) - F.coalesce("expected_usd", F.lit(0.0)), 2
-        ).alias("difference_usd"),
+        F.round(F.coalesce("collected_usd", F.lit(0.0)) - F.coalesce("expected_usd", F.lit(0.0)), 2).alias(
+            "difference_usd"
+        ),
         "currency",
         F.coalesce("charges", F.lit(0)).alias("charges"),
         F.coalesce("failures", F.lit(0)).alias("failures"),

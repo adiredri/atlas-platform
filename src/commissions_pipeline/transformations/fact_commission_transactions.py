@@ -32,9 +32,7 @@ from commissions_pipeline.transformations._incremental import (
 from commissions_pipeline.utils.tables import table_ref
 
 VALID_TYPES = {"New Business", "Renewal", "Override"}
-MAX_QUARANTINE_RATIO = (
-    0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
-)
+MAX_QUARANTINE_RATIO = 0.02  # source error rate is ~0.2-0.5%; 2% leaves headroom for small-batch noise
 # ...but a handful of bad rows in a small daily batch is not a spike (see Check.max_failing_rows)
 MAX_QUARANTINE_ROWS = 3
 TABLE = "fact_commission_transactions"
@@ -45,10 +43,7 @@ def _is_quarantined(col: str = "commission_amount"):
 
 
 def transform(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str | None = None,
-    full_refresh: bool = False,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str | None = None, full_refresh: bool = False
 ) -> tuple[DataFrame, DataFrame]:
     contract = load_contract("commission_transactions")
     target = table_ref(silver_dir, TABLE) if silver_dir else None
@@ -62,10 +57,7 @@ def transform(
 
 
 def run(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str = PATHS.silver,
-    full_refresh: bool = False,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, full_refresh: bool = False
 ) -> DataFrame:
     clean, quarantined = transform(spark, bronze_dir, silver_dir, full_refresh)
     dq_log_path = table_ref(silver_dir, "_dq_log")
@@ -77,8 +69,7 @@ def run(
         [
             Check(
                 "commission_amount_positive",
-                f"commission_amount must be positive (quarantined; fails above "
-                f"{MAX_QUARANTINE_RATIO:.0%} of rows)",
+                f"commission_amount must be positive (quarantined; fails above " f"{MAX_QUARANTINE_RATIO:.0%} of rows)",
                 lambda d: d.filter(_is_quarantined()),
                 max_failure_ratio=MAX_QUARANTINE_RATIO,
                 max_failing_rows=MAX_QUARANTINE_ROWS,
@@ -90,18 +81,10 @@ def run(
 
     # 2) Zero-tolerance structural checks on the rows we are about to publish.
     checks = [
-        Check(
-            "transaction_id_not_null",
-            "transaction_id must never be null",
-            not_null("transaction_id"),
-        ),
+        Check("transaction_id_not_null", "transaction_id must never be null", not_null("transaction_id")),
         Check("transaction_id_unique", "transaction_id must be unique", unique("transaction_id")),
         Check("agent_id_not_null", "agent_id must never be null", not_null("agent_id")),
-        Check(
-            "transaction_date_valid",
-            "transaction_date must parse as a date",
-            not_null("transaction_date"),
-        ),
+        Check("transaction_date_valid", "transaction_date must parse as a date", not_null("transaction_date")),
         Check(
             "transaction_type_valid",
             "transaction_type must be one of the known enum values",
@@ -111,15 +94,7 @@ def run(
     run_checks(spark, clean, checks, table_name=TABLE, dq_log_path=dq_log_path)
 
     contract = load_contract("commission_transactions")
-    merge_into_silver(
-        spark, clean, table_ref(silver_dir, TABLE), contract, full_refresh, ["pay_period"]
-    )
+    merge_into_silver(spark, clean, table_ref(silver_dir, TABLE), contract, full_refresh, ["pay_period"])
     if quarantined.take(1):
-        merge_into_silver(
-            spark,
-            quarantined,
-            table_ref(silver_dir, f"_quarantine/{TABLE}"),
-            contract,
-            full_refresh,
-        )
+        merge_into_silver(spark, quarantined, table_ref(silver_dir, f"_quarantine/{TABLE}"), contract, full_refresh)
     return clean

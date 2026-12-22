@@ -23,10 +23,7 @@ from commissions_pipeline.utils.spark_session import get_spark
 
 
 def run(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str = PATHS.silver,
-    full_refresh: bool = False,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, full_refresh: bool = False
 ) -> None:
     # Reference dimensions are full snapshots: always rebuilt from the latest Bronze snapshot.
     dim_agency.run(spark, bronze_dir, silver_dir)

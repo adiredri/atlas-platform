@@ -21,9 +21,7 @@ def transform_commission_plans(spark: SparkSession, bronze_dir: str = PATHS.bron
     return conform(df, load_contract("commission_plans")).dropDuplicates(["plan_id"])
 
 
-def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
-) -> None:
+def run(spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver) -> None:
     products = transform_products(spark, bronze_dir)
     run_checks(
         spark,

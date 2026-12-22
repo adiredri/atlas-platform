@@ -53,8 +53,7 @@ def _line(op, agent, lsn):
     }
     before, after = (img, None) if op == "d" else (None, img)
     return json.dumps(
-        {"op": op, "ts_ms": lsn, "source": {"lsn": lsn}, "before": before, "after": after},
-        separators=(",", ":"),
+        {"op": op, "ts_ms": lsn, "source": {"lsn": lsn}, "before": before, "after": after}, separators=(",", ":")
     )
 
 

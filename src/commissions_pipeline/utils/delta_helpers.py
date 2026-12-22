@@ -34,11 +34,7 @@ def delta_table(spark: SparkSession, ref: str) -> DeltaTable:
 
 
 def write_delta(
-    df: DataFrame,
-    ref: str,
-    mode: str = "overwrite",
-    partition_by: list[str] | None = None,
-    merge_schema: bool = False,
+    df: DataFrame, ref: str, mode: str = "overwrite", partition_by: list[str] | None = None, merge_schema: bool = False
 ) -> None:
     writer = df.write.format("delta").mode(mode)
     if mode == "overwrite":
@@ -83,11 +79,7 @@ def upsert_delta(
 
 
 def insert_new_keys(
-    spark: SparkSession,
-    df: DataFrame,
-    ref: str,
-    key_cols: list[str],
-    partition_by: list[str] | None = None,
+    spark: SparkSession, df: DataFrame, ref: str, key_cols: list[str], partition_by: list[str] | None = None
 ) -> None:
     """Insert-only merge: rows whose key already exists are ignored.
 
@@ -98,13 +90,7 @@ def insert_new_keys(
         write_delta(df, ref, mode="overwrite", partition_by=partition_by)
         return
     condition = " AND ".join(f"target.{c} <=> source.{c}" for c in key_cols)
-    (
-        delta_table(spark, ref)
-        .alias("target")
-        .merge(df.alias("source"), condition)
-        .whenNotMatchedInsertAll()
-        .execute()
-    )
+    (delta_table(spark, ref).alias("target").merge(df.alias("source"), condition).whenNotMatchedInsertAll().execute())
 
 
 def scd2_merge(
@@ -126,9 +112,7 @@ def scd2_merge(
     """
 
     def _as_current(df: DataFrame) -> DataFrame:
-        return df.withColumn(is_current_col, F.lit(True)).withColumn(
-            effective_end_col, F.lit(None).cast("date")
-        )
+        return df.withColumn(is_current_col, F.lit(True)).withColumn(effective_end_col, F.lit(None).cast("date"))
 
     if not table_exists(spark, ref):
         write_delta(_as_current(updates), ref, mode="overwrite")
@@ -140,9 +124,7 @@ def scd2_merge(
 
     current = target.toDF().filter(f"{is_current_col} = true")
     joined = current.alias("target").join(updates.alias("source"), key_col, "inner")
-    changed_keys = [
-        r[key_col] for r in joined.filter(change_condition).select(key_col).distinct().collect()
-    ]
+    changed_keys = [r[key_col] for r in joined.filter(change_condition).select(key_col).distinct().collect()]
 
     if changed_keys:
         target.update(

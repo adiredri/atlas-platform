@@ -22,9 +22,7 @@ MAX_PROVIDER_DIVERGENCE = 0.02
 
 
 def build(bronze_fx: DataFrame) -> DataFrame:
-    latest = Window.partitionBy("rate_date", "quote_currency", "provider").orderBy(
-        F.col("_ingested_at").desc()
-    )
+    latest = Window.partitionBy("rate_date", "quote_currency", "provider").orderBy(F.col("_ingested_at").desc())
     rates = bronze_fx.withColumn("_rn", F.row_number().over(latest)).filter("_rn = 1").drop("_rn")
     by_provider = rates.groupBy("rate_date", "quote_currency").agg(
         F.max(F.when(F.col("provider") == "treasury_vendor", F.col("rate"))).alias("vendor_rate"),
@@ -41,9 +39,7 @@ def build(bronze_fx: DataFrame) -> DataFrame:
         .alias("provider"),
         "vendor_rate",
         "api_rate",
-        F.round(F.abs(F.col("vendor_rate") / F.col("api_rate") - 1), 6).alias(
-            "provider_divergence"
-        ),
+        F.round(F.abs(F.col("vendor_rate") / F.col("api_rate") - 1), 6).alias("provider_divergence"),
         "_bronze_ingested_at",
     )
 
@@ -83,8 +79,7 @@ def as_of_rates(fx: DataFrame, facts: DataFrame, date_col: str, currency_col: st
     keyed = facts.withColumn("_row_id", F.monotonically_increasing_id())
     cands = keyed.alias("f").join(
         fx.alias("r"),
-        (F.col(f"f.{currency_col}") == F.col("r.quote_currency"))
-        & (F.col("r.rate_date") <= F.col(f"f.{date_col}")),
+        (F.col(f"f.{currency_col}") == F.col("r.quote_currency")) & (F.col("r.rate_date") <= F.col(f"f.{date_col}")),
         "left",
     )
     pick = Window.partitionBy("_row_id").orderBy(F.col("r.rate_date").desc_nulls_last())

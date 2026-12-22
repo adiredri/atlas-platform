@@ -16,9 +16,7 @@ def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     return conform(df, load_contract("agencies")).dropDuplicates(["agency_id"])
 
 
-def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
-) -> DataFrame:
+def run(spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver) -> DataFrame:
     df = transform(spark, bronze_dir)
     run_checks(
         spark,

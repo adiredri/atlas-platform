@@ -63,8 +63,6 @@ def test_dq_gate_passes_then_fails_on_latest_run(spark, uc_schema, monkeypatch):
 
     monkeypatch.setattr(expectations, "RUN_ID", "a-later-run")
     bad = spark.createDataFrame([(None,)], "id int")
-    run_checks(
-        spark, bad, [Check("id", "d", not_null("id"))], "t", dq_log_path=log, fail_on_error=False
-    )
+    run_checks(spark, bad, [Check("id", "d", not_null("id"))], "t", dq_log_path=log, fail_on_error=False)
     with pytest.raises(SystemExit):
         gate.main(["--silver-dir", uc_schema])

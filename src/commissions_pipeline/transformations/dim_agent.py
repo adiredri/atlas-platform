@@ -41,23 +41,17 @@ def build(agents: DataFrame, tier_history: DataFrame) -> DataFrame:
     tiers = conform(tier_history, load_contract("agent_tier_history"))
 
     dim = agents_clean.join(
-        tiers.select(
-            "agent_id", "tier", "effective_start_date", "effective_end_date", "is_current"
-        ),
+        tiers.select("agent_id", "tier", "effective_start_date", "effective_end_date", "is_current"),
         on="agent_id",
         how="inner",
     )
 
     w = Window.partitionBy("agent_id").orderBy(F.col("effective_start_date").asc())
-    dim = dim.withColumn(
-        "agent_sk", F.concat_ws("_", F.col("agent_id"), F.row_number().over(w).cast("string"))
-    )
+    dim = dim.withColumn("agent_sk", F.concat_ws("_", F.col("agent_id"), F.row_number().over(w).cast("string")))
     return dim
 
 
-def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
-) -> DataFrame:
+def run(spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver) -> DataFrame:
     dim = transform(spark, bronze_dir)
 
     checks = [
@@ -66,17 +60,10 @@ def run(
         Check(
             "one_current_row_per_agent",
             "exactly one is_current=true row per agent",
-            lambda df: df.filter("is_current = true")
-            .groupBy("agent_id")
-            .count()
-            .filter("count > 1"),
+            lambda df: df.filter("is_current = true").groupBy("agent_id").count().filter("count > 1"),
         ),
     ]
-    run_checks(
-        spark, dim, checks, table_name="dim_agent", dq_log_path=table_ref(silver_dir, "_dq_log")
-    )
+    run_checks(spark, dim, checks, table_name="dim_agent", dq_log_path=table_ref(silver_dir, "_dq_log"))
 
-    write_delta(
-        dim, table_ref(silver_dir, "dim_agent"), mode="overwrite", partition_by=["is_current"]
-    )
+    write_delta(dim, table_ref(silver_dir, "dim_agent"), mode="overwrite", partition_by=["is_current"])
     return dim

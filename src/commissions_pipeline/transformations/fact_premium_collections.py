@@ -25,14 +25,7 @@ from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
 from commissions_pipeline.contracts.contract import load_contract
-from commissions_pipeline.dq.expectations import (
-    Check,
-    check_schema_drift,
-    in_set,
-    not_null,
-    positive,
-    run_checks,
-)
+from commissions_pipeline.dq.expectations import Check, check_schema_drift, in_set, not_null, positive, run_checks
 from commissions_pipeline.sources.layout import QUOTE_CURRENCIES
 from commissions_pipeline.transformations._incremental import WATERMARK_COL, read_new_bronze
 from commissions_pipeline.transformations.fx_rates_daily import as_of_rates
@@ -80,9 +73,7 @@ def unexpected_keys(bronze: DataFrame) -> list[str]:
 
 
 def dedup(events: DataFrame) -> DataFrame:
-    first = Window.partitionBy("event_id").orderBy(
-        F.col(WATERMARK_COL).asc(), F.col("_source_file").asc()
-    )
+    first = Window.partitionBy("event_id").orderBy(F.col(WATERMARK_COL).asc(), F.col("_source_file").asc())
     return events.withColumn("_rn", F.row_number().over(first)).filter("_rn = 1").drop("_rn")
 
 
@@ -98,14 +89,12 @@ def price(events: DataFrame, fx: DataFrame | None) -> DataFrame:
         .when(F.col("event_type") == "premium.refunded", -1)
         .otherwise(0)
     )
-    return priced.withColumn(
-        "amount_usd", F.round(F.col("amount") / F.col("fx_rate"), 2)
-    ).withColumn("net_collected_usd", F.round(sign * F.col("amount_usd"), 2))
+    return priced.withColumn("amount_usd", F.round(F.col("amount") / F.col("fx_rate"), 2)).withColumn(
+        "net_collected_usd", F.round(sign * F.col("amount_usd"), 2)
+    )
 
 
-def run(
-    spark: SparkSession, bronze_dir: str, silver_dir: str, full_refresh: bool = False
-) -> DataFrame | None:
+def run(spark: SparkSession, bronze_dir: str, silver_dir: str, full_refresh: bool = False) -> DataFrame | None:
     if not table_exists(spark, table_ref(bronze_dir, SOURCE)):
         print(f"{SOURCE}: no Bronze table yet, skipping")
         return None
@@ -153,15 +142,11 @@ def run(
             Check("policy_id_not_null", "every event names a policy", not_null("policy_id")),
             Check("event_type_valid", "known event types only", in_set("event_type", EVENT_TYPES)),
             Check(
-                "currency_valid",
-                "currency is USD or a quoted currency",
-                in_set("currency", {"USD", *QUOTE_CURRENCIES}),
+                "currency_valid", "currency is USD or a quoted currency", in_set("currency", {"USD", *QUOTE_CURRENCIES})
             ),
             Check("amount_positive", "event amounts are positive", positive("amount")),
             Check(
-                "fx_rate_found",
-                "every event could be converted to USD",
-                lambda d: d.filter(F.col("fx_rate").isNull()),
+                "fx_rate_found", "every event could be converted to USD", lambda d: d.filter(F.col("fx_rate").isNull())
             ),
             Check(
                 "fx_rate_fresh",

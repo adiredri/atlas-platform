@@ -81,13 +81,7 @@ def build_conflicts(dim_agent: DataFrame, dim_agent_crm: DataFrame) -> DataFrame
     in_ams, in_crm = F.col("ams_status").isNotNull(), F.col("crm_status").isNotNull()
     deleted = F.coalesce(F.col("crm_deleted"), F.lit(False))
     rules = [
-        (
-            "MISSING_IN_CRM",
-            in_ams & ~in_crm,
-            "AMS agent has no CRM record",
-            "ams_status",
-            "crm_status",
-        ),
+        ("MISSING_IN_CRM", in_ams & ~in_crm, "AMS agent has no CRM record", "ams_status", "crm_status"),
         (
             "MISSING_IN_AMS",
             ~in_ams & in_crm & ~deleted,
@@ -141,9 +135,5 @@ def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PAT
         return
     ams = read_delta(spark, table_ref(silver_dir, "dim_agent"))
     crm = read_delta(spark, crm_ref)
-    write_delta(
-        build_golden(ams, crm), table_ref(gold_dir, "agent_golden_record"), mode="overwrite"
-    )
-    write_delta(
-        build_conflicts(ams, crm), table_ref(gold_dir, "agent_master_conflicts"), mode="overwrite"
-    )
+    write_delta(build_golden(ams, crm), table_ref(gold_dir, "agent_golden_record"), mode="overwrite")
+    write_delta(build_conflicts(ams, crm), table_ref(gold_dir, "agent_master_conflicts"), mode="overwrite")

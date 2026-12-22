@@ -45,26 +45,18 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
     exposure = exposure.withColumn(
         "chargeback_rate",
         F.when(
-            F.col("new_business_commission") > 0,
-            F.col("total_chargeback_amount") / F.col("new_business_commission"),
+            F.col("new_business_commission") > 0, F.col("total_chargeback_amount") / F.col("new_business_commission")
         ).otherwise(0.0),
     ).withColumn("is_high_risk", F.col("chargeback_rate") > HIGH_RISK_THRESHOLD)
 
     return exposure.join(
-        agents.select(
-            "agent_id",
-            F.concat_ws(" ", "first_name", "last_name").alias("agent_name"),
-            "agency_id",
-            "tier",
-        ),
+        agents.select("agent_id", F.concat_ws(" ", "first_name", "last_name").alias("agent_name"), "agency_id", "tier"),
         on="agent_id",
         how="left",
     ).orderBy(F.col("chargeback_rate").desc())
 
 
-def run(
-    spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
-) -> DataFrame:
+def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold) -> DataFrame:
     df = transform(spark, silver_dir)
     write_delta(df, table_ref(gold_dir, "chargeback_exposure"), mode="overwrite")
     return df

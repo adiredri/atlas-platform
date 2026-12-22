@@ -51,12 +51,7 @@ DERIVED_PII = {
     "chargeback_exposure": {"agent_name": "name"},
     "agent_leaderboard": {"agent_name": "name"},
     "reconciliation_report": {"agent_name": "name"},
-    "agent_golden_record": {
-        "first_name": "name",
-        "last_name": "name",
-        "email": "email",
-        "phone": "phone",
-    },
+    "agent_golden_record": {"first_name": "name", "last_name": "name", "email": "email", "phone": "phone"},
 }
 
 GOLD_TABLES = [
@@ -113,9 +108,7 @@ def pii_map() -> dict[tuple[str, str], dict[str, str]]:
 
 def published_tables() -> list[tuple[str, str]]:
     """Every (layer, table) that gets a serving view."""
-    return [("silver", t) for t in SILVER_TABLE_FOR_SOURCE.values()] + [
-        ("gold", t) for t in GOLD_TABLES
-    ]
+    return [("silver", t) for t in SILVER_TABLE_FOR_SOURCE.values()] + [("gold", t) for t in GOLD_TABLES]
 
 
 def mask_function_sql(layers: Layers) -> list[str]:
@@ -142,11 +135,7 @@ def secure_view_sql(layers: Layers, layer: str, table: str, columns: list[str]) 
     """A serving view over one physical table: PII masked, agency rows filtered."""
     pii = pii_map().get((layer, table), {})
     select = ",\n  ".join(
-        (
-            f"{layers.fq(layers.serving, 'mask_' + pii[c])}(CAST(t.`{c}` AS STRING)) AS `{c}`"
-            if c in pii
-            else f"t.`{c}`"
-        )
+        (f"{layers.fq(layers.serving, 'mask_' + pii[c])}(CAST(t.`{c}` AS STRING)) AS `{c}`" if c in pii else f"t.`{c}`")
         for c in columns
     )
     where = ""
@@ -229,13 +218,7 @@ def main(argv: list[str] | None = None) -> None:
     from commissions_pipeline.utils.spark_session import get_spark
 
     catalog, bronze = _split(args.bronze_dir)
-    layers = Layers(
-        catalog,
-        bronze,
-        _split(args.silver_dir)[1],
-        _split(args.gold_dir)[1],
-        _split(args.serving_dir)[1],
-    )
+    layers = Layers(catalog, bronze, _split(args.silver_dir)[1], _split(args.gold_dir)[1], _split(args.serving_dir)[1])
     spark = get_spark("governance")
     columns = {
         (layer, table): spark.table(f"{layers.catalog}.{layers.schema_of(layer)}.{table}").columns

@@ -45,11 +45,7 @@ from pathlib import Path
 import pandas as pd
 
 from commissions_pipeline.config import CHARGEBACK_WINDOW_DAYS, OVERRIDE_COMMISSION_RATE
-from commissions_pipeline.ingestion.generate_synthetic_data import (
-    CHARGEBACK_REASONS,
-    PRODUCTS,
-    gen_payments,
-)
+from commissions_pipeline.ingestion.generate_synthetic_data import CHARGEBACK_REASONS, PRODUCTS, gen_payments
 from commissions_pipeline.sources.layout import (
     CRM_CDC,
     FX_VENDOR,
@@ -107,9 +103,7 @@ def _latest_reference(landing: Path, name: str) -> pd.DataFrame:
     root = Path(raw_dir(str(landing))) / "reference" / name
     snapshots = sorted(p for p in root.glob("full_load_date=*") if p.is_dir())
     if not snapshots:
-        raise FileNotFoundError(
-            f"no reference snapshot under {root}: run the seed job (commissions_generate) first"
-        )
+        raise FileNotFoundError(f"no reference snapshot under {root}: run the seed job (commissions_generate) first")
     return _read_csvs(snapshots[-1])
 
 
@@ -141,11 +135,7 @@ def _tier_on(tiers: pd.DataFrame, agent_id: str, on: date) -> str:
     rows = tiers[tiers["agent_id"] == agent_id]
     for r in rows.itertuples(index=False):
         start = date.fromisoformat(r.effective_start_date)
-        end = (
-            date.fromisoformat(r.effective_end_date)
-            if isinstance(r.effective_end_date, str)
-            else None
-        )
+        end = date.fromisoformat(r.effective_end_date) if isinstance(r.effective_end_date, str) else None
         if start <= on and (end is None or on <= end):
             return r.tier
     return "Bronze"
@@ -153,17 +143,11 @@ def _tier_on(tiers: pd.DataFrame, agent_id: str, on: date) -> str:
 
 def _plan_rate(plans: pd.DataFrame, product: str, tier: str, on: date, fallback: float) -> float:
     cand = plans[
-        (plans["product_id"] == product)
-        & (plans["agent_tier"] == tier)
-        & (plans["transaction_type"] == "New Business")
+        (plans["product_id"] == product) & (plans["agent_tier"] == tier) & (plans["transaction_type"] == "New Business")
     ]
     for r in cand.itertuples(index=False):
         start = date.fromisoformat(r.effective_start_date)
-        end = (
-            date.fromisoformat(r.effective_end_date)
-            if isinstance(r.effective_end_date, str)
-            else None
-        )
+        end = date.fromisoformat(r.effective_end_date) if isinstance(r.effective_end_date, str) else None
         if start <= on and (end is None or on <= end):
             return float(r.commission_rate)
     return fallback
@@ -247,10 +231,7 @@ def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFram
             issued = date.fromisoformat(victim["issue_date"])
             nb = _recent_daily(landing, "commission_transactions", run_date, days=60)
             nb = (
-                nb[
-                    (nb["policy_id"] == victim["policy_id"])
-                    & (nb["transaction_type"] == "New Business")
-                ]
+                nb[(nb["policy_id"] == victim["policy_id"]) & (nb["transaction_type"] == "New Business")]
                 if len(nb)
                 else nb
             )
@@ -291,9 +272,7 @@ def _recent_daily(landing: Path, table: str, run_date: date, days: int) -> pd.Da
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
-def finance_payment_run(
-    landing: Path, run_date: date, today: dict[str, pd.DataFrame]
-) -> pd.DataFrame:
+def finance_payment_run(landing: Path, run_date: date, today: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """On the 5th, finance pays last month's commissions from whatever had landed by then.
 
     Agents that already have a payment for the period (e.g. from the historical seed) are
@@ -301,10 +280,7 @@ def finance_payment_run(
     """
     period = (run_date.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
     raw = Path(raw_dir(str(landing)))
-    txn = pd.concat(
-        [_read_csvs(raw / "commission_transactions"), today["commission_transactions"]],
-        ignore_index=True,
-    )
+    txn = pd.concat([_read_csvs(raw / "commission_transactions"), today["commission_transactions"]], ignore_index=True)
     cbs = _read_csvs(raw / "chargebacks")
     for frame, col in ((txn, "transaction_date"), (cbs, "chargeback_date")):
         if len(frame):
@@ -360,20 +336,14 @@ def gateway_events_for(policies: pd.DataFrame, on: date) -> list[dict]:
         usd = float(p.annual_premium) / 12
         value = round(usd * reference_rate(currency, on), 2)
         failed = rng.random() < 0.04
-        ts = datetime(
-            on.year, on.month, on.day, rng.randint(0, 23), rng.randint(0, 59), rng.randint(0, 59)
-        )
+        ts = datetime(on.year, on.month, on.day, rng.randint(0, 23), rng.randint(0, 59), rng.randint(0, 59))
         event_id = f"evt_{zlib.crc32(f'{p.policy_id}:{on}'.encode()):08x}"
         payload = {
             "policy_id": p.policy_id,
             "customer_id": p.customer_id,
             "billing_period": on.strftime("%Y-%m"),
             "amount": {"value": f"{value:.2f}", "currency": currency},
-            "failure_reason": (
-                rng.choice(["card_declined", "insufficient_funds", "expired_card"])
-                if failed
-                else None
-            ),
+            "failure_reason": (rng.choice(["card_declined", "insufficient_funds", "expired_card"]) if failed else None),
         }
         events.append(
             {
@@ -503,9 +473,7 @@ def crm_changes_on(landing: Path, on: date, state: dict[str, dict]) -> list[dict
         change = rng.choice(["email", "phone", "status", "agency"])
         if change == "email":
             local = agent_id.lower()
-            after["email"] = (
-                f"{local}.{rng.randint(1, 99)}@{rng.choice(['outlook.com', 'agencymail.com'])}"
-            )
+            after["email"] = f"{local}.{rng.randint(1, 99)}@{rng.choice(['outlook.com', 'agencymail.com'])}"
         elif change == "phone":
             after["phone"] = _phone(agent_id, rng.randint(1, 10_000))
         elif change == "status" and before["agent_status"] in ("Active", "Suspended"):
@@ -594,9 +562,7 @@ def simulate_day(
             if not len(df):
                 continue
             folder = Path(raw_dir(landing_dir)) / name / f"ingest_date={run_date.isoformat()}"
-            _write_text_atomically(
-                folder / f"{name}_{run_date.isoformat()}.csv", df.to_csv(index=False)
-            )
+            _write_text_atomically(folder / f"{name}_{run_date.isoformat()}.csv", df.to_csv(index=False))
             counts[f"{POLICY_ADMIN.name}.{name}"] = len(df)
             folders.append(folder)
         # Markers only after every file is written; policies' marker (the one the arrival
@@ -608,9 +574,7 @@ def simulate_day(
     if PAYMENT_GATEWAY.name not in skip:
         lines = payment_gateway_file(landing, run_date)
         folder = Path(PAYMENT_GATEWAY.delivery_dir(landing_dir, run_date))
-        _write_text_atomically(
-            folder / f"events_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n"
-        )
+        _write_text_atomically(folder / f"events_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n")
         _mark_delivered(folder)
         counts[PAYMENT_GATEWAY.name] = len(lines)
 
@@ -618,9 +582,7 @@ def simulate_day(
     if CRM_CDC.name not in skip and not crm_down:
         lines = crm_cdc_file(landing, run_date)
         folder = Path(CRM_CDC.delivery_dir(landing_dir, run_date))
-        _write_text_atomically(
-            folder / f"agents_cdc_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n"
-        )
+        _write_text_atomically(folder / f"agents_cdc_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n")
         _mark_delivered(folder)
         counts[CRM_CDC.name] = len(lines)
 
@@ -645,9 +607,7 @@ def simulate_day(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--run-date", default="", help="business date to deliver (YYYY-MM-DD); empty = today"
-    )
+    parser.add_argument("--run-date", default="", help="business date to deliver (YYYY-MM-DD); empty = today")
     parser.add_argument("--landing-dir", required=True, help="landing volume root")
     parser.add_argument(
         "--skip",
@@ -666,9 +626,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Delivered {run_date}:")
     for feed, n in counts.items():
         print(f"  {feed:>40s}: {n:>6,}")
-    missing = {s.name for s in (POLICY_ADMIN, PAYMENT_GATEWAY, CRM_CDC)} - {
-        k.split(".")[0] for k in counts
-    }
+    missing = {s.name for s in (POLICY_ADMIN, PAYMENT_GATEWAY, CRM_CDC)} - {k.split(".")[0] for k in counts}
     if missing:
         print(f"  not delivered today: {', '.join(sorted(missing))}")
 

@@ -11,9 +11,7 @@ from commissions_pipeline.ingestion.generate_synthetic_data import GeneratorConf
 
 
 def _small_dataset():
-    cfg = GeneratorConfig(
-        num_agents=40, num_policies=500, years=2, seed=7, end_date=date(2026, 1, 1)
-    )
+    cfg = GeneratorConfig(num_agents=40, num_policies=500, years=2, seed=7, end_date=date(2026, 1, 1))
     return generate(cfg)
 
 
@@ -44,9 +42,7 @@ def test_chargeback_amount_is_negative():
 def test_override_transactions_only_exist_for_agents_with_an_upline():
     tables = _small_dataset()
     agents = tables["agents"].drop_duplicates("agent_id").set_index("agent_id")
-    overrides = tables["commission_transactions"][
-        tables["commission_transactions"]["transaction_type"] == "Override"
-    ]
+    overrides = tables["commission_transactions"][tables["commission_transactions"]["transaction_type"] == "Override"]
     # every override recipient must be someone's upline — i.e. appear as an upline_agent_id
     uplines = set(agents["upline_agent_id"].dropna())
     assert set(overrides["agent_id"]).issubset(uplines)

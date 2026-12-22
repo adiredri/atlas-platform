@@ -1,14 +1,6 @@
 import pytest
 
-from commissions_pipeline.dq.expectations import (
-    Check,
-    DataQualityError,
-    in_set,
-    not_null,
-    positive,
-    run_checks,
-    unique,
-)
+from commissions_pipeline.dq.expectations import Check, DataQualityError, in_set, not_null, positive, run_checks, unique
 
 
 def test_not_null_catches_nulls(spark):
@@ -53,14 +45,7 @@ def test_in_set_catches_invalid_enum_values(spark):
     result = run_checks(
         spark,
         df,
-        [
-            Check(
-                "status_valid",
-                "status must be valid",
-                in_set("status", {"Paid", "Held"}),
-                severity="warn",
-            )
-        ],
+        [Check("status_valid", "status must be valid", in_set("status", {"Paid", "Held"}), severity="warn")],
         table_name="t",
         fail_on_error=False,
     )
@@ -71,19 +56,13 @@ def test_error_severity_check_raises_by_default(spark):
     df = spark.createDataFrame([(1,), (None,)], ["id"])
     with pytest.raises(DataQualityError):
         run_checks(
-            spark,
-            df,
-            [Check("id_not_null", "id must not be null", not_null("id"), severity="error")],
-            table_name="t",
+            spark, df, [Check("id_not_null", "id must not be null", not_null("id"), severity="error")], table_name="t"
         )
 
 
 def test_warn_severity_check_does_not_raise(spark):
     df = spark.createDataFrame([(1,), (None,)], ["id"])
     results = run_checks(
-        spark,
-        df,
-        [Check("id_not_null", "id must not be null", not_null("id"), severity="warn")],
-        table_name="t",
+        spark, df, [Check("id_not_null", "id must not be null", not_null("id"), severity="warn")], table_name="t"
     )
     assert not results[0].passed  # recorded as failed, but didn't raise

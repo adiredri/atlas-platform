@@ -63,11 +63,12 @@ where = ["src"]
 "commissions_pipeline.contracts" = ["*.yaml"]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
 
 [tool.black]
-line-length = 100
+line-length = 120
+skip-magic-trailing-comma = true
 target-version = ["py311"]
 
 [tool.pytest.ini_options]

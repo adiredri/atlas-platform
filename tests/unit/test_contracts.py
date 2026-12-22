@@ -14,9 +14,7 @@ BATCH_LOADS = {"full_snapshot", "incremental"}
 
 def test_every_source_table_has_a_contract():
     names = {c.name for c in all_contracts()}
-    assert names == (
-        set(REFERENCE_TABLES) | set(INCREMENTAL_TABLES) | set(STREAM_SOURCES.values()) | {FX_TABLE}
-    )
+    assert names == (set(REFERENCE_TABLES) | set(INCREMENTAL_TABLES) | set(STREAM_SOURCES.values()) | {FX_TABLE})
 
 
 def test_contract_load_types_match_ingestion_pattern():

@@ -30,11 +30,7 @@ WATERMARK_COL = "_bronze_ingested_at"
 
 
 def read_new_bronze(
-    spark: SparkSession,
-    bronze_dir: str,
-    source: str,
-    silver_ref: str | None,
-    full_refresh: bool,
+    spark: SparkSession, bronze_dir: str, source: str, silver_ref: str | None, full_refresh: bool
 ) -> DataFrame:
     bronze = read_delta(spark, table_ref(bronze_dir, source))
     if full_refresh or silver_ref is None or not table_exists(spark, silver_ref):
@@ -44,21 +40,12 @@ def read_new_bronze(
 
 
 def conform_and_dedup(
-    spark: SparkSession,
-    bronze: DataFrame,
-    contract: Contract,
-    table_name: str,
-    dq_log_path: str | None,
+    spark: SparkSession, bronze: DataFrame, contract: Contract, table_name: str, dq_log_path: str | None
 ) -> DataFrame:
     drift = drift_report(bronze, contract)
     if drift.missing_required or drift.unexpected_columns:
         check_schema_drift(
-            spark,
-            drift.missing_required,
-            drift.unexpected_columns,
-            table_name,
-            dq_log_path,
-            total_rows=bronze.count(),
+            spark, drift.missing_required, drift.unexpected_columns, table_name, dq_log_path, total_rows=bronze.count()
         )
 
     for col in ("_ingested_at", "_source_file"):
@@ -85,14 +72,7 @@ def merge_into_silver(
     if full_refresh:
         write_delta(df, ref, mode="overwrite", partition_by=partition_by)
     else:
-        upsert_delta(
-            spark,
-            df,
-            ref,
-            list(contract.primary_key),
-            partition_by=partition_by,
-            newer_col=WATERMARK_COL,
-        )
+        upsert_delta(spark, df, ref, list(contract.primary_key), partition_by=partition_by, newer_col=WATERMARK_COL)
 
 
 def landed_month(source_file_col: str = "_source_file"):

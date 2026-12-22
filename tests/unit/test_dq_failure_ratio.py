@@ -51,12 +51,8 @@ def test_dq_log_records_tolerance(spark, tmp_path):
 
 def _write_bronze_txns(spark, tmp_path, n_good: int, n_bad: int) -> str:
     rows = [
-        (f"T{i:04d}", f"P{i}", "AGT1", "AUTO", "New Business", "2025-01-15", 100.0, 0.1, 10.0)
-        for i in range(n_good)
-    ] + [
-        (f"B{i:04d}", f"P{i}", "AGT1", "AUTO", "New Business", "2025-01-15", 100.0, 0.1, -10.0)
-        for i in range(n_bad)
-    ]
+        (f"T{i:04d}", f"P{i}", "AGT1", "AUTO", "New Business", "2025-01-15", 100.0, 0.1, 10.0) for i in range(n_good)
+    ] + [(f"B{i:04d}", f"P{i}", "AGT1", "AUTO", "New Business", "2025-01-15", 100.0, 0.1, -10.0) for i in range(n_bad)]
     cols = [
         "transaction_id",
         "policy_id",
@@ -87,12 +83,7 @@ def test_small_share_of_bad_rows_is_quarantined_and_logged(spark, tmp_path):
     clean = fact_commission_transactions.run(spark, bronze, silver)
 
     assert clean.count() == 999
-    assert (
-        spark.read.format("delta")
-        .load(f"{silver}/_quarantine/fact_commission_transactions")
-        .count()
-        == 1
-    )
+    assert spark.read.format("delta").load(f"{silver}/_quarantine/fact_commission_transactions").count() == 1
     log = spark.read.format("delta").load(f"{silver}/_dq_log")
     sign = log.filter("check_name = 'commission_amount_positive'").collect()[0]
     assert sign["failing_rows"] == 1 and sign["total_rows"] == 1000 and sign["passed"]

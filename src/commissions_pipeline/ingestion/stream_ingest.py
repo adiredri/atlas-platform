@@ -27,12 +27,7 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
 from commissions_pipeline.dq.expectations import RUN_ID
-from commissions_pipeline.sources.layout import (
-    CRM_CDC,
-    PAYMENT_GATEWAY,
-    checkpoint_dir,
-    stream_root,
-)
+from commissions_pipeline.sources.layout import CRM_CDC, PAYMENT_GATEWAY, checkpoint_dir, stream_root
 from commissions_pipeline.utils.delta_helpers import table_exists
 from commissions_pipeline.utils.spark_session import get_spark
 from commissions_pipeline.utils.tables import is_uc_table, read_delta, table_ref
@@ -45,9 +40,7 @@ def _on_databricks() -> bool:
     return "DATABRICKS_RUNTIME_VERSION" in os.environ
 
 
-def ingest_jsonl_stream(
-    spark: SparkSession, source_dir: str, target_ref: str, checkpoint: str
-) -> int:
+def ingest_jsonl_stream(spark: SparkSession, source_dir: str, target_ref: str, checkpoint: str) -> int:
     """Append every not-yet-seen ``*.jsonl`` line under `source_dir` to `target_ref`.
 
     Returns the number of rows this run added. Re-running with no new files adds 0.
@@ -96,9 +89,7 @@ def ingest_jsonl_stream(
     return read_delta(spark, target_ref).count() - before
 
 
-def run(
-    spark: SparkSession, landing_dir: str, out_dir: str, sources: list[str] | None = None
-) -> dict[str, int]:
+def run(spark: SparkSession, landing_dir: str, out_dir: str, sources: list[str] | None = None) -> dict[str, int]:
     from commissions_pipeline.sources.layout import SOURCES
 
     by_name = {s.name: s for s in SOURCES}
@@ -110,9 +101,7 @@ def run(
             print(f"{name}: nothing delivered yet under {root}")
             counts[table] = 0
             continue
-        counts[table] = ingest_jsonl_stream(
-            spark, root, table_ref(out_dir, table), checkpoint_dir(landing_dir, table)
-        )
+        counts[table] = ingest_jsonl_stream(spark, root, table_ref(out_dir, table), checkpoint_dir(landing_dir, table))
     return counts
 
 
@@ -120,9 +109,7 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--landing-dir", required=True, help="landing volume root")
     parser.add_argument("--out-dir", required=True, help="Bronze location (path or UC schema)")
-    parser.add_argument(
-        "--source", action="append", choices=sorted(STREAM_SOURCES), help="default: all"
-    )
+    parser.add_argument("--source", action="append", choices=sorted(STREAM_SOURCES), help="default: all")
     args = parser.parse_args(argv)
 
     spark = get_spark("stream-ingest")

@@ -6,17 +6,7 @@ from commissions_pipeline.transformations import fact_commission_transactions
 def _write_bronze_transactions(spark, tmp_path):
     rows = [
         ("TXN001", "POL001", "AGT001", "AUTO", "New Business", "2025-01-15", 1000.0, 0.12, 120.0),
-        (
-            "TXN002",
-            "POL002",
-            "AGT001",
-            "AUTO",
-            "New Business",
-            "2025-01-20",
-            1000.0,
-            0.12,
-            -120.0,
-        ),  # fat-finger sign
+        ("TXN002", "POL002", "AGT001", "AUTO", "New Business", "2025-01-20", 1000.0, 0.12, -120.0),  # fat-finger sign
         ("TXN003", "POL003", "AGT002", "HOME", "Renewal", "2025-02-01", 2000.0, 0.06, 120.0),
     ]
     cols = [

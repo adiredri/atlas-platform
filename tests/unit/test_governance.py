@@ -1,11 +1,5 @@
 from commissions_pipeline.contracts.contract import all_contracts
-from commissions_pipeline.governance.policies import (
-    Layers,
-    governance_sql,
-    pii_map,
-    published_tables,
-    secure_view_sql,
-)
+from commissions_pipeline.governance.policies import Layers, governance_sql, pii_map, published_tables, secure_view_sql
 
 L = Layers("ws", "commissions_bronze", "commissions_silver", "commissions_gold")
 
@@ -25,9 +19,7 @@ def test_view_masks_pii_and_passes_other_columns_through():
 
 
 def test_derived_pii_in_gold_is_masked_and_rows_are_filtered_by_agency():
-    sql = secure_view_sql(
-        L, "gold", "agent_commission_summary", ["agent_id", "agent_name", "agency_id"]
-    )
+    sql = secure_view_sql(L, "gold", "agent_commission_summary", ["agent_id", "agent_name", "agency_id"])
     assert "`mask_name`(CAST(t.`agent_name` AS STRING))" in sql
     assert "agency_access" in sql and "commissions_admins" in sql
 

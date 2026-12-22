@@ -11,11 +11,7 @@ import pytest
 
 from commissions_pipeline.aggregations import run_gold
 from commissions_pipeline.ingestion import bronze_ingest
-from commissions_pipeline.ingestion.generate_synthetic_data import (
-    GeneratorConfig,
-    generate,
-    write_all,
-)
+from commissions_pipeline.ingestion.generate_synthetic_data import GeneratorConfig, generate, write_all
 from commissions_pipeline.transformations import run_silver
 
 
@@ -23,12 +19,7 @@ from commissions_pipeline.transformations import run_silver
 def lakehouse(spark, tmp_path_factory):
     root = tmp_path_factory.mktemp("lakehouse")
     cfg = GeneratorConfig(
-        num_agents=30,
-        num_policies=400,
-        years=2,
-        seed=3,
-        end_date=date(2026, 1, 1),
-        output_dir=f"{root}/raw",
+        num_agents=30, num_policies=400, years=2, seed=3, end_date=date(2026, 1, 1), output_dir=f"{root}/raw"
     )
     write_all(generate(cfg), cfg.output_dir)
     bronze_ingest.run(spark, f"{root}/raw", f"{root}/bronze")

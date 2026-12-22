@@ -8,11 +8,7 @@ from pathlib import Path
 import pytest
 
 from commissions_pipeline.contracts.contract import load_contract
-from commissions_pipeline.ingestion.generate_synthetic_data import (
-    GeneratorConfig,
-    generate,
-    write_all,
-)
+from commissions_pipeline.ingestion.generate_synthetic_data import GeneratorConfig, generate, write_all
 from commissions_pipeline.sources import simulator as sim
 from commissions_pipeline.sources.layout import CRM_CDC, FX_VENDOR, PAYMENT_GATEWAY, POLICY_ADMIN
 
@@ -22,9 +18,7 @@ DAY = date(2026, 12, 14)  # a Monday
 @pytest.fixture(scope="module")
 def landing(tmp_path_factory):
     root = tmp_path_factory.mktemp("landing")
-    tables = generate(
-        GeneratorConfig(num_agents=30, num_policies=600, seed=3, end_date=date(2026, 12, 12))
-    )
+    tables = generate(GeneratorConfig(num_agents=30, num_policies=600, seed=3, end_date=date(2026, 12, 12)))
     write_all(tables, f"{root}/raw", load_date=date(2026, 12, 12))
     for d in (date(2026, 12, 13), DAY):
         sim.simulate_day(str(root), d, chaos=False)
@@ -67,11 +61,7 @@ def test_gateway_events_have_the_contract_fields_and_edge_cases(landing):
     flat = {**{k: v for k, v in e.items() if k != "payload"}, **e["payload"]}
     flat.update(amount=e["payload"]["amount"]["value"], currency=e["payload"]["amount"]["currency"])
     assert set(load_contract("payment_events").column_names) <= set(flat)
-    assert {x["event_type"] for x in events} <= {
-        "premium.charged",
-        "premium.failed",
-        "premium.refunded",
-    }
+    assert {x["event_type"] for x in events} <= {"premium.charged", "premium.failed", "premium.refunded"}
     assert all(x["payload"]["amount"]["currency"] in {"USD", "EUR", "GBP", "ILS"} for x in events)
 
 
@@ -94,10 +84,7 @@ def test_late_events_arrive_in_the_next_days_file():
 
 
 def test_crm_starts_with_a_snapshot_then_sends_changes(landing):
-    first = [
-        json.loads(x)
-        for x in _lines(landing / "crm_cdc/date=2026-12-13/agents_cdc_2026-12-13.jsonl")
-    ]
+    first = [json.loads(x) for x in _lines(landing / "crm_cdc/date=2026-12-13/agents_cdc_2026-12-13.jsonl")]
     later = [json.loads(x) for x in _lines(landing / f"crm_cdc/date={DAY}/agents_cdc_{DAY}.jsonl")]
     assert {e["op"] for e in first} >= {"r"}
     assert "r" not in {e["op"] for e in later}

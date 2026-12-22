@@ -76,9 +76,7 @@ def _bronze_stream(source: str):
 
 def _bronze_snapshot(source: str):
     @dp.materialized_view(
-        name=f"bronze_{source}",
-        comment=f"Latest full snapshot of {source}.",
-        table_properties={"quality": "bronze"},
+        name=f"bronze_{source}", comment=f"Latest full snapshot of {source}.", table_properties={"quality": "bronze"}
     )
     def _snapshot():
         df = (
@@ -112,9 +110,7 @@ def _silver_fact(source: str, table: str, date_col: str | None):
     @dp.temporary_view(name=f"{table}_conformed")
     def _conformed():
         df = conform(
-            spark.readStream.table(f"bronze_{source}"),
-            contract,
-            keep=("_ingested_at", "_source_file"),
+            spark.readStream.table(f"bronze_{source}"), contract, keep=("_ingested_at", "_source_file")
         ).withColumnRenamed("_ingested_at", "_bronze_ingested_at")
         if date_col:
             df = df.withColumn("pay_period", F.date_format(date_col, "yyyy-MM"))
@@ -128,9 +124,7 @@ def _silver_fact(source: str, table: str, date_col: str | None):
 
     @dp.table(name=f"quarantine_{table}", comment=f"Rows of {source} that failed expectations.")
     def _quarantine():
-        return spark.readStream.table(f"{table}_conformed").filter(
-            f"NOT ({is_valid}) OR ({is_valid}) IS NULL"
-        )
+        return spark.readStream.table(f"{table}_conformed").filter(f"NOT ({is_valid}) OR ({is_valid}) IS NULL")
 
     # AUTO CDC = dedup + out-of-order handling + MERGE, declared instead of hand-written.
     dp.create_streaming_table(name=table, comment=f"Silver {source}, one row per {pk}.")
@@ -150,19 +144,14 @@ for _s, (_t, _d) in INCREMENTAL.items():
 @dp.materialized_view(name="dim_agency")
 @dp.expect_or_fail("agency_id_present", "agency_id IS NOT NULL")
 def dim_agency():
-    return conform(spark.read.table("bronze_agencies"), load_contract("agencies")).dropDuplicates(
-        ["agency_id"]
-    )
+    return conform(spark.read.table("bronze_agencies"), load_contract("agencies")).dropDuplicates(["agency_id"])
 
 
 @dp.materialized_view(name="dim_agent", comment="One row per agent per tier period.")
 @dp.expect_or_fail("agent_id_present", "agent_id IS NOT NULL")
 def dim_agent():
     # same logic as the job, fed from this pipeline's Bronze tables
-    return dim_agent_job.build(
-        spark.read.table("bronze_agents"),
-        spark.read.table("bronze_agent_tier_history"),
-    )
+    return dim_agent_job.build(spark.read.table("bronze_agents"), spark.read.table("bronze_agent_tier_history"))
 
 
 # --------------------------------------------------------------------------- Gold
@@ -179,9 +168,7 @@ def gold_late_adjustments():
 
 
 @dp.materialized_view(name="reconciliation_report", table_properties={"quality": "gold"})
-@dp.expect(
-    "no_unexplained_breaks", "reconciliation_status IN ('MATCHED', 'LATE_ARRIVAL', 'NOT_DUE')"
-)
+@dp.expect("no_unexplained_breaks", "reconciliation_status IN ('MATCHED', 'LATE_ARRIVAL', 'NOT_DUE')")
 def gold_reconciliation_report():
     return reconciliation_report.transform(spark, TARGET, TARGET)
 
