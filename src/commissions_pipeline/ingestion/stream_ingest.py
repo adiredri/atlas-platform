@@ -1,3 +1,9 @@
+# מה הקובץ: טעינת אירועי תשלום ושינויי CRM (קובצי JSON Lines) לשכבת Bronze.
+# למה הוא כאן: צריך לקלוט כל קובץ חדש פעם אחת בדיוק (exactly-once), גם אם הגיע באיחור.
+# מה נכנס: תיקיות המשלוח של שער התשלומים ושל ה-CRM.
+# מה יוצא: טבלאות Bronze עם השורה הגולמית ב-_raw, בלי פענוח. הפענוח נעשה ב-Silver.
+# מושגים: Auto Loader מגלה קבצים חדשים ב-Databricks, ו-checkpoint (נקודת ביקורת) זוכר מה עובד.
+
 """Bronze for event and CDC feeds: incremental file ingestion with Auto Loader.
 
 The payments gateway and the agent CRM deliver JSON Lines files into date folders. Each
@@ -27,17 +33,13 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
 from commissions_pipeline.dq.expectations import RUN_ID
-from commissions_pipeline.sources.layout import (
-    CRM_CDC,
-    PAYMENT_GATEWAY,
-    checkpoint_dir,
-    stream_root,
-)
+from commissions_pipeline.sources.layout import CRM_CDC, PAYMENT_GATEWAY, checkpoint_dir, stream_root
 from commissions_pipeline.utils.delta_helpers import table_exists
 from commissions_pipeline.utils.spark_session import get_spark
 from commissions_pipeline.utils.tables import is_uc_table, read_delta, table_ref
 
 # source -> Bronze table name (= the source's data contract name)
+# שם המקור מול שם הטבלה ב-Bronze.
 STREAM_SOURCES = {PAYMENT_GATEWAY.name: "payment_events", CRM_CDC.name: "crm_agent_cdc"}
 
 
@@ -45,15 +47,16 @@ def _on_databricks() -> bool:
     return "DATABRICKS_RUNTIME_VERSION" in os.environ
 
 
-def ingest_jsonl_stream(
-    spark: SparkSession, source_dir: str, target_ref: str, checkpoint: str
-) -> int:
+# קולט את כל השורות שעוד לא נראו ומחזיר כמה נוספו.
+def ingest_jsonl_stream(spark: SparkSession, source_dir: str, target_ref: str, checkpoint: str) -> int:
     """Append every not-yet-seen ``*.jsonl`` line under `source_dir` to `target_ref`.
 
     Returns the number of rows this run added. Re-running with no new files adds 0.
     """
     # Rows added = count after - count before (a Delta count is answered from metadata).
+    # סופרים לפני ואחרי כדי לדעת כמה נוסף.
     before = read_delta(spark, target_ref).count() if table_exists(spark, target_ref) else 0
+    # ב-Databricks משתמשים ב-Auto Loader. מקומית משתמשים במקור הקבצים הרגיל של Spark.
     if _on_databricks():
         reader = (
             spark.readStream.format("cloudFiles")
@@ -72,6 +75,7 @@ def ingest_jsonl_stream(
             .option("maxFilesPerTrigger", 1000)
         )
 
+    # כל שורה נשמרת כטקסט, יחד עם שם הקובץ וזמן הקליטה. שורות ריקות מסוננות.
     stream = (
         reader.load(source_dir)
         .filter(F.length(F.trim("value")) > 0)
@@ -82,6 +86,7 @@ def ingest_jsonl_stream(
             F.lit(RUN_ID).alias("_ingest_run_id"),
         )
     )
+    # availableNow: מעבד את כל מה שחדש ואז עוצר. כך עבודת batch מקבלת את הניהול של streaming.
     writer = (
         stream.writeStream.format("delta")
         .outputMode("append")
@@ -96,9 +101,8 @@ def ingest_jsonl_stream(
     return read_delta(spark, target_ref).count() - before
 
 
-def run(
-    spark: SparkSession, landing_dir: str, out_dir: str, sources: list[str] | None = None
-) -> dict[str, int]:
+# מריץ את שני המקורות. מקור שעוד לא שלח כלום מדולג.
+def run(spark: SparkSession, landing_dir: str, out_dir: str, sources: list[str] | None = None) -> dict[str, int]:
     from commissions_pipeline.sources.layout import SOURCES
 
     by_name = {s.name: s for s in SOURCES}
@@ -110,9 +114,7 @@ def run(
             print(f"{name}: nothing delivered yet under {root}")
             counts[table] = 0
             continue
-        counts[table] = ingest_jsonl_stream(
-            spark, root, table_ref(out_dir, table), checkpoint_dir(landing_dir, table)
-        )
+        counts[table] = ingest_jsonl_stream(spark, root, table_ref(out_dir, table), checkpoint_dir(landing_dir, table))
     return counts
 
 
@@ -120,9 +122,7 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--landing-dir", required=True, help="landing volume root")
     parser.add_argument("--out-dir", required=True, help="Bronze location (path or UC schema)")
-    parser.add_argument(
-        "--source", action="append", choices=sorted(STREAM_SOURCES), help="default: all"
-    )
+    parser.add_argument("--source", action="append", choices=sorted(STREAM_SOURCES), help="default: all")
     args = parser.parse_args(argv)
 
     spark = get_spark("stream-ingest")

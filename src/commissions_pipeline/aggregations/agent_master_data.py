@@ -1,3 +1,9 @@
+# מה הקובץ: רשומת זהב (golden record) לכל סוכן משתי מערכות, ותור קונפליקטים.
+# למה הוא כאן: מערכת הסוכנות וה-CRM לא תמיד מסכימות, וצריך כללי הכרעה לכל שדה.
+# זה MDM (Master Data Management, ניהול נתוני אב).
+# מה נכנס: silver dim_agent ו-dim_agent_crm.
+# מה יוצא: gold agent_golden_record ו-agent_master_conflicts.
+
 """Gold agent master data: one golden record per agent from two systems, plus a conflict queue.
 
 Two systems describe the same agent: the Agency Management System (AMS: licensing, tier,
@@ -27,6 +33,7 @@ from commissions_pipeline.utils.delta_helpers import table_exists, write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
+# הגרסה הנוכחית במערכת הסוכנות (AMS).
 def _current_ams(dim_agent: DataFrame) -> DataFrame:
     return dim_agent.filter("is_current").select(
         "agent_id",
@@ -41,6 +48,7 @@ def _current_ams(dim_agent: DataFrame) -> DataFrame:
     )
 
 
+# הגרסה הנוכחית ב-CRM.
 def _current_crm(dim_agent_crm: DataFrame) -> DataFrame:
     return dim_agent_crm.filter("is_current").select(
         "agent_id",
@@ -53,6 +61,7 @@ def _current_crm(dim_agent_crm: DataFrame) -> DataFrame:
     )
 
 
+# כאן מיושמים כללי ההכרעה: מייל וטלפון מה-CRM, סטטוס וסוכנות מה-AMS.
 def build_golden(dim_agent: DataFrame, dim_agent_crm: DataFrame) -> DataFrame:
     ams, crm = _current_ams(dim_agent), _current_crm(dim_agent_crm)
     live_crm = ~F.coalesce(F.col("crm_deleted"), F.lit(False))
@@ -75,19 +84,15 @@ def build_golden(dim_agent: DataFrame, dim_agent_crm: DataFrame) -> DataFrame:
     )
 
 
+# כל אי-התאמה נרשמת, כדי שמישהו יתקן במקור ולא נסתיר את הבעיה.
 def build_conflicts(dim_agent: DataFrame, dim_agent_crm: DataFrame) -> DataFrame:
     ams, crm = _current_ams(dim_agent), _current_crm(dim_agent_crm)
     j = ams.join(crm, "agent_id", "full_outer")
     in_ams, in_crm = F.col("ams_status").isNotNull(), F.col("crm_status").isNotNull()
     deleted = F.coalesce(F.col("crm_deleted"), F.lit(False))
+    # כל כלל: שם, תנאי, הסבר והעמודות להצגה.
     rules = [
-        (
-            "MISSING_IN_CRM",
-            in_ams & ~in_crm,
-            "AMS agent has no CRM record",
-            "ams_status",
-            "crm_status",
-        ),
+        ("MISSING_IN_CRM", in_ams & ~in_crm, "AMS agent has no CRM record", "ams_status", "crm_status"),
         (
             "MISSING_IN_AMS",
             ~in_ams & in_crm & ~deleted,
@@ -134,6 +139,7 @@ def build_conflicts(dim_agent: DataFrame, dim_agent_crm: DataFrame) -> DataFrame
     return out
 
 
+# אם עוד לא הגיעו נתוני CRM, מדלגים.
 def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold) -> None:
     crm_ref = table_ref(silver_dir, "dim_agent_crm")
     if not table_exists(spark, crm_ref):
@@ -141,9 +147,5 @@ def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PAT
         return
     ams = read_delta(spark, table_ref(silver_dir, "dim_agent"))
     crm = read_delta(spark, crm_ref)
-    write_delta(
-        build_golden(ams, crm), table_ref(gold_dir, "agent_golden_record"), mode="overwrite"
-    )
-    write_delta(
-        build_conflicts(ams, crm), table_ref(gold_dir, "agent_master_conflicts"), mode="overwrite"
-    )
+    write_delta(build_golden(ams, crm), table_ref(gold_dir, "agent_golden_record"), mode="overwrite")
+    write_delta(build_conflicts(ams, crm), table_ref(gold_dir, "agent_master_conflicts"), mode="overwrite")

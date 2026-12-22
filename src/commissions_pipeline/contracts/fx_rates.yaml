@@ -1,10 +1,16 @@
+# מה הקובץ: חוזה נתונים של שערי חליפין יומיים מדולר.
+# למה הוא כאן: הפרמיות מגיעות בכמה מטבעות וצריך להמיר אותן.
+# שים לב: המפתח כולל את הספק, כדי שאפשר לשמור גם מקור ראשי וגם גיבוי.
+
 # Data contract: daily USD exchange rates from the treasury vendor (primary) and the ECB API (secondary).
 name: fx_rates
 owner: treasury
 description: USD to EUR/GBP/ILS rates per publication date and provider.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [rate_date, quote_currency, provider]
 load_type: api
 freshness_sla_hours: 96
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: rate_date, type: date, required: true}
   - {name: base_currency, type: string, required: true}

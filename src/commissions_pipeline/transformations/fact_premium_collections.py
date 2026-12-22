@@ -1,3 +1,9 @@
+# מה הקובץ: אירועי גביית פרמיה: פענוח, הסרת כפילויות והמרה לדולר.
+# למה הוא כאן: עמלה צריכה להתבסס על כסף שנגבה בפועל.
+# מה נכנס: bronze payment_events ו-silver fx_rates_daily.
+# מה יוצא: silver fact_premium_collections, ושורות שבורות להסגר.
+# at-least-once: אותו אירוע יכול להגיע פעמיים, ו-MERGE שרק מוסיף מתעלם מהשני.
+
 """Silver fact_premium_collections: gateway events parsed, deduplicated and priced in USD.
 
 Edge cases, each handled where it is cheapest:
@@ -25,20 +31,14 @@ from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
 from commissions_pipeline.contracts.contract import load_contract
-from commissions_pipeline.dq.expectations import (
-    Check,
-    check_schema_drift,
-    in_set,
-    not_null,
-    positive,
-    run_checks,
-)
+from commissions_pipeline.dq.expectations import Check, check_schema_drift, in_set, not_null, positive, run_checks
 from commissions_pipeline.sources.layout import QUOTE_CURRENCIES
 from commissions_pipeline.transformations._incremental import WATERMARK_COL, read_new_bronze
 from commissions_pipeline.transformations.fx_rates_daily import as_of_rates
 from commissions_pipeline.utils.delta_helpers import insert_new_keys, table_exists, write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
+# שמות, סוגי אירועים ומבנה ה-JSON הצפוי.
 TABLE = "fact_premium_collections"
 SOURCE = "payment_events"
 EVENT_TYPES = {"premium.charged", "premium.failed", "premium.refunded"}
@@ -48,9 +48,11 @@ EVENT_SCHEMA = (
     "amount: struct<value: string, currency: string>, failure_reason: string>"
 )
 KNOWN_TOP_LEVEL_KEYS = {"event_id", "event_type", "occurred_at", "gateway_reference", "payload"}
+# מותר עד אחוז אחד או 3 שורות שבורות.
 MAX_MALFORMED_RATIO, MAX_MALFORMED_ROWS = 0.01, 3
 
 
+# מחזיר שורות תקינות ושורות שלא ניתן לפענח.
 def parse(bronze: DataFrame) -> tuple[DataFrame, DataFrame]:
     """(parsed events in contract shape, malformed raw lines)."""
     parsed = bronze.withColumn("e", F.from_json("_raw", EVENT_SCHEMA))
@@ -74,18 +76,19 @@ def parse(bronze: DataFrame) -> tuple[DataFrame, DataFrame]:
     return good, bad
 
 
+# שדות חדשים שהשער הוסיף ולא ידענו עליהם.
 def unexpected_keys(bronze: DataFrame) -> list[str]:
     keys = bronze.select(F.explode(F.json_object_keys("_raw")).alias("k")).distinct().collect()
     return sorted({r["k"] for r in keys} - KNOWN_TOP_LEVEL_KEYS)
 
 
+# בתוך האצווה, ההעתק שנקלט ראשון מנצח.
 def dedup(events: DataFrame) -> DataFrame:
-    first = Window.partitionBy("event_id").orderBy(
-        F.col(WATERMARK_COL).asc(), F.col("_source_file").asc()
-    )
+    first = Window.partitionBy("event_id").orderBy(F.col(WATERMARK_COL).asc(), F.col("_source_file").asc())
     return events.withColumn("_rn", F.row_number().over(first)).filter("_rn = 1").drop("_rn")
 
 
+# המרה לדולר לפי השער האחרון עד אותו יום. החזר כספי נספר במינוס, וכישלון באפס.
 def price(events: DataFrame, fx: DataFrame | None) -> DataFrame:
     events = events.withColumn("event_date", F.to_date("occurred_at"))
     if fx is None:
@@ -98,14 +101,13 @@ def price(events: DataFrame, fx: DataFrame | None) -> DataFrame:
         .when(F.col("event_type") == "premium.refunded", -1)
         .otherwise(0)
     )
-    return priced.withColumn(
-        "amount_usd", F.round(F.col("amount") / F.col("fx_rate"), 2)
-    ).withColumn("net_collected_usd", F.round(sign * F.col("amount_usd"), 2))
+    return priced.withColumn("amount_usd", F.round(F.col("amount") / F.col("fx_rate"), 2)).withColumn(
+        "net_collected_usd", F.round(sign * F.col("amount_usd"), 2)
+    )
 
 
-def run(
-    spark: SparkSession, bronze_dir: str, silver_dir: str, full_refresh: bool = False
-) -> DataFrame | None:
+# הזרימה המלאה: קריאה, בדיקות, הסגר, תמחור וכתיבה.
+def run(spark: SparkSession, bronze_dir: str, silver_dir: str, full_refresh: bool = False) -> DataFrame | None:
     if not table_exists(spark, table_ref(bronze_dir, SOURCE)):
         print(f"{SOURCE}: no Bronze table yet, skipping")
         return None
@@ -116,6 +118,7 @@ def run(
         print(f"{SOURCE}: no new events")
         return None
 
+    # schema evolution נרשם כאזהרה, והשדה נשאר בטקסט הגולמי של Bronze.
     new_keys = unexpected_keys(bronze)
     if new_keys:
         check_schema_drift(spark, (), tuple(new_keys), TABLE, dq_log, bronze.count())
@@ -153,15 +156,11 @@ def run(
             Check("policy_id_not_null", "every event names a policy", not_null("policy_id")),
             Check("event_type_valid", "known event types only", in_set("event_type", EVENT_TYPES)),
             Check(
-                "currency_valid",
-                "currency is USD or a quoted currency",
-                in_set("currency", {"USD", *QUOTE_CURRENCIES}),
+                "currency_valid", "currency is USD or a quoted currency", in_set("currency", {"USD", *QUOTE_CURRENCIES})
             ),
             Check("amount_positive", "event amounts are positive", positive("amount")),
             Check(
-                "fx_rate_found",
-                "every event could be converted to USD",
-                lambda d: d.filter(F.col("fx_rate").isNull()),
+                "fx_rate_found", "every event could be converted to USD", lambda d: d.filter(F.col("fx_rate").isNull())
             ),
             Check(
                 "fx_rate_fresh",
@@ -186,6 +185,7 @@ def run(
         "_source_file",
         WATERMARK_COL,
     )
+    # אירוע לא משתנה, ולכן רק מוסיפים מפתחות חדשים.
     if full_refresh:
         write_delta(out, target, mode="overwrite", partition_by=["billing_period"])
     else:

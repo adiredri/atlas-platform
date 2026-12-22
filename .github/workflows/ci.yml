@@ -1,3 +1,7 @@
+# מה הקובץ: CI (Continuous Integration): בדיקות אוטומטיות ב-GitHub Actions.
+# למה הוא כאן: שום קוד לא נכנס ל-main בלי שעבר בדיקות.
+# מתי רץ: בכל pull request ובכל push ל-main.
+
 name: CI
 
 on:
@@ -7,6 +11,7 @@ on:
     branches: [main]
 
 jobs:
+  # בדיקת סגנון ושגיאות (ruff) ועיצוב (black).
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -18,6 +23,7 @@ jobs:
       - run: ruff check src tests scripts pipelines
       - run: black --check src tests scripts pipelines
 
+  # בדיקות יחידה עם כיסוי של 80 אחוז לפחות.
   test:
     runs-on: ubuntu-latest
     needs: lint
@@ -43,12 +49,14 @@ jobs:
           path: ~/.ivy2
           key: ivy-delta-3.1.0
 
+      # בונים את ה-wheel כדי לגלות שגיאות אריזה לפני הפריסה.
       - name: Build the wheel that Databricks jobs run
         run: pip wheel --no-deps -w dist .
 
       - name: Run unit tests
         run: pytest tests/unit -v --cov=src/commissions_pipeline --cov-report=term-missing --cov-fail-under=80
 
+  # בדיקת עשן: מריצים את כל ה-pipeline על נתונים קטנים, שני ימים רצופים.
   end_to_end_smoke_test:
     runs-on: ubuntu-latest
     needs: test

@@ -1,9 +1,15 @@
+# מה הקובץ: חוזה נתונים של פוליסות שנמכרו.
+# למה הוא כאן: אותה פוליסה יכולה להגיע שוב עם סטטוס חדש, למשל ביטול.
+# שים לב: customer_id מסומן כ-PII (מידע אישי).
+
 name: policies
 owner: policy-admin-system
 description: Policies sold by agents. A policy can be re-sent with a newer status (e.g. Cancelled).
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [policy_id]
 load_type: incremental
 freshness_sla_hours: 24
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: policy_id, type: string, required: true}
   - {name: policy_number, type: string, required: true}

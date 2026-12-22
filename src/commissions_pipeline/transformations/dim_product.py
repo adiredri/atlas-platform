@@ -1,3 +1,8 @@
+# מה הקובץ: ממד המוצרים וממד תוכניות העמלה.
+# למה הוא כאן: אלה טבלאות ייחוס שמגדירות כמה עמלה משלמים.
+# מה נכנס: bronze products ו-commission_plans.
+# מה יוצא: silver dim_product ו-dim_commission_plan.
+
 """Silver dim_product / dim_commission_plan — reference data, cleaned and deduped."""
 
 from __future__ import annotations
@@ -11,19 +16,20 @@ from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
+# מוצרים: המרה לפי החוזה והסרת כפילויות.
 def transform_products(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     df = read_delta(spark, table_ref(bronze_dir, "products"))
     return conform(df, load_contract("products")).dropDuplicates(["product_id"])
 
 
+# תוכניות עמלה: אותו דבר, לפי plan_id.
 def transform_commission_plans(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     df = read_delta(spark, table_ref(bronze_dir, "commission_plans"))
     return conform(df, load_contract("commission_plans")).dropDuplicates(["plan_id"])
 
 
-def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
-) -> None:
+# בדיקות איכות וכתיבה מחדש.
+def run(spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver) -> None:
     products = transform_products(spark, bronze_dir)
     run_checks(
         spark,

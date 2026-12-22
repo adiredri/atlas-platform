@@ -1,3 +1,7 @@
+# מה הקובץ: CD (Continuous Deployment): פריסה אוטומטית ל-Databricks.
+# למה הוא כאן: מיזוג ל-main הוא פריסה אמיתית ל-dev.
+# מתי רץ: push ל-main, תג שמתחיל ב-v (prod), או הפעלה ידנית.
+
 name: CD - Deploy to Databricks
 
 # main      -> deploy the bundle to the dev target (skipped until Databricks secrets exist)
@@ -7,6 +11,7 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  # הפעלה ידנית עם אפשרויות.
   workflow_dispatch:
     inputs:
       seed_data:
@@ -22,6 +27,7 @@ on:
         type: boolean
         default: true
 
+# לא מריצים שתי פריסות יחד, ולא מבטלים פריסה באמצע.
 concurrency:
   group: databricks-${{ github.ref }}
   cancel-in-progress: false # never cancel a deploy half-way
@@ -36,6 +42,7 @@ jobs:
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN_DEV }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # אם אין סודות, מדלגים ולא נכשלים.
       - name: Check Databricks dev credentials
         id: creds
         run: |
@@ -67,6 +74,7 @@ jobs:
         if: steps.creds.outputs.ready == 'true' && github.event_name == 'workflow_dispatch' && inputs.run_pipeline
         run: databricks bundle run -t dev commissions_pipeline
 
+  # prod רק מתג, ורק אחרי אישור של אדם.
   deploy-prod:
     # Only on version tags (v1.0.0, ...). Pair with a GitHub Environment named "prod" that has
     # required reviewers, so a human approves in the Actions UI before this job runs.

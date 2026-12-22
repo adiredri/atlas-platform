@@ -1,6 +1,10 @@
+# מה הקובץ: בדיקות של טבלת העמלות המרכזית.
+# למה הוא כאן: טעות כאן היא תשלום לא נכון לסוכן.
+
 from commissions_pipeline.aggregations import agent_commission_summary
 
 
+# בונה נתוני Silver קטנים ומדויקים לבדיקה.
 def _seed(spark, tmp_path) -> str:
     silver = f"{tmp_path}/silver"
     spark.createDataFrame(
@@ -30,11 +34,13 @@ def _seed(spark, tmp_path) -> str:
     return silver
 
 
+# מריץ את הטרנספורמציה ומחזיר שורות לפי מפתח.
 def _rows(spark, tmp_path):
     df = agent_commission_summary.transform(spark, _seed(spark, tmp_path))
     return {(r["agent_id"], r["pay_period"]): r for r in df.collect()}
 
 
+# ברוטו ונטו מחושבים נכון.
 def test_gross_and_net_commission(spark, tmp_path):
     r = _rows(spark, tmp_path)[("AGT1", "2025-01")]
     assert r["gross_commission"] == 160.0
@@ -43,6 +49,7 @@ def test_gross_and_net_commission(spark, tmp_path):
     assert r["agent_name"] == "Ann Lee"
 
 
+# החזר בחודש בלי מכירות לא נעלם (לכן ה-join הוא full_outer).
 def test_chargeback_in_a_month_without_sales_is_not_dropped(spark, tmp_path):
     """Regression: a LEFT join used to drop this row, overstating what AGT2 is owed."""
     r = _rows(spark, tmp_path)[("AGT2", "2025-03")]

@@ -1,3 +1,9 @@
+# מה הקובץ: מחולל נתונים סינתטיים (מדומים) של חברת ביטוח.
+# למה הוא כאן: אין נתונים אמיתיים, ולכן מייצרים היסטוריה עם לכלוך מכוון: כפילויות, ערכים חסרים וטעויות.
+# מה נכנס: פרמטרים: מספר סוכנים, פוליסות, שנים וזרע אקראיות.
+# מה יוצא: קובצי CSV בתיקיית raw, כמו שמערכות המקור היו שולחות.
+# זה הזרע (seed) של ההיסטוריה. את הימים שאחריה מייצר simulator.py.
+
 """Synthetic data generator for the insurance agent commissions domain.
 
 Simulates what a real insurance company's source systems would hand off to a
@@ -29,66 +35,19 @@ import numpy as np
 import pandas as pd
 from faker import Faker
 
-from commissions_pipeline.config import (
-    CHARGEBACK_WINDOW_DAYS,
-    OVERRIDE_COMMISSION_RATE,
-    PAYMENT_HOLD_THRESHOLD,
-)
+from commissions_pipeline.config import CHARGEBACK_WINDOW_DAYS, OVERRIDE_COMMISSION_RATE, PAYMENT_HOLD_THRESHOLD
 
+# fmt: off
+# קודי המדינות בארצות הברית. fmt: off מונע מהמעצב לפרוס אותם שורה לכל ערך.
 US_STATES = [
-    "AL",
-    "AK",
-    "AZ",
-    "AR",
-    "CA",
-    "CO",
-    "CT",
-    "DE",
-    "FL",
-    "GA",
-    "HI",
-    "ID",
-    "IL",
-    "IN",
-    "IA",
-    "KS",
-    "KY",
-    "LA",
-    "ME",
-    "MD",
-    "MA",
-    "MI",
-    "MN",
-    "MS",
-    "MO",
-    "MT",
-    "NE",
-    "NV",
-    "NH",
-    "NJ",
-    "NM",
-    "NY",
-    "NC",
-    "ND",
-    "OH",
-    "OK",
-    "OR",
-    "PA",
-    "RI",
-    "SC",
-    "SD",
-    "TN",
-    "TX",
-    "UT",
-    "VT",
-    "VA",
-    "WA",
-    "WV",
-    "WI",
-    "WY",
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY",
+    "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND",
+    "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
 ]
+# fmt: on
 REGIONS = ["Northeast", "Southeast", "Midwest", "Southwest", "West"]
 
+# מוצרי הביטוח: קוד, שם, קו עסקים, שיעור עמלה בסיסי וטווח פרמיה.
 PRODUCTS = [
     # product_code, product_name, line_of_business, base_commission_rate, premium_low, premium_high
     ("AUTO", "Personal Auto", "Property & Casualty", 0.12, 800, 2600),
@@ -99,10 +58,12 @@ PRODUCTS = [
     ("LWHOLE", "Whole Life", "Life", 0.70, 1200, 8000),
     ("HLTH", "Supplemental Health", "Health", 0.20, 600, 3600),
 ]
+# מקדם העמלה לפי דרגת הסוכן.
 TIER_MULTIPLIER = {"Bronze": 0.80, "Silver": 1.00, "Gold": 1.15, "Platinum": 1.30}
 AGENT_TIERS = list(TIER_MULTIPLIER.keys())
 RENEWAL_RATIO = 0.5
 
+# סיבות לביטול שמוביל להחזר עמלה.
 CHARGEBACK_REASONS = [
     "Free-look cancellation",
     "Non-payment of premium",
@@ -112,6 +73,7 @@ CHARGEBACK_REASONS = [
 ]
 
 
+# הפרמטרים של ההרצה.
 @dataclass
 class GeneratorConfig:
     num_agents: int = 300
@@ -130,6 +92,7 @@ class GeneratorConfig:
         return self.end_date - timedelta(days=365 * self.years)
 
 
+# פונקציות קצרות שבונות מזהים בפורמט קבוע.
 def _agent_id(i: int) -> str:
     return f"AGT{i:06d}"
 
@@ -154,6 +117,7 @@ def _pay_id(i: int) -> str:
     return f"PAY{i:07d}"
 
 
+# תאריך אקראי בטווח.
 def _rand_date(rng: random.Random, start: date, end: date) -> date:
     span = (end - start).days
     if span <= 0:
@@ -161,15 +125,14 @@ def _rand_date(rng: random.Random, start: date, end: date) -> date:
     return start + timedelta(days=rng.randint(0, span))
 
 
+# יוצר את הסוכנויות.
 def gen_agencies(fake: Faker, rng: random.Random, n: int = 18) -> pd.DataFrame:
     rows = []
     for i in range(1, n + 1):
         rows.append(
             {
                 "agency_id": _agency_id(i),
-                "agency_name": fake.company()
-                + " "
-                + rng.choice(["Insurance Group", "Agency", "Insurance Partners"]),
+                "agency_name": fake.company() + " " + rng.choice(["Insurance Group", "Agency", "Insurance Partners"]),
                 "agency_type": rng.choice(["Captive", "Independent", "Independent", "Franchise"]),
                 "region": rng.choice(REGIONS),
             }
@@ -177,6 +140,7 @@ def gen_agencies(fake: Faker, rng: random.Random, n: int = 18) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# יוצר סוכנים ואת היסטוריית הדרגות שלהם.
 def gen_agents(
     fake: Faker, rng: random.Random, cfg: GeneratorConfig, agencies: pd.DataFrame
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -188,9 +152,7 @@ def gen_agents(
     for i in range(1, cfg.num_agents + 1):
         agent_id = _agent_id(i)
         agency_id = rng.choice(agency_ids)
-        hire_date = _rand_date(
-            rng, cfg.start_date - timedelta(days=365 * 3), cfg.end_date - timedelta(days=30)
-        )
+        hire_date = _rand_date(rng, cfg.start_date - timedelta(days=365 * 3), cfg.end_date - timedelta(days=30))
         is_senior = rng.random() < 0.18
         terminated = rng.random() < 0.08
         term_date = None
@@ -218,9 +180,7 @@ def gen_agents(
                 "termination_date": term_date.isoformat() if term_date else None,
                 "agent_status": status,
                 "license_number": "".join(rng.choices(string.digits, k=8)),
-                "license_state": (
-                    rng.choice(US_STATES) if rng.random() > 0.02 else rng.choice(US_STATES).lower()
-                ),
+                "license_state": (rng.choice(US_STATES) if rng.random() > 0.02 else rng.choice(US_STATES).lower()),
                 "agency_id": agency_id,
                 "is_senior": is_senior,
                 "upline_agent_id": upline_agent_id,
@@ -265,6 +225,7 @@ def gen_agents(
 
     agents_df = agents_df.drop(columns=["is_senior"])
 
+    # כפילויות מכוונות, כאילו אותו ייצוא נחת פעמיים.
     # inject a couple of exact-duplicate rows to mimic a re-extract landing twice
     if len(agents_df) > 10:
         dupes = agents_df.sample(n=max(1, len(agents_df) // 150), random_state=cfg.seed)
@@ -273,6 +234,7 @@ def gen_agents(
     return agents_df, pd.DataFrame(tier_history)
 
 
+# טבלת המוצרים.
 def gen_products() -> pd.DataFrame:
     return pd.DataFrame(
         [
@@ -289,25 +251,20 @@ def gen_products() -> pd.DataFrame:
     )
 
 
+# תוכניות עמלה לכל שנה, עם תאריכי תוקף, כדי שיהיה צריך לבדוק איזו תוכנית הייתה בתוקף.
 def gen_commission_plans(products: pd.DataFrame, cfg: GeneratorConfig) -> pd.DataFrame:
     """Rates are plan-year effective-dated so Silver has to do an as-of join."""
     rows = []
     plan_i = 1
     plan_year_starts = [cfg.start_date + timedelta(days=365 * y) for y in range(cfg.years + 1)]
     for y_idx, plan_start in enumerate(plan_year_starts):
-        plan_end = (
-            plan_year_starts[y_idx + 1] - timedelta(days=1)
-            if y_idx + 1 < len(plan_year_starts)
-            else None
-        )
+        plan_end = plan_year_starts[y_idx + 1] - timedelta(days=1) if y_idx + 1 < len(plan_year_starts) else None
         # small annual rate drift so history actually differs year over year
         drift = 1.0 + 0.02 * y_idx
         for _, prod in products.iterrows():
             for tier in AGENT_TIERS:
                 for txn_type, ratio in [("New Business", 1.0), ("Renewal", RENEWAL_RATIO)]:
-                    rate = round(
-                        prod["base_commission_rate"] * TIER_MULTIPLIER[tier] * ratio * drift, 4
-                    )
+                    rate = round(prod["base_commission_rate"] * TIER_MULTIPLIER[tier] * ratio * drift, 4)
                     rows.append(
                         {
                             "plan_id": f"PLN{plan_i:05d}",
@@ -323,20 +280,18 @@ def gen_commission_plans(products: pd.DataFrame, cfg: GeneratorConfig) -> pd.Dat
     return pd.DataFrame(rows)
 
 
+# הדרגה של סוכן בתאריך נתון.
 def _tier_as_of(tier_history: pd.DataFrame, agent_id: str, as_of: date) -> str | None:
     rows = tier_history[tier_history["agent_id"] == agent_id]
     for _, r in rows.iterrows():
         start = datetime.fromisoformat(r["effective_start_date"]).date()
-        end = (
-            datetime.fromisoformat(r["effective_end_date"]).date()
-            if r["effective_end_date"]
-            else None
-        )
+        end = datetime.fromisoformat(r["effective_end_date"]).date() if r["effective_end_date"] else None
         if start <= as_of and (end is None or as_of <= end):
             return r["tier"]
     return None
 
 
+# הלב של המחולל: פוליסות, עמלות, override, chargeback וחידושים.
 def gen_policies_and_transactions(
     fake: Faker,
     rng: random.Random,
@@ -360,24 +315,19 @@ def gen_policies_and_transactions(
         ]
         for _, r in cand.iterrows():
             start = datetime.fromisoformat(r["effective_start_date"]).date()
-            end = (
-                datetime.fromisoformat(r["effective_end_date"]).date()
-                if r["effective_end_date"]
-                else None
-            )
+            end = datetime.fromisoformat(r["effective_end_date"]).date() if r["effective_end_date"] else None
             if start <= as_of and (end is None or as_of <= end):
                 return r["commission_rate"]
         return None
 
+    # לכל פוליסה: בוחרים סוכן, תאריך, מוצר ופרמיה, ואז קובעים מה קרה לה.
     for i in range(1, cfg.num_policies + 1):
         policy_id = _policy_id(i)
         agent_row = active_agents.sample(n=1, random_state=rng.randint(0, 10_000_000)).iloc[0]
         agent_id = agent_row["agent_id"]
         hire_date = datetime.fromisoformat(agent_row["hire_date"]).date()
         term_date = (
-            datetime.fromisoformat(agent_row["termination_date"]).date()
-            if agent_row["termination_date"]
-            else None
+            datetime.fromisoformat(agent_row["termination_date"]).date() if agent_row["termination_date"] else None
         )
         window_start = max(cfg.start_date, hire_date)
         window_end = min(cfg.end_date, term_date) if term_date else cfg.end_date
@@ -428,6 +378,7 @@ def gen_policies_and_transactions(
         tier_at_issue = _tier_as_of(tier_history, agent_id, issue_date) or "Bronze"
         rate = plan_rate(product_id, tier_at_issue, "New Business", issue_date) or base_rate
         nb_amount = round(annual_premium * rate, 2)
+        # טעות סימן מכוונת, כדי שבדיקות האיכות יתפסו אותה.
         if rng.random() < 0.002:
             nb_amount = -abs(nb_amount)  # fat-finger sign error for DQ checks to catch
 
@@ -446,6 +397,7 @@ def gen_policies_and_transactions(
         )
         txn_i += 1
 
+        # עמלת override לסוכן שמעל.
         upline = agent_upline.get(agent_id)
         if upline:
             ov_amount = round(nb_amount * OVERRIDE_COMMISSION_RATE, 2)
@@ -464,15 +416,14 @@ def gen_policies_and_transactions(
             )
             txn_i += 1
 
+        # ביטול בתוך 90 יום יוצר chargeback.
         if status == "Cancelled" and cancel_date is not None:
             if (cancel_date - issue_date).days <= CHARGEBACK_WINDOW_DAYS:
                 chargebacks.append(
                     {
                         "chargeback_id": _cb_id(cb_i),
                         "original_transaction_id": (
-                            transactions[-2]["transaction_id"]
-                            if upline
-                            else transactions[-1]["transaction_id"]
+                            transactions[-2]["transaction_id"] if upline else transactions[-1]["transaction_id"]
                         ),
                         "policy_id": policy_id,
                         "agent_id": agent_id,
@@ -486,6 +437,7 @@ def gen_policies_and_transactions(
                 )
                 cb_i += 1
 
+        # חידושים שנתיים, בחצי שיעור.
         if status == "Renewed":
             num_renewals = rng.choice([1, 1, 2])
             for r_idx in range(1, num_renewals + 1):
@@ -493,9 +445,7 @@ def gen_policies_and_transactions(
                 if renewal_date > cfg.end_date:
                     break
                 tier_at_renewal = _tier_as_of(tier_history, agent_id, renewal_date) or tier_at_issue
-                r_rate = plan_rate(product_id, tier_at_renewal, "Renewal", renewal_date) or (
-                    base_rate * RENEWAL_RATIO
-                )
+                r_rate = plan_rate(product_id, tier_at_renewal, "Renewal", renewal_date) or (base_rate * RENEWAL_RATIO)
                 r_amount = round(annual_premium * r_rate, 2)
                 transactions.append(
                     {
@@ -540,6 +490,7 @@ def gen_policies_and_transactions(
     return policies_df, transactions_df, chargebacks_df
 
 
+# ריצות השכר: סכום לכל סוכן ותקופה, ופער מכוון ב-2 אחוזים מהשורות לצורך תרגול התאמה.
 def gen_payments(
     rng: random.Random, cfg: GeneratorConfig, transactions: pd.DataFrame, chargebacks: pd.DataFrame
 ) -> pd.DataFrame:
@@ -549,21 +500,13 @@ def gen_payments(
     if "_landed_month" in txn.columns:
         # finance only pays what had landed by the payment run
         txn = txn[txn["_landed_month"] <= txn["pay_period"]]
-    gross = (
-        txn.groupby(["agent_id", "pay_period"])["commission_amount"]
-        .sum()
-        .rename("gross_commission")
-    )
+    gross = txn.groupby(["agent_id", "pay_period"])["commission_amount"].sum().rename("gross_commission")
 
     cb = chargebacks.copy()
     if len(cb) > 0:
         cb["chargeback_date"] = pd.to_datetime(cb["chargeback_date"])
         cb["pay_period"] = cb["chargeback_date"].dt.to_period("M").astype(str)
-        cb_sum = (
-            cb.groupby(["agent_id", "pay_period"])["chargeback_amount"]
-            .sum()
-            .rename("chargeback_deductions")
-        )
+        cb_sum = cb.groupby(["agent_id", "pay_period"])["chargeback_amount"].sum().rename("chargeback_deductions")
     else:
         cb_sum = pd.Series(name="chargeback_deductions", dtype=float)
 
@@ -571,9 +514,7 @@ def gen_payments(
     # concat with an empty chargeback series drops the index names; restore them explicitly
     summary.index.names = ["agent_id", "pay_period"]
     summary = summary.reset_index()
-    summary["net_payment_amount"] = round(
-        summary["gross_commission"] + summary["chargeback_deductions"], 2
-    )
+    summary["net_payment_amount"] = round(summary["gross_commission"] + summary["chargeback_deductions"], 2)
 
     rows = []
     for i, r in enumerate(summary.itertuples(index=False), start=1):
@@ -607,6 +548,7 @@ def gen_payments(
 LATE_ARRIVAL_RATE = 0.015  # share of commission transactions the source sends 1-2 months late
 
 
+# מסמן חלק מהעסקאות כמגיעות באיחור של חודש או חודשיים.
 def inject_late_arrivals(rng: random.Random, transactions: pd.DataFrame) -> pd.DataFrame:
     """Mark ~1.5% of transactions as landing 1-2 months after their pay period.
 
@@ -620,18 +562,18 @@ def inject_late_arrivals(rng: random.Random, transactions: pd.DataFrame) -> pd.D
     period = pd.to_datetime(txn["transaction_date"]).dt.to_period("M")
     late = [rng.random() < LATE_ARRIVAL_RATE for _ in range(len(txn))]
     delay = [rng.choice([1, 2]) for _ in range(len(txn))]
-    txn["_landed_month"] = [
-        str(p + d) if is_late else str(p) for p, d, is_late in zip(period, delay, late)
-    ]
+    txn["_landed_month"] = [str(p + d) if is_late else str(p) for p, d, is_late in zip(period, delay, late)]
     return txn
 
 
+# טבלת ייחוס: צילום מלא בתיקייה עם תאריך הטעינה.
 def write_reference_table(df: pd.DataFrame, output_dir: Path, name: str, load_date: date) -> None:
     out = output_dir / "reference" / name / f"full_load_date={load_date.isoformat()}"
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / f"{name}.csv", index=False)
 
 
+# טבלת תנועות: קובץ לכל חודש, כמו משלוחים חודשיים.
 def write_incremental_table(df: pd.DataFrame, output_dir: Path, name: str, date_col: str) -> None:
     """Partitions rows by month of `date_col` to mimic daily/monthly source-system drops."""
     d = df.copy()
@@ -644,6 +586,7 @@ def write_incremental_table(df: pd.DataFrame, output_dir: Path, name: str, date_
         chunk.drop(columns=["_ingest_month"]).to_csv(out / f"{name}_{month}.csv", index=False)
 
 
+# מחבר את כל השלבים לפי הסדר.
 def generate(cfg: GeneratorConfig) -> dict[str, pd.DataFrame]:
     fake = Faker()
     Faker.seed(cfg.seed)
@@ -673,9 +616,8 @@ def generate(cfg: GeneratorConfig) -> dict[str, pd.DataFrame]:
     }
 
 
-def write_all(
-    tables: dict[str, pd.DataFrame], output_dir: str, load_date: date | None = None
-) -> None:
+# כותב את כל הטבלאות לדיסק.
+def write_all(tables: dict[str, pd.DataFrame], output_dir: str, load_date: date | None = None) -> None:
     out = Path(output_dir)
     load_date = load_date or date.today()
 
@@ -683,13 +625,12 @@ def write_all(
         write_reference_table(tables[name], out, name, load_date)
 
     write_incremental_table(tables["policies"], out, "policies", "issue_date")
-    write_incremental_table(
-        tables["commission_transactions"], out, "commission_transactions", "transaction_date"
-    )
+    write_incremental_table(tables["commission_transactions"], out, "commission_transactions", "transaction_date")
     write_incremental_table(tables["chargebacks"], out, "chargebacks", "chargeback_date")
     write_incremental_table(tables["payments"], out, "payments", "payment_date")
 
 
+# נקודת הכניסה משורת הפקודה.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--num-agents", type=int, default=300)

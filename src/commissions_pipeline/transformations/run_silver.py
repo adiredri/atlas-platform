@@ -1,3 +1,8 @@
+# מה הקובץ: מנצח התזמורת של שכבת Silver.
+# למה הוא כאן: מריץ את כל הטרנספורמציות בסדר הנכון.
+# מה נכנס: טבלאות Bronze.
+# מה יוצא: כל טבלאות Silver.
+
 """Orchestrates the full Bronze -> Silver transformation layer."""
 
 from __future__ import annotations
@@ -22,11 +27,10 @@ from commissions_pipeline.transformations import (
 from commissions_pipeline.utils.spark_session import get_spark
 
 
+# קודם הממדים (dimensions, טבלאות תיאור), אחר כך העובדות (facts, טבלאות אירועים).
+# שערי המטבע לפני הגביות, כי הגביות מתומחרות לפיהם.
 def run(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str = PATHS.silver,
-    full_refresh: bool = False,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, full_refresh: bool = False
 ) -> None:
     # Reference dimensions are full snapshots: always rebuilt from the latest Bronze snapshot.
     dim_agency.run(spark, bronze_dir, silver_dir)
@@ -43,6 +47,7 @@ def run(
     dim_agent_crm.run(spark, bronze_dir, silver_dir)
 
 
+# --full-refresh בונה את Silver מחדש מכל ה-Bronze, למשל אחרי תיקון באג.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bronze-dir", default=PATHS.bronze)

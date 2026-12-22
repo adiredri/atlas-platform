@@ -1,6 +1,10 @@
+# מה הקובץ: אילו ספקים (providers) Terraform משתמש בהם ובאילו גרסאות.
+# למה הוא כאן: נעילת גרסאות, והתחברות ל-Azure.
+
 terraform {
   required_version = ">= 1.7.0"
 
+  # ספק Azure וספק Databricks.
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -23,6 +27,7 @@ terraform {
   # }
 }
 
+# OIDC: התחברות מ-GitHub בלי סיסמה קבועה.
 provider "azurerm" {
   features {
     key_vault {

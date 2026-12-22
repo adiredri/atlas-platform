@@ -1,3 +1,6 @@
+-- מה הקובץ: שאילתה: כמה מגיע לסוכנים בכל חודש.
+-- למה הוא כאן: המספרים הראשונים שמנהל רוצה לראות.
+
 -- Payroll overview: what agents are owed per month (counters + trend line).
 -- Replace ${catalog} / schema names with yours, e.g. workspace.dev_<user>_commissions_serving
 SELECT

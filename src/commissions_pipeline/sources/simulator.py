@@ -1,3 +1,9 @@
+# מה הקובץ: סימולטור של ארבע מערכות מקור, שמספק יום עסקים אחד בכל ריצה.
+# למה הוא כאן: כדי לתרגל בעיות אמיתיות: כפילויות, איחורים, שורות שבורות, מחיקות ומשלוח שלא הגיע.
+# מה נכנס: תאריך ריצה ותיקיית נחיתה (וגם מה שכבר נמסר בעבר).
+# מה יוצא: קובצי CSV, JSON Lines ו-CDC, וקובץ _SUCCESS בכל תיקייה.
+# דטרמיניסטי: אותו תאריך מייצר תמיד אותם קבצים, וכך אפשר לבדוק שהרצה חוזרת לא משנה דבר.
+
 """Daily source-system simulator: delivers one business day of data from four systems.
 
 Run once per day (job ``source_systems_daily``, 19:30 Asia/Jerusalem) before the platform's
@@ -45,11 +51,7 @@ from pathlib import Path
 import pandas as pd
 
 from commissions_pipeline.config import CHARGEBACK_WINDOW_DAYS, OVERRIDE_COMMISSION_RATE
-from commissions_pipeline.ingestion.generate_synthetic_data import (
-    CHARGEBACK_REASONS,
-    PRODUCTS,
-    gen_payments,
-)
+from commissions_pipeline.ingestion.generate_synthetic_data import CHARGEBACK_REASONS, PRODUCTS, gen_payments
 from commissions_pipeline.sources.layout import (
     CRM_CDC,
     FX_VENDOR,
@@ -63,23 +65,28 @@ from commissions_pipeline.sources.layout import (
 # --- shared helpers -----------------------------------------------------------------------
 
 
+# זרע (seed) קבוע לפי תאריך. hash של Python משתנה בין הרצות, ולכן משתמשים ב-crc32.
 def _seed(run_date: date, salt: str) -> int:
     """Stable across processes (unlike hash()), so a date always produces the same data."""
     return zlib.crc32(f"{run_date.isoformat()}:{salt}".encode())
 
 
+# מחולל מספרים אקראיים עם אותו זרע.
 def _rng(run_date: date, salt: str) -> random.Random:
     return random.Random(_seed(run_date, salt))
 
 
+# חלוקה קבועה של מפתח לקבוצות, למשל איזה לקוח משלם באיזה מטבע.
 def _stable_bucket(key: str, buckets: int) -> int:
     return zlib.crc32(key.encode()) % buckets
 
 
+# תאריך קצר לבניית מזהים.
 def _yymmdd(d: date) -> str:
     return d.strftime("%y%m%d")
 
 
+# כתיבה אטומית: כותבים לקובץ זמני ואז משנים שם, כך שאף אחד לא קורא קובץ חצי כתוב.
 def _write_text_atomically(path: Path, text: str) -> None:
     """Write to a hidden temp name, then rename: readers never see a half-written file.
 
@@ -91,11 +98,13 @@ def _write_text_atomically(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
+# מסמן שהמשלוח הושלם.
 def _mark_delivered(folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / SUCCESS_MARKER).write_text("", encoding="utf-8")
 
 
+# קורא את כל קובצי ה-CSV בתיקייה, הכול כטקסט.
 def _read_csvs(folder: Path) -> pd.DataFrame:
     files = sorted(folder.rglob("*.csv")) if folder.exists() else []
     if not files:
@@ -103,21 +112,22 @@ def _read_csvs(folder: Path) -> pd.DataFrame:
     return pd.concat([pd.read_csv(f, dtype=str) for f in files], ignore_index=True)
 
 
+# הצילום האחרון של טבלת ייחוס.
 def _latest_reference(landing: Path, name: str) -> pd.DataFrame:
     root = Path(raw_dir(str(landing))) / "reference" / name
     snapshots = sorted(p for p in root.glob("full_load_date=*") if p.is_dir())
     if not snapshots:
-        raise FileNotFoundError(
-            f"no reference snapshot under {root}: run the seed job (commissions_generate) first"
-        )
+        raise FileNotFoundError(f"no reference snapshot under {root}: run the seed job (commissions_generate) first")
     return _read_csvs(snapshots[-1])
 
 
 # --- FX: one deterministic "true" rate path shared by the vendor and the gateway -----------
 
+# שערי בסיס. הספק ושער התשלומים מבוססים על אותו מסלול שערים.
 FX_ANCHOR = {"EUR": 0.93, "GBP": 0.777, "ILS": 3.32}  # USD -> quote, ECB mid-Dec 2026
 
 
+# שער חלק עם קצת רעש יומי, זהה בכל הרצה.
 def reference_rate(currency: str, on: date) -> float:
     """Smooth, deterministic USD->currency path with a little daily noise."""
     if currency == "USD":
@@ -128,6 +138,7 @@ def reference_rate(currency: str, on: date) -> float:
     return round(FX_ANCHOR[currency] * (1 + wave + noise), 6)
 
 
+# רוב הלקוחות משלמים בדולר, וחלקם באירו, לירה שטרלינג או שקל.
 def customer_currency(policy_id: str) -> str:
     """Most customers pay in USD; some cross-border customers pay in EUR, GBP or ILS."""
     b = _stable_bucket(policy_id, 100)
@@ -137,38 +148,31 @@ def customer_currency(policy_id: str) -> str:
 # --- Policy Admin System (CSV) -------------------------------------------------------------
 
 
+# הדרגה של סוכן בתאריך מסוים (לפי ההיסטוריה).
 def _tier_on(tiers: pd.DataFrame, agent_id: str, on: date) -> str:
     rows = tiers[tiers["agent_id"] == agent_id]
     for r in rows.itertuples(index=False):
         start = date.fromisoformat(r.effective_start_date)
-        end = (
-            date.fromisoformat(r.effective_end_date)
-            if isinstance(r.effective_end_date, str)
-            else None
-        )
+        end = date.fromisoformat(r.effective_end_date) if isinstance(r.effective_end_date, str) else None
         if start <= on and (end is None or on <= end):
             return r.tier
     return "Bronze"
 
 
+# שיעור העמלה מתוכנית העמלה שהייתה בתוקף באותו יום.
 def _plan_rate(plans: pd.DataFrame, product: str, tier: str, on: date, fallback: float) -> float:
     cand = plans[
-        (plans["product_id"] == product)
-        & (plans["agent_tier"] == tier)
-        & (plans["transaction_type"] == "New Business")
+        (plans["product_id"] == product) & (plans["agent_tier"] == tier) & (plans["transaction_type"] == "New Business")
     ]
     for r in cand.itertuples(index=False):
         start = date.fromisoformat(r.effective_start_date)
-        end = (
-            date.fromisoformat(r.effective_end_date)
-            if isinstance(r.effective_end_date, str)
-            else None
-        )
+        end = date.fromisoformat(r.effective_end_date) if isinstance(r.effective_end_date, str) else None
         if start <= on and (end is None or on <= end):
             return float(r.commission_rate)
     return fallback
 
 
+# מערכת הפוליסות: פוליסות חדשות, עמלות, ביטולים ותשלומי חודש קודם.
 def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFrame]:
     """New business written today, plus corrections (cancellations) of recent policies."""
     rng = _rng(run_date, "pas")
@@ -180,6 +184,7 @@ def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFram
 
     policies, txns, chargebacks = [], [], []
     d = _yymmdd(run_date)
+    # בין 15 ל-45 פוליסות חדשות ביום. כאחוז מהן בלי פרמיה, כדי שבדיקות האיכות יתפסו אותן.
     for i in range(1, rng.randint(15, 45) + 1):
         agent = active.iloc[rng.randrange(len(active))]
         product, _, _, base_rate, lo, hi = rng.choice(PRODUCTS)
@@ -218,6 +223,7 @@ def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFram
                 "commission_amount": amount,
             }
         )
+        # לסוכן שמעל בהיררכיה נרשמת עמלת override.
         up = upline.get(agent["agent_id"])
         if isinstance(up, str) and up:
             txns.append(
@@ -234,6 +240,7 @@ def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFram
                 }
             )
 
+    # תיקונים: מדי כמה ימים פוליסה מתבטלת. אם זה בתוך חלון ה-chargeback, העמלה נלקחת בחזרה.
     # Corrections: about every third day a recently written policy is cancelled. PAS re-sends
     # the whole policy row (same policy_id, newer file), and a chargeback claws the
     # commission back when the cancellation falls inside the chargeback window.
@@ -247,10 +254,7 @@ def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFram
             issued = date.fromisoformat(victim["issue_date"])
             nb = _recent_daily(landing, "commission_transactions", run_date, days=60)
             nb = (
-                nb[
-                    (nb["policy_id"] == victim["policy_id"])
-                    & (nb["transaction_type"] == "New Business")
-                ]
+                nb[(nb["policy_id"] == victim["policy_id"]) & (nb["transaction_type"] == "New Business")]
                 if len(nb)
                 else nb
             )
@@ -269,6 +273,7 @@ def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFram
                 )
 
     pol = pd.DataFrame(policies)
+    # לפעמים שורה חוזרת פעמיים, כמו שקורה בייצוא אמיתי.
     if len(pol) > 5 and rng.random() < 0.5:  # the extract sometimes repeats a row
         pol = pd.concat([pol, pol.sample(n=1, random_state=_seed(run_date, "dup"))])
     out = {"policies": pol, "commission_transactions": pd.DataFrame(txns)}
@@ -279,6 +284,7 @@ def policy_admin_extract(landing: Path, run_date: date) -> dict[str, pd.DataFram
     return out
 
 
+# מה שהסימולטור עצמו שלח בימים האחרונים.
 def _recent_daily(landing: Path, table: str, run_date: date, days: int) -> pd.DataFrame:
     """Rows this simulator delivered for `table` in the `days` before `run_date`."""
     root = Path(raw_dir(str(landing))) / table
@@ -291,9 +297,8 @@ def _recent_daily(landing: Path, table: str, run_date: date, days: int) -> pd.Da
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
 
-def finance_payment_run(
-    landing: Path, run_date: date, today: dict[str, pd.DataFrame]
-) -> pd.DataFrame:
+# ריצת השכר ב-5 בחודש. סוכן שכבר שולם על התקופה לא משולם שוב (אידמפוטנטיות).
+def finance_payment_run(landing: Path, run_date: date, today: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """On the 5th, finance pays last month's commissions from whatever had landed by then.
 
     Agents that already have a payment for the period (e.g. from the historical seed) are
@@ -301,10 +306,7 @@ def finance_payment_run(
     """
     period = (run_date.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
     raw = Path(raw_dir(str(landing)))
-    txn = pd.concat(
-        [_read_csvs(raw / "commission_transactions"), today["commission_transactions"]],
-        ignore_index=True,
-    )
+    txn = pd.concat([_read_csvs(raw / "commission_transactions"), today["commission_transactions"]], ignore_index=True)
     cbs = _read_csvs(raw / "chargebacks")
     for frame, col in ((txn, "transaction_date"), (cbs, "chargeback_date")):
         if len(frame):
@@ -331,6 +333,7 @@ def finance_payment_run(
 # --- Payments gateway (JSON Lines events) --------------------------------------------------
 
 
+# פוליסות פעילות שאפשר לגבות עליהן.
 def _billable_policies(landing: Path) -> pd.DataFrame:
     pol = _read_csvs(Path(raw_dir(str(landing))) / "policies")
     if not len(pol):
@@ -342,6 +345,7 @@ def _billable_policies(landing: Path) -> pd.DataFrame:
     return pol[pol["start"].notna()]
 
 
+# גבייה חודשית ביום של תאריך ההתחלה, עם טיפול בחודשים קצרים.
 def _bills_on(start: date, on: date) -> bool:
     """Monthly billing on the start date's day of month (clamped to short months)."""
     if start > on:
@@ -350,6 +354,7 @@ def _bills_on(start: date, on: date) -> bool:
     return start.day == on.day or (start.day > last_day.day and on.day == last_day.day)
 
 
+# אירועי הגבייה של יום: חיובים, כישלונות, החזרים, ולפעמים פוליסה שאין לנו (orphan, יתומה).
 def gateway_events_for(policies: pd.DataFrame, on: date) -> list[dict]:
     """All events the gateway produced on `on`, each tagged with whether it is sent late."""
     rng = _rng(on, "gateway")
@@ -360,20 +365,14 @@ def gateway_events_for(policies: pd.DataFrame, on: date) -> list[dict]:
         usd = float(p.annual_premium) / 12
         value = round(usd * reference_rate(currency, on), 2)
         failed = rng.random() < 0.04
-        ts = datetime(
-            on.year, on.month, on.day, rng.randint(0, 23), rng.randint(0, 59), rng.randint(0, 59)
-        )
+        ts = datetime(on.year, on.month, on.day, rng.randint(0, 23), rng.randint(0, 59), rng.randint(0, 59))
         event_id = f"evt_{zlib.crc32(f'{p.policy_id}:{on}'.encode()):08x}"
         payload = {
             "policy_id": p.policy_id,
             "customer_id": p.customer_id,
             "billing_period": on.strftime("%Y-%m"),
             "amount": {"value": f"{value:.2f}", "currency": currency},
-            "failure_reason": (
-                rng.choice(["card_declined", "insufficient_funds", "expired_card"])
-                if failed
-                else None
-            ),
+            "failure_reason": (rng.choice(["card_declined", "insufficient_funds", "expired_card"]) if failed else None),
         }
         events.append(
             {
@@ -404,6 +403,7 @@ def gateway_events_for(policies: pd.DataFrame, on: date) -> list[dict]:
     return events
 
 
+# הקובץ של היום: אירועי היום, איחורים מאתמול, כפילויות ולפעמים שורה קטועה.
 def payment_gateway_file(landing: Path, run_date: date) -> list[str]:
     """Today's on-time events + yesterday's late ones, with duplicates and one bad line."""
     rng = _rng(run_date, "gateway-delivery")
@@ -412,6 +412,7 @@ def payment_gateway_file(landing: Path, run_date: date) -> list[str]:
     late = [e for e in gateway_events_for(policies, run_date - timedelta(days=1)) if e["_late"]]
     events = today + late
     events += [e for e in today if rng.random() < 0.02]  # at-least-once: redelivered events
+    # בערך פעם בשבוע מופיע שדה חדש, כדי לתרגל schema evolution (שינוי מבנה).
     evolve = _stable_bucket(run_date.isoformat(), 7) == 0  # the gateway ships a new field
     lines = []
     for e in events:
@@ -427,18 +428,22 @@ def payment_gateway_file(landing: Path, run_date: date) -> list[str]:
 
 # --- Agent CRM (CDC) -----------------------------------------------------------------------
 
+# השדות שה-CRM שולח.
 CRM_FIELDS = ("agent_id", "email", "phone", "agent_status", "agency_id")
 
 
+# טלפון מדומה וקבוע לכל סוכן.
 def _phone(agent_id: str, version: int = 0) -> str:
     n = zlib.crc32(f"{agent_id}:{version}".encode()) % 10_000_000
     return f"+1-555-{n // 10000:03d}-{n % 10000:04d}"
 
 
+# lsn: מספר עולה שמסדר את השינויים, כמו ביומן של מסד נתונים.
 def _lsn(on: date, i: int) -> int:
     return on.toordinal() * 1_000_000 + i
 
 
+# אירוע שינוי בסגנון Debezium: סוג הפעולה, המצב לפני והמצב אחרי.
 def _event(op: str, on: date, i: int, before: dict | None, after: dict | None) -> dict:
     ts = int(datetime(on.year, on.month, on.day, 9).timestamp() * 1000) + i * 1000
     return {
@@ -450,6 +455,7 @@ def _event(op: str, on: date, i: int, before: dict | None, after: dict | None) -
     }
 
 
+# משחזר את מצב ה-CRM על ידי הפעלה מחדש של כל השינויים לפי הסדר (replay).
 def crm_state_before(landing: Path, run_date: date) -> dict[str, dict]:
     """Replay every delivered CDC file before `run_date` (by LSN) to get the CRM's state."""
     events = []
@@ -470,6 +476,7 @@ def crm_state_before(landing: Path, run_date: date) -> dict[str, dict]:
     return state
 
 
+# השינויים של יום אחד. בפעם הראשונה נשלח צילום ראשוני של כל הסוכנים (op=r).
 def crm_changes_on(landing: Path, on: date, state: dict[str, dict]) -> list[dict]:
     """The CRM's change events for one day, given its state at the start of that day."""
     rng = _rng(on, "crm")
@@ -503,9 +510,7 @@ def crm_changes_on(landing: Path, on: date, state: dict[str, dict]) -> list[dict
         change = rng.choice(["email", "phone", "status", "agency"])
         if change == "email":
             local = agent_id.lower()
-            after["email"] = (
-                f"{local}.{rng.randint(1, 99)}@{rng.choice(['outlook.com', 'agencymail.com'])}"
-            )
+            after["email"] = f"{local}.{rng.randint(1, 99)}@{rng.choice(['outlook.com', 'agencymail.com'])}"
         elif change == "phone":
             after["phone"] = _phone(agent_id, rng.randint(1, 10_000))
         elif change == "status" and before["agent_status"] in ("Active", "Suspended"):
@@ -515,6 +520,7 @@ def crm_changes_on(landing: Path, on: date, state: dict[str, dict]) -> list[dict
         events.append(_event("u", on, nxt(), before, after))
         state = {**state, agent_id: after}
 
+    # עובד חדש: נוצר ומתעדכן מיד, ולכן העדכון עלול להגיע לפני היצירה.
     if rng.random() < 0.25:  # a new hire is created and immediately updated
         new_id = f"AGT9{_yymmdd(on)}"
         created = {
@@ -527,17 +533,20 @@ def crm_changes_on(landing: Path, on: date, state: dict[str, dict]) -> list[dict
         events.append(_event("c", on, nxt(), None, created))
         events.append(_event("u", on, nxt(), created, {**created, "phone": _phone(new_id, 1)}))
 
+    # בקשת מחיקה לפי חוקי פרטיות: ה-CRM מוחק את הרשומה.
     if rng.random() < 0.07:  # right-to-erasure request: the CRM hard-deletes the record
         gone = rng.choice(live)
         events.append(_event("d", on, nxt(), state[gone], None))
     return events
 
 
+# בערך יום מתוך עשרים, הייצוא של ה-CRM נכשל ושום דבר לא מגיע.
 def crm_skips_delivery(on: date) -> bool:
     """About one day in twenty the CRM export job fails and nothing is delivered."""
     return _stable_bucket(f"crm-skip:{on.isoformat()}", 20) == 0
 
 
+# מרכיב את קובץ ה-CDC: כולל פיגור מאתמול, כפילויות וסדר מעורבב.
 def crm_cdc_file(landing: Path, run_date: date) -> list[str]:
     state = crm_state_before(landing, run_date)
     events = []
@@ -564,6 +573,7 @@ def crm_cdc_file(landing: Path, run_date: date) -> list[str]:
 # --- Treasury FX vendor --------------------------------------------------------------------
 
 
+# ספק השערים לא מפרסם בסוף שבוע.
 def fx_vendor_file(run_date: date) -> str | None:
     if run_date.weekday() >= 5:  # no publication on Saturday/Sunday
         return None
@@ -580,6 +590,7 @@ def fx_vendor_file(run_date: date) -> str | None:
 # --- orchestration of one simulated day ---------------------------------------------------
 
 
+# מפעיל את כל המקורות ליום אחד.
 def simulate_day(
     landing_dir: str, run_date: date, skip: frozenset[str] = frozenset(), chaos: bool = True
 ) -> dict[str, int]:
@@ -594,11 +605,10 @@ def simulate_day(
             if not len(df):
                 continue
             folder = Path(raw_dir(landing_dir)) / name / f"ingest_date={run_date.isoformat()}"
-            _write_text_atomically(
-                folder / f"{name}_{run_date.isoformat()}.csv", df.to_csv(index=False)
-            )
+            _write_text_atomically(folder / f"{name}_{run_date.isoformat()}.csv", df.to_csv(index=False))
             counts[f"{POLICY_ADMIN.name}.{name}"] = len(df)
             folders.append(folder)
+        # קובצי ה-SUCCESS נכתבים רק אחרי כל הקבצים, וזה של הפוליסות אחרון.
         # Markers only after every file is written; policies' marker (the one the arrival
         # sensor checks) goes last, so "delivered" really means "all of it is there".
         policies_folder = Path(POLICY_ADMIN.delivery_dir(landing_dir, run_date))
@@ -608,9 +618,7 @@ def simulate_day(
     if PAYMENT_GATEWAY.name not in skip:
         lines = payment_gateway_file(landing, run_date)
         folder = Path(PAYMENT_GATEWAY.delivery_dir(landing_dir, run_date))
-        _write_text_atomically(
-            folder / f"events_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n"
-        )
+        _write_text_atomically(folder / f"events_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n")
         _mark_delivered(folder)
         counts[PAYMENT_GATEWAY.name] = len(lines)
 
@@ -618,9 +626,7 @@ def simulate_day(
     if CRM_CDC.name not in skip and not crm_down:
         lines = crm_cdc_file(landing, run_date)
         folder = Path(CRM_CDC.delivery_dir(landing_dir, run_date))
-        _write_text_atomically(
-            folder / f"agents_cdc_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n"
-        )
+        _write_text_atomically(folder / f"agents_cdc_{run_date.isoformat()}.jsonl", "\n".join(lines) + "\n")
         _mark_delivered(folder)
         counts[CRM_CDC.name] = len(lines)
 
@@ -643,11 +649,10 @@ def simulate_day(
     return counts
 
 
+# שורת פקודה, כולל --skip כדי לתרגל משלוח חסר.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--run-date", default="", help="business date to deliver (YYYY-MM-DD); empty = today"
-    )
+    parser.add_argument("--run-date", default="", help="business date to deliver (YYYY-MM-DD); empty = today")
     parser.add_argument("--landing-dir", required=True, help="landing volume root")
     parser.add_argument(
         "--skip",
@@ -666,9 +671,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Delivered {run_date}:")
     for feed, n in counts.items():
         print(f"  {feed:>40s}: {n:>6,}")
-    missing = {s.name for s in (POLICY_ADMIN, PAYMENT_GATEWAY, CRM_CDC)} - {
-        k.split(".")[0] for k in counts
-    }
+    missing = {s.name for s in (POLICY_ADMIN, PAYMENT_GATEWAY, CRM_CDC)} - {k.split(".")[0] for k in counts}
     if missing:
         print(f"  not delivered today: {', '.join(sorted(missing))}")
 

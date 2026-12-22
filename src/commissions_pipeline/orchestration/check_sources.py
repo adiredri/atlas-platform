@@ -1,3 +1,8 @@
+# מה הקובץ: חיישן הגעה (sensor), המשימה הראשונה בריצה היומית.
+# למה הוא כאן: ה-pipeline רץ לפי שעון, אבל הקבצים מגיעים לפי שעון של מישהו אחר, וצריך שער ביניהם.
+# מה נכנס: קובצי _SUCCESS של כל מקור לתאריך הריצה.
+# מה יוצא: שורה לכל מקור בטבלת source_deliveries, ערכים למשימות הבאות, או כשל אם חסר מקור קריטי.
+
 """Arrival sensor: the first task of the daily run. Did every source deliver today?
 
 A pipeline that runs on a clock (20:00) but depends on files that arrive on someone else's
@@ -32,13 +37,16 @@ from zoneinfo import ZoneInfo
 from commissions_pipeline.sources.layout import FX_VENDOR, SOURCES, Source
 from commissions_pipeline.utils.tables import table_ref
 
+# תאריך העסק נקבע לפי שעון ישראל ולא UTC.
 BUSINESS_TZ = ZoneInfo("Asia/Jerusalem")
 
 
+# התאריך של היום בישראל.
 def business_today(now: datetime | None = None) -> date:
     return (now or datetime.now(UTC)).astimezone(BUSINESS_TZ).date()
 
 
+# ממיר פרמטר לתאריך. תאריך עתידי נדחה.
 def resolve_run_date(value: str | None, now: datetime | None = None) -> date:
     """`--run-date` as a date. Empty means today; a future date is refused."""
     today = business_today(now)
@@ -50,11 +58,13 @@ def resolve_run_date(value: str | None, now: datetime | None = None) -> date:
     return run_date
 
 
+# בסוף שבוע לא מצפים לספק השערים.
 def expected_today(source: Source, run_date: date) -> bool:
     """FX vendor never publishes at weekends: its absence then is normal, not a miss."""
     return not (source is FX_VENDOR and run_date.weekday() >= 5)
 
 
+# בודק לכל מקור אם הגיע, ונותן סטטוס.
 def check(landing_dir: str, run_date: date) -> list[dict]:
     rows = []
     for s in SOURCES:
@@ -71,17 +81,14 @@ def check(landing_dir: str, run_date: date) -> list[dict]:
                 "status": (
                     "ARRIVED"
                     if arrived
-                    else (
-                        "NOT_EXPECTED"
-                        if not expected
-                        else "MISSING_CRITICAL" if s.critical else "MISSING_OPTIONAL"
-                    )
+                    else ("NOT_EXPECTED" if not expected else "MISSING_CRITICAL" if s.critical else "MISSING_OPTIONAL")
                 ),
             }
         )
     return rows
 
 
+# task value: ערך שמשימה אחת ב-Databricks מעבירה למשימה אחרת. מקומית לא קורה כלום.
 def set_task_value(key: str, value: str) -> None:
     """Publish a value to later tasks ({{tasks.check_sources.values.<key>}}).
 
@@ -95,6 +102,7 @@ def set_task_value(key: str, value: str) -> None:
         print(f"(task value {key}={value} not published: {type(e).__name__})")
 
 
+# שומר את ההיסטוריה של ההגעות, לדוח ה-SLA.
 def record(rows: list[dict], audit_dir: str) -> None:
     from commissions_pipeline.dq.expectations import RUN_ID
     from commissions_pipeline.utils.delta_helpers import write_delta
@@ -123,6 +131,7 @@ def record(rows: list[dict], audit_dir: str) -> None:
     write_delta(df, table_ref(audit_dir, "source_deliveries"), mode="append", merge_schema=True)
 
 
+# כשחסר מקור קריטי יוצאים עם שגיאה, וה-job מנסה שוב אחרי כמה דקות.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--landing-dir", required=True)

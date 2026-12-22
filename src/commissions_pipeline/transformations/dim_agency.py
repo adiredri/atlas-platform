@@ -1,3 +1,8 @@
+# מה הקובץ: ממד הסוכנויות ב-Silver.
+# למה הוא כאן: טבלת תיאור שמאפשרת לסכם לפי סוכנות ואזור.
+# מה נכנס: bronze agencies.
+# מה יוצא: silver dim_agency.
+
 """Silver dim_agency — reference data, cleaned and deduped."""
 
 from __future__ import annotations
@@ -11,14 +16,14 @@ from commissions_pipeline.utils.delta_helpers import write_delta
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
 
+# המרה לפי החוזה והסרת כפילויות.
 def transform(spark: SparkSession, bronze_dir: str = PATHS.bronze) -> DataFrame:
     df = read_delta(spark, table_ref(bronze_dir, "agencies"))
     return conform(df, load_contract("agencies")).dropDuplicates(["agency_id"])
 
 
-def run(
-    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver
-) -> DataFrame:
+# בדיקות איכות, ואז כתיבה מחדש של כל הטבלה.
+def run(spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver) -> DataFrame:
     df = transform(spark, bronze_dir)
     run_checks(
         spark,

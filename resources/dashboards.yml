@@ -1,3 +1,8 @@
+# מה הקובץ: הגדרת לוח המחוונים (dashboard) של Databricks כקוד.
+# למה הוא כאן: הלוח נפרס יחד עם הפרויקט ולא נבנה ידנית.
+# מה נכנס: קובץ lvdash.json ומחסן SQL.
+# מה יוצא: לוח "Commissions operations".
+
 # AI/BI (Lakeview) dashboard as code. The datasets name Gold tables without a catalog or
 # schema, so each target points them at its own Gold schema. The numbered .sql files in
 # sql/dashboard/ are the same questions for the SQL editor.
@@ -9,4 +14,5 @@ resources:
       warehouse_id: ${var.warehouse_id}
       dataset_catalog: ${var.catalog}
       dataset_schema: ${resources.schemas.gold.name}
+      # כל צופה מריץ את השאילתות בהרשאות שלו.
       embed_credentials: false # viewers query with their own permissions

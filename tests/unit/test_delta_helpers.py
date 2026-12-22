@@ -1,6 +1,10 @@
+# מה הקובץ: בדיקות של פונקציות הכתיבה ל-Delta.
+# למה הוא כאן: upsert ו-SCD2 הם הבסיס לכל השאר.
+
 from commissions_pipeline.utils.delta_helpers import scd2_merge, upsert_delta
 
 
+# upsert על טבלה שלא קיימת יוצר אותה.
 def test_upsert_delta_creates_table_if_not_exists(spark, tmp_path):
     path = f"{tmp_path}/dim_test"
     df = spark.createDataFrame([("A", 1), ("B", 2)], ["id", "value"])
@@ -10,6 +14,7 @@ def test_upsert_delta_creates_table_if_not_exists(spark, tmp_path):
     assert result.count() == 2
 
 
+# מיזוג לפי מפתח לא יוצר כפילות.
 def test_upsert_delta_merges_on_key_without_duplicating(spark, tmp_path):
     path = f"{tmp_path}/dim_test"
     upsert_delta(spark, spark.createDataFrame([("A", 1), ("B", 2)], ["id", "value"]), path, ["id"])
@@ -19,6 +24,7 @@ def test_upsert_delta_merges_on_key_without_duplicating(spark, tmp_path):
     assert result == {"A": 99, "B": 2, "C": 3}
 
 
+# טעינה ראשונה: הכול גרסה נוכחית.
 def test_scd2_merge_seeds_initial_table_as_current(spark, tmp_path):
     path = f"{tmp_path}/dim_agent_scd2"
     initial = spark.createDataFrame(
@@ -33,6 +39,7 @@ def test_scd2_merge_seeds_initial_table_as_current(spark, tmp_path):
     assert all(r["effective_end_date"] is None for r in result)
 
 
+# שינוי סוגר את הגרסה הישנה.
 def test_scd2_merge_closes_old_version_when_tracked_column_changes(spark, tmp_path):
     path = f"{tmp_path}/dim_agent_scd2"
     initial = spark.createDataFrame(
@@ -63,13 +70,12 @@ def test_scd2_merge_closes_old_version_when_tracked_column_changes(spark, tmp_pa
     assert agt002_rows[0]["is_current"]
 
 
+# מפתח חדש מתווסף.
 def test_scd2_merge_inserts_brand_new_keys(spark, tmp_path):
     path = f"{tmp_path}/dim_agent_scd2"
     scd2_merge(
         spark,
-        spark.createDataFrame(
-            [("AGT001", "Gold", "2024-01-01")], ["agent_id", "tier", "effective_start_date"]
-        ),
+        spark.createDataFrame([("AGT001", "Gold", "2024-01-01")], ["agent_id", "tier", "effective_start_date"]),
         path,
         key_col="agent_id",
         tracked_cols=["tier"],

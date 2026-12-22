@@ -1,3 +1,8 @@
+# מה הקובץ: מנצח התזמורת של שכבת Gold.
+# למה הוא כאן: מריץ את כל טבלאות הדוחות לפי סדר התלות ביניהן.
+# מה נכנס: טבלאות Silver.
+# מה יוצא: כל טבלאות Gold.
+
 """Orchestrates the full Silver -> Gold aggregation layer."""
 
 from __future__ import annotations
@@ -20,6 +25,7 @@ from commissions_pipeline.config import PATHS
 from commissions_pipeline.utils.spark_session import get_spark
 
 
+# הסדר חשוב: למשל הדירוג והתאמה משתמשים בטבלת הסיכום.
 def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold) -> None:
     agent_commission_summary.run(spark, silver_dir, gold_dir)
     payment_run_summary.run(spark, silver_dir, gold_dir)
@@ -32,6 +38,7 @@ def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PAT
     agent_master_data.run(spark, silver_dir, gold_dir)
 
 
+# נקודת הכניסה משורת הפקודה.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--silver-dir", default=PATHS.silver)

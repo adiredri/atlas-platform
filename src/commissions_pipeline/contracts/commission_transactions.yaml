@@ -1,9 +1,15 @@
+# מה הקובץ: חוזה נתונים של עסקאות עמלה: מכירה חדשה, חידוש ו-override.
+# למה הוא כאן: זו טבלת הבסיס של כל חישוב התגמול.
+# שים לב: טעינה אינקרמנטלית. המפתח הוא transaction_id.
+
 name: commission_transactions
 owner: commission-engine
 description: Commission earned per policy event (New Business, Renewal, Override).
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [transaction_id]
 load_type: incremental
 freshness_sla_hours: 24
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: transaction_id, type: string, required: true}
   - {name: policy_id, type: string, required: true}

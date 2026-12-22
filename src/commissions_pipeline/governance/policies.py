@@ -1,3 +1,9 @@
+# מה הקובץ: governance (ממשל נתונים) ב-Unity Catalog, שנוצר אוטומטית מחוזי הנתונים.
+# למה הוא כאן: אף אחד לא מתחזק ידנית רשימת עמודות אישיות. החוזה מצהיר, והקוד מיישם.
+# מה נכנס: החוזים ושמות הסכמות.
+# מה יוצא: פונקציות מיסוך, views מאובטחים, תגיות ואופציונלית הרשאות (GRANT).
+# view (תצוגה): שאילתה שמורה שנראית כמו טבלה, ומציגה רק את מה שמותר.
+
 """Unity Catalog governance, generated from the data contracts.
 
 Nobody hand-maintains a list of PII columns: the contracts declare them (`pii:` on a
@@ -27,12 +33,14 @@ from dataclasses import dataclass
 
 from commissions_pipeline.contracts.contract import load_contract
 
+# קבוצות המשתמשים. רק pii_readers רואים מידע אישי בגלוי.
 PII_READERS = "pii_readers"
 ADMINS = "commissions_admins"
 ANALYSTS = "commissions_analysts"
 ENGINEERS = "data-engineers"
 
 # source contract -> Silver table that carries its columns
+# איזו טבלת Silver נבנית מכל חוזה.
 SILVER_TABLE_FOR_SOURCE = {
     "agents": "dim_agent",
     "policies": "dim_policy",
@@ -46,19 +54,16 @@ SILVER_TABLE_FOR_SOURCE = {
 }
 
 # PII that is *derived* downstream and visible in no contract: table -> {column: class}
+# מידע אישי נגזר: שם שנבנה ב-Gold הוא עדיין מידע אישי. זה פער קלאסי.
 DERIVED_PII = {
     "agent_commission_summary": {"agent_name": "name"},
     "chargeback_exposure": {"agent_name": "name"},
     "agent_leaderboard": {"agent_name": "name"},
     "reconciliation_report": {"agent_name": "name"},
-    "agent_golden_record": {
-        "first_name": "name",
-        "last_name": "name",
-        "email": "email",
-        "phone": "phone",
-    },
+    "agent_golden_record": {"first_name": "name", "last_name": "name", "email": "email", "phone": "phone"},
 }
 
+# טבלאות ה-Gold שמקבלות view.
 GOLD_TABLES = [
     "agent_commission_summary",
     "payment_run_summary",
@@ -72,8 +77,10 @@ GOLD_TABLES = [
 ]
 
 # Gold tables that carry agency_id and are filtered per agency
+# טבלאות שמסוננות לפי סוכנות (row-level security, הרשאה ברמת שורה).
 ROW_FILTERED_GOLD = {"agent_commission_summary", "chargeback_exposure", "agent_leaderboard"}
 
+# איך נראה כל סוג מידע למי שאין לו הרשאה. hash (גיבוב) מאפשר עדיין לחבר בין טבלאות.
 MASK_EXPRESSIONS = {
     # pii class -> what readers outside PII_READERS see, as SQL over `v`
     "email": "regexp_replace(v, '^[^@]+', '****')",
@@ -84,6 +91,7 @@ MASK_EXPRESSIONS = {
 }
 
 
+# שמות הקטלוג והסכמות.
 @dataclass(frozen=True)
 class Layers:
     catalog: str
@@ -99,6 +107,7 @@ class Layers:
         return {"bronze": self.bronze, "silver": self.silver, "gold": self.gold}[layer]
 
 
+# מפה של כל טבלה אל העמודות האישיות שלה.
 def pii_map() -> dict[tuple[str, str], dict[str, str]]:
     """(layer, table) -> {column: pii class} for every published table holding PII."""
     out: dict[tuple[str, str], dict[str, str]] = {}
@@ -111,13 +120,13 @@ def pii_map() -> dict[tuple[str, str], dict[str, str]]:
     return out
 
 
+# כל הטבלאות שמקבלות view להגשה (serving).
 def published_tables() -> list[tuple[str, str]]:
     """Every (layer, table) that gets a serving view."""
-    return [("silver", t) for t in SILVER_TABLE_FOR_SOURCE.values()] + [
-        ("gold", t) for t in GOLD_TABLES
-    ]
+    return [("silver", t) for t in SILVER_TABLE_FOR_SOURCE.values()] + [("gold", t) for t in GOLD_TABLES]
 
 
+# יוצר את פונקציות המיסוך ב-SQL.
 def mask_function_sql(layers: Layers) -> list[str]:
     out = []
     for pii_class, expr in MASK_EXPRESSIONS.items():
@@ -130,6 +139,7 @@ def mask_function_sql(layers: Layers) -> list[str]:
     return out
 
 
+# טבלה שקובעת איזו קבוצה רואה איזו סוכנות. ההרשאה היא נתון ולא קוד.
 def access_table_sql(layers: Layers) -> list[str]:
     access = layers.fq(layers.serving, "agency_access")
     return [
@@ -138,15 +148,12 @@ def access_table_sql(layers: Layers) -> list[str]:
     ]
 
 
+# view לטבלה אחת: עמודות אישיות ממוסכות, ושורות מסוננות לפי סוכנות.
 def secure_view_sql(layers: Layers, layer: str, table: str, columns: list[str]) -> str:
     """A serving view over one physical table: PII masked, agency rows filtered."""
     pii = pii_map().get((layer, table), {})
     select = ",\n  ".join(
-        (
-            f"{layers.fq(layers.serving, 'mask_' + pii[c])}(CAST(t.`{c}` AS STRING)) AS `{c}`"
-            if c in pii
-            else f"t.`{c}`"
-        )
+        (f"{layers.fq(layers.serving, 'mask_' + pii[c])}(CAST(t.`{c}` AS STRING)) AS `{c}`" if c in pii else f"t.`{c}`")
         for c in columns
     )
     where = ""
@@ -166,6 +173,7 @@ def secure_view_sql(layers: Layers, layer: str, table: str, columns: list[str]) 
     )
 
 
+# תגיות והערות בקטלוג: סוג המידע, הבעלים וה-SLA.
 def tag_sql(layers: Layers) -> list[str]:
     out = []
     for source, table in SILVER_TABLE_FOR_SOURCE.items():
@@ -184,6 +192,7 @@ def tag_sql(layers: Layers) -> list[str]:
     return out
 
 
+# הרשאות: אנליסטים רואים רק את שכבת ההגשה, ומהנדסים את הכול.
 def grant_sql(layers: Layers) -> list[str]:
     c = f"`{layers.catalog}`"
     stmts = [
@@ -196,6 +205,7 @@ def grant_sql(layers: Layers) -> list[str]:
     return stmts
 
 
+# כל הפקודות לפי סדר התלות: קודם פונקציות, אחר כך views ואז תגיות.
 def governance_sql(
     layers: Layers, columns: dict[tuple[str, str], list[str]], include_grants: bool = False
 ) -> list[str]:
@@ -217,6 +227,7 @@ def _split(schema_fqn: str) -> tuple[str, str]:
     return catalog, schema
 
 
+# מפעיל את הפקודות על הטבלאות שקיימות בפועל.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bronze-dir", required=True, help="catalog.schema")
@@ -229,13 +240,7 @@ def main(argv: list[str] | None = None) -> None:
     from commissions_pipeline.utils.spark_session import get_spark
 
     catalog, bronze = _split(args.bronze_dir)
-    layers = Layers(
-        catalog,
-        bronze,
-        _split(args.silver_dir)[1],
-        _split(args.gold_dir)[1],
-        _split(args.serving_dir)[1],
-    )
+    layers = Layers(catalog, bronze, _split(args.silver_dir)[1], _split(args.gold_dir)[1], _split(args.serving_dir)[1])
     spark = get_spark("governance")
     columns = {
         (layer, table): spark.table(f"{layers.catalog}.{layers.schema_of(layer)}.{table}").columns

@@ -1,10 +1,16 @@
+# מה הקובץ: חוזה נתונים של פרטי הסוכנים ממערכת ניהול הסוכנות.
+# למה הוא כאן: זה המקור של הממד dim_agent.
+# שים לב: עמודות עם pii מוסתרות בקטלוג. צילום מלא כל 24 שעות.
+
 # Data contract: agent master data from the Agency Management System (full snapshot).
 name: agents
 owner: agency-management-system
 description: One row per licensed sales agent.
+# primary_key: העמודות שמזהות שורה באופן ייחודי.
 primary_key: [agent_id]
 load_type: full_snapshot
 freshness_sla_hours: 24
+# רשימת העמודות: שם, טיפוס, והאם חובה.
 columns:
   - {name: agent_id, type: string, required: true}
   - {name: first_name, type: string, required: true, pii: name}

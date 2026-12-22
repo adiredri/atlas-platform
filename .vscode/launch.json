@@ -1,0 +1,25 @@
+// מה הקובץ: הגדרות הרצה עם debugger (מנפה שגיאות). מסמנים נקודת עצירה ולוחצים F5.
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // מריץ את הקובץ הפתוח.
+      "name": "Debug current file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      // מריץ את הבדיקות שבקובץ הבדיקה הפתוח, עם נקודות עצירה.
+      "name": "Debug current test file",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["${file}", "-q"],
+      "console": "integratedTerminal",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    }
+  ]
+}

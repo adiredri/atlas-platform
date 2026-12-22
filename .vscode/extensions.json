@@ -1,0 +1,13 @@
+// מה הקובץ: תוספים מומלצים. VS Code יציע להתקין אותם בפתיחה הראשונה.
+{
+  "recommendations": [
+    "ms-python.python", // תמיכה ב-Python
+    "ms-python.black-formatter", // עיצוב קוד
+    "charliermarsh.ruff", // בדיקת שגיאות וסגנון
+    "redhat.vscode-yaml", // קובצי YAML
+    "hashicorp.terraform", // קובצי Terraform
+    "ms-azuretools.vscode-docker", // Docker
+    "databricks.databricks", // חיבור ל-Databricks
+    "bierner.markdown-mermaid" // תרשימים בקובצי התיעוד
+  ]
+}

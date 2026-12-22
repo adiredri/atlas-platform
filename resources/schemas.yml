@@ -1,3 +1,6 @@
+# מה הקובץ: מבנה Unity Catalog: סכמה לכל שכבה ו-volume (אחסון קבצים) לקבצים הגולמיים.
+# למה הוא כאן: מפריד בין השכבות, וקל לתת הרשאות לכל אחת.
+
 # Unity Catalog layout: one schema per medallion layer, plus a volume for raw landing files.
 #   <catalog>.commissions_bronze   raw, as-landed Delta tables + lineage columns
 #   <catalog>.commissions_silver   cleaned, conformed, DQ-gated (+ dq_log, quarantine_*)
@@ -5,27 +8,33 @@
 #   /Volumes/<catalog>/commissions_bronze/landing   CSV extracts from source systems
 resources:
   schemas:
+    # גולמי.
     bronze:
       catalog_name: ${var.catalog}
       name: commissions_bronze
       comment: Raw source extracts landed as-is with lineage columns. Replayable.
+    # נקי ובדוק, מקור האמת.
     silver:
       catalog_name: ${var.catalog}
       name: commissions_silver
       comment: Cleaned, deduplicated, typed and DQ-gated tables. Source of truth for Gold.
+    # טבלאות עסקיות.
     gold:
       catalog_name: ${var.catalog}
       name: commissions_gold
       comment: Business marts (commission summary, reconciliation, leaderboard, exposure).
+    # תצוגות מאובטחות לאנליסטים.
     serving:
       catalog_name: ${var.catalog}
       name: commissions_serving
       comment: Governed views for analysts. PII masked, agency rows filtered (ADR 0010).
+    # אותה זרימה כ-pipeline הצהרתי.
     ldp:
       catalog_name: ${var.catalog}
       name: commissions_ldp
       comment: The same flow built as a Lakeflow Declarative Pipeline, for comparison (ADR 0009).
 
+  # אזור הנחיתה של הקבצים.
   volumes:
     landing:
       catalog_name: ${var.catalog}

@@ -1,3 +1,6 @@
+# מה הקובץ: דוגמה לערכי סביבת prod.
+# למה הוא כאן: ההבדל העיקרי: GRS, שכפול בין אזורים.
+
 # Copy to prod.tfvars (gitignored) and fill in / adjust before running:
 #   terraform apply -var-file=environments/prod.tfvars
 

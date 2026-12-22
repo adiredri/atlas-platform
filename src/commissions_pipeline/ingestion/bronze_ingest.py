@@ -1,3 +1,8 @@
+# מה הקובץ: טעינת קובצי CSV לשכבת Bronze, בלי לשנות אותם, בתוספת עמודות lineage.
+# למה הוא כאן: Bronze הוא עותק נאמן של המקור. אם מתגלה באג ב-Silver, בונים מחדש מ-Bronze.
+# מה נכנס: קבצים בתיקיית raw: צילומים מלאים (טבלאות ייחוס) וקבצים אינקרמנטליים (תנועות).
+# מה יוצא: טבלאות Delta ב-Bronze וטבלת _ingest_log, שזוכרת אילו קבצים כבר נטענו.
+
 """Bronze layer: land raw CSV extracts into Delta, unchanged, with lineage columns.
 
 Bronze is intentionally "dumb": every column is landed as STRING, exactly as the source
@@ -48,11 +53,14 @@ from commissions_pipeline.utils.delta_helpers import delta_table, table_exists, 
 from commissions_pipeline.utils.spark_session import get_spark
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
+# שתי דרכי טעינה: טבלאות ייחוס נדרסות בכל פעם, ותנועות רק מתווספות.
 REFERENCE_TABLES = ["agencies", "agents", "agent_tier_history", "products", "commission_plans"]
 INCREMENTAL_TABLES = ["policies", "commission_transactions", "chargebacks", "payments"]
 INGEST_LOG = "_ingest_log"
 
 
+# קורא הכול כטקסט. קבצים מקובצים לפי שורת הכותרת, כי Spark ממפה עמודות לפי מיקום,
+# וקובץ שסדר העמודות בו שונה היה מזיז ערכים לעמודה הלא נכונה.
 def _read_csv_as_strings(spark: SparkSession, files: list[str]) -> DataFrame:
     """Read CSV files with every column as STRING, safely across differing headers."""
     by_header: dict[str, list[str]] = defaultdict(list)
@@ -69,10 +77,12 @@ def _read_csv_as_strings(spark: SparkSession, files: list[str]) -> DataFrame:
     ]
     df = frames[0]
     for other in frames[1:]:
+        # מאחדים לפי שם עמודה. עמודה שחסרה בקבוצה אחת מקבלת NULL.
         df = df.unionByName(other, allowMissingColumns=True)
     return df
 
 
+# תיקיית משלוח יומית נקראת רק כשיש בה הקובץ _SUCCESS, אחרת אולי המשלוח עוד באמצע.
 def _list_csv_files(root: str) -> list[str]:
     """CSV files under `root`, skipping daily deliveries that aren't complete yet.
 
@@ -87,6 +97,7 @@ def _list_csv_files(root: str) -> list[str]:
     return sorted(found)
 
 
+# אותו קובץ יכול להופיע בכמה צורות כתיבה. כאן מביאים את כולן לצורה אחת.
 def _path_key(path: str) -> str:
     """One spelling per file: Spark reports `file:/a/b` or `dbfs:/a/b`, `os.walk` says `/a/b`."""
     if ":/" in path:
@@ -94,6 +105,7 @@ def _path_key(path: str) -> str:
     return os.path.abspath(path)
 
 
+# אילו קבצים כבר נטענו לטבלה הזאת.
 def _already_ingested(spark: SparkSession, out_dir: str, name: str) -> set[str]:
     log_ref = table_ref(out_dir, INGEST_LOG)
     if not table_exists(spark, log_ref):
@@ -102,37 +114,29 @@ def _already_ingested(spark: SparkSession, out_dir: str, name: str) -> set[str]:
     return {_path_key(r["file_path"]) for r in rows.collect()}
 
 
+# רושם ביומן את הקבצים שנטענו, וכמה שורות הגיעו מכל אחד.
 def _record_ingested(
-    spark: SparkSession,
-    out_dir: str,
-    name: str,
-    files: list[str],
-    df: DataFrame,
-    reprocess: bool = False,
+    spark: SparkSession, out_dir: str, name: str, files: list[str], df: DataFrame, reprocess: bool = False
 ) -> None:
-    counts = {
-        _path_key(r["_source_file"]): r["count"]
-        for r in df.groupBy("_source_file").count().collect()
-    }
+    counts = {_path_key(r["_source_file"]): r["count"] for r in df.groupBy("_source_file").count().collect()}
     now = datetime.now(UTC).isoformat()
     rows = [(name, os.path.basename(f), f, counts.get(_path_key(f), 0), now, RUN_ID) for f in files]
     log_ref = table_ref(out_dir, INGEST_LOG)
+    # בטעינה מחדש (backfill) מוחקים את הרישום הישן של הטבלה.
     if reprocess and table_exists(spark, log_ref):
         delta_table(spark, log_ref).delete(F.col("table_name") == name)
     log = spark.createDataFrame(
-        rows,
-        "table_name string, file_name string, file_path string, row_count long, "
-        "ingested_at string, run_id string",
+        rows, "table_name string, file_name string, file_path string, row_count long, ingested_at string, run_id string"
     )
     write_delta(log, log_ref, mode="append")
 
 
+# מוסיף לכל שורה מתי נטענה ובאיזו ריצה.
 def _with_lineage(df: DataFrame) -> DataFrame:
-    return df.withColumn("_ingested_at", F.current_timestamp()).withColumn(
-        "_ingest_run_id", F.lit(RUN_ID)
-    )
+    return df.withColumn("_ingested_at", F.current_timestamp()).withColumn("_ingest_run_id", F.lit(RUN_ID))
 
 
+# לוקח רק את הצילום האחרון (לפי תאריך בשם התיקייה) ודורס את הטבלה.
 def ingest_reference_table(spark: SparkSession, raw_dir: str, name: str, out_dir: str) -> int:
     """Full snapshot: keep only the latest `full_load_date=` partition, overwrite Bronze."""
     root = f"{raw_dir}/reference/{name}"
@@ -145,6 +149,7 @@ def ingest_reference_table(spark: SparkSession, raw_dir: str, name: str, out_dir
     return df.count()
 
 
+# טוען רק קבצים חדשים, ומחזיר כמה שורות נוספו.
 def ingest_incremental_table(
     spark: SparkSession, raw_dir: str, name: str, out_dir: str, reprocess: bool = False
 ) -> int:
@@ -160,21 +165,21 @@ def ingest_incremental_table(
     mode = "overwrite" if reprocess else "append"
     ref = table_ref(out_dir, name)
     # mergeSchema: a new source column is added to the table instead of failing the load
+    # schema drift: עמודה חדשה מהמקור נוספת לטבלה ולא מפילה את הטעינה.
     write_delta(df, ref, mode=mode, merge_schema=True)
     # Count what actually landed, from the table, rather than caching the input:
     # DataFrame.cache()/persist() is not supported on serverless compute, and recounting
     # the CSVs would read every file a second time. RUN_ID is unique per process and
     # max_concurrent_runs=1, so this filter is exactly this load's rows.
+    # סופרים את מה שבאמת נכתב, מתוך הטבלה, כי cache לא נתמך ב-serverless.
     written = read_delta(spark, ref).filter(F.col("_ingest_run_id") == RUN_ID)
     _record_ingested(spark, out_dir, name, files, written, reprocess)
     return written.count()
 
 
+# מריץ את כל הטבלאות.
 def run(
-    spark: SparkSession,
-    raw_dir: str = PATHS.raw,
-    out_dir: str | None = None,
-    reprocess: bool = False,
+    spark: SparkSession, raw_dir: str = PATHS.raw, out_dir: str | None = None, reprocess: bool = False
 ) -> dict[str, int]:
     out_dir = out_dir or PATHS.bronze
     counts: dict[str, int] = {}
@@ -185,12 +190,11 @@ def run(
     return counts
 
 
+# נקודת הכניסה משורת הפקודה, וגם מה שמשימת Databricks מפעילה.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", default=PATHS.raw, help="directory of raw CSV landing files")
-    parser.add_argument(
-        "--out-dir", default=PATHS.bronze, help="Bronze location (path or UC schema)"
-    )
+    parser.add_argument("--out-dir", default=PATHS.bronze, help="Bronze location (path or UC schema)")
     parser.add_argument(
         "--reprocess",
         action="store_true",

@@ -1,3 +1,9 @@
+# מה הקובץ: טבלת pipeline_health: האם אפשר לסמוך על המספרים של היום.
+# למה הוא כאן: הדבר הראשון שמהנדס תורן (on-call) בודק.
+# מה נכנס: Bronze, יומן האיכות והחוזים.
+# מה יוצא: gold pipeline_health, שורה לכל מקור.
+# הסטטוסים: FAILING כשל איכות, STALE לא עדכני, WARN אזהרה, OK תקין, NO_DATA עוד לא הגיע.
+
 """Gold pipeline_health: one row per source feed, answering "can I trust today's numbers?".
 
 For each source it reports freshness against the contract's SLA, how much the latest run
@@ -28,10 +34,12 @@ from commissions_pipeline.utils.delta_helpers import table_exists, write_delta
 from commissions_pipeline.utils.spark_session import get_spark
 from commissions_pipeline.utils.tables import read_delta, table_ref
 
+# איזו טבלת Silver מוזנת מכל מקור.
 SILVER_FOR = {**SILVER_TABLE_FOR_SOURCE, "agent_tier_history": "dim_agent"}
 SILVER_FOR.update({"products": "dim_product", "commission_plans": "dim_commission_plan"})
 
 
+# כמה כשלים ואזהרות היו בריצת האיכות האחרונה.
 def _latest_dq(spark: SparkSession, silver_dir: str) -> dict[str, tuple[int, int]]:
     """silver table -> (failed error checks, failed warn checks) in the latest DQ run."""
     ref = table_ref(silver_dir, "_dq_log")
@@ -53,11 +61,9 @@ def _latest_dq(spark: SparkSession, silver_dir: str) -> dict[str, tuple[int, int
     return {r["table_name"]: (int(r["err"]), int(r["warn"])) for r in rows}
 
 
+# לכל מקור מחשבים עדכניות, כמות ואיכות.
 def transform(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str = PATHS.silver,
-    now: datetime | None = None,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, now: datetime | None = None
 ) -> DataFrame:
     now = now or datetime.now(timezone.utc)
     dq = _latest_dq(spark, silver_dir)
@@ -81,6 +87,7 @@ def transform(
         hours = (now - last_ingest).total_seconds() / 3600 if last_ingest else None
         silver = SILVER_FOR.get(c.name, c.name)
         err, warn = dq.get(silver, (0, 0))
+        # לא עדכני אם עבר יותר זמן ממה שהחוזה מבטיח.
         stale = hours is None or hours > c.freshness_sla_hours
         status = (
             "NO_DATA"  # source onboarded in code but never delivered yet
@@ -113,17 +120,16 @@ def transform(
     )
 
 
+# כתיבת הטבלה.
 def run(
-    spark: SparkSession,
-    bronze_dir: str = PATHS.bronze,
-    silver_dir: str = PATHS.silver,
-    gold_dir: str = PATHS.gold,
+    spark: SparkSession, bronze_dir: str = PATHS.bronze, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
 ) -> DataFrame:
     df = transform(spark, bronze_dir, silver_dir)
     write_delta(df, table_ref(gold_dir, "pipeline_health"), mode="overwrite")
     return df
 
 
+# מדפיס תמונת מצב קצרה.
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bronze-dir", default=PATHS.bronze)

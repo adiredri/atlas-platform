@@ -1,3 +1,6 @@
+# מה הקובץ: בדיקות שרצות אוטומטית לפני כל commit (שמירה ב-Git).
+# למה הוא כאן: תופסים טעויות עוד לפני שהן מגיעות ל-GitHub.
+
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.4.2

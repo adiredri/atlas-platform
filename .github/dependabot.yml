@@ -1,3 +1,6 @@
+# מה הקובץ: הגדרות Dependabot, בוט שמציע עדכוני גרסאות.
+# למה הוא כאן: מעדכן רק את ה-Actions. גרסאות Python נקבעות לפי Databricks.
+
 # GitHub Actions only: the Python pins (pyspark, delta-spark, numpy/pandas) follow the Databricks runtime on purpose (ADR 0011).
 # Monthly and grouped on purpose: every update PR runs CI (free minutes) and a merge deploys the bundle.
 version: 2

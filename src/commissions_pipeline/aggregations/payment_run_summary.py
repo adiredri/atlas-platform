@@ -1,3 +1,8 @@
+# מה הקובץ: סיכום ריצות התשלום לפי סוכנות ואזור.
+# למה הוא כאן: הדוח שמחלקת הכספים רוצה לראות.
+# מה נכנס: silver fact_payments, dim_agent ו-dim_agency.
+# מה יוצא: gold payment_run_summary.
+
 """Gold payment_run_summary: finance-facing rollup of each payment run by region/agency."""
 
 from __future__ import annotations
@@ -15,10 +20,12 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
     agents = read_delta(spark, table_ref(silver_dir, "dim_agent")).filter("is_current = true")
     agencies = read_delta(spark, table_ref(silver_dir, "dim_agency"))
 
-    enriched = payments.join(
-        agents.select("agent_id", "agency_id"), on="agent_id", how="left"
-    ).join(agencies.select("agency_id", "agency_name", "region"), on="agency_id", how="left")
+    # מוסיפים לכל תשלום את הסוכנות והאזור.
+    enriched = payments.join(agents.select("agent_id", "agency_id"), on="agent_id", how="left").join(
+        agencies.select("agency_id", "agency_name", "region"), on="agency_id", how="left"
+    )
 
+    # סכומים וספירות, כולל תשלומים מעוכבים (Held) ונכשלים (Failed).
     return (
         enriched.groupBy("pay_period", "agency_id", "agency_name", "region")
         .agg(
@@ -33,14 +40,7 @@ def transform(spark: SparkSession, silver_dir: str = PATHS.silver) -> DataFrame:
     )
 
 
-def run(
-    spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold
-) -> DataFrame:
+def run(spark: SparkSession, silver_dir: str = PATHS.silver, gold_dir: str = PATHS.gold) -> DataFrame:
     df = transform(spark, silver_dir)
-    write_delta(
-        df,
-        table_ref(gold_dir, "payment_run_summary"),
-        mode="overwrite",
-        partition_by=["pay_period"],
-    )
+    write_delta(df, table_ref(gold_dir, "payment_run_summary"), mode="overwrite", partition_by=["pay_period"])
     return df

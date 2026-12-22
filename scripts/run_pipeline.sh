@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# מה הקובץ: הרצת כל ה-pipeline מקומית, ב-Linux או Mac.
+# למה הוא כאן: פקודה אחת במקום להקליד כל שלב.
+
 # Runs the full generate -> bronze -> silver -> gold pipeline locally.
 # Usage: scripts/run_pipeline.sh [num_agents] [num_policies]
 set -euo pipefail

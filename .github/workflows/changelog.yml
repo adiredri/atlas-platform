@@ -1,3 +1,7 @@
+# מה הקובץ: בדיקה שכל pull request מוסיף שורה ל-CHANGELOG.md.
+# למה הוא כאן: היסטוריית שינויים שאפשר לקרוא, בלי לשכוח.
+# מתי רץ: בכל pull request ל-main.
+
 name: changelog
 
 # Every pull request adds a line to CHANGELOG.md. Skip with the label `no-changelog`
