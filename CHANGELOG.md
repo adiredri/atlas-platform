@@ -20,6 +20,7 @@ All notable changes to the platform are listed here. Format: [Keep a Changelog](
 - Renamed to `atlas-platform` (GitHub redirects the old name `insurance-agent-commissions`); links in the setup guide updated. Dependabot watches GitHub Actions only (the Python pins follow the Databricks runtime).
 
 ### Fixed
+- The Terraform workflow checks format and syntax without a cloud account, and skips plan and apply when Azure credentials are not configured instead of failing.
 - Data contracts are read as UTF-8 on every operating system.
 - The seed history no longer contains payment runs dated in the future, reconciliation marks a month that isn't due yet as `NOT_DUE` instead of an unexplained gap, and a future-dated payment raises a data-quality warning.
 - The CSV file manifest identifies files by full path, so a file with the same name in another folder is no longer skipped.
