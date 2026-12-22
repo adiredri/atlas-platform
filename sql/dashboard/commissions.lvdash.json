@@ -1,0 +1,653 @@
+{
+  "datasets": [
+    {
+      "name": "kpis",
+      "displayName": "Today's trust signals",
+      "queryLines": [
+        "SELECT\n",
+        "  (SELECT count(*) FROM pipeline_health WHERE status = 'OK') AS sources_ok,\n",
+        "  (SELECT count(*) FROM pipeline_health WHERE status <> 'OK') AS sources_not_ok,\n",
+        "  (SELECT count(*) FROM reconciliation_report\n",
+        "    WHERE reconciliation_status IN ('BREAK', 'PAID_WITHOUT_CALCULATION', 'CALCULATED_BUT_NOT_PAID')) AS unexplained_breaks,\n",
+        "  (SELECT count(*) FROM chargeback_exposure WHERE is_high_risk) AS high_risk_agents\n"
+      ]
+    },
+    {
+      "name": "payroll",
+      "displayName": "Commission per pay period",
+      "queryLines": [
+        "SELECT pay_period, round(sum(gross_commission), 2) AS gross_commission,\n",
+        "  round(sum(chargeback_deductions), 2) AS chargebacks, round(sum(net_commission), 2) AS net_commission\n",
+        "FROM agent_commission_summary\n",
+        "GROUP BY pay_period\n",
+        "ORDER BY pay_period\n"
+      ]
+    },
+    {
+      "name": "health",
+      "displayName": "Pipeline health per source",
+      "queryLines": [
+        "SELECT source, owner, status, round(hours_since_ingest, 1) AS hours_since_ingest, freshness_sla_hours,\n",
+        "  rows_last_run, dq_errors_latest_run, dq_warnings_latest_run\n",
+        "FROM pipeline_health\n",
+        "ORDER BY CASE status WHEN 'FAILING' THEN 0 WHEN 'STALE' THEN 1 WHEN 'WARN' THEN 2 ELSE 3 END, source\n"
+      ]
+    },
+    {
+      "name": "recon",
+      "displayName": "Engine vs finance",
+      "queryLines": [
+        "SELECT pay_period, reconciliation_status, count(*) AS agent_periods, round(sum(abs(variance)), 2) AS abs_variance\n",
+        "FROM reconciliation_report\n",
+        "GROUP BY pay_period, reconciliation_status\n",
+        "ORDER BY pay_period DESC, reconciliation_status\n"
+      ]
+    },
+    {
+      "name": "premium",
+      "displayName": "Premium collected vs billed",
+      "queryLines": [
+        "SELECT billing_period, recon_status, count(*) AS policies, round(sum(expected_usd), 2) AS expected_usd,\n",
+        "  round(sum(collected_usd), 2) AS collected_usd, round(sum(difference_usd), 2) AS difference_usd\n",
+        "FROM premium_collection_recon\n",
+        "GROUP BY billing_period, recon_status\n",
+        "ORDER BY billing_period DESC, policies DESC\n"
+      ]
+    },
+    {
+      "name": "risk",
+      "displayName": "Highest chargeback rates",
+      "queryLines": [
+        "SELECT agent_id, agency_id, tier, new_business_count, chargeback_count, round(chargeback_rate, 3) AS chargeback_rate\n",
+        "FROM chargeback_exposure\n",
+        "WHERE is_high_risk\n",
+        "ORDER BY chargeback_rate DESC\n",
+        "LIMIT 20\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "operations",
+      "displayName": "Operations",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Commissions: daily operations\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "subtitle",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Gold tables only. Start at the top: can today's numbers be trusted?"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-sources-ok",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "sources_ok",
+                      "expression": "`sources_ok`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sources_ok",
+                  "displayName": "Sources OK"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sources OK"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-sources-not-ok",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "sources_not_ok",
+                      "expression": "`sources_not_ok`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sources_not_ok",
+                  "displayName": "Sources needing attention"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Sources needing attention"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-unexplained-breaks",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "unexplained_breaks",
+                      "expression": "`unexplained_breaks`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "unexplained_breaks",
+                  "displayName": "Unexplained payment breaks"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Unexplained payment breaks"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-high-risk-agents",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "kpis",
+                  "fields": [
+                    {
+                      "name": "high_risk_agents",
+                      "expression": "`high_risk_agents`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "high_risk_agents",
+                  "displayName": "High chargeback-risk agents"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "High chargeback-risk agents"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "health",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "health",
+                  "fields": [
+                    {
+                      "name": "source",
+                      "expression": "`source`"
+                    },
+                    {
+                      "name": "owner",
+                      "expression": "`owner`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "hours_since_ingest",
+                      "expression": "`hours_since_ingest`"
+                    },
+                    {
+                      "name": "freshness_sla_hours",
+                      "expression": "`freshness_sla_hours`"
+                    },
+                    {
+                      "name": "rows_last_run",
+                      "expression": "`rows_last_run`"
+                    },
+                    {
+                      "name": "dq_errors_latest_run",
+                      "expression": "`dq_errors_latest_run`"
+                    },
+                    {
+                      "name": "dq_warnings_latest_run",
+                      "expression": "`dq_warnings_latest_run`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "source",
+                    "displayName": "Source"
+                  },
+                  {
+                    "fieldName": "owner",
+                    "displayName": "Owner"
+                  },
+                  {
+                    "fieldName": "status",
+                    "displayName": "Status"
+                  },
+                  {
+                    "fieldName": "hours_since_ingest",
+                    "displayName": "Hours since ingest"
+                  },
+                  {
+                    "fieldName": "freshness_sla_hours",
+                    "displayName": "SLA hours"
+                  },
+                  {
+                    "fieldName": "rows_last_run",
+                    "displayName": "Rows last run"
+                  },
+                  {
+                    "fieldName": "dq_errors_latest_run",
+                    "displayName": "DQ errors"
+                  },
+                  {
+                    "fieldName": "dq_warnings_latest_run",
+                    "displayName": "DQ warnings"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Can I trust today's numbers?"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "net-by-period",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "payroll",
+                  "fields": [
+                    {
+                      "name": "pay_period",
+                      "expression": "`pay_period`"
+                    },
+                    {
+                      "name": "net_commission",
+                      "expression": "`net_commission`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "pay_period",
+                  "displayName": "Pay period",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "net_commission",
+                  "displayName": "Net commission (USD)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Net commission per pay period"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "recon",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "recon",
+                  "fields": [
+                    {
+                      "name": "pay_period",
+                      "expression": "`pay_period`"
+                    },
+                    {
+                      "name": "reconciliation_status",
+                      "expression": "`reconciliation_status`"
+                    },
+                    {
+                      "name": "agent_periods",
+                      "expression": "`agent_periods`"
+                    },
+                    {
+                      "name": "abs_variance",
+                      "expression": "`abs_variance`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "pay_period",
+                    "displayName": "Pay period"
+                  },
+                  {
+                    "fieldName": "reconciliation_status",
+                    "displayName": "Status"
+                  },
+                  {
+                    "fieldName": "agent_periods",
+                    "displayName": "Agents"
+                  },
+                  {
+                    "fieldName": "abs_variance",
+                    "displayName": "Absolute variance (USD)"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Reconciliation: engine vs finance"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "premium",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "premium",
+                  "fields": [
+                    {
+                      "name": "billing_period",
+                      "expression": "`billing_period`"
+                    },
+                    {
+                      "name": "recon_status",
+                      "expression": "`recon_status`"
+                    },
+                    {
+                      "name": "policies",
+                      "expression": "`policies`"
+                    },
+                    {
+                      "name": "expected_usd",
+                      "expression": "`expected_usd`"
+                    },
+                    {
+                      "name": "collected_usd",
+                      "expression": "`collected_usd`"
+                    },
+                    {
+                      "name": "difference_usd",
+                      "expression": "`difference_usd`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "billing_period",
+                    "displayName": "Billing period"
+                  },
+                  {
+                    "fieldName": "recon_status",
+                    "displayName": "Status"
+                  },
+                  {
+                    "fieldName": "policies",
+                    "displayName": "Policies"
+                  },
+                  {
+                    "fieldName": "expected_usd",
+                    "displayName": "Expected"
+                  },
+                  {
+                    "fieldName": "collected_usd",
+                    "displayName": "Collected"
+                  },
+                  {
+                    "fieldName": "difference_usd",
+                    "displayName": "Difference"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Premium: billed vs collected"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 17,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "risk",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "risk",
+                  "fields": [
+                    {
+                      "name": "agent_id",
+                      "expression": "`agent_id`"
+                    },
+                    {
+                      "name": "agency_id",
+                      "expression": "`agency_id`"
+                    },
+                    {
+                      "name": "tier",
+                      "expression": "`tier`"
+                    },
+                    {
+                      "name": "new_business_count",
+                      "expression": "`new_business_count`"
+                    },
+                    {
+                      "name": "chargeback_count",
+                      "expression": "`chargeback_count`"
+                    },
+                    {
+                      "name": "chargeback_rate",
+                      "expression": "`chargeback_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "agent_id",
+                    "displayName": "Agent"
+                  },
+                  {
+                    "fieldName": "agency_id",
+                    "displayName": "Agency"
+                  },
+                  {
+                    "fieldName": "tier",
+                    "displayName": "Tier"
+                  },
+                  {
+                    "fieldName": "new_business_count",
+                    "displayName": "New business"
+                  },
+                  {
+                    "fieldName": "chargeback_count",
+                    "displayName": "Chargebacks"
+                  },
+                  {
+                    "fieldName": "chargeback_rate",
+                    "displayName": "Rate"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top chargeback-risk agents"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

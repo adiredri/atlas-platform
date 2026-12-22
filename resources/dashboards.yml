@@ -1,0 +1,12 @@
+# AI/BI (Lakeview) dashboard as code. The datasets name Gold tables without a catalog or
+# schema, so each target points them at its own Gold schema. The numbered .sql files in
+# sql/dashboard/ are the same questions for the SQL editor.
+resources:
+  dashboards:
+    commissions_operations:
+      display_name: Commissions operations
+      file_path: ../sql/dashboard/commissions.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${resources.schemas.gold.name}
+      embed_credentials: false # viewers query with their own permissions

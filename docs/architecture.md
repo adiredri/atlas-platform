@@ -4,39 +4,51 @@
 
 ```mermaid
 flowchart LR
-    subgraph Source["Simulated source systems"]
-        AMS["Agency Mgmt System\n(agents, agencies)"]
-        PAS["Policy Admin System\n(products, policies)"]
-        CE["Commission Engine\n(plans, transactions, chargebacks)"]
-        FIN["Finance System\n(payments)"]
+    subgraph Source["Simulated source systems (19:30)"]
+        PAS["Policy Admin + finance<br/>CSV: policies, transactions,<br/>chargebacks, payments"]
+        GW["Payments gateway<br/>JSON events, at-least-once"]
+        CRM["Agent CRM<br/>CDC feed"]
+        FX["FX vendor file + ECB API"]
+        REF["Reference snapshots<br/>agencies, agents, tiers,<br/>products, plans"]
     end
 
-    AMS --> RAW[("Raw landing\nCSV, data/raw or ADLS raw/")]
-    PAS --> RAW
-    CE --> RAW
-    FIN --> RAW
-
-    RAW --> BRONZE[("Bronze\nDelta, 1:1 with source + lineage cols")]
-    BRONZE --> SILVER[("Silver\ncleaned, deduped, typed, SCD2, DQ-checked")]
-    SILVER --> GOLD[("Gold\nbusiness marts")]
-
-    GOLD --> M1[agent_commission_summary]
-    GOLD --> M2[payment_run_summary]
-    GOLD --> M3[chargeback_exposure]
-    GOLD --> M4[agent_leaderboard]
-    GOLD --> M5[reconciliation_report]
-
-    M1 & M2 & M3 & M4 & M5 --> BI["BI / Databricks SQL / Power BI"]
+    PAS & GW & CRM & FX & REF --> RAW[("Landing volume<br/>_SUCCESS marker per delivery")]
+    RAW --> BRONZE[("Bronze<br/>as delivered + lineage")]
+    BRONZE --> SILVER[("Silver<br/>typed, deduplicated, SCD2,<br/>DQ-checked, quarantine")]
+    SILVER --> GOLD[("Gold<br/>10 business tables")]
+    GOLD --> DASH["AI/BI dashboard<br/>Commissions operations"]
+    SILVER & GOLD --> SERVING["Serving views<br/>PII masked, rows filtered"]
+    SERVING --> BI["Analysts / SQL / BI"]
 ```
+
+## Orchestration (20:00 Asia/Jerusalem)
+
+```mermaid
+flowchart LR
+    S{check_sources} --> A[ingest_policy_admin]
+    S --> B[ingest_payment_events]
+    S --> C{crm_delivered?} -- yes --> D[ingest_crm_cdc]
+    S --> E[ingest_fx_rates]
+    A & B & D & E --> SI[silver_transform]
+    SI --> G[gold_aggregate]
+    SI --> Q[dq_gate]
+    SI --> H[pipeline_health]
+    G & Q --> GOV[apply_governance]
+```
+
+Which module does what, table by table: [data_dictionary.md](data_dictionary.md) and [erd.md](erd.md).
+Practice breaking it: [failure_drills_he.md](failure_drills_he.md). Growing it: [scaling_100x_he.md](scaling_100x_he.md).
 
 ## Why medallion + Delta
 
 - **Bronze is dumb on purpose.** No cleaning, no dedup — just raw source data landed with lineage columns (`_ingested_at`, `_source_file`). If a bug is found in a downstream transformation next month, Silver can be rebuilt from Bronze without re-pulling from source systems.
 - **Silver is where trust is built.** Deduplication, type coercion, enum validation, and the SCD2 `dim_agent` all live here, gated by the data-quality framework in [`src/commissions_pipeline/dq`](../src/commissions_pipeline/dq). Rows that fail a hard check are quarantined to `silver/_quarantine/<table>` rather than silently dropped or silently "fixed."
-- **Gold is business logic, not more cleaning.** Aggregations, the agent leaderboard, chargeback-risk scoring, and the finance reconciliation report all read only from Silver.
+- **Gold is business logic, not more cleaning.** Aggregations read from Silver (and from other Gold tables, such as the leaderboard from the commission summary). `pipeline_health` also reads Bronze, for freshness.
 - **Delta Lake** gives ACID writes, time travel, and schema enforcement — the same format whether you're running this on a laptop, in Docker, or on Databricks with Unity Catalog.
 
 ## Cloud deployment target (Azure)
+
+Written in Terraform and not applied: it costs money. Today the platform runs on Databricks Free Edition (ADR 0004).
 
 ```mermaid
 flowchart TB

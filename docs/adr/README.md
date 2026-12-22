@@ -5,7 +5,7 @@ options considered, what was chosen, and the trade-offs accepted. They are
 never edited after acceptance; a changed decision gets a new ADR that
 supersedes the old one, so the history of *why* stays readable.
 
-ADRs 0015 and up (the Data Atlas site and course, and the repository split) are in [data-atlas](https://github.com/adiredri/data-atlas/tree/main/docs/adr); the two repositories share one numbering (the Data Atlas hub reads both): the next free number is **0023**; check both repositories before taking it.
+ADRs 0015 and up (the Data Atlas site and course, and the repository split) are in [data-atlas](https://github.com/adiredri/data-atlas/tree/main/docs/adr); the two repositories share one numbering (the Data Atlas hub reads both): the next free number is **0041**; check both repositories before taking it.
 
 | # | Decision | Status |
 |---|---|---|
@@ -23,5 +23,6 @@ ADRs 0015 and up (the Data Atlas site and course, and the repository split) are 
 | [0012](0012-multi-source-ingestion.md) | Four source systems, four delivery patterns, one contract layer | Accepted |
 | [0013](0013-orchestration-and-scheduling.md) | Orchestration: sensor, condition, fan-out, schedule in Israel time | Accepted |
 | [0014](0014-fx-rates-failover.md) | FX rates: two providers, survivorship, as-of join, fail on stale | Accepted |
+| [0040](0040-erasure-in-bronze.md) | Right to erasure reaches Bronze: redact the raw line, then purge history | Accepted |
 
 Template: [`template.md`](template.md).

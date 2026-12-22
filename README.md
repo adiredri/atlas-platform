@@ -62,11 +62,15 @@ src/commissions_pipeline/
   config.py                  # paths + business rule constants, single source of truth
   ingestion/                 # synthetic data generator + Bronze ingest
   transformations/           # Silver: cleaning, dedup, SCD2, DQ checks
-  aggregations/               # Gold: commission summary, leaderboard, reconciliation, ...
-  dq/                         # dependency-free data-quality check framework
+  aggregations/              # Gold: commission summary, leaderboard, reconciliation, ...
+  sources/, orchestration/   # source-system simulator, arrival sensor
+  governance/, monitoring/   # PII masking and erasure, pipeline health
+  contracts/                 # one YAML data contract per source
+  dq/                        # dependency-free data-quality check framework
   utils/                      # Spark session factory, Delta upsert/SCD2 helpers
-jobs/                         # thin Databricks job entrypoints
-resources/, databricks.yml    # Databricks Asset Bundle (job + schedule definitions)
+resources/, databricks.yml    # Databricks Asset Bundle (jobs, schedules, pipeline, dashboard)
+pipelines/                    # the same flow as a Lakeflow Declarative Pipeline
+sql/                          # dashboard (as code) and SQL editor queries
 infra/terraform/              # Azure resources: ADLS Gen2, Databricks workspace, Key Vault
 docker/                       # local dev environment (avoids Windows/Spark friction entirely)
 tests/unit/                   # pytest — generator business rules + transformation logic
@@ -242,7 +246,9 @@ applied, since Azure requires a paid subscription:
 
 - [`docs/daily_operations_he.md`](docs/daily_operations_he.md) (Hebrew): how the daily
   system works, how to replay a day or a range, what to do when a run fails.
-- [`docs/adr`](docs/adr): the architecture decision records of the platform (0001-0014), each with options and trade-offs. Decisions about the learning site are in the Data Atlas repository.
+- [`docs/failure_drills_he.md`](docs/failure_drills_he.md) (Hebrew): break the pipeline on purpose and diagnose it.
+- [`docs/scaling_100x_he.md`](docs/scaling_100x_he.md) (Hebrew): what changes with 100 times more data.
+- [`docs/adr`](docs/adr): the architecture decision records of the platform (0001-0014 and 0040), each with options and trade-offs. Decisions about the learning site are in the Data Atlas repository.
 - [`docs/interview_prep_he.md`](docs/interview_prep_he.md) (Hebrew): interview questions from
   Data Engineer to Head of Data, answered with this project, plus STAR stories and a glossary.
 - [`docs/setup_databricks_free_edition.md`](docs/setup_databricks_free_edition.md) (Hebrew):
@@ -253,7 +259,7 @@ applied, since Azure requires a paid subscription:
 The learning site lives in its own repository, [data-atlas](https://github.com/adiredri/data-atlas) (ADR 0022 there explains the split):
 Hebrew lessons that link to real code in this repo, a glossary, SQL and Python practice, an interview room and a project hub
 generated from this code. Its checks fail when a lesson points to code that moved, and require every significant file
-here (`src/`, `jobs/`, `resources/`, `sql/`, `docs/adr/`, `infra/terraform/`, the CI/CD workflows ...) to be covered by a lesson.
+here (`src/`, `resources/`, `sql/`, `docs/adr/`, `infra/terraform/`, the CI/CD workflows ...) to be covered by a lesson.
 So when you rename or add such a file, expect a "bump platform pin" pull request over there that says which lessons to update.
 
 ## License

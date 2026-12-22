@@ -5,15 +5,23 @@ All notable changes to the platform are listed here. Format: [Keep a Changelog](
 ## [Unreleased]
 
 ### Added
+- "Commissions operations" AI/BI dashboard, deployed by the bundle (`resources/dashboards.yml`, `sql/dashboard/commissions.lvdash.json`).
+- Right to erasure reaches Bronze: erased agents' email and phone are redacted from the raw CRM lines and old Delta files are purged (`governance/erasure.py`, ADR 0040).
+- Hebrew study documents: failure drills (`docs/failure_drills_he.md`) and what changes at 100 times the data (`docs/scaling_100x_he.md`).
 - `CHANGELOG.md`, `CLAUDE.md` (with the release routine), `docs/VERSIONING.md`, CODEOWNERS, PR template, a changelog check and monthly Dependabot updates.
 
 ### Changed
+- Data dictionary, ERD and architecture cover every table.
+- GitHub Actions are pinned to commit SHAs (Dependabot keeps them current).
 - The repository holds the platform only. The Data Atlas learning site (`site/`, `course/`, `backend/`, `tools/course_ci/`, ADRs 0015-0021) moved to [data-atlas](https://github.com/adiredri/data-atlas) with its history (ADR 0022 there). CI and the Databricks CD no longer need `paths-ignore`, and the bundle no longer needs `sync.exclude`.
 - Renamed to `atlas-platform` (GitHub redirects the old name `insurance-agent-commissions`); links in the setup guide updated. Dependabot watches GitHub Actions only (the Python pins follow the Databricks runtime).
 
 ### Fixed
+- The CSV file manifest identifies files by full path, so a file with the same name in another folder is no longer skipped.
+- `agent_leaderboard` ranks without moving all rows to a single task (same ranks as before).
 - Local Jupyter (`docker/docker-compose.yml`) is published on `127.0.0.1` only. It runs without a token and was reachable by anyone on the same network.
 ### Removed
+- `jobs/` (unused wrappers: the Databricks tasks run the wheel entry points). Lessons in Data Atlas that link these files need an update on the next pin bump.
 
 ## 0.1.0 (the version in `pyproject.toml`; the deployed wheel gets a unique dev version on every deploy, ADR 0011)
 
