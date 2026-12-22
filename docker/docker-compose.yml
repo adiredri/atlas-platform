@@ -17,7 +17,8 @@ services:
       - ..:/app
     working_dir: /app
     ports:
-      - "8888:8888"
+      # Loopback only: Jupyter runs without a token, so never publish it on the network.
+      - "127.0.0.1:8888:8888"
     command: >
       bash -c "pip install --no-cache-dir jupyterlab==4.1.6 &&
       jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''"
